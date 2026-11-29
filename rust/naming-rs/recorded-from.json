@@ -1,0 +1,19 @@
+{
+  "unit": "packages/mcp/src/naming.ts",
+  "files": 1,
+  "fingerprint": "4916d1574efdb419",
+  "cases": 491,
+  "cases_hash": "ad23f9c23336c4a0",
+  "coverage": {
+    "lines": 39,
+    "reached": 30,
+    "files": [
+      {
+        "file": "packages/mcp/src/naming.ts",
+        "lines": 39,
+        "reached": 30,
+        "missed": "19-27"
+      }
+    ]
+  }
+}

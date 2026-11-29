@@ -1,0 +1,23 @@
+args = [
+  "--model",
+  "fake/fake-1",
+  "--no-session",
+  "--tui-mode",
+  "regular",
+]
+deterministic = true
+steps = [
+  "wait fake-1$",
+  "type /",
+  "wait /model",
+  "snapshot list",
+  "send down down",
+  "quiet 200",
+  "snapshot moved",
+  "send esc",
+  "wait not /model",
+  "snapshot dismissed",
+  "send ctrl+c ctrl+c",
+  "expect-exit 0",
+  "snapshot exit",
+]

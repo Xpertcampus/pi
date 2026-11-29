@@ -1,0 +1,19 @@
+{
+  "unit": "packages/codemode/src/identifier.ts",
+  "files": 1,
+  "fingerprint": "63ea2a5f2fb04b0d",
+  "cases": 261,
+  "cases_hash": "4797230d4f6c2a57",
+  "coverage": {
+    "lines": 12,
+    "reached": 12,
+    "files": [
+      {
+        "file": "packages/codemode/src/identifier.ts",
+        "lines": 12,
+        "reached": 12,
+        "missed": ""
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/ramakrishna/Developer/pi",
+  "unit": "rust/layout-wrap/wrap.ts",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "layout-rs",
+  "exports": [
+    {
+      "name": "layout",
+      "file": "rust/layout-wrap/wrap.ts",
+      "line": 130,
+      "params": [
+        {
+          "name": "tree",
+          "ts_type": "Node",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "ops",
+          "ts_type": "(| { readonly op: \"frame\"; readonly width: number; readonly height: number; readonly reuse?: boolean }\n\t| { readonly op: \"render\"; readonly id?: number; readonly width: number }\n\t| { readonly op: \"setLines\"; readonly id: number; readonly lines: string[] }\n\t| { readonly op: \"add\"; readonly id?: number; readonly child: (Node | Entry) }\n\t| { readonly op: \"remove\"; readonly id?: number; readonly target: number }\n\t| { readonly op: \"clear\"; readonly id?: number }\n\t| { readonly op: \"scrollBy\"; readonly id: number; readonly n: number }\n\t| { readonly op: \"scrollTo\"; readonly id: number; readonly n: number; readonly disableFollow?: boolean }\n\t| { readonly op: \"scrollToStart\" | \"scrollToEnd\" | \"state\"; readonly id: number }\n\t| { readonly op: \"setScrollbar\"; readonly id: number; readonly scrollbar: \"hidden\" | \"auto\" | \"always\" }\n\t| { readonly op: \"setScrollbarActive\"; readonly id: number; readonly active: boolean }\n\t| { readonly op: \"advance\"; readonly ms: number }\n\t| { readonly op: \"register\"; readonly metadata: KittyImageMetadata }\n\t| { readonly op: \"boxesAt\" | \"scrollViewsAt\"; readonly x: number; readonly y: number }\n\t| { readonly op: \"scrollbarAt\"; readonly id: number; readonly hidden?: boolean }\n\t/** A fresh `AltScreenSearchComponent` and `AltScreenSearchIndex`; `button`/`hovered` style the navigation buttons. */\n\t| { readonly op: \"searchOpen\"; readonly button?: [string, string]; readonly hovered?: [string, string] }\n\t| { readonly op: \"searchClose\" }\n\t| { readonly op: \"searchInput\"; readonly text: string }\n\t| { readonly op: \"searchFocus\"; readonly focused: boolean }\n\t| { readonly op: \"searchResult\"; readonly index: number; readonly count: number }\n\t| { readonly op: \"searchRender\"; readonly width: number }\n\t| { readonly op: \"searchAt\"; readonly row: number; readonly col: number }\n\t| { readonly op: \"searchHover\"; readonly direction: -1 | 1 | null }\n\t/** `AltScreenSearchIndex.search` over the content of scroll view `id` (default: the frame's primary) and the query. */\n\t| { readonly op: \"search\"; readonly id?: number; readonly query?: string }\n\t/** `findAltScreenSearchMatches` over `lines` or the content of the frame's primary scroll view. */\n\t| { readonly op: \"find\"; readonly query: string; readonly lines?: string[] })[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown[][]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

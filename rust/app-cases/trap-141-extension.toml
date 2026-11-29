@@ -1,0 +1,4 @@
+bin.name = "pi"
+args = ["--extension", "./safety.ts", "-e", "héllo wörld"]
+status.code = 1
+fs.sandbox = true

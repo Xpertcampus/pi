@@ -1,0 +1,4 @@
+bin.name = "pi"
+args = ["--model", "日本語"]
+status.code = 1
+fs.sandbox = true

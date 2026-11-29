@@ -1,0 +1,19 @@
+args = [
+  "--model",
+  "fake/fake-1",
+  "--no-session",
+  "--tui-mode",
+  "regular",
+]
+env = { "COLORTERM" = "truecolor" }
+steps = [
+  "wait fake-1$",
+  "snapshot startup",
+  "type say hi",
+  "send enter",
+  "wait fake reply [0-9a-f]{12}",
+  "snapshot reply",
+  "send ctrl+c ctrl+c",
+  "expect-exit 0",
+  "snapshot exit",
+]

@@ -1,0 +1,6 @@
+bin.name = "pi"
+args = ["-p", "--model", "fake/fake-1", "--session", "s/fixed.jsonl", "--name", "my session", "hi"]
+env.add.PI_CODING_AGENT_DIR = "agent"
+status.code = 0
+fs.sandbox = true
+fs.base = "session-new.in"

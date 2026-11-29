@@ -1,0 +1,4 @@
+bin.name = "pi"
+args = ["--hook", "./safety.ts", "--tool", "./todo.ts"]
+status.code = 1
+fs.sandbox = true

@@ -1,0 +1,37 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/ramakrishna/Developer/pi",
+  "unit": "packages/mcp/src/config.ts",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "config-rs",
+  "exports": [
+    {
+      "name": "isMcpServerOverride",
+      "file": "packages/mcp/src/config.ts",
+      "line": 241,
+      "params": [
+        {
+          "name": "entry",
+          "ts_type": "Record<string, unknown>",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "validateMcpServerConfig",
+      "file": "packages/mcp/src/config.ts",
+      "line": 113,
+      "reason": "uses `McpServerConfigOptions`, which has function members"
+    }
+  ]
+}

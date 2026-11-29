@@ -1,0 +1,4 @@
+bin.name = "pi"
+args = ["[options]", "[--]", "[@files...]", "[messages...]"]
+status.code = 1
+fs.sandbox = true

@@ -1,0 +1,61 @@
+{"fn": "parseCodemodeSource", "args": ["// @options: {\"max_output_tokens\": 2000, \"timeout_ms\": 30000}\nconst text = await tools.read({ path: \"package.json\" });\ntext(JSON.parse(text).name);"]}
+{"fn": "parseCodemodeSource", "args": ["const x = `template ${1 + 2} // @options: inside`;\ntext(x);"]}
+{"fn": "parseCodemodeSource", "args": ["/* block comment */\nconst s = \"string with // @options: {}\";\ntext(s);"]}
+{"fn": "parseCodemodeSource", "args": ["  \t// @options: {\"timeout_ms\": 1}\r\ntext(\"crlf\")\r\n"]}
+{"fn": "parseCodemodeSource", "args": ["// @options: {\"timeout_ms\": 2147483647}\ntext(1)"]}
+{"fn": "parseCodemodeSource", "args": ["// @options: {\"timeout_ms\": 2147483648}\ntext(1)"]}
+{"fn": "parseCodemodeSource", "args": ["// @options: {\"timeout_ms\": 0}\ntext(1)"]}
+{"fn": "parseCodemodeSource", "args": ["// @options: {\"timeout_ms\": -0}\ntext(1)"]}
+{"fn": "parseCodemodeSource", "args": ["// @options: {\"max_output_tokens\": -0}\ntext(1)"]}
+{"fn": "parseCodemodeSource", "args": ["// @options: {\"max_output_tokens\": 0}\ntext(1)"]}
+{"fn": "parseCodemodeSource", "args": ["// @options: {\"max_output_tokens\": 1.0}\ntext(1)"]}
+{"fn": "parseCodemodeSource", "args": ["// @options: {\"max_output_tokens\": 1.5}\ntext(1)"]}
+{"fn": "parseCodemodeSource", "args": ["// @options: {\"max_output_tokens\": 1e3}\ntext(1)"]}
+{"fn": "parseCodemodeSource", "args": ["// @options: {\"max_output_tokens\": 1e400}\ntext(1)"]}
+{"fn": "parseCodemodeSource", "args": ["// @options: {\"max_output_tokens\": 9007199254740991}\ntext(1)"]}
+{"fn": "parseCodemodeSource", "args": ["// @options: {\"max_output_tokens\": 9007199254740993}\ntext(1)"]}
+{"fn": "parseCodemodeSource", "args": ["// @options: {\"max_output_tokens\": \"100\"}\ntext(1)"]}
+{"fn": "parseCodemodeSource", "args": ["// @options: {\"max_output_tokens\": null}\ntext(1)"]}
+{"fn": "parseCodemodeSource", "args": ["// @options: {\"max_output_tokens\": 5, \"max_output_tokens\": 7}\ntext(1)"]}
+{"fn": "parseCodemodeSource", "args": ["// @options: {\"__proto__\": 1}\ntext(1)"]}
+{"fn": "parseCodemodeSource", "args": ["// @options: {\"timeoutMs\": 100}\ntext(1)"]}
+{"fn": "parseCodemodeSource", "args": ["// @options: {}\ntext(1)"]}
+{"fn": "parseCodemodeSource", "args": ["// @options: null\ntext(1)"]}
+{"fn": "parseCodemodeSource", "args": ["// @options: \"str\"\ntext(1)"]}
+{"fn": "parseCodemodeSource", "args": ["// @options: 42\ntext(1)"]}
+{"fn": "parseCodemodeSource", "args": ["// @options: {\"timeout_ms\": 1,}\ntext(1)"]}
+{"fn": "parseCodemodeSource", "args": ["// @options: {'timeout_ms': 1}\ntext(1)"]}
+{"fn": "parseCodemodeSource", "args": ["// @options: {\"timeout_ms\": 1} trailing\ntext(1)"]}
+{"fn": "parseCodemodeSource", "args": ["// @options:{\"timeout_ms\":5}\ntext(1)"]}
+{"fn": "parseCodemodeSource", "args": ["// @options:   \u00a0{\"timeout_ms\":5}\u3000\ntext(1)"]}
+{"fn": "parseCodemodeSource", "args": ["\ufeff// @options: {\"timeout_ms\":5}\ntext(1)"]}
+{"fn": "parseCodemodeSource", "args": ["// @options: {\"timeout_ms\": 5}"]}
+{"fn": "parseCodemodeSource", "args": ["// @options: {\"timeout_ms\": 5}\n   \n\t"]}
+{"fn": "parseCodemodeSource", "args": ["// @options: {\"timeout_ms\": 5}\n\u00a0"]}
+{"fn": "parseCodemodeSource", "args": ["// @options: {\"timeout_ms\": 5}\n\u0085x"]}
+{"fn": "parseCodemodeSource", "args": ["text(1)\n// @options: {\"timeout_ms\": 5}"]}
+{"fn": "parseCodemodeSource", "args": ["text(1)\n   // @options: {\"timeout_ms\": 5}"]}
+{"fn": "parseCodemodeSource", "args": ["// @options: {\"timeout_ms\": 5}\ntext(1)\n// @options: {}"]}
+{"fn": "parseCodemodeSource", "args": ["// @option: {\"timeout_ms\": 5}\ntext(1)"]}
+{"fn": "parseCodemodeSource", "args": ["//@options: {}\ntext(1)"]}
+{"fn": "parseCodemodeSource", "args": [""]}
+{"fn": "parseCodemodeSource", "args": ["   "]}
+{"fn": "parseCodemodeSource", "args": ["\n\n\n"]}
+{"fn": "parseCodemodeSource", "args": ["\u2028\u2029\ufeff"]}
+{"fn": "parseCodemodeSource", "args": ["\u0085"]}
+{"fn": "parseCodemodeSource", "args": ["text(\"\u65e5\u672c\u8a9e \ud83d\ude00\")"]}
+{"fn": "parseCodemodeSource", "args": ["// @options: {\"timeout_ms\": 5, \"max_output_tokens\": 100}\nconst re = /\\/\\/ @options:/;\ntext(\"\u00e9\ud83d\ude00\")"]}
+{"fn": "parseCodemodeSource", "args": ["// @options: {\"timeout_ms\": 5}\r"]}
+{"fn": "parseCodemodeSource", "args": ["// @options: {\"timeout_ms\": 5}\r\n\r\n"]}
+{"fn": "parseCodemodeSource", "args": ["// @options: {\"timeout_ms\": 5}\rtext(1)"]}
+{"fn": "parseCodemodeSource", "args": ["// @options: {\"timeout_ms\": 5}\r\ntext(1)"]}
+{"fn": "parseCodemodeSource", "args": ["// @options: {\"timeout_ms\": \"5\"}\ntext(1)"]}
+{"fn": "parseCodemodeSource", "args": ["// @options: {\"timeout_ms\": true}\ntext(1)"]}
+{"fn": "parseCodemodeSource", "args": ["// @options: [1, 2]\ntext(1)"]}
+{"fn": "parseCodemodeSource", "args": ["// @options: {\"timeout_ms\": 5}\n\n\n"]}
+{"fn": "parseCodemodeSource", "args": ["// @options: {\"max_output_tokens\": 12345678901234567890}\ntext(1)"]}
+{"fn": "parseCodemodeSource", "args": ["// @options: {\"max_output_tokens\": 1E2}\ntext(1)"]}
+{"fn": "parseCodemodeSource", "args": ["// @options: {\"max_output_tokens\": 100.000}\ntext(1)"]}
+{"fn": "parseCodemodeSource", "args": ["// @options: {\"timeout_ms\": 2147483647.0}\ntext(1)"]}
+{"fn": "parseCodemodeSource", "args": ["// @options: {\"a\": {\"b\": [1, 2, {\"c\": null}]}}\ntext(1)"]}
+{"fn": "parseCodemodeSource", "args": ["// @options: {\"timeout_ms\": 5}\u2028text(1)"]}

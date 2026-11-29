@@ -1,0 +1,167 @@
+#!/usr/bin/env python3
+"""Writes rust/tui-cases/<name>.toml and <name>.in/ (the TUI snapshot cases). Rerun after editing, then record."""
+import json, shutil
+from pathlib import Path
+
+RUST = Path(__file__).resolve().parents[1]
+CASES = RUST / "tui-cases"
+# The print-mode cases' fake model config and project files, without running that script's main body.
+src = (RUST / "gen-inputs.py").read_text().split("\ncases = []")[0]
+ns = {}
+exec(src, ns)
+FAKE_MODELS, PROJECT = ns["FAKE_MODELS"], ns["PROJECT"]
+
+EXIT = ["send ctrl+c ctrl+c", "expect-exit 0", "snapshot exit"]
+STARTED = "wait fake-1$"  # the footer's model name: the first frame after startup
+REPLY = r"wait fake reply [0-9a-f]{12}"
+cases = {}
+
+
+# --no-session: with a session, exit prints "To resume this session" with a time-based UUID. `session` replaces it
+# (session cases pass a fixed id or a prerecorded file); `files` adds project files to the case's `.in/`.
+def case(name, steps, *, profile=None, size=None, deterministic=False, both=True, args=(), env=None,
+         session=("--no-session",), files=None):
+    for mode in (["fullscreen", "regular"] if both else ["fullscreen"]):
+        c = {"args": ["--model", "fake/fake-1", *session, *args] + (["--tui-mode", "regular"] if mode == "regular" else [])}
+        if profile:
+            c["profile"] = profile
+        if size:
+            c["size"] = size
+        if deterministic:
+            c["deterministic"] = True
+        if env:
+            c["env"] = env
+        c["steps"] = steps
+        if files:
+            c["files"] = files
+        cases[name + ("-regular" if mode == "regular" else "")] = c
+
+
+case("startup", [STARTED, "snapshot startup", *EXIT], deterministic=True)
+case("startup-legacy", [STARTED, "snapshot startup", *EXIT], profile="legacy")
+case("startup-silent", [STARTED, "snapshot startup", *EXIT], profile="silent")
+case("prompt", [STARTED, "type say hi", "wait say hi", "snapshot typed", "send enter", REPLY, "snapshot reply", *EXIT])
+case("tool-read", [STARTED, 'type TOOL:read {"path": "notes.md"}', "send enter", r"wait tool said \d+ chars",
+                   "snapshot reply", *EXIT])
+case("edit", [STARTED,
+              "type hello world", "wait hello world",
+              "send left left left left left backspace", "type , dear ", "wait hello, dear world", "snapshot moved",
+              "send ctrl+a", "type > ", "send ctrl+e", "type !", "wait > hello, dear world!", "snapshot home-end",
+              "send ctrl+a right right ctrl+k", "wait not dear", "snapshot killed",
+              "send ctrl+e ctrl+y", "wait > hello, dear world!", "snapshot yanked",
+              "send shift+enter", "type second line", "send ctrl+j", "type third", "wait third", "snapshot multiline",
+              "send home backspace", "wait second linethird", "snapshot joined",
+              "send enter", REPLY, "snapshot reply", *EXIT])
+case("paste", [STARTED, "paste pasted text, one line", "wait pasted text", "snapshot short",
+               "paste " + "\n".join(f"line {i}" for i in range(1, 16)), r"wait \[paste #\d+ \+\d+ lines\]",
+               "snapshot large", "send enter", REPLY, "snapshot reply", *EXIT])
+# The footer row at the new width only appears once pi has redrawn (the emulator reflows or cuts the old one).
+case("resize", [STARTED, "resize 80x24", r"wait ^0\.0%.{70}fake-1$", "snapshot small",
+                "resize 120x40", r"wait ^0\.0%.{110}fake-1$",
+                "snapshot large", *EXIT], deterministic=True)
+case("slash", [STARTED, "type /", r"wait /model", "snapshot list", "send down down", "quiet 200", "snapshot moved",
+               "send esc", "wait not /model", "snapshot dismissed", *EXIT], deterministic=True)
+# A terminal's signal goes to the foreground process group; pi shuts down gracefully with code 0.
+case("sigterm", [STARTED, "type unsent text", "wait unsent text", "signal TERM", "expect-exit 0", "snapshot exit"])
+case("unicode", [STARTED, "type héllo 世界 🚀 👍🏽 é", "wait 👍", "snapshot typed", "send enter", REPLY,
+                 "snapshot reply", *EXIT])
+
+# Slice 2: two prompts in a row (the footer adds up, the second user message), and a user message in Markdown.
+case("prompt-twice", [STARTED, "type say hi", "send enter", REPLY, "type and again", "send enter",
+                      r"wait fake reply [0-9a-f]{12}(?s:.*)fake reply [0-9a-f]{12}", "snapshot replies", *EXIT])
+case("prompt-markdown", [STARTED, "paste # Title\n\n- **bold** item\n- `code` and *italic*\n\n```\nfenced code\n```",
+                         "wait fenced code", "snapshot typed", "send enter", REPLY, "snapshot reply", *EXIT])
+# A code block with a language: highlight.js through the theme.
+case("prompt-code", ["wait fake-1$", "paste ```rust\nfn main() { let x = \"hi\"; } // done\n```", "wait done",
+                     "send enter", REPLY, "snapshot reply", *EXIT])
+
+# Slice 3: a tool call that fails, a second tool, and Escape interrupting a streamed reply. "HOLD" makes the fake
+# provider send the reply text and keep the stream open; the text typed meanwhile also gives the reply time to arrive
+# (no wait can hold while the spinner runs).
+case("tool-read-missing", [STARTED, 'type TOOL:read {"path": "missing.txt"}', "send enter", r"wait tool said \d+ chars",
+                           "snapshot reply", *EXIT])
+# bash's row ends in "Took 0.0s": a quick command keeps it under 50 ms. ls is not an active tool by default.
+case("tool-bash", [STARTED, 'type TOOL:bash {"command": "echo hi"}', "send enter", r"wait tool said \d+ chars",
+                   "snapshot reply", *EXIT])
+case("tool-ls", [STARTED, 'type TOOL:ls {"path": "."}', "send enter", r"wait tool said \d+ chars", "snapshot reply", *EXIT])
+case("interrupt", [STARTED, "type HOLD say hi", "send enter", "type and some more words while it streams", "send esc",
+                   "wait Operation aborted", "snapshot aborted", *EXIT])
+
+
+# Slice 4: real setups. Truecolor terminals (COLORTERM), a git checkout's branch in the footer (git ignores paths named
+# `.git`, so these fixtures exist only once this script ran), and session files. Session files are recorded from the
+# original (`pi -p --session saved.jsonl` in the harness's cwd, then the read tool); its fixed ids keep the exit
+# message deterministic. `{ROOT}` in saved-session.jsonl is the repo (the system prompt's docs paths).
+case("truecolor", [STARTED, "snapshot startup", "type say hi", "send enter", REPLY, "snapshot reply", *EXIT],
+     env={"COLORTERM": "truecolor"})
+case("git-branch", [r"wait \(feature/tui\)", "snapshot startup", *EXIT], files={".git/HEAD": "ref: refs/heads/feature/tui\n"})
+case("git-detached", [r"wait \(detached\)", "snapshot startup", *EXIT],
+     files={".git/HEAD": "3b18e512dba79e4c8300dd08aeb37f8e728b8dad\n"})
+# The default session dir: nothing is written without a message, so no resume command.
+case("session-empty", [STARTED, "snapshot startup", *EXIT], session=())
+case("session-new", [STARTED, "type say hi", "send enter", REPLY, "snapshot reply", *EXIT],
+     session=("--session-id", "tui-new-session"))
+case("session-name", [r"wait quick demo", "snapshot startup", *EXIT], session=("--no-session", "--name", "quick demo"))
+SAVED_ID = "01a2242f-c1ae-7377-a9c2-ffd4b8de779a"
+# The root the session was recorded with: the fake provider hashes the resumed system prompt (its docs paths) into
+# the next reply's id, so the recorded screens hold only for this text.
+SAVED_ROOT = "/private/tmp/claude-501/-Users-ramakrishna-Developer-pi/eca5b882-e6d2-4685-998f-f942fdc77c24/scratchpad/s4/gen"
+SAVED = (RUST / "tui-harness/saved-session.jsonl").read_text().replace("{ROOT}", SAVED_ROOT)
+RESUMED = [r"wait fake reply 88579677fae7", "snapshot resumed", "type and again", "send enter",
+           r"wait (?s:fake reply 88579677fae7.*fake reply [0-9a-f]{12})", "snapshot reply", *EXIT]
+case("session-continue", RESUMED, session=("--continue",),
+     files={f".pi-agent/sessions/--private-tmp-pi-tui-home-proj--/2026-11-28T22-03-59-279Z_{SAVED_ID}.jsonl": SAVED})
+NAMED = '{"type":"session_info","id":"a1b2c3d4","parentId":"69846547","timestamp":"2026-11-28T22:04:10.000Z","name":"saved work"}\n'
+case("session-open", RESUMED, session=("--session", "saved.jsonl"), files={"saved.jsonl": SAVED + NAMED})
+
+# Slice 4b: slash commands that need no picker. `/name` with no name (usage), a name with spaces around it, the name
+# shown back, and a pasted name with a newline (normalized to a space, with a warning).
+case("cmd-quit", [STARTED, "type /quit", "send enter", "expect-exit 0", "snapshot exit"])
+case("cmd-hotkeys", [STARTED, "type /hotkeys", "send enter", r"wait excluded from context\)", "snapshot shortcuts", *EXIT],
+     size="100x60")
+case("cmd-name", [STARTED, "type /name", "send enter", r"wait Usage: /name", "snapshot usage",
+                  "type /name   my work  ", "send enter", "wait Session name set: my work", "snapshot set",
+                  "type /name", "send enter", "wait Session name: my work", "snapshot shown",
+                  "paste /name first\nsecond", "send enter", "wait Session name set: first second", "snapshot normalized",
+                  *EXIT])
+
+# `/session` before and after a reply (100x60 shows the whole panel); `/new` after a reply, then a prompt in the new
+# session. `/copy` is not recorded: on macOS it reaches the real clipboard through /usr/bin/pbcopy.
+case("cmd-session", [STARTED, "type /session", "send enter", "wait Cache Warming", "snapshot empty",
+                     "type say hi", "send enter", REPLY, "type /session", "send enter", "wait Assistant: 1",
+                     "snapshot after-reply", *EXIT], size="100x60")
+case("cmd-new", [STARTED, "type say hi", "send enter", REPLY, "type /new", "send enter", "wait New session started",
+                 "snapshot new", "type and again", "send enter", r"wait and again(?s:.*)fake reply [0-9a-f]{12}",
+                 "snapshot reply", *EXIT])
+
+# `/new` in a saved session: a new file in the same dir, which `/session` and the exit's resume command then name.
+case("cmd-new-saved", [STARTED, "type say hi", "send enter", REPLY, "type /new", "send enter",
+                       "wait New session started", "type and again", "send enter",
+                       r"wait and again(?s:.*)fake reply [0-9a-f]{12}", "type /session", "send enter",
+                       "wait Assistant: 1", "snapshot session", *EXIT],
+     size="160x60", session=("--session-id", "tui-new-saved"))
+
+
+def toml_value(v):
+    if isinstance(v, bool):
+        return "true" if v else "false"
+    if isinstance(v, dict):
+        return "{ " + ", ".join(f"{json.dumps(k)} = {toml_value(x)}" for k, x in v.items()) + " }"
+    if isinstance(v, list):
+        return "[\n" + "".join(f"  {toml_value(x)},\n" for x in v) + "]" if len(v) > 3 else "[" + ", ".join(map(toml_value, v)) + "]"
+    return json.dumps(v, ensure_ascii=False)  # a JSON string is a valid TOML basic string
+
+
+for old in CASES.glob("*.toml"):
+    old.unlink()
+for old in CASES.glob("*.in"):
+    shutil.rmtree(old)
+for name, c in cases.items():
+    extra = c.pop("files", {})
+    (CASES / f"{name}.toml").write_text("".join(f"{k} = {toml_value(v)}\n" for k, v in c.items()))
+    files = {**PROJECT, ".pi-agent/models.json": FAKE_MODELS, **extra}
+    for path, text in files.items():
+        p = CASES / f"{name}.in" / path
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text)
+print(len(cases), "cases")

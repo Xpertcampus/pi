@@ -1,0 +1,4 @@
+bin.name = "pi"
+args = ["--tools", "read,bash,codemode,mcp__radius__*"]
+status.code = 0
+fs.sandbox = true

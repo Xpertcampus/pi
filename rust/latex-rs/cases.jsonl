@@ -1,0 +1,1276 @@
+{"fn":"renderLatex","args":[".leading",{"$undefined":true}],"ok":".leading"}
+{"fn":"renderLatex","args":["İstanbul",{}],"ok":"İstanbul"}
+{"fn":"renderLatex","args":["./x/**/*.jsonünïcödé",{}],"ok":"./x/**/*.jsonünïcödé"}
+{"fn":"renderLatex","args":["aa..b",{}],"ok":"aa..b"}
+{"fn":"renderLatex","args":["ab"],"ok":"ab"}
+{"fn":"renderLatex","args":["trailing.",null],"error":"Cannot read properties of null (reading 'display')"}
+{"fn":"renderLatex","args":["a😀b😀cabc",{"display":false}],"ok":"a😀b😀cabc"}
+{"fn":"renderLatex","args":["日本語のテキスト日本語のテキスト",true],"ok":"日本語のテキスト日本語のテキスト"}
+{"fn":"renderLatex","args":[":",{}],"ok":":"}
+{"fn":"renderLatex","args":[".leading:",{"display":true}],"ok":".leading:"}
+{"fn":"renderLatex","args":["﻿bom",null],"error":"Cannot read properties of null (reading 'display')"}
+{"fn":"renderLatex","args":["a😀b😀c",{"display":true}],"ok":"a😀b😀c"}
+{"fn":"renderLatex","args":["😀",{"display":false}],"ok":"😀"}
+{"fn":"renderLatex","args":["ab",{"display":false}],"ok":"ab"}
+{"fn":"renderLatex","args":["ns:key.pathHELLO",{}],"ok":"ns:key.pathHELLO"}
+{"fn":"renderLatex","args":[":",{"$undefined":true}],"ok":":"}
+{"fn":"renderLatex","args":["ünïcödé",{}],"ok":"ünïcödé"}
+{"fn":"renderLatex","args":["tab\tseparated",{"$undefined":true}],"ok":"tab separated"}
+{"fn":"renderLatex","args":["a:b:c",{}],"ok":"a:b:c"}
+{"fn":"renderLatex","args":["é",{"display":true}],"ok":"é"}
+{"fn":"renderLatex","args":["line1\nline2"],"ok":"line1 line2"}
+{"fn":"renderLatex","args":["ns:key.path",{"a":{"b":"c"}}],"ok":"ns:key.path"}
+{"fn":"renderLatex","args":["😀"],"ok":"😀"}
+{"fn":"renderLatex","args":["./x/**/*.json",{"display":true}],"ok":"./x/**/*.json"}
+{"fn":"renderLatex","args":["a😀b😀c",{"$undefined":true}],"ok":"a😀b😀c"}
+{"fn":"renderLatex","args":["日本語のテキスト"],"ok":"日本語のテキスト"}
+{"fn":"renderLatex","args":["İstanbul",{"display":true}],"ok":"İstanbul"}
+{"fn":"renderLatex","args":["a:b:c",0],"ok":"a:b:c"}
+{"fn":"renderLatex","args":["key_name-1",{"display":false}],"ok":"keyₙame-1"}
+{"fn":"renderLatex","args":["日本語のテキスト",0],"ok":"日本語のテキスト"}
+{"fn":"renderLatex","args":["a😀b😀c.leading",{"display":false}],"ok":"a😀b😀c.leading"}
+{"fn":"renderLatex","args":["😀",{"$undefined":true}],"ok":"😀"}
+{"fn":"renderLatex","args":["a",{"display":true}],"ok":"a"}
+{"fn":"renderLatex","args":["ünïcödéa.b.c",{"display":true}],"ok":"ünïcödéa.b.c"}
+{"fn":"renderLatex","args":["hello",{"display":false}],"ok":"hello"}
+{"fn":"renderLatex","args":[":﻿bom",{}],"ok":": bom"}
+{"fn":"renderLatex","args":[".leading",{"display":true}],"ok":".leading"}
+{"fn":"renderLatex","args":["./x/**/*.json",{}],"ok":"./x/**/*.json"}
+{"fn":"renderLatex","args":["日本語のテキスト",{"display":true}],"ok":"日本語のテキスト"}
+{"fn":"renderLatex","args":["ünïcödé",true],"ok":"ünïcödé"}
+{"fn":"renderLatex","args":["﻿bom",{"a":"b"}],"ok":"bom"}
+{"fn":"renderLatex","args":["{name} has {count} items",[]],"ok":"name has count items"}
+{"fn":"renderLatex","args":["Hello World",{"display":false}],"ok":"Hello World"}
+{"fn":"renderLatex","args":["﻿bom",{"display":true}],"ok":"bom"}
+{"fn":"renderLatex","args":["trailing.",{"display":true}],"ok":"trailing."}
+{"fn":"renderLatex","args":["straße﻿bom",{"$undefined":true}],"ok":"straße bom"}
+{"fn":"renderLatex","args":[":",{"display":false}],"ok":":"}
+{"fn":"renderLatex","args":["HELLO"],"ok":"HELLO"}
+{"fn":"renderLatex","args":["﻿bomtab\tseparated",{"display":true}],"ok":"bomtab separated"}
+{"fn":"renderLatex","args":["hello",{}],"ok":"hello"}
+{"fn":"renderLatex","args":["a..b"],"ok":"a..b"}
+{"fn":"renderLatex","args":["{name} has {count} items",{"display":false}],"ok":"name has count items"}
+{"fn":"renderLatex","args":["emoji 👍🏽 mix"],"ok":"emoji 👍🏽 mix"}
+{"fn":"renderLatex","args":["key_name-1",{"$undefined":true}],"ok":"keyₙame-1"}
+{"fn":"renderLatex","args":["a..b",{"$undefined":true}],"ok":"a..b"}
+{"fn":"renderLatex","args":["line1\nline2",{}],"ok":"line1 line2"}
+{"fn":"renderLatex","args":["a:b:c",{"display":true}],"ok":"a:b:c"}
+{"fn":"renderLatex","args":["﻿boma.b.c"],"ok":"boma.b.c"}
+{"fn":"renderLatex","args":["straße",{"display":true}],"ok":"straße"}
+{"fn":"renderLatex","args":["straße  padded  ",["a",1]],"ok":"straße padded"}
+{"fn":"renderLatex","args":["a..b",{"display":true}],"ok":"a..b"}
+{"fn":"renderLatex","args":["emoji 👍🏽 mix./x/**/*.json",{"display":false}],"ok":"emoji 👍🏽 mix./x/**/*.json"}
+{"fn":"renderLatex","args":["{name} has {count} items",{}],"ok":"name has count items"}
+{"fn":"renderLatex","args":["  padded  "],"ok":"padded"}
+{"fn":"renderLatex","args":["./x/**/*.json",{"display":false}],"ok":"./x/**/*.json"}
+{"fn":"renderLatex","args":["trailing.",{"display":false}],"ok":"trailing."}
+{"fn":"renderLatex","args":["a.b.c"],"ok":"a.b.c"}
+{"fn":"renderLatex","args":["İstanbula😀b😀c",0],"ok":"İstanbula😀b😀c"}
+{"fn":"renderLatex","args":["",{"display":true}],"ok":""}
+{"fn":"renderLatex","args":["straße",{"display":false}],"ok":"straße"}
+{"fn":"renderLatex","args":["a..bİstanbul",{"display":true}],"ok":"a..bİstanbul"}
+{"fn":"renderLatex","args":["emoji 👍🏽 mixHello World",{"display":true}],"ok":"emoji 👍🏽 mixHello World"}
+{"fn":"renderLatex","args":["trailing.",0],"ok":"trailing."}
+{"fn":"renderLatex","args":["a",{"$undefined":true}],"ok":"a"}
+{"fn":"renderLatex","args":["trailing.",{}],"ok":"trailing."}
+{"fn":"renderLatex","args":["emoji 👍🏽 mix",{"display":true}],"ok":"emoji 👍🏽 mix"}
+{"fn":"renderLatex","args":["ns:key.pathab",{}],"ok":"ns:key.pathab"}
+{"fn":"renderLatex","args":["{name} has {count} itemsHello World",{"display":false}],"ok":"name has count itemsHello World"}
+{"fn":"renderLatex","args":["hello world",{"a":"b"}],"ok":"hello world"}
+{"fn":"renderLatex","args":["a{name} has {count} items",{}],"ok":"aname has count items"}
+{"fn":"renderLatex","args":["İstanbul"],"ok":"İstanbul"}
+{"fn":"renderLatex","args":["tab\tseparated",{}],"ok":"tab separated"}
+{"fn":"renderLatex","args":["HELLO",{"display":false}],"ok":"HELLO"}
+{"fn":"renderLatex","args":["abca.b.c"],"ok":"abca.b.c"}
+{"fn":"renderLatex","args":["emoji 👍🏽 mix",{"$undefined":true}],"ok":"emoji 👍🏽 mix"}
+{"fn":"renderLatex","args":["src/a/b.ts",{"display":false}],"ok":"src/a/b.ts"}
+{"fn":"renderLatex","args":["abc",{"display":false}],"ok":"abc"}
+{"fn":"renderLatex","args":["HELLO",{}],"ok":"HELLO"}
+{"fn":"renderLatex","args":["src/a/b.ts",{"display":true}],"ok":"src/a/b.ts"}
+{"fn":"renderLatex","args":["ΣΊΣΥΦΟΣ",{"a":"b"}],"ok":"ΣΊΣΥΦΟΣ"}
+{"fn":"renderLatex","args":["ünïcödé"],"ok":"ünïcödé"}
+{"fn":"renderLatex","args":["hello world"],"ok":"hello world"}
+{"fn":"renderLatex","args":["Hello World",{"$undefined":true}],"ok":"Hello World"}
+{"fn":"renderLatex","args":["a..bns:key.path",{"display":true}],"ok":"a..bns:key.path"}
+{"fn":"renderLatex","args":["hello world",[]],"ok":"hello world"}
+{"fn":"renderLatex","args":["line1\nline2ünïcödé",{}],"ok":"line1 line2ünïcödé"}
+{"fn":"renderLatex","args":["a😀b😀c",{"display":false}],"ok":"a😀b😀c"}
+{"fn":"renderLatex","args":["line1\nline2",{"$undefined":true}],"ok":"line1 line2"}
+{"fn":"renderLatex","args":[".leading",{"display":false}],"ok":".leading"}
+{"fn":"renderLatex","args":["é",[]],"ok":"é"}
+{"fn":"renderLatex","args":["ns:key.path",{}],"ok":"ns:key.path"}
+{"fn":"renderLatex","args":["ünïcödé",{"display":true}],"ok":"ünïcödé"}
+{"fn":"renderLatex","args":["a.b.cünïcödé",{"display":false}],"ok":"a.b.cünïcödé"}
+{"fn":"renderLatex","args":["ab",{"$undefined":true}],"ok":"ab"}
+{"fn":"renderLatex","args":["  padded  ",{"display":true}],"ok":"padded"}
+{"fn":"renderLatex","args":["日本語のテキスト",{}],"ok":"日本語のテキスト"}
+{"fn":"renderLatex","args":["﻿bom"],"ok":"bom"}
+{"fn":"renderLatex","args":["a.b.c",{}],"ok":"a.b.c"}
+{"fn":"renderLatex","args":["line1\nline2",{"display":false}],"ok":"line1 line2"}
+{"fn":"renderLatex","args":[".leading",{}],"ok":".leading"}
+{"fn":"renderLatex","args":["ΣΊΣΥΦΟΣ",[]],"ok":"ΣΊΣΥΦΟΣ"}
+{"fn":"renderLatex","args":["ΣΊΣΥΦΟΣ",{}],"ok":"ΣΊΣΥΦΟΣ"}
+{"fn":"renderLatex","args":["a.b.c",{"display":false}],"ok":"a.b.c"}
+{"fn":"renderLatex","args":["é"],"ok":"é"}
+{"fn":"renderLatex","args":["helloünïcödé"],"ok":"helloünïcödé"}
+{"fn":"renderLatex","args":["HELLO",true],"ok":"HELLO"}
+{"fn":"renderLatex","args":["Hello World",{}],"ok":"Hello World"}
+{"fn":"renderLatex","args":["tab\tseparateda..b",{}],"ok":"tab separateda..b"}
+{"fn":"renderLatex","args":["ab",{"display":true}],"ok":"ab"}
+{"fn":"renderLatex","args":["hello world",0],"ok":"hello world"}
+{"fn":"renderLatex","args":["ns:key.path",{"display":false}],"ok":"ns:key.path"}
+{"fn":"renderLatex","args":["{name} has {count} items./x/**/*.json",{}],"ok":"name has count items./x/**/*.json"}
+{"fn":"renderLatex","args":["tab\tseparated",{"display":false}],"ok":"tab separated"}
+{"fn":"renderLatex","args":["HELLO",{"$undefined":true}],"ok":"HELLO"}
+{"fn":"renderLatex","args":["straße",{}],"ok":"straße"}
+{"fn":"renderLatex","args":["a.b.cHELLO",{}],"ok":"a.b.cHELLO"}
+{"fn":"renderLatex","args":["日本語のテキストa😀b😀c",{}],"ok":"日本語のテキストa😀b😀c"}
+{"fn":"renderLatex","args":["key_name-1é",{}],"ok":"keyₙame-1é"}
+{"fn":"renderLatex","args":["日本語のテキスト",{"display":false}],"ok":"日本語のテキスト"}
+{"fn":"renderLatex","args":["İstanbula..b",{"display":false}],"ok":"İstanbula..b"}
+{"fn":"renderLatex","args":["hello world",{"display":false}],"ok":"hello world"}
+{"fn":"renderLatex","args":["a.b.c",{"$undefined":true}],"ok":"a.b.c"}
+{"fn":"renderLatex","args":["HELLO",{"display":true}],"ok":"HELLO"}
+{"fn":"renderLatex","args":[".leadingsrc/a/b.ts",{"display":false}],"ok":".leadingsrc/a/b.ts"}
+{"fn":"renderLatex","args":["﻿bom",{"display":false}],"ok":"bom"}
+{"fn":"renderLatex","args":["  padded  ",{"display":false}],"ok":"padded"}
+{"fn":"renderLatex","args":["abc",{}],"ok":"abc"}
+{"fn":"renderLatex","args":["tab\tseparated"],"ok":"tab separated"}
+{"fn":"renderLatex","args":["İstanbul",{"a":"b"}],"ok":"İstanbul"}
+{"fn":"renderLatex","args":[".leading"],"ok":".leading"}
+{"fn":"renderLatex","args":["a:b:ca😀b😀c",0],"ok":"a:b:ca😀b😀c"}
+{"fn":"renderLatex","args":["😀",{"display":true}],"ok":"😀"}
+{"fn":"renderLatex","args":["key_name-1ns:key.path",{"$undefined":true}],"ok":"keyₙame-1ns:key.path"}
+{"fn":"renderLatex","args":["{name} has {count} items"],"ok":"name has count items"}
+{"fn":"renderLatex","args":["key_name-1tab\tseparated"],"ok":"keyₙame-1tab separated"}
+{"fn":"renderLatex","args":["line1\nline2.leading",{"$undefined":true}],"ok":"line1 line2.leading"}
+{"fn":"renderLatex","args":["ΣΊΣΥΦΟΣstraße",{}],"ok":"ΣΊΣΥΦΟΣstraße"}
+{"fn":"renderLatex","args":["😀","😀"],"ok":"😀"}
+{"fn":"renderLatex","args":["line1\nline2",{"display":true}],"ok":"line1 line2"}
+{"fn":"renderLatex","args":["aa:b:c",["a",1]],"ok":"aa:b:c"}
+{"fn":"renderLatex","args":[""],"ok":""}
+{"fn":"renderLatex","args":["a😀b😀cΣΊΣΥΦΟΣ",{"display":true}],"ok":"a😀b😀cΣΊΣΥΦΟΣ"}
+{"fn":"renderLatex","args":["a.b.ca:b:c",{"display":false}],"ok":"a.b.ca:b:c"}
+{"fn":"renderLatex","args":["hello","x"],"ok":"hello"}
+{"fn":"renderLatex","args":["Hello Worldtrailing.",{"display":true}],"ok":"Hello Worldtrailing."}
+{"fn":"renderLatex","args":["İstanbul",null],"error":"Cannot read properties of null (reading 'display')"}
+{"fn":"renderLatex","args":["ünïcödé",[]],"ok":"ünïcödé"}
+{"fn":"renderLatex","args":["key_name-1日本語のテキスト",{"display":true}],"ok":"keyₙame-1日本語のテキスト"}
+{"fn":"renderLatex","args":["abc",["a",1]],"ok":"abc"}
+{"fn":"renderLatex","args":["emoji 👍🏽 mix",null],"error":"Cannot read properties of null (reading 'display')"}
+{"fn":"renderLatex","args":[".leading.leading",{"display":false}],"ok":".leading.leading"}
+{"fn":"renderLatex","args":["key_name-1",{"display":true}],"ok":"keyₙame-1"}
+{"fn":"renderLatex","args":["a",true],"ok":"a"}
+{"fn":"renderLatex","args":["  padded  ",{"$undefined":true}],"ok":"padded"}
+{"fn":"renderLatex","args":["a😀b😀c",{}],"ok":"a😀b😀c"}
+{"fn":"renderLatex","args":["İstanbul",{"display":false}],"ok":"İstanbul"}
+{"fn":"renderLatex","args":["ΣΊΣΥΦΟΣ",{"display":true}],"ok":"ΣΊΣΥΦΟΣ"}
+{"fn":"renderLatex","args":["a..b",{"display":false}],"ok":"a..b"}
+{"fn":"renderLatex","args":["Hello World",{"display":true}],"ok":"Hello World"}
+{"fn":"renderLatex","args":["a",{"display":false}],"ok":"a"}
+{"fn":"renderLatex","args":["é",{"$undefined":true}],"ok":"é"}
+{"fn":"renderLatex","args":["ns:key.path"],"ok":"ns:key.path"}
+{"fn":"renderLatex","args":["  padded  a:b:c",{"display":false}],"ok":"padded a:b:c"}
+{"fn":"renderLatex","args":["emoji 👍🏽 mixline1\nline2",{"$undefined":true}],"ok":"emoji 👍🏽 mixline1 line2"}
+{"fn":"renderLatex","args":["  padded  Hello World",{"display":false}],"ok":"padded Hello World"}
+{"fn":"renderLatex","args":["ünïcödé",{"a":{"b":"c"}}],"ok":"ünïcödé"}
+{"fn":"renderLatex","args":["a",{}],"ok":"a"}
+{"fn":"renderLatex","args":["key_name-1",{}],"ok":"keyₙame-1"}
+{"fn":"renderLatex","args":["abc",{"display":true}],"ok":"abc"}
+{"fn":"renderLatex","args":["trailing.a..b",{}],"ok":"trailing.a..b"}
+{"fn":"renderLatex","args":["trailing.key_name-1",{}],"ok":"trailing.keyₙame-1"}
+{"fn":"renderLatex","args":["emoji 👍🏽 mixa😀b😀c",{"display":false}],"ok":"emoji 👍🏽 mixa😀b😀c"}
+{"fn":"renderLatex","args":["straße",["a",1]],"ok":"straße"}
+{"fn":"renderLatex","args":["ab  padded  ",{"display":false}],"ok":"ab padded"}
+{"fn":"renderLatex","args":["aabc",{"display":true}],"ok":"aabc"}
+{"fn":"renderLatex","args":["﻿bom",{}],"ok":"bom"}
+{"fn":"renderLatex","args":["Hello Worldhello",{"display":false}],"ok":"Hello Worldhello"}
+{"fn":"renderLatex","args":["İstanbul",{"$undefined":true}],"ok":"İstanbul"}
+{"fn":"renderLatex","args":["trailing.straße","x"],"ok":"trailing.straße"}
+{"fn":"renderLatex","args":["src/a/b.ts",{"$undefined":true}],"ok":"src/a/b.ts"}
+{"fn":"renderLatex","args":["a.b.c",{"display":true}],"ok":"a.b.c"}
+{"fn":"renderLatex","args":["a..b",{}],"ok":"a..b"}
+{"fn":"renderLatex","args":["",{"display":false}],"ok":""}
+{"fn":"renderLatex","args":["abc"],"ok":"abc"}
+{"fn":"renderLatex","args":["straße"],"ok":"straße"}
+{"fn":"renderLatex","args":["﻿bom",{"$undefined":true}],"ok":"bom"}
+{"fn":"renderLatex","args":["abc",0],"ok":"abc"}
+{"fn":"renderLatex","args":[":"],"ok":":"}
+{"fn":"renderLatex","args":["x","x"],"ok":"x"}
+{"fn":"renderLatex","args":["hello worldemoji 👍🏽 mix",{"display":true}],"ok":"hello worldemoji 👍🏽 mix"}
+{"fn":"renderLatex","args":["héllo wörld",{"$undefined":true}],"ok":"héllo wörld"}
+{"fn":"renderLatex","args":["👍🏽 thumbs",{"$undefined":true}],"ok":"👍🏽 thumbs"}
+{"fn":"renderLatex","args":["日本語",{"$undefined":true}],"ok":"日本語"}
+{"fn":"renderLatex","args":["",{"$undefined":true}],"ok":""}
+{"fn":"renderLatex","args":["straße",{"$undefined":true}],"ok":"straße"}
+{"fn":"renderLatex","args":["ılık ırmak",{"$undefined":true}],"ok":"ılık ırmak"}
+{"fn":"renderLatex","args":["👨‍👩‍👧 family",{"$undefined":true}],"ok":"👨‍👩‍👧 family"}
+{"fn":"renderLatex","args":["a b",{"$undefined":true}],"ok":"a b"}
+{"fn":"renderLatex","args":["ΣΊΣΥΦΟΣ",{"$undefined":true}],"ok":"ΣΊΣΥΦΟΣ"}
+{"fn":"renderLatex","args":["a😀b",{"$undefined":true}],"ok":"a😀b"}
+{"fn":"renderLatex","args":["a²b x½ y①",{"$undefined":true}],"ok":"a²b x½ y①"}
+{"fn":"renderLatex","args":["aⅠb Ⅻ",{"$undefined":true}],"ok":"aⅠb Ⅻ"}
+{"fn":"renderLatex","args":["a𐐀b 𝐀bc",{"$undefined":true}],"ok":"a𐐀b 𝐀bc"}
+{"fn":"renderLatex","args":["कि ٣٤",{"$undefined":true}],"ok":"कि ٣٤"}
+{"fn":"renderLatex","args":["Iı İi",{"$undefined":true}],"ok":"Iı İi"}
+{"fn":"renderLatex","args":["K K k",{"$undefined":true}],"ok":"K K k"}
+{"fn":"renderLatex","args":["ſ s S",{"$undefined":true}],"ok":"ſ s S"}
+{"fn":"renderLatex","args":["x‍y 👨‍👩‍👧",{"$undefined":true}],"ok":"x‍y 👨‍👩‍👧"}
+{"fn":"renderLatex","args":["a b c　d",{"$undefined":true}],"ok":"a b c d"}
+{"fn":"renderLatex","args":["١٢٣ ٤٥",{"$undefined":true}],"ok":"١٢٣ ٤٥"}
+{"fn":"renderLatex","args":["𝟘𝟙 ²³",{"$undefined":true}],"ok":"𝟘𝟙 ²³"}
+{"fn":"renderLatex","args":["snake_case foo-bar o'neil",{"$undefined":true}],"ok":"snake_case foo-bar o'neil"}
+{"fn":"renderLatex","args":["ǅungla Ǆ",{"$undefined":true}],"ok":"ǅungla Ǆ"}
+{"fn":"renderLatex","args":["one\r\ntwo threefour",{"$undefined":true}],"ok":"one two threefour"}
+{"fn":"renderLatex","args":["café café",{"$undefined":true}],"ok":"café café"}
+{"fn":"renderLatex","args":["ΣΑΣ σας ς",{"$undefined":true}],"ok":"ΣΑΣ σας ς"}
+{"fn":"renderLatex","args":[".leading",{"display":true}],"ok":".leading"}
+{"fn":"renderLatex","args":[".leading"],"ok":".leading"}
+{"fn":"renderLatex","args":["İstanbul",{"display":true}],"ok":"İstanbul"}
+{"fn":"renderLatex","args":["İstanbul"],"ok":"İstanbul"}
+{"fn":"renderLatex","args":["./x/**/*.jsonünïcödé",{"display":true}],"ok":"./x/**/*.jsonünïcödé"}
+{"fn":"renderLatex","args":["./x/**/*.jsonünïcödé"],"ok":"./x/**/*.jsonünïcödé"}
+{"fn":"renderLatex","args":["aa..b",{"display":true}],"ok":"aa..b"}
+{"fn":"renderLatex","args":["aa..b"],"ok":"aa..b"}
+{"fn":"renderLatex","args":["ab",{"display":true}],"ok":"ab"}
+{"fn":"renderLatex","args":["ab"],"ok":"ab"}
+{"fn":"renderLatex","args":["trailing.",{"display":true}],"ok":"trailing."}
+{"fn":"renderLatex","args":["trailing."],"ok":"trailing."}
+{"fn":"renderLatex","args":["a😀b😀cabc",{"display":true}],"ok":"a😀b😀cabc"}
+{"fn":"renderLatex","args":["a😀b😀cabc"],"ok":"a😀b😀cabc"}
+{"fn":"renderLatex","args":["日本語のテキスト日本語のテキスト",{"display":true}],"ok":"日本語のテキスト日本語のテキスト"}
+{"fn":"renderLatex","args":["日本語のテキスト日本語のテキスト"],"ok":"日本語のテキスト日本語のテキスト"}
+{"fn":"renderLatex","args":[":",{"display":true}],"ok":":"}
+{"fn":"renderLatex","args":[":"],"ok":":"}
+{"fn":"renderLatex","args":[".leading:",{"display":true}],"ok":".leading:"}
+{"fn":"renderLatex","args":[".leading:"],"ok":".leading:"}
+{"fn":"renderLatex","args":["﻿bom",{"display":true}],"ok":"bom"}
+{"fn":"renderLatex","args":["﻿bom"],"ok":"bom"}
+{"fn":"renderLatex","args":["a😀b😀c",{"display":true}],"ok":"a😀b😀c"}
+{"fn":"renderLatex","args":["a😀b😀c"],"ok":"a😀b😀c"}
+{"fn":"renderLatex","args":["😀",{"display":true}],"ok":"😀"}
+{"fn":"renderLatex","args":["😀"],"ok":"😀"}
+{"fn":"renderLatex","args":["ns:key.pathHELLO",{"display":true}],"ok":"ns:key.pathHELLO"}
+{"fn":"renderLatex","args":["ns:key.pathHELLO"],"ok":"ns:key.pathHELLO"}
+{"fn":"renderLatex","args":["ünïcödé",{"display":true}],"ok":"ünïcödé"}
+{"fn":"renderLatex","args":["ünïcödé"],"ok":"ünïcödé"}
+{"fn":"renderLatex","args":["tab\tseparated",{"display":true}],"ok":"tab separated"}
+{"fn":"renderLatex","args":["tab\tseparated"],"ok":"tab separated"}
+{"fn":"renderLatex","args":["a:b:c",{"display":true}],"ok":"a:b:c"}
+{"fn":"renderLatex","args":["a:b:c"],"ok":"a:b:c"}
+{"fn":"renderLatex","args":["é",{"display":true}],"ok":"é"}
+{"fn":"renderLatex","args":["é"],"ok":"é"}
+{"fn":"renderLatex","args":["line1\nline2",{"display":true}],"ok":"line1 line2"}
+{"fn":"renderLatex","args":["line1\nline2"],"ok":"line1 line2"}
+{"fn":"renderLatex","args":["ns:key.path",{"display":true}],"ok":"ns:key.path"}
+{"fn":"renderLatex","args":["ns:key.path"],"ok":"ns:key.path"}
+{"fn":"renderLatex","args":["./x/**/*.json",{"display":true}],"ok":"./x/**/*.json"}
+{"fn":"renderLatex","args":["./x/**/*.json"],"ok":"./x/**/*.json"}
+{"fn":"renderLatex","args":["日本語のテキスト",{"display":true}],"ok":"日本語のテキスト"}
+{"fn":"renderLatex","args":["日本語のテキスト"],"ok":"日本語のテキスト"}
+{"fn":"renderLatex","args":["key_name-1",{"display":true}],"ok":"keyₙame-1"}
+{"fn":"renderLatex","args":["key_name-1"],"ok":"keyₙame-1"}
+{"fn":"renderLatex","args":["a😀b😀c.leading",{"display":true}],"ok":"a😀b😀c.leading"}
+{"fn":"renderLatex","args":["a😀b😀c.leading"],"ok":"a😀b😀c.leading"}
+{"fn":"renderLatex","args":["a",{"display":true}],"ok":"a"}
+{"fn":"renderLatex","args":["a"],"ok":"a"}
+{"fn":"renderLatex","args":["ünïcödéa.b.c",{"display":true}],"ok":"ünïcödéa.b.c"}
+{"fn":"renderLatex","args":["ünïcödéa.b.c"],"ok":"ünïcödéa.b.c"}
+{"fn":"renderLatex","args":["hello",{"display":true}],"ok":"hello"}
+{"fn":"renderLatex","args":["hello"],"ok":"hello"}
+{"fn":"renderLatex","args":[":﻿bom",{"display":true}],"ok":": bom"}
+{"fn":"renderLatex","args":[":﻿bom"],"ok":": bom"}
+{"fn":"renderLatex","args":["{name} has {count} items",{"display":true}],"ok":"name has count items"}
+{"fn":"renderLatex","args":["{name} has {count} items"],"ok":"name has count items"}
+{"fn":"renderLatex","args":["Hello World",{"display":true}],"ok":"Hello World"}
+{"fn":"renderLatex","args":["Hello World"],"ok":"Hello World"}
+{"fn":"renderLatex","args":["straße﻿bom",{"display":true}],"ok":"straße bom"}
+{"fn":"renderLatex","args":["straße﻿bom"],"ok":"straße bom"}
+{"fn":"renderLatex","args":["HELLO",{"display":true}],"ok":"HELLO"}
+{"fn":"renderLatex","args":["HELLO"],"ok":"HELLO"}
+{"fn":"renderLatex","args":["﻿bomtab\tseparated",{"display":true}],"ok":"bomtab separated"}
+{"fn":"renderLatex","args":["﻿bomtab\tseparated"],"ok":"bomtab separated"}
+{"fn":"renderLatex","args":["a..b",{"display":true}],"ok":"a..b"}
+{"fn":"renderLatex","args":["a..b"],"ok":"a..b"}
+{"fn":"renderLatex","args":["emoji 👍🏽 mix",{"display":true}],"ok":"emoji 👍🏽 mix"}
+{"fn":"renderLatex","args":["emoji 👍🏽 mix"],"ok":"emoji 👍🏽 mix"}
+{"fn":"renderLatex","args":["﻿boma.b.c",{"display":true}],"ok":"boma.b.c"}
+{"fn":"renderLatex","args":["﻿boma.b.c"],"ok":"boma.b.c"}
+{"fn":"renderLatex","args":["straße",{"display":true}],"ok":"straße"}
+{"fn":"renderLatex","args":["straße"],"ok":"straße"}
+{"fn":"renderLatex","args":["straße  padded  ",{"display":true}],"ok":"straße padded"}
+{"fn":"renderLatex","args":["straße  padded  "],"ok":"straße padded"}
+{"fn":"renderLatex","args":["emoji 👍🏽 mix./x/**/*.json",{"display":true}],"ok":"emoji 👍🏽 mix./x/**/*.json"}
+{"fn":"renderLatex","args":["emoji 👍🏽 mix./x/**/*.json"],"ok":"emoji 👍🏽 mix./x/**/*.json"}
+{"fn":"renderLatex","args":["  padded  ",{"display":true}],"ok":"padded"}
+{"fn":"renderLatex","args":["  padded  "],"ok":"padded"}
+{"fn":"renderLatex","args":["a.b.c",{"display":true}],"ok":"a.b.c"}
+{"fn":"renderLatex","args":["a.b.c"],"ok":"a.b.c"}
+{"fn":"renderLatex","args":["İstanbula😀b😀c",{"display":true}],"ok":"İstanbula😀b😀c"}
+{"fn":"renderLatex","args":["İstanbula😀b😀c"],"ok":"İstanbula😀b😀c"}
+{"fn":"renderLatex","args":["",{"display":true}],"ok":""}
+{"fn":"renderLatex","args":[""],"ok":""}
+{"fn":"renderLatex","args":["a..bİstanbul",{"display":true}],"ok":"a..bİstanbul"}
+{"fn":"renderLatex","args":["a..bİstanbul"],"ok":"a..bİstanbul"}
+{"fn":"renderLatex","args":["emoji 👍🏽 mixHello World",{"display":true}],"ok":"emoji 👍🏽 mixHello World"}
+{"fn":"renderLatex","args":["emoji 👍🏽 mixHello World"],"ok":"emoji 👍🏽 mixHello World"}
+{"fn":"renderLatex","args":["ns:key.pathab",{"display":true}],"ok":"ns:key.pathab"}
+{"fn":"renderLatex","args":["ns:key.pathab"],"ok":"ns:key.pathab"}
+{"fn":"renderLatex","args":["{name} has {count} itemsHello World",{"display":true}],"ok":"name has count itemsHello World"}
+{"fn":"renderLatex","args":["{name} has {count} itemsHello World"],"ok":"name has count itemsHello World"}
+{"fn":"renderLatex","args":["hello world",{"display":true}],"ok":"hello world"}
+{"fn":"renderLatex","args":["hello world"],"ok":"hello world"}
+{"fn":"renderLatex","args":["a{name} has {count} items",{"display":true}],"ok":"aname has count items"}
+{"fn":"renderLatex","args":["a{name} has {count} items"],"ok":"aname has count items"}
+{"fn":"renderLatex","args":["abca.b.c",{"display":true}],"ok":"abca.b.c"}
+{"fn":"renderLatex","args":["abca.b.c"],"ok":"abca.b.c"}
+{"fn":"renderLatex","args":["src/a/b.ts",{"display":true}],"ok":"src/a/b.ts"}
+{"fn":"renderLatex","args":["src/a/b.ts"],"ok":"src/a/b.ts"}
+{"fn":"renderLatex","args":["abc",{"display":true}],"ok":"abc"}
+{"fn":"renderLatex","args":["abc"],"ok":"abc"}
+{"fn":"renderLatex","args":["ΣΊΣΥΦΟΣ",{"display":true}],"ok":"ΣΊΣΥΦΟΣ"}
+{"fn":"renderLatex","args":["ΣΊΣΥΦΟΣ"],"ok":"ΣΊΣΥΦΟΣ"}
+{"fn":"renderLatex","args":["a..bns:key.path",{"display":true}],"ok":"a..bns:key.path"}
+{"fn":"renderLatex","args":["a..bns:key.path"],"ok":"a..bns:key.path"}
+{"fn":"renderLatex","args":["line1\nline2ünïcödé",{"display":true}],"ok":"line1 line2ünïcödé"}
+{"fn":"renderLatex","args":["line1\nline2ünïcödé"],"ok":"line1 line2ünïcödé"}
+{"fn":"renderLatex","args":["a.b.cünïcödé",{"display":true}],"ok":"a.b.cünïcödé"}
+{"fn":"renderLatex","args":["a.b.cünïcödé"],"ok":"a.b.cünïcödé"}
+{"fn":"renderLatex","args":["helloünïcödé",{"display":true}],"ok":"helloünïcödé"}
+{"fn":"renderLatex","args":["helloünïcödé"],"ok":"helloünïcödé"}
+{"fn":"renderLatex","args":["tab\tseparateda..b",{"display":true}],"ok":"tab separateda..b"}
+{"fn":"renderLatex","args":["tab\tseparateda..b"],"ok":"tab separateda..b"}
+{"fn":"renderLatex","args":["{name} has {count} items./x/**/*.json",{"display":true}],"ok":"name has count items./x/**/*.json"}
+{"fn":"renderLatex","args":["{name} has {count} items./x/**/*.json"],"ok":"name has count items./x/**/*.json"}
+{"fn":"renderLatex","args":["a.b.cHELLO",{"display":true}],"ok":"a.b.cHELLO"}
+{"fn":"renderLatex","args":["a.b.cHELLO"],"ok":"a.b.cHELLO"}
+{"fn":"renderLatex","args":["日本語のテキストa😀b😀c",{"display":true}],"ok":"日本語のテキストa😀b😀c"}
+{"fn":"renderLatex","args":["日本語のテキストa😀b😀c"],"ok":"日本語のテキストa😀b😀c"}
+{"fn":"renderLatex","args":["key_name-1é",{"display":true}],"ok":"keyₙame-1é"}
+{"fn":"renderLatex","args":["key_name-1é"],"ok":"keyₙame-1é"}
+{"fn":"renderLatex","args":["İstanbula..b",{"display":true}],"ok":"İstanbula..b"}
+{"fn":"renderLatex","args":["İstanbula..b"],"ok":"İstanbula..b"}
+{"fn":"renderLatex","args":[".leadingsrc/a/b.ts",{"display":true}],"ok":".leadingsrc/a/b.ts"}
+{"fn":"renderLatex","args":[".leadingsrc/a/b.ts"],"ok":".leadingsrc/a/b.ts"}
+{"fn":"renderLatex","args":["a:b:ca😀b😀c",{"display":true}],"ok":"a:b:ca😀b😀c"}
+{"fn":"renderLatex","args":["a:b:ca😀b😀c"],"ok":"a:b:ca😀b😀c"}
+{"fn":"renderLatex","args":["key_name-1ns:key.path",{"display":true}],"ok":"keyₙame-1ns:key.path"}
+{"fn":"renderLatex","args":["key_name-1ns:key.path"],"ok":"keyₙame-1ns:key.path"}
+{"fn":"renderLatex","args":["key_name-1tab\tseparated",{"display":true}],"ok":"keyₙame-1tab separated"}
+{"fn":"renderLatex","args":["key_name-1tab\tseparated"],"ok":"keyₙame-1tab separated"}
+{"fn":"renderLatex","args":["line1\nline2.leading",{"display":true}],"ok":"line1 line2.leading"}
+{"fn":"renderLatex","args":["line1\nline2.leading"],"ok":"line1 line2.leading"}
+{"fn":"renderLatex","args":["ΣΊΣΥΦΟΣstraße",{"display":true}],"ok":"ΣΊΣΥΦΟΣstraße"}
+{"fn":"renderLatex","args":["ΣΊΣΥΦΟΣstraße"],"ok":"ΣΊΣΥΦΟΣstraße"}
+{"fn":"renderLatex","args":["aa:b:c",{"display":true}],"ok":"aa:b:c"}
+{"fn":"renderLatex","args":["aa:b:c"],"ok":"aa:b:c"}
+{"fn":"renderLatex","args":["a😀b😀cΣΊΣΥΦΟΣ",{"display":true}],"ok":"a😀b😀cΣΊΣΥΦΟΣ"}
+{"fn":"renderLatex","args":["a😀b😀cΣΊΣΥΦΟΣ"],"ok":"a😀b😀cΣΊΣΥΦΟΣ"}
+{"fn":"renderLatex","args":["a.b.ca:b:c",{"display":true}],"ok":"a.b.ca:b:c"}
+{"fn":"renderLatex","args":["a.b.ca:b:c"],"ok":"a.b.ca:b:c"}
+{"fn":"renderLatex","args":["Hello Worldtrailing.",{"display":true}],"ok":"Hello Worldtrailing."}
+{"fn":"renderLatex","args":["Hello Worldtrailing."],"ok":"Hello Worldtrailing."}
+{"fn":"renderLatex","args":["key_name-1日本語のテキスト",{"display":true}],"ok":"keyₙame-1日本語のテキスト"}
+{"fn":"renderLatex","args":["key_name-1日本語のテキスト"],"ok":"keyₙame-1日本語のテキスト"}
+{"fn":"renderLatex","args":[".leading.leading",{"display":true}],"ok":".leading.leading"}
+{"fn":"renderLatex","args":[".leading.leading"],"ok":".leading.leading"}
+{"fn":"renderLatex","args":["  padded  a:b:c",{"display":true}],"ok":"padded a:b:c"}
+{"fn":"renderLatex","args":["  padded  a:b:c"],"ok":"padded a:b:c"}
+{"fn":"renderLatex","args":["emoji 👍🏽 mixline1\nline2",{"display":true}],"ok":"emoji 👍🏽 mixline1 line2"}
+{"fn":"renderLatex","args":["emoji 👍🏽 mixline1\nline2"],"ok":"emoji 👍🏽 mixline1 line2"}
+{"fn":"renderLatex","args":["  padded  Hello World",{"display":true}],"ok":"padded Hello World"}
+{"fn":"renderLatex","args":["  padded  Hello World"],"ok":"padded Hello World"}
+{"fn":"renderLatex","args":["trailing.a..b",{"display":true}],"ok":"trailing.a..b"}
+{"fn":"renderLatex","args":["trailing.a..b"],"ok":"trailing.a..b"}
+{"fn":"renderLatex","args":["trailing.key_name-1",{"display":true}],"ok":"trailing.keyₙame-1"}
+{"fn":"renderLatex","args":["trailing.key_name-1"],"ok":"trailing.keyₙame-1"}
+{"fn":"renderLatex","args":["emoji 👍🏽 mixa😀b😀c",{"display":true}],"ok":"emoji 👍🏽 mixa😀b😀c"}
+{"fn":"renderLatex","args":["emoji 👍🏽 mixa😀b😀c"],"ok":"emoji 👍🏽 mixa😀b😀c"}
+{"fn":"renderLatex","args":["ab  padded  ",{"display":true}],"ok":"ab padded"}
+{"fn":"renderLatex","args":["ab  padded  "],"ok":"ab padded"}
+{"fn":"renderLatex","args":["aabc",{"display":true}],"ok":"aabc"}
+{"fn":"renderLatex","args":["aabc"],"ok":"aabc"}
+{"fn":"renderLatex","args":["Hello Worldhello",{"display":true}],"ok":"Hello Worldhello"}
+{"fn":"renderLatex","args":["Hello Worldhello"],"ok":"Hello Worldhello"}
+{"fn":"renderLatex","args":["trailing.straße",{"display":true}],"ok":"trailing.straße"}
+{"fn":"renderLatex","args":["trailing.straße"],"ok":"trailing.straße"}
+{"fn":"renderLatex","args":["x",{"display":true}],"ok":"x"}
+{"fn":"renderLatex","args":["x"],"ok":"x"}
+{"fn":"renderLatex","args":["hello worldemoji 👍🏽 mix",{"display":true}],"ok":"hello worldemoji 👍🏽 mix"}
+{"fn":"renderLatex","args":["hello worldemoji 👍🏽 mix"],"ok":"hello worldemoji 👍🏽 mix"}
+{"fn":"renderLatex","args":["héllo wörld",{"display":true}],"ok":"héllo wörld"}
+{"fn":"renderLatex","args":["héllo wörld"],"ok":"héllo wörld"}
+{"fn":"renderLatex","args":["👍🏽 thumbs",{"display":true}],"ok":"👍🏽 thumbs"}
+{"fn":"renderLatex","args":["👍🏽 thumbs"],"ok":"👍🏽 thumbs"}
+{"fn":"renderLatex","args":["日本語",{"display":true}],"ok":"日本語"}
+{"fn":"renderLatex","args":["日本語"],"ok":"日本語"}
+{"fn":"renderLatex","args":["ılık ırmak",{"display":true}],"ok":"ılık ırmak"}
+{"fn":"renderLatex","args":["ılık ırmak"],"ok":"ılık ırmak"}
+{"fn":"renderLatex","args":["👨‍👩‍👧 family",{"display":true}],"ok":"👨‍👩‍👧 family"}
+{"fn":"renderLatex","args":["👨‍👩‍👧 family"],"ok":"👨‍👩‍👧 family"}
+{"fn":"renderLatex","args":["a b",{"display":true}],"ok":"a b"}
+{"fn":"renderLatex","args":["a b"],"ok":"a b"}
+{"fn":"renderLatex","args":["a😀b",{"display":true}],"ok":"a😀b"}
+{"fn":"renderLatex","args":["a😀b"],"ok":"a😀b"}
+{"fn":"renderLatex","args":["a²b x½ y①",{"display":true}],"ok":"a²b x½ y①"}
+{"fn":"renderLatex","args":["a²b x½ y①"],"ok":"a²b x½ y①"}
+{"fn":"renderLatex","args":["aⅠb Ⅻ",{"display":true}],"ok":"aⅠb Ⅻ"}
+{"fn":"renderLatex","args":["aⅠb Ⅻ"],"ok":"aⅠb Ⅻ"}
+{"fn":"renderLatex","args":["a𐐀b 𝐀bc",{"display":true}],"ok":"a𐐀b 𝐀bc"}
+{"fn":"renderLatex","args":["a𐐀b 𝐀bc"],"ok":"a𐐀b 𝐀bc"}
+{"fn":"renderLatex","args":["कि ٣٤",{"display":true}],"ok":"कि ٣٤"}
+{"fn":"renderLatex","args":["कि ٣٤"],"ok":"कि ٣٤"}
+{"fn":"renderLatex","args":["Iı İi",{"display":true}],"ok":"Iı İi"}
+{"fn":"renderLatex","args":["Iı İi"],"ok":"Iı İi"}
+{"fn":"renderLatex","args":["K K k",{"display":true}],"ok":"K K k"}
+{"fn":"renderLatex","args":["K K k"],"ok":"K K k"}
+{"fn":"renderLatex","args":["ſ s S",{"display":true}],"ok":"ſ s S"}
+{"fn":"renderLatex","args":["ſ s S"],"ok":"ſ s S"}
+{"fn":"renderLatex","args":["x‍y 👨‍👩‍👧",{"display":true}],"ok":"x‍y 👨‍👩‍👧"}
+{"fn":"renderLatex","args":["x‍y 👨‍👩‍👧"],"ok":"x‍y 👨‍👩‍👧"}
+{"fn":"renderLatex","args":["a b c　d",{"display":true}],"ok":"a b c d"}
+{"fn":"renderLatex","args":["a b c　d"],"ok":"a b c d"}
+{"fn":"renderLatex","args":["١٢٣ ٤٥",{"display":true}],"ok":"١٢٣ ٤٥"}
+{"fn":"renderLatex","args":["١٢٣ ٤٥"],"ok":"١٢٣ ٤٥"}
+{"fn":"renderLatex","args":["𝟘𝟙 ²³",{"display":true}],"ok":"𝟘𝟙 ²³"}
+{"fn":"renderLatex","args":["𝟘𝟙 ²³"],"ok":"𝟘𝟙 ²³"}
+{"fn":"renderLatex","args":["snake_case foo-bar o'neil",{"display":true}],"ok":"snake ase foo-bar o'neil\n     c"}
+{"fn":"renderLatex","args":["snake_case foo-bar o'neil"],"ok":"snake_case foo-bar o'neil"}
+{"fn":"renderLatex","args":["ǅungla Ǆ",{"display":true}],"ok":"ǅungla Ǆ"}
+{"fn":"renderLatex","args":["ǅungla Ǆ"],"ok":"ǅungla Ǆ"}
+{"fn":"renderLatex","args":["one\r\ntwo threefour",{"display":true}],"ok":"one two threefour"}
+{"fn":"renderLatex","args":["one\r\ntwo threefour"],"ok":"one two threefour"}
+{"fn":"renderLatex","args":["café café",{"display":true}],"ok":"café café"}
+{"fn":"renderLatex","args":["café café"],"ok":"café café"}
+{"fn":"renderLatex","args":["ΣΑΣ σας ς",{"display":true}],"ok":"ΣΑΣ σας ς"}
+{"fn":"renderLatex","args":["ΣΑΣ σας ς"],"ok":"ΣΑΣ σας ς"}
+{"fn":"renderLatex","args":["\\mathbb{C}^3 \\to \\mathbb{C}^3",{"display":true}],"ok":"ℂ³ → ℂ³"}
+{"fn":"renderLatex","args":["\\mathbb{C}^3 \\to \\mathbb{C}^3"],"ok":"ℂ³ → ℂ³"}
+{"fn":"renderLatex","args":["\\{3x+2y,\\; 27x^2-4z-1,\\; x(x-1)(x+1)\\} \\quad\\Rightarrow\\quad x \\in \\{0, \\pm 1\\},",{"display":true}],"ok":"{3x+2y, 27x²-4z-1, x(x-1)(x+1)} ⇒ x ∈ {0, ± 1},"}
+{"fn":"renderLatex","args":["\\{3x+2y,\\; 27x^2-4z-1,\\; x(x-1)(x+1)\\} \\quad\\Rightarrow\\quad x \\in \\{0, \\pm 1\\},"],"ok":"{3x+2y, 27x²-4z-1, x(x-1)(x+1)} ⇒ x ∈ {0, ± 1},"}
+{"fn":"renderLatex","args":["F_1 = -\\frac{1}{4x^2}.",{"display":true}],"ok":"        1\nF₁ = - ─── .\n       4x²"}
+{"fn":"renderLatex","args":["F_1 = -\\frac{1}{4x^2}."],"ok":"F₁ = -1/(4x²)."}
+{"fn":"renderLatex","args":["-2",{"display":true}],"ok":"-2"}
+{"fn":"renderLatex","args":["-2"],"ok":"-2"}
+{"fn":"renderLatex","args":["(0,0,-1/4)",{"display":true}],"ok":"(0,0,-1/4)"}
+{"fn":"renderLatex","args":["(0,0,-1/4)"],"ok":"(0,0,-1/4)"}
+{"fn":"renderLatex","args":["(1,-3/2,13/2)",{"display":true}],"ok":"(1,-3/2,13/2)"}
+{"fn":"renderLatex","args":["(1,-3/2,13/2)"],"ok":"(1,-3/2,13/2)"}
+{"fn":"renderLatex","args":["(1,1,1)",{"display":true}],"ok":"(1,1,1)"}
+{"fn":"renderLatex","args":["(1,1,1)"],"ok":"(1,1,1)"}
+{"fn":"renderLatex","args":["(2,1,0)",{"display":true}],"ok":"(2,1,0)"}
+{"fn":"renderLatex","args":["(2,1,0)"],"ok":"(2,1,0)"}
+{"fn":"renderLatex","args":["(-1/4, 0, 0)",{"display":true}],"ok":"(-1/4, 0, 0)"}
+{"fn":"renderLatex","args":["(-1/4, 0, 0)"],"ok":"(-1/4, 0, 0)"}
+{"fn":"renderLatex","args":["\\{(0,0,-1/4), (1,-3/2,13/2), (-1,3/2,13/2)\\}",{"display":true}],"ok":"{(0,0,-1/4), (1,-3/2,13/2), (-1,3/2,13/2)}"}
+{"fn":"renderLatex","args":["\\{(0,0,-1/4), (1,-3/2,13/2), (-1,3/2,13/2)\\}"],"ok":"{(0,0,-1/4), (1,-3/2,13/2), (-1,3/2,13/2)}"}
+{"fn":"renderLatex","args":["(2,1,1)",{"display":true}],"ok":"(2,1,1)"}
+{"fn":"renderLatex","args":["(2,1,1)"],"ok":"(2,1,1)"}
+{"fn":"renderLatex","args":["(7/3,-2/5,11/7)",{"display":true}],"ok":"(7/3,-2/5,11/7)"}
+{"fn":"renderLatex","args":["(7/3,-2/5,11/7)"],"ok":"(7/3,-2/5,11/7)"}
+{"fn":"renderLatex","args":["\\{y - p(x),\\; q(x)\\}",{"display":true}],"ok":"{y - p(x), q(x)}"}
+{"fn":"renderLatex","args":["\\{y - p(x),\\; q(x)\\}"],"ok":"{y - p(x), q(x)}"}
+{"fn":"renderLatex","args":["\\deg q = 3",{"display":true}],"ok":"deg q = 3"}
+{"fn":"renderLatex","args":["\\deg q = 3"],"ok":"deg q = 3"}
+{"fn":"renderLatex","args":["[\\mathbb{C}(x,y,z):\\mathbb{C}(F_1,F_2,F_3)] = 3",{"display":true}],"ok":"[ℂ(x,y,z):ℂ(F₁,F₂,F₃)] = 3"}
+{"fn":"renderLatex","args":["[\\mathbb{C}(x,y,z):\\mathbb{C}(F_1,F_2,F_3)] = 3"],"ok":"[ℂ(x,y,z):ℂ(F₁,F₂,F₃)] = 3"}
+{"fn":"renderLatex","args":["u = 1+xy",{"display":true}],"ok":"u = 1+xy"}
+{"fn":"renderLatex","args":["u = 1+xy"],"ok":"u = 1+xy"}
+{"fn":"renderLatex","args":["G = u^2 z + y^2(4+3xy)",{"display":true}],"ok":"G = u² z + y²(4+3xy)"}
+{"fn":"renderLatex","args":["G = u^2 z + y^2(4+3xy)"],"ok":"G = u² z + y²(4+3xy)"}
+{"fn":"renderLatex","args":["F_1 = uG",{"display":true}],"ok":"F₁ = uG"}
+{"fn":"renderLatex","args":["F_1 = uG"],"ok":"F₁ = uG"}
+{"fn":"renderLatex","args":["F_2 = y + 3xG",{"display":true}],"ok":"F₂ = y + 3xG"}
+{"fn":"renderLatex","args":["F_2 = y + 3xG"],"ok":"F₂ = y + 3xG"}
+{"fn":"renderLatex","args":["x=0",{"display":true}],"ok":"x = 0"}
+{"fn":"renderLatex","args":["x=0"],"ok":"x = 0"}
+{"fn":"renderLatex","args":["F_2 = F_3 = 0",{"display":true}],"ok":"F₂ = F₃ = 0"}
+{"fn":"renderLatex","args":["F_2 = F_3 = 0"],"ok":"F₂ = F₃ = 0"}
+{"fn":"renderLatex","args":["xy = -3/2",{"display":true}],"ok":"xy = -3/2"}
+{"fn":"renderLatex","args":["xy = -3/2"],"ok":"xy = -3/2"}
+{"fn":"renderLatex","args":["x^2 z = 13/2",{"display":true}],"ok":"x² z = 13/2"}
+{"fn":"renderLatex","args":["x^2 z = 13/2"],"ok":"x² z = 13/2"}
+{"fn":"renderLatex","args":["\\mathbb{C}^*",{"display":true}],"ok":" *\nℂ"}
+{"fn":"renderLatex","args":["\\mathbb{C}^*"],"ok":"ℂ^*"}
+{"fn":"renderLatex","args":["s \\mapsto (s,\\, -\\tfrac{3}{2s},\\, \\tfrac{13}{2s^2})",{"display":true}],"ok":"s ↦ (s, -3/(2s), 13/(2s²))"}
+{"fn":"renderLatex","args":["s \\mapsto (s,\\, -\\tfrac{3}{2s},\\, \\tfrac{13}{2s^2})"],"ok":"s ↦ (s, -3/(2s), 13/(2s²))"}
+{"fn":"renderLatex","args":["X",{"display":true}],"ok":"X"}
+{"fn":"renderLatex","args":["X"],"ok":"X"}
+{"fn":"renderLatex","args":["p_\\pm",{"display":true}],"ok":"p\n ±"}
+{"fn":"renderLatex","args":["p_\\pm"],"ok":"p_±"}
+{"fn":"renderLatex","args":["F(-x,-y,z) = (F_1, -F_2, -F_3)",{"display":true}],"ok":"F(-x,-y,z) = (F₁, -F₂, -F₃)"}
+{"fn":"renderLatex","args":["F(-x,-y,z) = (F_1, -F_2, -F_3)"],"ok":"F(-x,-y,z) = (F₁, -F₂, -F₃)"}
+{"fn":"renderLatex","args":["p_0",{"display":true}],"ok":"p₀"}
+{"fn":"renderLatex","args":["p_0"],"ok":"p₀"}
+{"fn":"renderLatex","args":["s \\to \\infty",{"display":true}],"ok":"s → ∞"}
+{"fn":"renderLatex","args":["s \\to \\infty"],"ok":"s → ∞"}
+{"fn":"renderLatex","args":["(0,0,0)",{"display":true}],"ok":"(0,0,0)"}
+{"fn":"renderLatex","args":["(0,0,0)"],"ok":"(0,0,0)"}
+{"fn":"renderLatex","args":["\\Rightarrow",{"display":true}],"ok":"⇒"}
+{"fn":"renderLatex","args":["\\Rightarrow"],"ok":"⇒"}
+{"fn":"renderLatex","args":["\\ge 2",{"display":true}],"ok":"≥ 2"}
+{"fn":"renderLatex","args":["\\ge 2"],"ok":"≥ 2"}
+{"fn":"renderLatex","args":["\\ge 3",{"display":true}],"ok":"≥ 3"}
+{"fn":"renderLatex","args":["\\ge 3"],"ok":"≥ 3"}
+{"fn":"renderLatex","args":["1",{"display":true}],"ok":"1"}
+{"fn":"renderLatex","args":["1"],"ok":"1"}
+{"fn":"renderLatex","args":["\\mathrm{diag}(-1/2,1,1),\\quad F_{\\rm intrinsic}(\\lambda)",{"display":true}],"ok":"diag(-1/2,1,1), F_intrinsic(λ)"}
+{"fn":"renderLatex","args":["\\mathrm{diag}(-1/2,1,1),\\quad F_{\\rm intrinsic}(\\lambda)"],"ok":"diag(-1/2,1,1), F_intrinsic(λ)"}
+{"fn":"renderLatex","args":["4+3xy",{"display":true}],"ok":"4+3xy"}
+{"fn":"renderLatex","args":["4+3xy"],"ok":"4+3xy"}
+{"fn":"renderLatex","args":["E \\approx \\frac{0.1\\ \\text{lux}}{100\\ \\text{lm/W}} = 0.001\\ \\text{W/m}^2",{"display":true}],"ok":"    0.1 lux\nE ≈ ──────── = 0.001 W/m²\n    100 lm/W"}
+{"fn":"renderLatex","args":["E \\approx \\frac{0.1\\ \\text{lux}}{100\\ \\text{lm/W}} = 0.001\\ \\text{W/m}^2"],"ok":"E ≈ (0.1 lux)/(100 lm/W) = 0.001 W/m²"}
+{"fn":"renderLatex","args":["\\boxed{1\\ \\text{milliwatt per square metre}}",{"display":true}],"ok":"[1 milliwatt per square metre]"}
+{"fn":"renderLatex","args":["\\boxed{1\\ \\text{milliwatt per square metre}}"],"ok":"[1 milliwatt per square metre]"}
+{"fn":"renderLatex","args":["5\\ \\text{km}^2 = 5{,}000{,}000\\ \\text{m}^2",{"display":true}],"ok":"5 km² = 5,000,000 m²"}
+{"fn":"renderLatex","args":["5\\ \\text{km}^2 = 5{,}000{,}000\\ \\text{m}^2"],"ok":"5 km² = 5,000,000 m²"}
+{"fn":"renderLatex","args":["P_{\\text{light}} = 0.001 \\times 5{,}000{,}000\n= \\boxed{5{,}000\\ \\text{W}}",{"display":true}],"ok":"P_light = 0.001 × 5,000,000 = [5,000 W]"}
+{"fn":"renderLatex","args":["P_{\\text{light}} = 0.001 \\times 5{,}000{,}000\n= \\boxed{5{,}000\\ \\text{W}}"],"ok":"P_light = 0.001 × 5,000,000 = [5,000 W]"}
+{"fn":"renderLatex","args":["P_{\\text{electric}} = 5\\ \\text{kW} \\times 0.2\n= \\boxed{1\\ \\text{kW}}",{"display":true}],"ok":"P_electric = 5 kW × 0.2 = [1 kW]"}
+{"fn":"renderLatex","args":["P_{\\text{electric}} = 5\\ \\text{kW} \\times 0.2\n= \\boxed{1\\ \\text{kW}}"],"ok":"P_electric = 5 kW × 0.2 = [1 kW]"}
+{"fn":"renderLatex","args":["\\pi(2.5\\ \\text{km})^2 = 19.6\\ \\text{km}^2",{"display":true}],"ok":"π(2.5 km)² = 19.6 km²"}
+{"fn":"renderLatex","args":["\\pi(2.5\\ \\text{km})^2 = 19.6\\ \\text{km}^2"],"ok":"π(2.5 km)² = 19.6 km²"}
+{"fn":"renderLatex","args":["0.001\\ \\text{W/m}^2 \\times 19.6 \\times 10^6\\ \\text{m}^2\n\\approx \\boxed{20\\ \\text{kW optical}}",{"display":true}],"ok":"0.001 W/m² × 19.6 × 10⁶ m² ≈ [20 kW optical]"}
+{"fn":"renderLatex","args":["0.001\\ \\text{W/m}^2 \\times 19.6 \\times 10^6\\ \\text{m}^2\n\\approx \\boxed{20\\ \\text{kW optical}}"],"ok":"0.001 W/m² × 19.6 × 10⁶ m² ≈ [20 kW optical]"}
+{"fn":"renderLatex","args":["1\\ \\text{kW} \\times \\frac{1}{3600}\\ \\text{hour}\n= \\boxed{0.28\\ \\text{Wh}}",{"display":true}],"ok":"        1\n1 kW × ──── hour = [0.28 Wh]\n       3600"}
+{"fn":"renderLatex","args":["1\\ \\text{kW} \\times \\frac{1}{3600}\\ \\text{hour}\n= \\boxed{0.28\\ \\text{Wh}}"],"ok":"1 kW × 1/3600 hour = [0.28 Wh]"}
+{"fn":"renderLatex","args":["\\det\\!\\left(\\frac{\\partial(F_1,F_2,F_3)}{\\partial(x,y,z)}\\right)=-2.",{"display":true}],"ok":"     ∂(F₁,F₂,F₃)\ndet( ─────────── ) = -2.\n      ∂(x,y,z)"}
+{"fn":"renderLatex","args":["\\det\\!\\left(\\frac{\\partial(F_1,F_2,F_3)}{\\partial(x,y,z)}\\right)=-2."],"ok":"det((∂(F₁,F₂,F₃))/(∂(x,y,z))) = -2."}
+{"fn":"renderLatex","args":["\\begin{aligned}\nF(0,0,-\\tfrac14)&=(-\\tfrac14,0,0),\\\\\nF(1,-\\tfrac32,\\tfrac{13}2)&=(-\\tfrac14,0,0),\\\\\nF(-1,\\tfrac32,\\tfrac{13}2)&=(-\\tfrac14,0,0).\n\\end{aligned}",{"display":true}],"ok":"F(0,0,-1/4) = (-1/4,0,0),\nF(1,-3/2,13/2) = (-1/4,0,0),\nF(-1,3/2,13/2) = (-1/4,0,0)."}
+{"fn":"renderLatex","args":["\\begin{aligned}\nF(0,0,-\\tfrac14)&=(-\\tfrac14,0,0),\\\\\nF(1,-\\tfrac32,\\tfrac{13}2)&=(-\\tfrac14,0,0),\\\\\nF(-1,\\tfrac32,\\tfrac{13}2)&=(-\\tfrac14,0,0).\n\\end{aligned}"],"ok":"F(0,0,-1/4) = (-1/4,0,0),\nF(1,-3/2,13/2) = (-1/4,0,0),\nF(-1,3/2,13/2) = (-1/4,0,0)."}
+{"fn":"renderLatex","args":["F=(F_1,F_2,F_3)",{"display":true}],"ok":"F = (F₁,F₂,F₃)"}
+{"fn":"renderLatex","args":["F=(F_1,F_2,F_3)"],"ok":"F = (F₁,F₂,F₃)"}
+{"fn":"renderLatex","args":["F",{"display":true}],"ok":"F"}
+{"fn":"renderLatex","args":["F"],"ok":"F"}
+{"fn":"renderLatex","args":["3",{"display":true}],"ok":"3"}
+{"fn":"renderLatex","args":["3"],"ok":"3"}
+{"fn":"renderLatex","args":["J = \\begin{pmatrix}\n\\frac{\\partial f_1}{\\partial x} & \\frac{\\partial f_1}{\\partial y} & \\frac{\\partial f_1}{\\partial z} \\\\\n\\frac{\\partial f_2}{\\partial x} & \\frac{\\partial f_2}{\\partial y} & \\frac{\\partial f_2}{\\partial z} \\\\\n\\frac{\\partial f_3}{\\partial x} & \\frac{\\partial f_3}{\\partial y} & \\frac{\\partial f_3}{\\partial z}\n\\end{pmatrix}",{"display":true}],"ok":"J = ⎛ (∂ f₁)/(∂ x) │ (∂ f₁)/(∂ y) │ (∂ f₁)/(∂ z) ⎞\n    ⎜ (∂ f₂)/(∂ x) │ (∂ f₂)/(∂ y) │ (∂ f₂)/(∂ z) ⎟\n    ⎝ (∂ f₃)/(∂ x) │ (∂ f₃)/(∂ y) │ (∂ f₃)/(∂ z) ⎠"}
+{"fn":"renderLatex","args":["J = \\begin{pmatrix}\n\\frac{\\partial f_1}{\\partial x} & \\frac{\\partial f_1}{\\partial y} & \\frac{\\partial f_1}{\\partial z} \\\\\n\\frac{\\partial f_2}{\\partial x} & \\frac{\\partial f_2}{\\partial y} & \\frac{\\partial f_2}{\\partial z} \\\\\n\\frac{\\partial f_3}{\\partial x} & \\frac{\\partial f_3}{\\partial y} & \\frac{\\partial f_3}{\\partial z}\n\\end{pmatrix}"],"ok":"J = ⎛ (∂ f₁)/(∂ x) │ (∂ f₁)/(∂ y) │ (∂ f₁)/(∂ z) ⎞\n    ⎜ (∂ f₂)/(∂ x) │ (∂ f₂)/(∂ y) │ (∂ f₂)/(∂ z) ⎟\n    ⎝ (∂ f₃)/(∂ x) │ (∂ f₃)/(∂ y) │ (∂ f₃)/(∂ z) ⎠"}
+{"fn":"renderLatex","args":["\\begin{aligned}\nf_1 &= (1+xy)^3 z + y^2(1+xy)(4+3xy) \\\\\nf_2 &= y + 3x(1+xy)^2 z + 3xy^2(4+3xy) \\\\\nf_3 &= 2x - 3x^2y - x^3z\n\\end{aligned}",{"display":true}],"ok":"f₁ = (1+xy)³ z + y²(1+xy)(4+3xy)\nf₂ = y + 3x(1+xy)² z + 3xy²(4+3xy)\nf₃ = 2x - 3x²y - x³z"}
+{"fn":"renderLatex","args":["\\begin{aligned}\nf_1 &= (1+xy)^3 z + y^2(1+xy)(4+3xy) \\\\\nf_2 &= y + 3x(1+xy)^2 z + 3xy^2(4+3xy) \\\\\nf_3 &= 2x - 3x^2y - x^3z\n\\end{aligned}"],"ok":"f₁ = (1+xy)³ z + y²(1+xy)(4+3xy)\nf₂ = y + 3x(1+xy)² z + 3xy²(4+3xy)\nf₃ = 2x - 3x²y - x³z"}
+{"fn":"renderLatex","args":["x, y, z",{"display":true}],"ok":"x, y, z"}
+{"fn":"renderLatex","args":["x, y, z"],"ok":"x, y, z"}
+{"fn":"renderLatex","args":["(x, y, z)",{"display":true}],"ok":"(x, y, z)"}
+{"fn":"renderLatex","args":["(x, y, z)"],"ok":"(x, y, z)"}
+{"fn":"renderLatex","args":["(0,\\; 0,\\; -\\tfrac14)",{"display":true}],"ok":"(0, 0, -1/4)"}
+{"fn":"renderLatex","args":["(0,\\; 0,\\; -\\tfrac14)"],"ok":"(0, 0, -1/4)"}
+{"fn":"renderLatex","args":["(-\\tfrac14,\\; 0,\\; 0)",{"display":true}],"ok":"(-1/4, 0, 0)"}
+{"fn":"renderLatex","args":["(-\\tfrac14,\\; 0,\\; 0)"],"ok":"(-1/4, 0, 0)"}
+{"fn":"renderLatex","args":["(1,\\; -\\tfrac32,\\; \\tfrac{13}{2})",{"display":true}],"ok":"(1, -3/2, 13/2)"}
+{"fn":"renderLatex","args":["(1,\\; -\\tfrac32,\\; \\tfrac{13}{2})"],"ok":"(1, -3/2, 13/2)"}
+{"fn":"renderLatex","args":["(-1,\\; \\tfrac32,\\; \\tfrac{13}{2})",{"display":true}],"ok":"(-1, 3/2, 13/2)"}
+{"fn":"renderLatex","args":["(-1,\\; \\tfrac32,\\; \\tfrac{13}{2})"],"ok":"(-1, 3/2, 13/2)"}
+{"fn":"renderLatex","args":["(-\\frac14, 0, 0)",{"display":true}],"ok":"   1\n(- ─ , 0, 0)\n   4"}
+{"fn":"renderLatex","args":["(-\\frac14, 0, 0)"],"ok":"(-1/4, 0, 0)"}
+{"fn":"renderLatex","args":["F: \\mathbb{C}^3 \\to \\mathbb{C}^3",{"display":true}],"ok":"F: ℂ³ → ℂ³"}
+{"fn":"renderLatex","args":["F: \\mathbb{C}^3 \\to \\mathbb{C}^3"],"ok":"F: ℂ³ → ℂ³"}
+{"fn":"renderLatex","args":["F(0,0,-\\tfrac14) = F(1,-\\tfrac32,\\tfrac{13}{2}) = F(-1,\\tfrac32,\\tfrac{13}{2}) = (-\\tfrac14, 0, 0)",{"display":true}],"ok":"F(0,0,-1/4) = F(1,-3/2,13/2) = F(-1,3/2,13/2) = (-1/4, 0, 0)"}
+{"fn":"renderLatex","args":["F(0,0,-\\tfrac14) = F(1,-\\tfrac32,\\tfrac{13}{2}) = F(-1,\\tfrac32,\\tfrac{13}{2}) = (-\\tfrac14, 0, 0)"],"ok":"F(0,0,-1/4) = F(1,-3/2,13/2) = F(-1,3/2,13/2) = (-1/4, 0, 0)"}
+{"fn":"renderLatex","args":["\\mathbb{C}^3",{"display":true}],"ok":"ℂ³"}
+{"fn":"renderLatex","args":["\\mathbb{C}^3"],"ok":"ℂ³"}
+{"fn":"renderLatex","args":["\\begin{aligned}\nf_1 &= \\frac{f_1^{\\text{ut}}(u,t)}{x^2}, \\quad\nf_2 = \\frac{f_2^{\\text{ut}}(u,t)}{x}, \\quad\nf_3 = x\\,(2 - 3u - t)\n\\end{aligned}",{"display":true}],"ok":"     f₁ᵘᵗ(u,t)        f₂ᵘᵗ(u,t)\nf₁ = ───────── , f₂ = ───────── , f₃ = x (2 - 3u - t)\n        x²                x"}
+{"fn":"renderLatex","args":["\\begin{aligned}\nf_1 &= \\frac{f_1^{\\text{ut}}(u,t)}{x^2}, \\quad\nf_2 = \\frac{f_2^{\\text{ut}}(u,t)}{x}, \\quad\nf_3 = x\\,(2 - 3u - t)\n\\end{aligned}"],"ok":"f₁ = (f₁ᵘᵗ(u,t))/(x²), f₂ = (f₂ᵘᵗ(u,t))/x, f₃ = x (2 - 3u - t)"}
+{"fn":"renderLatex","args":["\\det J_F",{"display":true}],"ok":"det J\n     F"}
+{"fn":"renderLatex","args":["\\det J_F"],"ok":"det J_F"}
+{"fn":"renderLatex","args":["(-\\tfrac14, 0, 0)",{"display":true}],"ok":"(-1/4, 0, 0)"}
+{"fn":"renderLatex","args":["(-\\tfrac14, 0, 0)"],"ok":"(-1/4, 0, 0)"}
+{"fn":"renderLatex","args":["u = xy",{"display":true}],"ok":"u = xy"}
+{"fn":"renderLatex","args":["u = xy"],"ok":"u = xy"}
+{"fn":"renderLatex","args":["t = x^2z",{"display":true}],"ok":"t = x²z"}
+{"fn":"renderLatex","args":["t = x^2z"],"ok":"t = x²z"}
+{"fn":"renderLatex","args":["x \\neq 0",{"display":true}],"ok":"x ≠ 0"}
+{"fn":"renderLatex","args":["x \\neq 0"],"ok":"x ≠ 0"}
+{"fn":"renderLatex","args":["f_1^{\\text{ut}}, f_2^{\\text{ut}}",{"display":true}],"ok":"f₁ᵘᵗ, f₂ᵘᵗ"}
+{"fn":"renderLatex","args":["f_1^{\\text{ut}}, f_2^{\\text{ut}}"],"ok":"f₁ᵘᵗ, f₂ᵘᵗ"}
+{"fn":"renderLatex","args":["u,t",{"display":true}],"ok":"u,t"}
+{"fn":"renderLatex","args":["u,t"],"ok":"u,t"}
+{"fn":"renderLatex","args":["x, x^2",{"display":true}],"ok":"x, x²"}
+{"fn":"renderLatex","args":["x, x^2"],"ok":"x, x²"}
+{"fn":"renderLatex","args":["\\mathbb{C}^n \\to \\mathbb{C}^n",{"display":true}],"ok":"ℂⁿ → ℂⁿ"}
+{"fn":"renderLatex","args":["\\mathbb{C}^n \\to \\mathbb{C}^n"],"ok":"ℂⁿ → ℂⁿ"}
+{"fn":"renderLatex","args":["n \\geq 2",{"display":true}],"ok":"n ≥ 2"}
+{"fn":"renderLatex","args":["n \\geq 2"],"ok":"n ≥ 2"}
+{"fn":"renderLatex","args":["\\mathbb{P}^3",{"display":true}],"ok":"ℙ³"}
+{"fn":"renderLatex","args":["\\mathbb{P}^3"],"ok":"ℙ³"}
+{"fn":"renderLatex","args":["e^{i\\pi}+1=0",{"display":true}],"ok":"e^(iπ)+1 = 0"}
+{"fn":"renderLatex","args":["e^{i\\pi}+1=0"],"ok":"e^(iπ)+1 = 0"}
+{"fn":"renderLatex","args":["\\boxed{\n\\mathcal{Z}(\\beta)\n=\n\\int_{\\mathcal M}\n\\exp\\!\\left(\n-\\beta\\left[\n\\frac12 g^{ij}(x)\\,\\partial_i\\phi\\,\\partial_j\\phi\n+V(\\phi)\n\\right]\\right)\n\\mathcal D\\phi\n}",{"display":true}],"ok":"                  1\n[Z(β) =∫ exp( -β[ ─ gⁱʲ(x) ∂ᵢϕ ∂ⱼϕ +V(ϕ) ]) Dϕ]\n       M          2"}
+{"fn":"renderLatex","args":["\\boxed{\n\\mathcal{Z}(\\beta)\n=\n\\int_{\\mathcal M}\n\\exp\\!\\left(\n-\\beta\\left[\n\\frac12 g^{ij}(x)\\,\\partial_i\\phi\\,\\partial_j\\phi\n+V(\\phi)\n\\right]\\right)\n\\mathcal D\\phi\n}"],"ok":"[Z(β) = ∫_M exp( -β[ 1/2 gⁱʲ(x) ∂ᵢϕ ∂ⱼϕ +V(ϕ) ]) Dϕ]"}
+{"fn":"renderLatex","args":["\\begin{aligned}\n\\nabla_\\mu T^{\\mu\\nu}\n&=\n\\frac{1}{\\sqrt{-g}}\n\\partial_\\mu\\!\\left(\\sqrt{-g}\\,T^{\\mu\\nu}\\right)\n+\\Gamma^\\nu_{\\mu\\lambda}T^{\\mu\\lambda}\n=0, \\\\[4pt]\nR_{\\mu\\nu}-\\frac12 Rg_{\\mu\\nu}+\\Lambda g_{\\mu\\nu}\n&=\n\\frac{8\\pi G}{c^4}T_{\\mu\\nu}.\n\\end{aligned}",{"display":true}],"ok":"             1\n∇ T^(μν) = ───── ∂ (√(-g) T^(μν)) +Γ^ν_(μλ)T^(μλ) = 0,\n μ         √(-g)  μ\n        1                    8π G\nR_(μν)- ─ Rg_(μν)+Λ g_(μν) = ──── T_(μν).\n        2                     c⁴"}
+{"fn":"renderLatex","args":["\\begin{aligned}\n\\nabla_\\mu T^{\\mu\\nu}\n&=\n\\frac{1}{\\sqrt{-g}}\n\\partial_\\mu\\!\\left(\\sqrt{-g}\\,T^{\\mu\\nu}\\right)\n+\\Gamma^\\nu_{\\mu\\lambda}T^{\\mu\\lambda}\n=0, \\\\[4pt]\nR_{\\mu\\nu}-\\frac12 Rg_{\\mu\\nu}+\\Lambda g_{\\mu\\nu}\n&=\n\\frac{8\\pi G}{c^4}T_{\\mu\\nu}.\n\\end{aligned}"],"ok":"∇_μ T^(μν) = 1/(√(-g)) ∂_μ(√(-g) T^(μν)) +Γ^ν_(μλ)T^(μλ) = 0,\nR_(μν)-1/2 Rg_(μν)+Λ g_(μν) = (8π G)/(c⁴)T_(μν)."}
+{"fn":"renderLatex","args":["f(z)\n=\n\\frac{1}{2\\pi i}\n\\oint_{\\gamma}\n\\frac{f(\\zeta)}{\\zeta-z}\\,d\\zeta,\n\\qquad\n\\det\\!\\begin{pmatrix}\n\\lambda-a & -b & 0\\\\\n-c & \\lambda-d & -e\\\\\n0 & -f & \\lambda-g\n\\end{pmatrix}\n=0.",{"display":true}],"ok":"        1      f(ζ)\nf(z) = ──── ∮  ──── dζ, det⎛ λ-a │ -b  │ 0   ⎞ = 0.\n       2π i γ  ζ-z         ⎜ -c  │ λ-d │ -e  ⎟\n                           ⎝ 0   │ -f  │ λ-g ⎠"}
+{"fn":"renderLatex","args":["f(z)\n=\n\\frac{1}{2\\pi i}\n\\oint_{\\gamma}\n\\frac{f(\\zeta)}{\\zeta-z}\\,d\\zeta,\n\\qquad\n\\det\\!\\begin{pmatrix}\n\\lambda-a & -b & 0\\\\\n-c & \\lambda-d & -e\\\\\n0 & -f & \\lambda-g\n\\end{pmatrix}\n=0."],"ok":"f(z) = 1/(2π i) ∮_γ (f(ζ))/(ζ-z) dζ, det⎛ λ-a │ -b  │ 0   ⎞ = 0.\n                                        ⎜ -c  │ λ-d │ -e  ⎟\n                                        ⎝ 0   │ -f  │ λ-g ⎠"}
+{"fn":"renderLatex","args":["\\Psi(x,t)=\n\\sum_{n=1}^{\\infty}\n\\underbrace{\nc_n\n\\sqrt{\\frac{2}{L}}\n\\sin\\!\\left(\\frac{n\\pi x}{L}\\right)\n}_{\\text{spatial eigenmode}}\n\\exp\\!\\left(-\\frac{i\\hbar n^2\\pi^2}{2mL^2}t\\right),\n\\qquad\n|\\Psi(x,t)|^2\n=\n\\begin{cases}\n\\Psi^\\ast\\Psi, & 0<x<L,\\\\\n0, & \\text{otherwise}.\n\\end{cases}",{"display":true}],"ok":"         ∞        2        nπ x                             iℏ n²π²                 ⎧ Ψ^∗Ψ if 0 < x < L,\nΨ(x,t) = ∑  cₙ √( ─ ) sin( ──── )_(spatial eigenmode) exp(- ─────── t), |Ψ(x,t)|² = ⎨\n        n=1       L         L                                2mL²                   ⎩ 0    otherwise."}
+{"fn":"renderLatex","args":["\\Psi(x,t)=\n\\sum_{n=1}^{\\infty}\n\\underbrace{\nc_n\n\\sqrt{\\frac{2}{L}}\n\\sin\\!\\left(\\frac{n\\pi x}{L}\\right)\n}_{\\text{spatial eigenmode}}\n\\exp\\!\\left(-\\frac{i\\hbar n^2\\pi^2}{2mL^2}t\\right),\n\\qquad\n|\\Psi(x,t)|^2\n=\n\\begin{cases}\n\\Psi^\\ast\\Psi, & 0<x<L,\\\\\n0, & \\text{otherwise}.\n\\end{cases}"],"ok":"                                                                                                 ⎧ Ψ^∗Ψ if 0 < x < L,\nΨ(x,t) = ∑ₙ₌₁^∞ cₙ √(2/L) sin((nπ x)/L)_(spatial eigenmode) exp(-(iℏ n²π²)/(2mL²)t), |Ψ(x,t)|² = ⎨\n                                                                                                 ⎩ 0    otherwise."}
+{"fn":"renderLatex","args":["x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}",{"display":true}],"ok":"    -b±√(b²-4ac)\nx = ────────────\n         2a"}
+{"fn":"renderLatex","args":["x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}"],"ok":"x = (-b±√(b²-4ac))/(2a)"}
+{"fn":"renderLatex","args":["\\int_0^\\infty e^{-x^2}\\,dx=\\frac{\\sqrt{\\pi}}{2}",{"display":true}],"ok":"     2\n∞  -x      √π\n∫ e   dx = ──\n0          2"}
+{"fn":"renderLatex","args":["\\int_0^\\infty e^{-x^2}\\,dx=\\frac{\\sqrt{\\pi}}{2}"],"ok":"∫₀^∞ e^(-x²) dx = (√π)/2"}
+{"fn":"renderLatex","args":["e^{i\\theta}=\\cos\\theta+i\\sin\\theta",{"display":true}],"ok":"e^(iθ) = cos θ+i sin θ"}
+{"fn":"renderLatex","args":["e^{i\\theta}=\\cos\\theta+i\\sin\\theta"],"ok":"e^(iθ) = cos θ+i sin θ"}
+{"fn":"renderLatex","args":["\\sum_{n=1}^{\\infty}\\frac{1}{n^2}=\\frac{\\pi^2}{6}",{"display":true}],"ok":" ∞   1    π²\n ∑   ── = ──\nn=1  n²   6"}
+{"fn":"renderLatex","args":["\\sum_{n=1}^{\\infty}\\frac{1}{n^2}=\\frac{\\pi^2}{6}"],"ok":"∑ₙ₌₁^∞1/(n²) = π²/6"}
+{"fn":"renderLatex","args":["\\lim_{x\\to 0}\\frac{\\sin x}{x}=1",{"display":true}],"ok":"     sin x\nlim  ───── = 1\nx→0    x"}
+{"fn":"renderLatex","args":["\\lim_{x\\to 0}\\frac{\\sin x}{x}=1"],"ok":"lim[x→0] (sin x)/x = 1"}
+{"fn":"renderLatex","args":["\\lim_{n\\to\\infty}\n\\left(1+\\frac{1}{n}\\right)^n=e",{"display":true}],"ok":"        1\nlim (1+ ─ )ⁿ = e\nn→∞     n"}
+{"fn":"renderLatex","args":["\\lim_{n\\to\\infty}\n\\left(1+\\frac{1}{n}\\right)^n=e"],"ok":"lim[n→∞] (1+1/n)ⁿ = e"}
+{"fn":"renderLatex","args":["\\int_0^1 \\frac{x^2}{1+x^3}\\,dx\n=\\frac{1}{3}\\ln 2",{"display":true}],"ok":"1   x²       1\n∫  ──── dx = ─ ln 2\n0  1+x³      3"}
+{"fn":"renderLatex","args":["\\int_0^1 \\frac{x^2}{1+x^3}\\,dx\n=\\frac{1}{3}\\ln 2"],"ok":"∫₀¹ x²/(1+x³) dx = 1/3 ln 2"}
+{"fn":"renderLatex","args":["\\sum_{k=1}^{n}\\frac{k}{k+1}\n=n+1-H_{n+1}",{"display":true}],"ok":" n    k\n ∑   ─── = n+1-Hₙ₊₁\nk=1  k+1"}
+{"fn":"renderLatex","args":["\\sum_{k=1}^{n}\\frac{k}{k+1}\n=n+1-H_{n+1}"],"ok":"∑ₖ₌₁ⁿk/(k+1) = n+1-Hₙ₊₁"}
+{"fn":"renderLatex","args":["\\frac{\n  \\displaystyle \\frac{x^2+1}{x-1}\n  -\n  \\displaystyle \\frac{2x}{x+1}\n}{\n  \\displaystyle \\frac{x}{x^2-1}\n}",{"display":true}],"ok":"(x²+1)/(x-1) - 2x/(x+1)\n───────────────────────\n       x/(x²-1)"}
+{"fn":"renderLatex","args":["\\frac{\n  \\displaystyle \\frac{x^2+1}{x-1}\n  -\n  \\displaystyle \\frac{2x}{x+1}\n}{\n  \\displaystyle \\frac{x}{x^2-1}\n}"],"ok":"((x²+1)/(x-1) - 2x/(x+1))/(x/(x²-1))"}
+{"fn":"renderLatex","args":["\\lim_{x\\to 0}\n\\frac{\n  \\displaystyle \\frac{\\sin x}{x}-1\n}{\n  \\displaystyle \\frac{e^x-1}{x}-1\n}\n=0",{"display":true}],"ok":"     (sin x)/x-1\nlim  ─────────── = 0\nx→0  (eˣ-1)/x-1"}
+{"fn":"renderLatex","args":["\\lim_{x\\to 0}\n\\frac{\n  \\displaystyle \\frac{\\sin x}{x}-1\n}{\n  \\displaystyle \\frac{e^x-1}{x}-1\n}\n=0"],"ok":"lim[x→0] ((sin x)/x-1)/((eˣ-1)/x-1) = 0"}
+{"fn":"renderLatex","args":["\\frac{\n  1+\\displaystyle\\frac{1}{1+\\frac{1}{x}}\n}{\n  1-\\displaystyle\\frac{1}{1-\\frac{1}{x}}\n}",{"display":true}],"ok":"1+1/(1+1/x)\n───────────\n1-1/(1-1/x)"}
+{"fn":"renderLatex","args":["\\frac{\n  1+\\displaystyle\\frac{1}{1+\\frac{1}{x}}\n}{\n  1-\\displaystyle\\frac{1}{1-\\frac{1}{x}}\n}"],"ok":"(1+1/(1+1/x))/(1-1/(1-1/x))"}
+{"fn":"renderLatex","args":["\\sum_{n=1}^{\\infty}\n\\frac{\n  \\displaystyle \\frac{1}{n}-\\frac{1}{n+1}\n}{\n  \\displaystyle 1+\\frac{1}{n^2}\n}",{"display":true}],"ok":" ∞   1/n-1/(n+1)\n ∑   ───────────\nn=1   1+1/(n²)"}
+{"fn":"renderLatex","args":["\\sum_{n=1}^{\\infty}\n\\frac{\n  \\displaystyle \\frac{1}{n}-\\frac{1}{n+1}\n}{\n  \\displaystyle 1+\\frac{1}{n^2}\n}"],"ok":"∑ₙ₌₁^∞ (1/n-1/(n+1))/(1+1/(n²))"}
+{"fn":"renderLatex","args":["\\sum_{i=0}^n \\alpha_i + \\int_0^\\infty e^{-x^2}\\,dx = \\sqrt{\\pi}",{"display":true}],"ok":"             2\n n      ∞  -x\n ∑  αᵢ +∫ e   dx = √π\ni=0     0"}
+{"fn":"renderLatex","args":["\\sum_{i=0}^n \\alpha_i + \\int_0^\\infty e^{-x^2}\\,dx = \\sqrt{\\pi}"],"ok":"∑ᵢ₌₀ⁿ αᵢ + ∫₀^∞ e^(-x²) dx = √π"}
+{"fn":"renderLatex","args":["\\binom{n}{k}+\\vec{x}+\\hat{y}+\\overline{AB}",{"display":true}],"ok":"(n choose k)+x⃗+ŷ+overline(AB)"}
+{"fn":"renderLatex","args":["\\binom{n}{k}+\\vec{x}+\\hat{y}+\\overline{AB}"],"ok":"(n choose k)+x⃗+ŷ+overline(AB)"}
+{"fn":"renderLatex","args":["\\epsilon+\\varepsilon+\\varsigma+\\varkappa+\\oplus+\\otimes+\\therefore+\\because",{"display":true}],"ok":"ϵ+ε+ς+ϰ+⊕+⊗+∴+∵"}
+{"fn":"renderLatex","args":["\\epsilon+\\varepsilon+\\varsigma+\\varkappa+\\oplus+\\otimes+\\therefore+\\because"],"ok":"ϵ+ε+ς+ϰ+⊕+⊗+∴+∵"}
+{"fn":"renderLatex","args":["A\\not\\subseteq B,\\quad x\\not\\in X",{"display":true}],"ok":"A ⊈ B, x ∉ X"}
+{"fn":"renderLatex","args":["A\\not\\subseteq B,\\quad x\\not\\in X"],"ok":"A ⊈ B, x ∉ X"}
+{"fn":"renderLatex","args":["R\\bowtie S,\\quad R\\Join S",{"display":true}],"ok":"R ⋈ S, R ⋈ S"}
+{"fn":"renderLatex","args":["R\\bowtie S,\\quad R\\Join S"],"ok":"R ⋈ S, R ⋈ S"}
+{"fn":"renderLatex","args":["R\\ltimes S,\\quad R\\rtimes S",{"display":true}],"ok":"R ⋉ S, R ⋊ S"}
+{"fn":"renderLatex","args":["R\\ltimes S,\\quad R\\rtimes S"],"ok":"R ⋉ S, R ⋊ S"}
+{"fn":"renderLatex","args":["R\\leftouterjoin S,\\quad R\\rightouterjoin S,\\quad R\\fullouterjoin S",{"display":true}],"ok":"R ⟕ S, R ⟖ S, R ⟗ S"}
+{"fn":"renderLatex","args":["R\\leftouterjoin S,\\quad R\\rightouterjoin S,\\quad R\\fullouterjoin S"],"ok":"R ⟕ S, R ⟖ S, R ⟗ S"}
+{"fn":"renderLatex","args":["\\lvert{x}\\rvert+\\lVert{v}\\rVert+\\left.\\frac{dy}{dx}\\right|_{x=0}",{"display":true}],"ok":"         dy\n|x|+‖v‖+ ── |ₓ₌₀\n         dx"}
+{"fn":"renderLatex","args":["\\lvert{x}\\rvert+\\lVert{v}\\rVert+\\left.\\frac{dy}{dx}\\right|_{x=0}"],"ok":"|x|+‖v‖+dy/(dx)|ₓ₌₀"}
+{"fn":"renderLatex","args":["\\left\\lbrace x \\middle| x>0 \\right\\rbrace",{"display":true}],"ok":"{ x | x > 0 }"}
+{"fn":"renderLatex","args":["\\left\\lbrace x \\middle| x>0 \\right\\rbrace"],"ok":"{ x | x > 0 }"}
+{"fn":"renderLatex","args":["\\operatorname*{arg\\,max}_{x\\in X} f(x)",{"display":true}],"ok":"arg max f(x)\n  x∈X"}
+{"fn":"renderLatex","args":["\\operatorname*{arg\\,max}_{x\\in X} f(x)"],"ok":"arg max[x∈X] f(x)"}
+{"fn":"renderLatex","args":["a\\bmod n,\\quad a\\equiv b\\pmod n",{"display":true}],"ok":"a mod n, a ≡ b (mod n)"}
+{"fn":"renderLatex","args":["a\\bmod n,\\quad a\\equiv b\\pmod n"],"ok":"a mod n, a ≡ b (mod n)"}
+{"fn":"renderLatex","args":["\\overset{!}{=}+\\underset{n}{x}+\\stackrel{def}{=}",{"display":true}],"ok":"=^!+xₙ+=ᵈᵉᶠ"}
+{"fn":"renderLatex","args":["\\overset{!}{=}+\\underset{n}{x}+\\stackrel{def}{=}"],"ok":"=^!+xₙ+=ᵈᵉᶠ"}
+{"fn":"renderLatex","args":["\\sqrt[2]{x}+\\sqrt[3]{x}+\\sqrt[4]{x}+\\sqrt[n]{x}+\\sqrt[k]{x+1}",{"display":true}],"ok":"√x+∛x+∜x+ⁿ√x+ᵏ√(x+1)"}
+{"fn":"renderLatex","args":["\\sqrt[2]{x}+\\sqrt[3]{x}+\\sqrt[4]{x}+\\sqrt[n]{x}+\\sqrt[k]{x+1}"],"ok":"√x+∛x+∜x+ⁿ√x+ᵏ√(x+1)"}
+{"fn":"renderLatex","args":["\\acute{x}+\\grave{y}+\\widehat{xyz}+\\overrightarrow{AB}",{"display":true}],"ok":"x́+ỳ+widehat(xyz)+overrightarrow(AB)"}
+{"fn":"renderLatex","args":["\\acute{x}+\\grave{y}+\\widehat{xyz}+\\overrightarrow{AB}"],"ok":"x́+ỳ+widehat(xyz)+overrightarrow(AB)"}
+{"fn":"renderLatex","args":["\\textnormal{hello}+\\mbox{world}+\\boldsymbol{x}+{\\rm roman}+{\\bf bold}+{\\it italic}+{\\sf sans}+{\\tt mono}+{\\cal calligraphic}+{\\sl slanted}",{"display":true}],"ok":"hello+world+x+roman+bold+italic+sans+mono+calligraphic+slanted"}
+{"fn":"renderLatex","args":["\\textnormal{hello}+\\mbox{world}+\\boldsymbol{x}+{\\rm roman}+{\\bf bold}+{\\it italic}+{\\sf sans}+{\\tt mono}+{\\cal calligraphic}+{\\sl slanted}"],"ok":"hello+world+x+roman+bold+italic+sans+mono+calligraphic+slanted"}
+{"fn":"renderLatex","args":["\\begin{equation}\\begin{split}a&=b\\\\&=c\\end{split}\\end{equation}",{"display":true}],"ok":"a = b\n= c"}
+{"fn":"renderLatex","args":["\\begin{equation}\\begin{split}a&=b\\\\&=c\\end{split}\\end{equation}"],"ok":"a = b\n= c"}
+{"fn":"renderLatex","args":["\\begin{alignedat}{2}a&=b&\\quad c&=d\\\\e&=f&g&=h\\end{alignedat}",{"display":true}],"ok":"a = b c = d\ne = f g = h"}
+{"fn":"renderLatex","args":["\\begin{alignedat}{2}a&=b&\\quad c&=d\\\\e&=f&g&=h\\end{alignedat}"],"ok":"a = b c = d\ne = f g = h"}
+{"fn":"renderLatex","args":["f(x)=\\begin{cases}a & x<0 \\\\ b & \\text{if }x=0 \\\\ c & \\text{otherwise}\\end{cases}",{"display":true}],"ok":"       ⎧ a if x < 0\nf(x) = ⎨ b if x = 0\n       ⎩ c otherwise"}
+{"fn":"renderLatex","args":["f(x)=\\begin{cases}a & x<0 \\\\ b & \\text{if }x=0 \\\\ c & \\text{otherwise}\\end{cases}"],"ok":"       ⎧ a if x < 0\nf(x) = ⎨ b if x = 0\n       ⎩ c otherwise"}
+{"fn":"renderLatex","args":["\\begin{pmatrix}1&200\\\\3000&4\\end{pmatrix}",{"display":true}],"ok":"⎛ 1    │ 200 ⎞\n⎝ 3000 │ 4   ⎠"}
+{"fn":"renderLatex","args":["\\begin{pmatrix}1&200\\\\3000&4\\end{pmatrix}"],"ok":"⎛ 1    │ 200 ⎞\n⎝ 3000 │ 4   ⎠"}
+{"fn":"renderLatex","args":["R\\left(\\frac{\\pi}{4}\\right)\n=\n\\begin{pmatrix}\n\\frac{\\sqrt{2}}{2} & -\\frac{\\sqrt{2}}{2}\\\\\n\\frac{\\sqrt{2}}{2} & \\frac{\\sqrt{2}}{2}\n\\end{pmatrix}.",{"display":true}],"ok":"   π\nR( ─ ) = ⎛ (√2)/2 │ -(√2)/2 ⎞\n   4     ⎝ (√2)/2 │ (√2)/2  ⎠."}
+{"fn":"renderLatex","args":["R\\left(\\frac{\\pi}{4}\\right)\n=\n\\begin{pmatrix}\n\\frac{\\sqrt{2}}{2} & -\\frac{\\sqrt{2}}{2}\\\\\n\\frac{\\sqrt{2}}{2} & \\frac{\\sqrt{2}}{2}\n\\end{pmatrix}."],"ok":"R(π/4) = ⎛ (√2)/2 │ -(√2)/2 ⎞\n         ⎝ (√2)/2 │ (√2)/2  ⎠."}
+{"fn":"renderLatex","args":["\\mathbf w\n=\nR\\left(\\frac{\\pi}{4}\\right)\n\\begin{pmatrix}1\\\\0\\end{pmatrix}\n=\n\\begin{pmatrix}\\frac{\\sqrt{2}}{2}\\\\\\frac{\\sqrt{2}}{2}\\end{pmatrix}.",{"display":true}],"ok":"       π\nw = R( ─ ) ⎛ 1 ⎞ = ⎛ (√2)/2 ⎞\n       4   ⎝ 0 ⎠   ⎝ (√2)/2 ⎠."}
+{"fn":"renderLatex","args":["\\mathbf w\n=\nR\\left(\\frac{\\pi}{4}\\right)\n\\begin{pmatrix}1\\\\0\\end{pmatrix}\n=\n\\begin{pmatrix}\\frac{\\sqrt{2}}{2}\\\\\\frac{\\sqrt{2}}{2}\\end{pmatrix}."],"ok":"w = R(π/4) ⎛ 1 ⎞ = ⎛ (√2)/2 ⎞\n           ⎝ 0 ⎠   ⎝ (√2)/2 ⎠."}
+{"fn":"renderLatex","args":["A\\mathbf e_1=\\begin{pmatrix}\\pi\\\\0\\end{pmatrix},\\qquad A\\mathbf e_2=\\begin{pmatrix}0\\\\\\frac{1}{\\pi}\\end{pmatrix}.",{"display":true}],"ok":"Ae₁ = ⎛ π ⎞, Ae₂ = ⎛ 0   ⎞\n      ⎝ 0 ⎠        ⎝ 1/π ⎠."}
+{"fn":"renderLatex","args":["A\\mathbf e_1=\\begin{pmatrix}\\pi\\\\0\\end{pmatrix},\\qquad A\\mathbf e_2=\\begin{pmatrix}0\\\\\\frac{1}{\\pi}\\end{pmatrix}."],"ok":"Ae₁ = ⎛ π ⎞, Ae₂ = ⎛ 0   ⎞\n      ⎝ 0 ⎠        ⎝ 1/π ⎠."}
+{"fn":"renderLatex","args":["\\sum_{i=0}^n x_i=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}.",{"display":true}],"ok":" n\n ∑  xᵢ = ⎛ a │ b ⎞\ni=0      ⎝ c │ d ⎠."}
+{"fn":"renderLatex","args":["\\sum_{i=0}^n x_i=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}."],"ok":"∑ᵢ₌₀ⁿ xᵢ = ⎛ a │ b ⎞\n           ⎝ c │ d ⎠."}
+{"fn":"renderLatex","args":["x=y",{"display":true}],"ok":"x = y"}
+{"fn":"renderLatex","args":["x=y"],"ok":"x = y"}
+{"fn":"renderLatex","args":["x =y",{"display":true}],"ok":"x = y"}
+{"fn":"renderLatex","args":["x =y"],"ok":"x = y"}
+{"fn":"renderLatex","args":["x=\ny",{"display":true}],"ok":"x = y"}
+{"fn":"renderLatex","args":["x=\ny"],"ok":"x = y"}
+{"fn":"renderLatex","args":["x\n=\ny",{"display":true}],"ok":"x = y"}
+{"fn":"renderLatex","args":["x\n=\ny"],"ok":"x = y"}
+{"fn":"renderLatex","args":["x_{i=0}",{"display":true}],"ok":"xᵢ₌₀"}
+{"fn":"renderLatex","args":["x_{i=0}"],"ok":"xᵢ₌₀"}
+{"fn":"renderLatex","args":["x\\neq0",{"display":true}],"ok":"x ≠ 0"}
+{"fn":"renderLatex","args":["x\\neq0"],"ok":"x ≠ 0"}
+{"fn":"renderLatex","args":["A\\to B",{"display":true}],"ok":"A → B"}
+{"fn":"renderLatex","args":["A\\to B"],"ok":"A → B"}
+{"fn":"renderLatex","args":["\\pi\\cdot\\frac{1}{\\pi}",{"display":true}],"ok":"    1\nπ · ─\n    π"}
+{"fn":"renderLatex","args":["\\pi\\cdot\\frac{1}{\\pi}"],"ok":"π · 1/π"}
+{"fn":"renderLatex","args":["\\sin\\theta",{"display":true}],"ok":"sin θ"}
+{"fn":"renderLatex","args":["\\sin\\theta"],"ok":"sin θ"}
+{"fn":"renderLatex","args":["\\sin^2 x",{"display":true}],"ok":"sin² x"}
+{"fn":"renderLatex","args":["\\sin^2 x"],"ok":"sin² x"}
+{"fn":"renderLatex","args":["-\\sin\\theta",{"display":true}],"ok":"-sin θ"}
+{"fn":"renderLatex","args":["-\\sin\\theta"],"ok":"-sin θ"}
+{"fn":"renderLatex","args":["i\\sin\\theta",{"display":true}],"ok":"i sin θ"}
+{"fn":"renderLatex","args":["i\\sin\\theta"],"ok":"i sin θ"}
+{"fn":"renderLatex","args":["\\det(A)",{"display":true}],"ok":"det(A)"}
+{"fn":"renderLatex","args":["\\det(A)"],"ok":"det(A)"}
+{"fn":"renderLatex","args":["\\boxed{\n(1,1,1),\\ (1,1,2),\\ (1,2,5),\\ (1,5,13),\\ (2,5,29),\\\n(1,13,34),\\ (1,34,89)\n}.",{"display":true}],"ok":"[(1,1,1), (1,1,2), (1,2,5), (1,5,13), (2,5,29), (1,13,34), (1,34,89)]."}
+{"fn":"renderLatex","args":["\\boxed{\n(1,1,1),\\ (1,1,2),\\ (1,2,5),\\ (1,5,13),\\ (2,5,29),\\\n(1,13,34),\\ (1,34,89)\n}."],"ok":"[(1,1,1), (1,1,2), (1,2,5), (1,5,13), (2,5,29), (1,13,34), (1,34,89)]."}
+{"fn":"renderLatex","args":["a\\\r\nb",{"display":true}],"ok":"a b"}
+{"fn":"renderLatex","args":["a\\\r\nb"],"ok":"a b"}
+{"fn":"renderLatex","args":["\\sum_{i=0}^n x_i",{"display":true}],"ok":" n\n ∑  xᵢ\ni=0"}
+{"fn":"renderLatex","args":["\\sum_{i=0}^n x_i"],"ok":"∑ᵢ₌₀ⁿ xᵢ"}
+{"fn":"renderLatex","args":["\\min_{x\\in X} f(x)",{"display":true}],"ok":"min f(x)\nx∈X"}
+{"fn":"renderLatex","args":["\\min_{x\\in X} f(x)"],"ok":"min[x∈X] f(x)"}
+{"fn":"renderLatex","args":["\\int\\nolimits_0^1 f(x)\\,dx",{"display":true}],"ok":"∫₀¹ f(x) dx"}
+{"fn":"renderLatex","args":["\\int\\nolimits_0^1 f(x)\\,dx"],"ok":"∫₀¹ f(x) dx"}
+{"fn":"renderLatex","args":["\\int\\limits_0^1 f(x)\\,dx",{"display":true}],"ok":"1\n∫ f(x) dx\n0"}
+{"fn":"renderLatex","args":["\\int\\limits_0^1 f(x)\\,dx"],"ok":"∫₀¹ f(x) dx"}
+{"fn":"renderLatex","args":["f(x) = \\begin{cases} x^{2} & x \\geq 0 \\\\ -x & x < 0 \\end{cases}",{"display":true}],"ok":"       ⎧ x² if x ≥ 0\nf(x) = ⎨\n       ⎩ -x if x < 0"}
+{"fn":"renderLatex","args":["f(x) = \\begin{cases} x^{2} & x \\geq 0 \\\\ -x & x < 0 \\end{cases}"],"ok":"       ⎧ x² if x ≥ 0\nf(x) = ⎨\n       ⎩ -x if x < 0"}
+{"fn":"renderLatex","args":["\\frac{x^2+1}{x-1}",{"display":true}],"ok":"x²+1\n────\nx-1"}
+{"fn":"renderLatex","args":["\\frac{x^2+1}{x-1}"],"ok":"(x²+1)/(x-1)"}
+{"fn":"renderLatex","args":["\\frac{1}\n{2}",{"display":true}],"ok":"1\n─\n2"}
+{"fn":"renderLatex","args":["\\frac{1}\n{2}"],"ok":"1/2"}
+{"fn":"renderLatex","args":["\\frac{\\frac{x^2+1}{x-1}-\\frac{2x}{x+1}}{\\frac{x}{x^2-1}}",{"display":true}],"ok":"(x²+1)/(x-1)-2x/(x+1)\n─────────────────────\n      x/(x²-1)"}
+{"fn":"renderLatex","args":["\\frac{\\frac{x^2+1}{x-1}-\\frac{2x}{x+1}}{\\frac{x}{x^2-1}}"],"ok":"((x²+1)/(x-1)-2x/(x+1))/(x/(x²-1))"}
+{"fn":"renderLatex","args":["\\lim_{x\\to 0}\\frac{\\frac{\\sin x}{x}-1}{\\frac{e^x-1}{x}-1}=0",{"display":true}],"ok":"     (sin x)/x-1\nlim  ─────────── = 0\nx→0  (eˣ-1)/x-1"}
+{"fn":"renderLatex","args":["\\lim_{x\\to 0}\\frac{\\frac{\\sin x}{x}-1}{\\frac{e^x-1}{x}-1}=0"],"ok":"lim[x→0] ((sin x)/x-1)/((eˣ-1)/x-1) = 0"}
+{"fn":"renderLatex","args":["\\frac{1+\\frac{1}{1+\\frac{1}{x}}}{1-\\frac{1}{1-\\frac{1}{x}}}",{"display":true}],"ok":"1+1/(1+1/x)\n───────────\n1-1/(1-1/x)"}
+{"fn":"renderLatex","args":["\\frac{1+\\frac{1}{1+\\frac{1}{x}}}{1-\\frac{1}{1-\\frac{1}{x}}}"],"ok":"(1+1/(1+1/x))/(1-1/(1-1/x))"}
+{"fn":"renderLatex","args":["\\partial_tU_2(t,0)=Aj_*(1-t)^{-A-1}.\\qquad x^{n^2}+x_{i_j}",{"display":true}],"ok":"                            2\n                    -A-1   n\n∂ₜU₂(t,0) = Aj (1-t)    . x  +x\n              *                i\n                                j"}
+{"fn":"renderLatex","args":["\\partial_tU_2(t,0)=Aj_*(1-t)^{-A-1}.\\qquad x^{n^2}+x_{i_j}"],"ok":"∂ₜU₂(t,0) = Aj_*(1-t)^(-A-1). x^(n²)+x_(iⱼ)"}
+{"fn":"renderLatex","args":["e^{\\frac{1}{2}}+\\tfrac{1}{2}",{"display":true}],"ok":"e^(1/2)+1/2"}
+{"fn":"renderLatex","args":["e^{\\frac{1}{2}}+\\tfrac{1}{2}"],"ok":"e^(1/2)+1/2"}
+{"fn":"renderLatex","args":["x + \\unknown{y}",{"display":true}],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["x + \\unknown{y}"],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["\\frac{1}{x",{"display":true}],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["\\frac{1}{x"],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["x}",{"display":true}],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["x}"],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["\\begin{matrix}1 & 2",{"display":true}],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["\\begin{matrix}1 & 2"],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["x\\",{"display":true}],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["x\\"],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["\\frac{a}{b}",{"display":true}],"ok":"a\n─\nb"}
+{"fn":"renderLatex","args":["\\frac{a}{b}"],"ok":"a/b"}
+{"fn":"renderLatex","args":["\\frac{\\frac{1}{2}}{3}",{"display":true}],"ok":"1/2\n───\n 3"}
+{"fn":"renderLatex","args":["\\frac{\\frac{1}{2}}{3}"],"ok":"(1/2)/3"}
+{"fn":"renderLatex","args":["x = \\frac{-b \\pm \\sqrt{b^2-4ac}}{2a}",{"display":true}],"ok":"    -b ± √(b²-4ac)\nx = ──────────────\n          2a"}
+{"fn":"renderLatex","args":["x = \\frac{-b \\pm \\sqrt{b^2-4ac}}{2a}"],"ok":"x = (-b ± √(b²-4ac))/(2a)"}
+{"fn":"renderLatex","args":["\\sum_{i=1}^{n} i^2 = \\frac{n(n+1)(2n+1)}{6}",{"display":true}],"ok":" n       n(n+1)(2n+1)\n ∑  i² = ────────────\ni=1           6"}
+{"fn":"renderLatex","args":["\\sum_{i=1}^{n} i^2 = \\frac{n(n+1)(2n+1)}{6}"],"ok":"∑ᵢ₌₁ⁿ i² = (n(n+1)(2n+1))/6"}
+{"fn":"renderLatex","args":["\\int_0^\\infty e^{-x^2} dx = \\frac{\\sqrt{\\pi}}{2}",{"display":true}],"ok":"     2\n∞  -x      √π\n∫ e   dx = ──\n0          2"}
+{"fn":"renderLatex","args":["\\int_0^\\infty e^{-x^2} dx = \\frac{\\sqrt{\\pi}}{2}"],"ok":"∫₀^∞ e^(-x²) dx = (√π)/2"}
+{"fn":"renderLatex","args":["\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1",{"display":true}],"ok":"     sin x\nlim  ───── = 1\nx→0    x"}
+{"fn":"renderLatex","args":["\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1"],"ok":"lim[x→0] (sin x)/x = 1"}
+{"fn":"renderLatex","args":["\\lim\\limits_{n\\to\\infty} a_n",{"display":true}],"ok":"lim aₙ\nn→∞"}
+{"fn":"renderLatex","args":["\\lim\\limits_{n\\to\\infty} a_n"],"ok":"lim[n→∞] aₙ"}
+{"fn":"renderLatex","args":["\\sum\\nolimits_{k} k",{"display":true}],"ok":"∑ₖ k"}
+{"fn":"renderLatex","args":["\\sum\\nolimits_{k} k"],"ok":"∑ₖ k"}
+{"fn":"renderLatex","args":["\\prod_{p} \\frac{1}{1-p^{-s}}",{"display":true}],"ok":"     1\n∏  ─────\np  1-p⁻ˢ"}
+{"fn":"renderLatex","args":["\\prod_{p} \\frac{1}{1-p^{-s}}"],"ok":"∏ₚ 1/(1-p⁻ˢ)"}
+{"fn":"renderLatex","args":["\\operatorname{argmax}_{x} f(x)",{"display":true}],"ok":"argmax[x] f(x)"}
+{"fn":"renderLatex","args":["\\operatorname{argmax}_{x} f(x)"],"ok":"argmax[x] f(x)"}
+{"fn":"renderLatex","args":["\\operatorname*{argmax}_{x \\in S} f(x)",{"display":true}],"ok":"argmax f(x)\n x∈S"}
+{"fn":"renderLatex","args":["\\operatorname*{argmax}_{x \\in S} f(x)"],"ok":"argmax[x∈S] f(x)"}
+{"fn":"renderLatex","args":["\\max_{a,b} \\min_c",{"display":true}],"ok":"max min\na,b  c"}
+{"fn":"renderLatex","args":["\\max_{a,b} \\min_c"],"ok":"max[a,b] min[c]"}
+{"fn":"renderLatex","args":["\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}",{"display":true}],"ok":"⎛ 1 │ 2 ⎞\n⎝ 3 │ 4 ⎠"}
+{"fn":"renderLatex","args":["\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}"],"ok":"⎛ 1 │ 2 ⎞\n⎝ 3 │ 4 ⎠"}
+{"fn":"renderLatex","args":["\\begin{bmatrix} a & b \\\\ c & d \\\\ e & f \\end{bmatrix}",{"display":true}],"ok":"⎡ a │ b ⎤\n⎢ c │ d ⎥\n⎣ e │ f ⎦"}
+{"fn":"renderLatex","args":["\\begin{bmatrix} a & b \\\\ c & d \\\\ e & f \\end{bmatrix}"],"ok":"⎡ a │ b ⎤\n⎢ c │ d ⎥\n⎣ e │ f ⎦"}
+{"fn":"renderLatex","args":["\\begin{vmatrix} a & b \\\\ c & d \\end{vmatrix}",{"display":true}],"ok":"│ a │ b │\n│ c │ d │"}
+{"fn":"renderLatex","args":["\\begin{vmatrix} a & b \\\\ c & d \\end{vmatrix}"],"ok":"│ a │ b │\n│ c │ d │"}
+{"fn":"renderLatex","args":["\\begin{Vmatrix} 1 \\end{Vmatrix}",{"display":true}],"ok":"║ 1 ║"}
+{"fn":"renderLatex","args":["\\begin{Vmatrix} 1 \\end{Vmatrix}"],"ok":"║ 1 ║"}
+{"fn":"renderLatex","args":["\\begin{Bmatrix} x & y \\\\ z & w \\end{Bmatrix}",{"display":true}],"ok":"⎧ x │ y ⎫\n⎩ z │ w ⎭"}
+{"fn":"renderLatex","args":["\\begin{Bmatrix} x & y \\\\ z & w \\end{Bmatrix}"],"ok":"⎧ x │ y ⎫\n⎩ z │ w ⎭"}
+{"fn":"renderLatex","args":["\\begin{matrix} 1 & 22 & 333 \\\\ 4444 & 5 \\end{matrix}",{"display":true}],"ok":"1    │ 22 │ 333\n4444 │ 5  │    "}
+{"fn":"renderLatex","args":["\\begin{matrix} 1 & 22 & 333 \\\\ 4444 & 5 \\end{matrix}"],"ok":"1    │ 22 │ 333\n4444 │ 5  │    "}
+{"fn":"renderLatex","args":["\\begin{smallmatrix} a & b \\\\ c & d \\end{smallmatrix}",{"display":true}],"ok":"a │ b\nc │ d"}
+{"fn":"renderLatex","args":["\\begin{smallmatrix} a & b \\\\ c & d \\end{smallmatrix}"],"ok":"a │ b\nc │ d"}
+{"fn":"renderLatex","args":["\\begin{array}{cc} 1 & 2 \\\\ 3 & 4 \\end{array}",{"display":true}],"ok":"1 │ 2\n3 │ 4"}
+{"fn":"renderLatex","args":["\\begin{array}{cc} 1 & 2 \\\\ 3 & 4 \\end{array}"],"ok":"1 │ 2\n3 │ 4"}
+{"fn":"renderLatex","args":["\\begin{cases} x & x > 0 \\\\ -x & \\text{otherwise} \\end{cases}",{"display":true}],"ok":"⎧ x  if x > 0\n⎨\n⎩ -x otherwise"}
+{"fn":"renderLatex","args":["\\begin{cases} x & x > 0 \\\\ -x & \\text{otherwise} \\end{cases}"],"ok":"⎧ x  if x > 0\n⎨\n⎩ -x otherwise"}
+{"fn":"renderLatex","args":["f(x) = \\begin{cases} 1, & \\text{if } x \\ge 0 \\\\ 0, & x < 0 \\\\ 2 & \\end{cases}",{"display":true}],"ok":"       ⎧ 1 if x ≥ 0\nf(x) = ⎨ 0 if x < 0\n       ⎩ 2"}
+{"fn":"renderLatex","args":["f(x) = \\begin{cases} 1, & \\text{if } x \\ge 0 \\\\ 0, & x < 0 \\\\ 2 & \\end{cases}"],"ok":"       ⎧ 1 if x ≥ 0\nf(x) = ⎨ 0 if x < 0\n       ⎩ 2"}
+{"fn":"renderLatex","args":["\\begin{cases} a \\end{cases}",{"display":true}],"ok":"⎧ a"}
+{"fn":"renderLatex","args":["\\begin{cases} a \\end{cases}"],"ok":"⎧ a"}
+{"fn":"renderLatex","args":["\\begin{cases} a & b \\\\ c & d \\\\ e & f \\\\ g & h \\end{cases}",{"display":true}],"ok":"⎧ a if b\n⎨ c if d\n⎨\n⎨ e if f\n⎩ g if h"}
+{"fn":"renderLatex","args":["\\begin{cases} a & b \\\\ c & d \\\\ e & f \\\\ g & h \\end{cases}"],"ok":"⎧ a if b\n⎨ c if d\n⎨\n⎨ e if f\n⎩ g if h"}
+{"fn":"renderLatex","args":["\\begin{cases} a & When b \\\\ c & forall d \\end{cases}",{"display":true}],"ok":"⎧ a When b\n⎨\n⎩ c if forall d"}
+{"fn":"renderLatex","args":["\\begin{cases} a & When b \\\\ c & forall d \\end{cases}"],"ok":"⎧ a When b\n⎨\n⎩ c if forall d"}
+{"fn":"renderLatex","args":["\\begin{aligned} a &= b + c \\\\ &= d \\end{aligned}",{"display":true}],"ok":"a = b + c\n= d"}
+{"fn":"renderLatex","args":["\\begin{aligned} a &= b + c \\\\ &= d \\end{aligned}"],"ok":"a = b + c\n= d"}
+{"fn":"renderLatex","args":["\\begin{align*} x &= 1 \\\\[2pt] y &= 2 \\end{align*}",{"display":true}],"ok":"x = 1\ny = 2"}
+{"fn":"renderLatex","args":["\\begin{align*} x &= 1 \\\\[2pt] y &= 2 \\end{align*}"],"ok":"x = 1\ny = 2"}
+{"fn":"renderLatex","args":["\\begin{alignat}{2} a &= b & c &= d \\end{alignat}",{"display":true}],"ok":"a = b c = d"}
+{"fn":"renderLatex","args":["\\begin{alignat}{2} a &= b & c &= d \\end{alignat}"],"ok":"a = b c = d"}
+{"fn":"renderLatex","args":["\\begin{alignedat}{3} a &= b & c &= d & e &= f \\\\ g &= h \\end{alignedat}",{"display":true}],"ok":"a = b c = d e = f\ng = h"}
+{"fn":"renderLatex","args":["\\begin{alignedat}{3} a &= b & c &= d & e &= f \\\\ g &= h \\end{alignedat}"],"ok":"a = b c = d e = f\ng = h"}
+{"fn":"renderLatex","args":["\\begin{gather} a \\\\ b \\end{gather}",{"display":true}],"ok":"a\nb"}
+{"fn":"renderLatex","args":["\\begin{gather} a \\\\ b \\end{gather}"],"ok":"a\nb"}
+{"fn":"renderLatex","args":["\\begin{equation} E = mc^2 \\end{equation}",{"display":true}],"ok":"E = mc²"}
+{"fn":"renderLatex","args":["\\begin{equation} E = mc^2 \\end{equation}"],"ok":"E = mc²"}
+{"fn":"renderLatex","args":["\\begin{equation*} \\frac{1}{2} \\end{equation*}",{"display":true}],"ok":"1\n─\n2"}
+{"fn":"renderLatex","args":["\\begin{equation*} \\frac{1}{2} \\end{equation*}"],"ok":"1/2"}
+{"fn":"renderLatex","args":["\\begin{foo} x \\end{foo}",{"display":true}],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["\\begin{foo} x \\end{foo}"],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}.",{"display":true}],"ok":"⎛ 1 │ 2 ⎞\n⎝ 3 │ 4 ⎠."}
+{"fn":"renderLatex","args":["\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}."],"ok":"⎛ 1 │ 2 ⎞\n⎝ 3 │ 4 ⎠."}
+{"fn":"renderLatex","args":["\\begin{pmatrix} 1 & \\frac{1}{2} \\\\ 3 & 4 \\end{pmatrix}",{"display":true}],"ok":"⎛ 1 │ 1/2 ⎞\n⎝ 3 │ 4   ⎠"}
+{"fn":"renderLatex","args":["\\begin{pmatrix} 1 & \\frac{1}{2} \\\\ 3 & 4 \\end{pmatrix}"],"ok":"⎛ 1 │ 1/2 ⎞\n⎝ 3 │ 4   ⎠"}
+{"fn":"renderLatex","args":["\\begin{pmatrix} 1 & 2 \\\\ 3 & 4",{"display":true}],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["\\begin{pmatrix} 1 & 2 \\\\ 3 & 4"],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["\\begin{}x\\end{}",{"display":true}],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["\\begin{}x\\end{}"],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["\\begin x",{"display":true}],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["\\begin x"],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["\\left( \\frac{a}{b} \\right)",{"display":true}],"ok":"  a\n( ─ )\n  b"}
+{"fn":"renderLatex","args":["\\left( \\frac{a}{b} \\right)"],"ok":"( a/b )"}
+{"fn":"renderLatex","args":["\\left. \\frac{df}{dx} \\right|_{x=0}",{"display":true}],"ok":"df\n── |ₓ₌₀\ndx"}
+{"fn":"renderLatex","args":["\\left. \\frac{df}{dx} \\right|_{x=0}"],"ok":"df/(dx) |ₓ₌₀"}
+{"fn":"renderLatex","args":["x^{\\frac{1}{2}}",{"display":true}],"ok":"x^(1/2)"}
+{"fn":"renderLatex","args":["x^{\\frac{1}{2}}"],"ok":"x^(1/2)"}
+{"fn":"renderLatex","args":["e^{i\\pi} + 1 = 0",{"display":true}],"ok":"e^(iπ) + 1 = 0"}
+{"fn":"renderLatex","args":["e^{i\\pi} + 1 = 0"],"ok":"e^(iπ) + 1 = 0"}
+{"fn":"renderLatex","args":["a_{i,j}^{2}",{"display":true}],"ok":"a_(i,j)²"}
+{"fn":"renderLatex","args":["a_{i,j}^{2}"],"ok":"a_(i,j)²"}
+{"fn":"renderLatex","args":["x_1^2 + x_2^2",{"display":true}],"ok":"x₁² + x₂²"}
+{"fn":"renderLatex","args":["x_1^2 + x_2^2"],"ok":"x₁² + x₂²"}
+{"fn":"renderLatex","args":["x^2_1",{"display":true}],"ok":"x²₁"}
+{"fn":"renderLatex","args":["x^2_1"],"ok":"x²₁"}
+{"fn":"renderLatex","args":["\\sqrt[3]{x}",{"display":true}],"ok":"∛x"}
+{"fn":"renderLatex","args":["\\sqrt[3]{x}"],"ok":"∛x"}
+{"fn":"renderLatex","args":["\\sqrt[4]{x+1}",{"display":true}],"ok":"∜(x+1)"}
+{"fn":"renderLatex","args":["\\sqrt[4]{x+1}"],"ok":"∜(x+1)"}
+{"fn":"renderLatex","args":["\\sqrt[n]{x}",{"display":true}],"ok":"ⁿ√x"}
+{"fn":"renderLatex","args":["\\sqrt[n]{x}"],"ok":"ⁿ√x"}
+{"fn":"renderLatex","args":["\\sqrt[2]{y}",{"display":true}],"ok":"√y"}
+{"fn":"renderLatex","args":["\\sqrt[2]{y}"],"ok":"√y"}
+{"fn":"renderLatex","args":["\\sqrt[ab]{y}",{"display":true}],"ok":"ᵃᵇ√y"}
+{"fn":"renderLatex","args":["\\sqrt[ab]{y}"],"ok":"ᵃᵇ√y"}
+{"fn":"renderLatex","args":["\\sqrt{\\frac{a}{b}}",{"display":true}],"ok":"   a\n√( ─ )\n   b"}
+{"fn":"renderLatex","args":["\\sqrt{\\frac{a}{b}}"],"ok":"√(a/b)"}
+{"fn":"renderLatex","args":["\\binom{n}{k}",{"display":true}],"ok":"(n choose k)"}
+{"fn":"renderLatex","args":["\\binom{n}{k}"],"ok":"(n choose k)"}
+{"fn":"renderLatex","args":["\\hat{x} + \\vec{v} + \\bar{ab}",{"display":true}],"ok":"x̂ + v⃗ + bar(ab)"}
+{"fn":"renderLatex","args":["\\hat{x} + \\vec{v} + \\bar{ab}"],"ok":"x̂ + v⃗ + bar(ab)"}
+{"fn":"renderLatex","args":["\\overline{AB}",{"display":true}],"ok":"overline(AB)"}
+{"fn":"renderLatex","args":["\\overline{AB}"],"ok":"overline(AB)"}
+{"fn":"renderLatex","args":["\\mathbb{R}^n \\times \\mathbb{Z}",{"display":true}],"ok":"ℝⁿ × ℤ"}
+{"fn":"renderLatex","args":["\\mathbb{R}^n \\times \\mathbb{Z}"],"ok":"ℝⁿ × ℤ"}
+{"fn":"renderLatex","args":["\\not= \\not\\in \\not< \\not\\equiv \\not{a}",{"display":true}],"ok":"≠ ∉ ≮ ≢ a̸"}
+{"fn":"renderLatex","args":["\\not= \\not\\in \\not< \\not\\equiv \\not{a}"],"ok":"≠ ∉ ≮ ≢ a̸"}
+{"fn":"renderLatex","args":["\\not{ab}",{"display":true}],"ok":"a̸b"}
+{"fn":"renderLatex","args":["\\not{ab}"],"ok":"a̸b"}
+{"fn":"renderLatex","args":["\\not{}",{"display":true}],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["\\not{}"],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["a \\pmod{n} \\quad b \\pod{m} \\quad c \\bmod d",{"display":true}],"ok":"a (mod n) b (m) c mod d"}
+{"fn":"renderLatex","args":["a \\pmod{n} \\quad b \\pod{m} \\quad c \\bmod d"],"ok":"a (mod n) b (m) c mod d"}
+{"fn":"renderLatex","args":["\\overset{def}{=} \\stackrel{?}{=} \\underset{x}{\\arg}",{"display":true}],"ok":"=ᵈᵉᶠ =^? arg ₓ"}
+{"fn":"renderLatex","args":["\\overset{def}{=} \\stackrel{?}{=} \\underset{x}{\\arg}"],"ok":"=ᵈᵉᶠ =^? arg ₓ"}
+{"fn":"renderLatex","args":["\\text{hello world} \\mathrm{ x } \\textbf{bold}",{"display":true}],"ok":"hello world x bold"}
+{"fn":"renderLatex","args":["\\text{hello world} \\mathrm{ x } \\textbf{bold}"],"ok":"hello world x bold"}
+{"fn":"renderLatex","args":["\\text{ a } b \\mbox{ c }",{"display":true}],"ok":"a b c"}
+{"fn":"renderLatex","args":["\\text{ a } b \\mbox{ c }"],"ok":"a b c"}
+{"fn":"renderLatex","args":["\\displaystyle\\sum_{i}^{} x",{"display":true}],"ok":"\n∑ x\ni"}
+{"fn":"renderLatex","args":["\\displaystyle\\sum_{i}^{} x"],"ok":"∑ᵢ x"}
+{"fn":"renderLatex","args":["\\alpha\\beta\\gamma \\Gamma \\Omega",{"display":true}],"ok":"αβγ Γ Ω"}
+{"fn":"renderLatex","args":["\\alpha\\beta\\gamma \\Gamma \\Omega"],"ok":"αβγ Γ Ω"}
+{"fn":"renderLatex","args":["a \\cdot b \\times c",{"display":true}],"ok":"a · b × c"}
+{"fn":"renderLatex","args":["a \\cdot b \\times c"],"ok":"a · b × c"}
+{"fn":"renderLatex","args":["\\sin x \\cos y \\log_2 n \\ln(x) \\exp{x}",{"display":true}],"ok":"sin x cos y log₂ n ln(x) exp x"}
+{"fn":"renderLatex","args":["\\sin x \\cos y \\log_2 n \\ln(x) \\exp{x}"],"ok":"sin x cos y log₂ n ln(x) exp x"}
+{"fn":"renderLatex","args":["\\sin\\!x \\, \\; \\: \\quad \\qquad y",{"display":true}],"ok":"sinx y"}
+{"fn":"renderLatex","args":["\\sin\\!x \\, \\; \\: \\quad \\qquad y"],"ok":"sinx y"}
+{"fn":"renderLatex","args":["a\\!b",{"display":true}],"ok":"ab"}
+{"fn":"renderLatex","args":["a\\!b"],"ok":"ab"}
+{"fn":"renderLatex","args":["\\sin\\! x",{"display":true}],"ok":"sin x"}
+{"fn":"renderLatex","args":["\\sin\\! x"],"ok":"sin x"}
+{"fn":"renderLatex","args":["\\sin^2 x",{"display":true}],"ok":"sin² x"}
+{"fn":"renderLatex","args":["\\sin^2 x"],"ok":"sin² x"}
+{"fn":"renderLatex","args":["\\det(A)\\dim V",{"display":true}],"ok":"det(A) dim V"}
+{"fn":"renderLatex","args":["\\det(A)\\dim V"],"ok":"det(A) dim V"}
+{"fn":"renderLatex","args":["\\{ a \\} \\% \\$ \\# \\& \\_",{"display":true}],"ok":"{ a } % $ # & _"}
+{"fn":"renderLatex","args":["\\{ a \\} \\% \\$ \\# \\& \\_"],"ok":"{ a } % $ # & _"}
+{"fn":"renderLatex","args":["a \\| b \\| c",{"display":true}],"ok":"a ‖ b ‖ c"}
+{"fn":"renderLatex","args":["a \\| b \\| c"],"ok":"a ‖ b ‖ c"}
+{"fn":"renderLatex","args":["\\\\ newline",{"display":true}],"ok":"newline"}
+{"fn":"renderLatex","args":["\\\\ newline"],"ok":"newline"}
+{"fn":"renderLatex","args":["x \\\\ y \\\\ z",{"display":true}],"ok":"x\ny\nz"}
+{"fn":"renderLatex","args":["x \\\\ y \\\\ z"],"ok":"x\ny\nz"}
+{"fn":"renderLatex","args":["\\frac{a}{b} \\\\ \\frac{c}{d}",{"display":true}],"ok":"a\n─\nb\nc\n─\nd"}
+{"fn":"renderLatex","args":["\\frac{a}{b} \\\\ \\frac{c}{d}"],"ok":"a/b\nc/d"}
+{"fn":"renderLatex","args":["\\frac{a}{b} \\\\ x \\\\ \\frac{c}{d}",{"display":true}],"ok":" a\n ─\n b\nx\n c\n ─\n d"}
+{"fn":"renderLatex","args":["\\frac{a}{b} \\\\ x \\\\ \\frac{c}{d}"],"ok":"a/b\nx\nc/d"}
+{"fn":"renderLatex","args":["\\unknown",{"display":true}],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["\\unknown"],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["\\end{x}",{"display":true}],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["\\end{x}"],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["{ unbalanced",{"display":true}],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["{ unbalanced"],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["unbalanced }",{"display":true}],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["unbalanced }"],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["\\frac{a}",{"display":true}],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["\\frac{a}"],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["\\sqrt[3",{"display":true}],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["\\sqrt[3"],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["x^",{"display":true}],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["x^"],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["\\",{"display":true}],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["\\"],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["a_{b_{c}}",{"display":true}],"ok":"a\n b\n  c"}
+{"fn":"renderLatex","args":["a_{b_{c}}"],"ok":"a_(b_c)"}
+{"fn":"renderLatex","args":["x^{a^{b}}",{"display":true}],"ok":"  b\n a\nx"}
+{"fn":"renderLatex","args":["x^{a^{b}}"],"ok":"x^(aᵇ)"}
+{"fn":"renderLatex","args":["x^{-1}",{"display":true}],"ok":"x⁻¹"}
+{"fn":"renderLatex","args":["x^{-1}"],"ok":"x⁻¹"}
+{"fn":"renderLatex","args":["x^{n+1}",{"display":true}],"ok":"xⁿ⁺¹"}
+{"fn":"renderLatex","args":["x^{n+1}"],"ok":"xⁿ⁺¹"}
+{"fn":"renderLatex","args":["x^{ n + 1 }",{"display":true}],"ok":"xⁿ⁺¹"}
+{"fn":"renderLatex","args":["x^{ n + 1 }"],"ok":"xⁿ⁺¹"}
+{"fn":"renderLatex","args":["x_{ij}",{"display":true}],"ok":"xᵢⱼ"}
+{"fn":"renderLatex","args":["x_{ij}"],"ok":"xᵢⱼ"}
+{"fn":"renderLatex","args":["x^{AB}",{"display":true}],"ok":" AB\nx"}
+{"fn":"renderLatex","args":["x^{AB}"],"ok":"x^(AB)"}
+{"fn":"renderLatex","args":["x^{2*}",{"display":true}],"ok":" 2*\nx"}
+{"fn":"renderLatex","args":["x^{2*}"],"ok":"x^(2*)"}
+{"fn":"renderLatex","args":["x^{a/b}",{"display":true}],"ok":"x^(a/b)"}
+{"fn":"renderLatex","args":["x^{a/b}"],"ok":"x^(a/b)"}
+{"fn":"renderLatex","args":["x^{ab}",{"display":true}],"ok":"xᵃᵇ"}
+{"fn":"renderLatex","args":["x^{ab}"],"ok":"xᵃᵇ"}
+{"fn":"renderLatex","args":["x_{ab}",{"display":true}],"ok":"x_ab"}
+{"fn":"renderLatex","args":["x_{ab}"],"ok":"x_ab"}
+{"fn":"renderLatex","args":["x_{a b}",{"display":true}],"ok":"x_(a b)"}
+{"fn":"renderLatex","args":["x_{a b}"],"ok":"x_(a b)"}
+{"fn":"renderLatex","args":["2^{10} \\cdot 3_{x y}",{"display":true}],"ok":"2¹⁰ · 3_(x y)"}
+{"fn":"renderLatex","args":["2^{10} \\cdot 3_{x y}"],"ok":"2¹⁰ · 3_(x y)"}
+{"fn":"renderLatex","args":["\\frac 12",{"display":true}],"ok":"1\n─\n2"}
+{"fn":"renderLatex","args":["\\frac 12"],"ok":"1/2"}
+{"fn":"renderLatex","args":["\\frac\\alpha\\beta",{"display":true}],"ok":"α\n─\nβ"}
+{"fn":"renderLatex","args":["\\frac\\alpha\\beta"],"ok":"α/β"}
+{"fn":"renderLatex","args":["\\tfrac{1}{2} \\dfrac{3}{4}",{"display":true}],"ok":"    3\n1/2 ─\n    4"}
+{"fn":"renderLatex","args":["\\tfrac{1}{2} \\dfrac{3}{4}"],"ok":"1/2 3/4"}
+{"fn":"renderLatex","args":["\\bf x \\it y \\rm z",{"display":true}],"ok":"x y z"}
+{"fn":"renderLatex","args":["\\bf x \\it y \\rm z"],"ok":"x y z"}
+{"fn":"renderLatex","args":["\\big( \\Big[ \\bigg\\{ x \\bigg\\} \\Big] \\big)",{"display":true}],"ok":"( [ { x } ] )"}
+{"fn":"renderLatex","args":["\\big( \\Big[ \\bigg\\{ x \\bigg\\} \\Big] \\big)"],"ok":"( [ { x } ] )"}
+{"fn":"renderLatex","args":["\\boxed{x = 1}",{"display":true}],"ok":"[x = 1]"}
+{"fn":"renderLatex","args":["\\boxed{x = 1}"],"ok":"[x = 1]"}
+{"fn":"renderLatex","args":["\\fbox{a}",{"display":true}],"ok":"[a]"}
+{"fn":"renderLatex","args":["\\fbox{a}"],"ok":"[a]"}
+{"fn":"renderLatex","args":["\\mathbb{CHNPQRZ} \\mathbb{X}",{"display":true}],"ok":"ℂℍℕℙℚℝℤ X"}
+{"fn":"renderLatex","args":["\\mathbb{CHNPQRZ} \\mathbb{X}"],"ok":"ℂℍℕℙℚℝℤ X"}
+{"fn":"renderLatex","args":["a ~ b & c",{"display":true}],"ok":"a b c"}
+{"fn":"renderLatex","args":["a ~ b & c"],"ok":"a b c"}
+{"fn":"renderLatex","args":["1.5 . 2",{"display":true}],"ok":"1.5 . 2"}
+{"fn":"renderLatex","args":["1.5 . 2"],"ok":"1.5 . 2"}
+{"fn":"renderLatex","args":["\\begin{pmatrix} a \\\\ b \\end{pmatrix}.",{"display":true}],"ok":"⎛ a ⎞\n⎝ b ⎠."}
+{"fn":"renderLatex","args":["\\begin{pmatrix} a \\\\ b \\end{pmatrix}."],"ok":"⎛ a ⎞\n⎝ b ⎠."}
+{"fn":"renderLatex","args":["\\begin{cases} a & b \\\\ c & d \\end{cases}.",{"display":true}],"ok":"⎧ a if b\n⎨\n⎩ c if d."}
+{"fn":"renderLatex","args":["\\begin{cases} a & b \\\\ c & d \\end{cases}."],"ok":"⎧ a if b\n⎨\n⎩ c if d."}
+{"fn":"renderLatex","args":["x \\in A \\implies y \\notin B",{"display":true}],"ok":"x ∈ A ⇒ y ∉ B"}
+{"fn":"renderLatex","args":["x \\in A \\implies y \\notin B"],"ok":"x ∈ A ⇒ y ∉ B"}
+{"fn":"renderLatex","args":["a \\leq b \\geq c \\neq d",{"display":true}],"ok":"a ≤ b ≥ c ≠ d"}
+{"fn":"renderLatex","args":["a \\leq b \\geq c \\neq d"],"ok":"a ≤ b ≥ c ≠ d"}
+{"fn":"renderLatex","args":["p \\land q \\lor r \\neg s",{"display":true}],"ok":"p ∧ q ∨ r ¬ s"}
+{"fn":"renderLatex","args":["p \\land q \\lor r \\neg s"],"ok":"p ∧ q ∨ r ¬ s"}
+{"fn":"renderLatex","args":["\\forall x \\exists y",{"display":true}],"ok":"∀ x ∃ y"}
+{"fn":"renderLatex","args":["\\forall x \\exists y"],"ok":"∀ x ∃ y"}
+{"fn":"renderLatex","args":["f \\circ g",{"display":true}],"ok":"f ∘ g"}
+{"fn":"renderLatex","args":["f \\circ g"],"ok":"f ∘ g"}
+{"fn":"renderLatex","args":["\\langle x, y \\rangle",{"display":true}],"ok":"⟨ x, y ⟩"}
+{"fn":"renderLatex","args":["\\langle x, y \\rangle"],"ok":"⟨ x, y ⟩"}
+{"fn":"renderLatex","args":["\\lfloor x \\rfloor \\lceil y \\rceil",{"display":true}],"ok":"⌊ x ⌋ ⌈ y ⌉"}
+{"fn":"renderLatex","args":["\\lfloor x \\rfloor \\lceil y \\rceil"],"ok":"⌊ x ⌋ ⌈ y ⌉"}
+{"fn":"renderLatex","args":["\\ldots \\cdots \\vdots \\ddots",{"display":true}],"ok":"… ⋯ ⋮ ⋱"}
+{"fn":"renderLatex","args":["\\ldots \\cdots \\vdots \\ddots"],"ok":"… ⋯ ⋮ ⋱"}
+{"fn":"renderLatex","args":["\\infty \\partial \\nabla",{"display":true}],"ok":"∞ ∂ ∇"}
+{"fn":"renderLatex","args":["\\infty \\partial \\nabla"],"ok":"∞ ∂ ∇"}
+{"fn":"renderLatex","args":["\\hbar \\ell \\Re \\Im",{"display":true}],"ok":"ℏ ℓ ℜ ℑ"}
+{"fn":"renderLatex","args":["\\hbar \\ell \\Re \\Im"],"ok":"ℏ ℓ ℜ ℑ"}
+{"fn":"renderLatex","args":["\\sum_{i=1}^n \\sum_{j=1}^m a_{ij}",{"display":true}],"ok":" n   m\n ∑   ∑  aᵢⱼ\ni=1 j=1"}
+{"fn":"renderLatex","args":["\\sum_{i=1}^n \\sum_{j=1}^m a_{ij}"],"ok":"∑ᵢ₌₁ⁿ ∑ⱼ₌₁ᵐ aᵢⱼ"}
+{"fn":"renderLatex","args":["\\int\\limits_a^b f",{"display":true}],"ok":"b\n∫ f\na"}
+{"fn":"renderLatex","args":["\\int\\limits_a^b f"],"ok":"∫ₐᵇ f"}
+{"fn":"renderLatex","args":["\\oint_C F \\cdot dr",{"display":true}],"ok":"∮ F · dr\nC"}
+{"fn":"renderLatex","args":["\\oint_C F \\cdot dr"],"ok":"∮_C F · dr"}
+{"fn":"renderLatex","args":["\\iint_D dA",{"display":true}],"ok":"∬ dA\nD"}
+{"fn":"renderLatex","args":["\\iint_D dA"],"ok":"∬_D dA"}
+{"fn":"renderLatex","args":["\\bigcup_{i} A_i \\bigcap_j B_j",{"display":true}],"ok":"⋃ Aᵢ⋂ Bⱼ\ni   j"}
+{"fn":"renderLatex","args":["\\bigcup_{i} A_i \\bigcap_j B_j"],"ok":"⋃ᵢ Aᵢ ⋂ⱼ Bⱼ"}
+{"fn":"renderLatex","args":["\\sum_{\\substack{i < j}} x",{"display":true}],"ok":" ∑  x\ni<j"}
+{"fn":"renderLatex","args":["\\sum_{\\substack{i < j}} x"],"ok":"∑_(i<j) x"}
+{"fn":"renderLatex","args":["\\mathbf{x}^T \\mathbf{y}",{"display":true}],"ok":" T\nx y"}
+{"fn":"renderLatex","args":["\\mathbf{x}^T \\mathbf{y}"],"ok":"x^T y"}
+{"fn":"renderLatex","args":["x^\\prime f'(x) f''(x)",{"display":true}],"ok":" ′\nx f'(x) f''(x)"}
+{"fn":"renderLatex","args":["x^\\prime f'(x) f''(x)"],"ok":"x^′ f'(x) f''(x)"}
+{"fn":"renderLatex","args":["\\frac{\\partial^2 f}{\\partial x^2}",{"display":true}],"ok":"∂² f\n────\n∂ x²"}
+{"fn":"renderLatex","args":["\\frac{\\partial^2 f}{\\partial x^2}"],"ok":"(∂² f)/(∂ x²)"}
+{"fn":"renderLatex","args":["a^{\\text{th}}",{"display":true}],"ok":"aᵗʰ"}
+{"fn":"renderLatex","args":["a^{\\text{th}}"],"ok":"aᵗʰ"}
+{"fn":"renderLatex","args":["x^😀",{"display":true}],"ok":{"$utf16":[32,55357,10,120,56832]}}
+{"fn":"renderLatex","args":["x^😀"],"ok":"x^😀"}
+{"fn":"renderLatex","args":["x_😀",{"display":true}],"ok":{"$utf16":[120,56832,10,32,55357]}}
+{"fn":"renderLatex","args":["x_😀"],"ok":"x_😀"}
+{"fn":"renderLatex","args":["\\frac😀x",{"display":true}],"ok":{"$utf16":[55357,10,9472,32,120,10,56832]}}
+{"fn":"renderLatex","args":["\\frac😀x"],"ok":{"$utf16":[40,55357,41,47,56832,120]}}
+{"fn":"renderLatex","args":["\\hat😀",{"display":true}],"ok":{"$utf16":[55357,770,56832]}}
+{"fn":"renderLatex","args":["\\hat😀"],"ok":{"$utf16":[55357,770,56832]}}
+{"fn":"renderLatex","args":["\\sqrt😀",{"display":true}],"ok":{"$utf16":[8730,40,55357,41,56832]}}
+{"fn":"renderLatex","args":["\\sqrt😀"],"ok":{"$utf16":[8730,40,55357,41,56832]}}
+{"fn":"renderLatex","args":["\\not😀",{"display":true}],"ok":{"$utf16":[55357,824,32,56832]}}
+{"fn":"renderLatex","args":["\\not😀"],"ok":{"$utf16":[55357,824,32,56832]}}
+{"fn":"renderLatex","args":["\\mathbb😀",{"display":true}],"ok":"😀"}
+{"fn":"renderLatex","args":["\\mathbb😀"],"ok":"😀"}
+{"fn":"renderLatex","args":["😀^2",{"display":true}],"ok":"😀²"}
+{"fn":"renderLatex","args":["😀^2"],"ok":"😀²"}
+{"fn":"renderLatex","args":["😀_i",{"display":true}],"ok":"😀ᵢ"}
+{"fn":"renderLatex","args":["😀_i"],"ok":"😀ᵢ"}
+{"fn":"renderLatex","args":["\\😀",{"display":true}],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["\\😀"],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["a😀b",{"display":true}],"ok":"a😀b"}
+{"fn":"renderLatex","args":["a😀b"],"ok":"a😀b"}
+{"fn":"renderLatex","args":["\\frac{😀}{2}",{"display":true}],"ok":"😀\n──\n2"}
+{"fn":"renderLatex","args":["\\frac{😀}{2}"],"ok":"(😀)/2"}
+{"fn":"renderLatex","args":["x^{😀}",{"display":true}],"ok":" 😀\nx"}
+{"fn":"renderLatex","args":["x^{😀}"],"ok":"x^😀"}
+{"fn":"renderLatex","args":["x \t y",{"display":true}],"ok":"x y"}
+{"fn":"renderLatex","args":["x \t y"],"ok":"x y"}
+{"fn":"renderLatex","args":["x\\",{"display":true}],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["x\\"],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["y",{"display":true}],"ok":"y"}
+{"fn":"renderLatex","args":["y"],"ok":"y"}
+{"fn":"renderLatex","args":["a\\\\[3pt]b",{"display":true}],"ok":"a\n[3pt]b"}
+{"fn":"renderLatex","args":["a\\\\[3pt]b"],"ok":"a\n[3pt]b"}
+{"fn":"renderLatex","args":["x^{a}_{b} y",{"display":true}],"ok":" a\nx y\n b"}
+{"fn":"renderLatex","args":["x^{a}_{b} y"],"ok":"xᵃ_b y"}
+{"fn":"renderLatex","args":["x_{a}^{b}",{"display":true}],"ok":"xₐᵇ"}
+{"fn":"renderLatex","args":["x_{a}^{b}"],"ok":"xₐᵇ"}
+{"fn":"renderLatex","args":["x^{a}^{b}",{"display":true}],"ok":"xᵃᵇ"}
+{"fn":"renderLatex","args":["x^{a}^{b}"],"ok":"xᵃᵇ"}
+{"fn":"renderLatex","args":["\\sum_a_b",{"display":true}],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["\\sum_a_b"],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["\\sum^a^b",{"display":true}],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["\\sum^a^b"],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["\\lim_{x}^{y}",{"display":true}],"ok":" y\nlim\n x"}
+{"fn":"renderLatex","args":["\\lim_{x}^{y}"],"ok":"lim[x]ʸ"}
+{"fn":"renderLatex","args":["\\sin \\left( x \\right)",{"display":true}],"ok":"sin ( x )"}
+{"fn":"renderLatex","args":["\\sin \\left( x \\right)"],"ok":"sin ( x )"}
+{"fn":"renderLatex","args":["\\sin{x}",{"display":true}],"ok":"sin x"}
+{"fn":"renderLatex","args":["\\sin{x}"],"ok":"sin x"}
+{"fn":"renderLatex","args":["\\sin^{-1} x",{"display":true}],"ok":"sin⁻¹ x"}
+{"fn":"renderLatex","args":["\\sin^{-1} x"],"ok":"sin⁻¹ x"}
+{"fn":"renderLatex","args":["\\log_{10}(x)",{"display":true}],"ok":"log₁₀(x)"}
+{"fn":"renderLatex","args":["\\log_{10}(x)"],"ok":"log₁₀(x)"}
+{"fn":"renderLatex","args":["2\\sin x",{"display":true}],"ok":"2 sin x"}
+{"fn":"renderLatex","args":["2\\sin x"],"ok":"2 sin x"}
+{"fn":"renderLatex","args":["(a)\\sin x",{"display":true}],"ok":"(a) sin x"}
+{"fn":"renderLatex","args":["(a)\\sin x"],"ok":"(a) sin x"}
+{"fn":"renderLatex","args":["\\sin\\sqrt{x}",{"display":true}],"ok":"sin √x"}
+{"fn":"renderLatex","args":["\\sin\\sqrt{x}"],"ok":"sin √x"}
+{"fn":"renderLatex","args":["\\sin\\frac{1}{2}",{"display":true}],"ok":"    1\nsin ─\n    2"}
+{"fn":"renderLatex","args":["\\sin\\frac{1}{2}"],"ok":"sin 1/2"}
+{"fn":"renderLatex","args":["\\sin\\begin{pmatrix}1\\\\2\\end{pmatrix}",{"display":true}],"ok":"sin ⎛ 1 ⎞\n    ⎝ 2 ⎠"}
+{"fn":"renderLatex","args":["\\sin\\begin{pmatrix}1\\\\2\\end{pmatrix}"],"ok":"sin ⎛ 1 ⎞\n    ⎝ 2 ⎠"}
+{"fn":"renderLatex","args":["\\operatorname{rank}(A)",{"display":true}],"ok":"rank (A)"}
+{"fn":"renderLatex","args":["\\operatorname{rank}(A)"],"ok":"rank (A)"}
+{"fn":"renderLatex","args":["\\operatorname{rank}_{x}",{"display":true}],"ok":"rank[x]"}
+{"fn":"renderLatex","args":["\\operatorname{rank}_{x}"],"ok":"rank[x]"}
+{"fn":"renderLatex","args":["\\mod",{"display":true}],"ok":"mod"}
+{"fn":"renderLatex","args":["\\mod"],"ok":"mod"}
+{"fn":"renderLatex","args":["x \\mod y",{"display":true}],"ok":"x mod y"}
+{"fn":"renderLatex","args":["x \\mod y"],"ok":"x mod y"}
+{"fn":"renderLatex","args":["\\phantom{x}",{"display":true}],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["\\phantom{x}"],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["\\color{red}{x}",{"display":true}],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["\\color{red}{x}"],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["中文 x^2 \\frac{中}{文}",{"display":true}],"ok":"        中\n中文 x² ──\n        文"}
+{"fn":"renderLatex","args":["中文 x^2 \\frac{中}{文}"],"ok":"中文 x² 中/文"}
+{"fn":"renderLatex","args":["\\frac{全角}{x}",{"display":true}],"ok":"全角\n────\n x"}
+{"fn":"renderLatex","args":["\\frac{全角}{x}"],"ok":"全角/x"}
+{"fn":"renderLatex","args":["\\text{日本語}_{i}",{"display":true}],"ok":"日本語ᵢ"}
+{"fn":"renderLatex","args":["\\text{日本語}_{i}"],"ok":"日本語ᵢ"}
+{"fn":"renderLatex","args":["x^{\\sum_{i}^{n} i}",{"display":true}],"ok":" n\n ∑ i\n i\nx"}
+{"fn":"renderLatex","args":["x^{\\sum_{i}^{n} i}"],"ok":"x^(∑ᵢⁿ i)"}
+{"fn":"renderLatex","args":["\\frac{\\sum_{i}^{n}}{2}",{"display":true}],"ok":"n\n∑\ni\n─\n2"}
+{"fn":"renderLatex","args":["\\frac{\\sum_{i}^{n}}{2}"],"ok":"(∑ᵢⁿ)/2"}
+{"fn":"renderLatex","args":["\\frac{1}{\\begin{pmatrix}a\\\\b\\end{pmatrix}}",{"display":true}],"ok":"  1\n─────\n⎛ a ⎞\n⎝ b ⎠"}
+{"fn":"renderLatex","args":["\\frac{1}{\\begin{pmatrix}a\\\\b\\end{pmatrix}}"],"ok":"1/(⎛ a ⎞)\n   ⎝ b ⎠"}
+{"fn":"renderLatex","args":["\\begin{pmatrix}\\frac{1}{2}\\\\3\\end{pmatrix}",{"display":true}],"ok":"⎛ 1/2 ⎞\n⎝ 3   ⎠"}
+{"fn":"renderLatex","args":["\\begin{pmatrix}\\frac{1}{2}\\\\3\\end{pmatrix}"],"ok":"⎛ 1/2 ⎞\n⎝ 3   ⎠"}
+{"fn":"renderLatex","args":["x_{\\frac{1}{2}}",{"display":true}],"ok":"x_(1/2)"}
+{"fn":"renderLatex","args":["x_{\\frac{1}{2}}"],"ok":"x_(1/2)"}
+{"fn":"renderLatex","args":["\\sum_{i}^{n}\\frac{1}{i}",{"display":true}],"ok":"n  1\n∑  ─\ni  i"}
+{"fn":"renderLatex","args":["\\sum_{i}^{n}\\frac{1}{i}"],"ok":"∑ᵢⁿ1/i"}
+{"fn":"renderLatex","args":["\\frac{a}{b}\\frac{c}{d}",{"display":true}],"ok":"a  c\n─  ─\nb  d"}
+{"fn":"renderLatex","args":["\\frac{a}{b}\\frac{c}{d}"],"ok":"a/bc/d"}
+{"fn":"renderLatex","args":["  \\frac{a}{b}  ",{"display":true}],"ok":"a\n─\nb"}
+{"fn":"renderLatex","args":["  \\frac{a}{b}  "],"ok":"a/b"}
+{"fn":"renderLatex","args":["\\frac{a}{b} = \\frac{c}{d}",{"display":true}],"ok":"a   c\n─ = ─\nb   d"}
+{"fn":"renderLatex","args":["\\frac{a}{b} = \\frac{c}{d}"],"ok":"a/b = c/d"}
+{"fn":"renderLatex","args":["a \\frac{b}{c} d",{"display":true}],"ok":"  b\na ─ d\n  c"}
+{"fn":"renderLatex","args":["a \\frac{b}{c} d"],"ok":"a b/c d"}
+{"fn":"renderLatex","args":["x^{y}_{z} \\frac{1}{2}",{"display":true}],"ok":" y 1\nx  ─\n z 2"}
+{"fn":"renderLatex","args":["x^{y}_{z} \\frac{1}{2}"],"ok":"xʸ_z 1/2"}
+{"fn":"renderLatex","args":["\\lim_{n \\to \\infty} \\left(1 + \\frac{1}{n}\\right)^n",{"display":true}],"ok":"         1\nlim (1 + ─ )ⁿ\nn→∞      n"}
+{"fn":"renderLatex","args":["\\lim_{n \\to \\infty} \\left(1 + \\frac{1}{n}\\right)^n"],"ok":"lim[n→∞] (1 + 1/n)ⁿ"}
+{"fn":"renderLatex","args":["\\begin{cases} \\frac{1}{2} & x \\\\ 0 & y \\end{cases}",{"display":true}],"ok":"⎧ 1/2 if x\n⎨\n⎩ 0   if y"}
+{"fn":"renderLatex","args":["\\begin{cases} \\frac{1}{2} & x \\\\ 0 & y \\end{cases}"],"ok":"⎧ 1/2 if x\n⎨\n⎩ 0   if y"}
+{"fn":"renderLatex","args":["󰀀0󰀁",{"display":true}],"ok":"󰀀0󰀁"}
+{"fn":"renderLatex","args":["󰀀0󰀁"],"ok":"󰀀0󰀁"}
+{"fn":"renderLatex","args":["a󰀄b󰀅c",{"display":true}],"ok":"a b c"}
+{"fn":"renderLatex","args":["a󰀄b󰀅c"],"ok":"a b c"}
+{"fn":"renderLatex","args":["x󰀂y",{"display":true}],"ok":"x y"}
+{"fn":"renderLatex","args":["x󰀂y"],"ok":"x y"}
+{"fn":"renderLatex","args":["\\frac{a}{b}󰀀0󰀁",{"display":true}],"ok":"a  a\n─  ─\nb  b"}
+{"fn":"renderLatex","args":["\\frac{a}{b}󰀀0󰀁"],"ok":"a/b󰀀0󰀁"}
+{"fn":"renderLatex","args":["x^{󰀀0󰀁}",{"display":true}],"error":"Maximum call stack size exceeded"}
+{"fn":"renderLatex","args":["x^{󰀀0󰀁}"],"ok":"x^(󰀀0󰀁)"}
+{"fn":"renderLatex","args":["\\sin󰀄x",{"display":true}],"ok":"sin x"}
+{"fn":"renderLatex","args":["\\sin󰀄x"],"ok":"sin x"}
+{"fn":"renderLatex","args":["(󰀅)\\sin x",{"display":true}],"ok":"() sin x"}
+{"fn":"renderLatex","args":["(󰀅)\\sin x"],"ok":"() sin x"}
+{"fn":"renderLatex","args":["x^{󰀀9󰀁}",{"display":true}],"ok":" 󰀀9󰀁\nx"}
+{"fn":"renderLatex","args":["x^{󰀀9󰀁}"],"ok":"x^(󰀀9󰀁)"}
+{"fn":"renderLatex","args":["\\frac{a}{b}",{}],"ok":"a/b"}
+{"fn":"renderLatex","args":["\\frac{a}{b}",{"display":1}],"ok":"a/b"}
+{"fn":"renderLatex","args":["\\frac{a}{b}",{"display":"true"}],"ok":"a/b"}
+{"fn":"renderLatex","args":["\\frac{a}{b}",null],"error":"Cannot read properties of null (reading 'display')"}
+{"fn":"renderLatex","args":["\\frac{a}{b}",{"display":false}],"ok":"a/b"}
+{"fn":"renderLatex","args":["\\mathbb{C}^3 \\to \\mathbb{C}^3"],"ok":"ℂ³ → ℂ³"}
+{"fn":"renderLatex","args":["\\{3x+2y,\\; 27x^2-4z-1,\\; x(x-1)(x+1)\\} \\quad\\Rightarrow\\quad x \\in \\{0, \\pm 1\\},"],"ok":"{3x+2y, 27x²-4z-1, x(x-1)(x+1)} ⇒ x ∈ {0, ± 1},"}
+{"fn":"renderLatex","args":["F_1 = -\\frac{1}{4x^2}."],"ok":"F₁ = -1/(4x²)."}
+{"fn":"renderLatex","args":["-2"],"ok":"-2"}
+{"fn":"renderLatex","args":["(0,0,-1/4)"],"ok":"(0,0,-1/4)"}
+{"fn":"renderLatex","args":["(1,-3/2,13/2)"],"ok":"(1,-3/2,13/2)"}
+{"fn":"renderLatex","args":["(1,1,1)"],"ok":"(1,1,1)"}
+{"fn":"renderLatex","args":["(2,1,0)"],"ok":"(2,1,0)"}
+{"fn":"renderLatex","args":["(-1/4, 0, 0)"],"ok":"(-1/4, 0, 0)"}
+{"fn":"renderLatex","args":["\\{(0,0,-1/4), (1,-3/2,13/2), (-1,3/2,13/2)\\}"],"ok":"{(0,0,-1/4), (1,-3/2,13/2), (-1,3/2,13/2)}"}
+{"fn":"renderLatex","args":["(2,1,1)"],"ok":"(2,1,1)"}
+{"fn":"renderLatex","args":["(7/3,-2/5,11/7)"],"ok":"(7/3,-2/5,11/7)"}
+{"fn":"renderLatex","args":["\\{y - p(x),\\; q(x)\\}"],"ok":"{y - p(x), q(x)}"}
+{"fn":"renderLatex","args":["\\deg q = 3"],"ok":"deg q = 3"}
+{"fn":"renderLatex","args":["[\\mathbb{C}(x,y,z):\\mathbb{C}(F_1,F_2,F_3)] = 3"],"ok":"[ℂ(x,y,z):ℂ(F₁,F₂,F₃)] = 3"}
+{"fn":"renderLatex","args":["u = 1+xy"],"ok":"u = 1+xy"}
+{"fn":"renderLatex","args":["G = u^2 z + y^2(4+3xy)"],"ok":"G = u² z + y²(4+3xy)"}
+{"fn":"renderLatex","args":["F_1 = uG"],"ok":"F₁ = uG"}
+{"fn":"renderLatex","args":["F_2 = y + 3xG"],"ok":"F₂ = y + 3xG"}
+{"fn":"renderLatex","args":["x=0"],"ok":"x = 0"}
+{"fn":"renderLatex","args":["F_2 = F_3 = 0"],"ok":"F₂ = F₃ = 0"}
+{"fn":"renderLatex","args":["xy = -3/2"],"ok":"xy = -3/2"}
+{"fn":"renderLatex","args":["x^2 z = 13/2"],"ok":"x² z = 13/2"}
+{"fn":"renderLatex","args":["\\mathbb{C}^*"],"ok":"ℂ^*"}
+{"fn":"renderLatex","args":["s \\mapsto (s,\\, -\\tfrac{3}{2s},\\, \\tfrac{13}{2s^2})"],"ok":"s ↦ (s, -3/(2s), 13/(2s²))"}
+{"fn":"renderLatex","args":["X"],"ok":"X"}
+{"fn":"renderLatex","args":["p_\\pm"],"ok":"p_±"}
+{"fn":"renderLatex","args":["F(-x,-y,z) = (F_1, -F_2, -F_3)"],"ok":"F(-x,-y,z) = (F₁, -F₂, -F₃)"}
+{"fn":"renderLatex","args":["p_0"],"ok":"p₀"}
+{"fn":"renderLatex","args":["s \\to \\infty"],"ok":"s → ∞"}
+{"fn":"renderLatex","args":["(0,0,0)"],"ok":"(0,0,0)"}
+{"fn":"renderLatex","args":["\\Rightarrow"],"ok":"⇒"}
+{"fn":"renderLatex","args":["\\ge 2"],"ok":"≥ 2"}
+{"fn":"renderLatex","args":["\\ge 3"],"ok":"≥ 3"}
+{"fn":"renderLatex","args":["1"],"ok":"1"}
+{"fn":"renderLatex","args":["\\mathrm{diag}(-1/2,1,1),\\quad F_{\\rm intrinsic}(\\lambda)"],"ok":"diag(-1/2,1,1), F_intrinsic(λ)"}
+{"fn":"renderLatex","args":["4+3xy"],"ok":"4+3xy"}
+{"fn":"renderLatex","args":["E \\approx \\frac{0.1\\ \\text{lux}}{100\\ \\text{lm/W}} = 0.001\\ \\text{W/m}^2"],"ok":"E ≈ (0.1 lux)/(100 lm/W) = 0.001 W/m²"}
+{"fn":"renderLatex","args":["\\boxed{1\\ \\text{milliwatt per square metre}}"],"ok":"[1 milliwatt per square metre]"}
+{"fn":"renderLatex","args":["5\\ \\text{km}^2 = 5{,}000{,}000\\ \\text{m}^2"],"ok":"5 km² = 5,000,000 m²"}
+{"fn":"renderLatex","args":["P_{\\text{light}} = 0.001 \\times 5{,}000{,}000\n= \\boxed{5{,}000\\ \\text{W}}"],"ok":"P_light = 0.001 × 5,000,000 = [5,000 W]"}
+{"fn":"renderLatex","args":["P_{\\text{electric}} = 5\\ \\text{kW} \\times 0.2\n= \\boxed{1\\ \\text{kW}}"],"ok":"P_electric = 5 kW × 0.2 = [1 kW]"}
+{"fn":"renderLatex","args":["\\pi(2.5\\ \\text{km})^2 = 19.6\\ \\text{km}^2"],"ok":"π(2.5 km)² = 19.6 km²"}
+{"fn":"renderLatex","args":["0.001\\ \\text{W/m}^2 \\times 19.6 \\times 10^6\\ \\text{m}^2\n\\approx \\boxed{20\\ \\text{kW optical}}"],"ok":"0.001 W/m² × 19.6 × 10⁶ m² ≈ [20 kW optical]"}
+{"fn":"renderLatex","args":["1\\ \\text{kW} \\times \\frac{1}{3600}\\ \\text{hour}\n= \\boxed{0.28\\ \\text{Wh}}"],"ok":"1 kW × 1/3600 hour = [0.28 Wh]"}
+{"fn":"renderLatex","args":["\\det\\!\\left(\\frac{\\partial(F_1,F_2,F_3)}{\\partial(x,y,z)}\\right)=-2."],"ok":"det((∂(F₁,F₂,F₃))/(∂(x,y,z))) = -2."}
+{"fn":"renderLatex","args":["\\begin{aligned}\nF(0,0,-\\tfrac14)&=(-\\tfrac14,0,0),\\\\\nF(1,-\\tfrac32,\\tfrac{13}2)&=(-\\tfrac14,0,0),\\\\\nF(-1,\\tfrac32,\\tfrac{13}2)&=(-\\tfrac14,0,0).\n\\end{aligned}"],"ok":"F(0,0,-1/4) = (-1/4,0,0),\nF(1,-3/2,13/2) = (-1/4,0,0),\nF(-1,3/2,13/2) = (-1/4,0,0)."}
+{"fn":"renderLatex","args":["F=(F_1,F_2,F_3)"],"ok":"F = (F₁,F₂,F₃)"}
+{"fn":"renderLatex","args":["F"],"ok":"F"}
+{"fn":"renderLatex","args":["3"],"ok":"3"}
+{"fn":"renderLatex","args":["J = \\begin{pmatrix}\n\\frac{\\partial f_1}{\\partial x} & \\frac{\\partial f_1}{\\partial y} & \\frac{\\partial f_1}{\\partial z} \\\\\n\\frac{\\partial f_2}{\\partial x} & \\frac{\\partial f_2}{\\partial y} & \\frac{\\partial f_2}{\\partial z} \\\\\n\\frac{\\partial f_3}{\\partial x} & \\frac{\\partial f_3}{\\partial y} & \\frac{\\partial f_3}{\\partial z}\n\\end{pmatrix}"],"ok":"J = ⎛ (∂ f₁)/(∂ x) │ (∂ f₁)/(∂ y) │ (∂ f₁)/(∂ z) ⎞\n    ⎜ (∂ f₂)/(∂ x) │ (∂ f₂)/(∂ y) │ (∂ f₂)/(∂ z) ⎟\n    ⎝ (∂ f₃)/(∂ x) │ (∂ f₃)/(∂ y) │ (∂ f₃)/(∂ z) ⎠"}
+{"fn":"renderLatex","args":["\\begin{aligned}\nf_1 &= (1+xy)^3 z + y^2(1+xy)(4+3xy) \\\\\nf_2 &= y + 3x(1+xy)^2 z + 3xy^2(4+3xy) \\\\\nf_3 &= 2x - 3x^2y - x^3z\n\\end{aligned}"],"ok":"f₁ = (1+xy)³ z + y²(1+xy)(4+3xy)\nf₂ = y + 3x(1+xy)² z + 3xy²(4+3xy)\nf₃ = 2x - 3x²y - x³z"}
+{"fn":"renderLatex","args":["x, y, z"],"ok":"x, y, z"}
+{"fn":"renderLatex","args":["(x, y, z)"],"ok":"(x, y, z)"}
+{"fn":"renderLatex","args":["(0,\\; 0,\\; -\\tfrac14)"],"ok":"(0, 0, -1/4)"}
+{"fn":"renderLatex","args":["(-\\tfrac14,\\; 0,\\; 0)"],"ok":"(-1/4, 0, 0)"}
+{"fn":"renderLatex","args":["(1,\\; -\\tfrac32,\\; \\tfrac{13}{2})"],"ok":"(1, -3/2, 13/2)"}
+{"fn":"renderLatex","args":["(-1,\\; \\tfrac32,\\; \\tfrac{13}{2})"],"ok":"(-1, 3/2, 13/2)"}
+{"fn":"renderLatex","args":["(-\\frac14, 0, 0)"],"ok":"(-1/4, 0, 0)"}
+{"fn":"renderLatex","args":["F: \\mathbb{C}^3 \\to \\mathbb{C}^3"],"ok":"F: ℂ³ → ℂ³"}
+{"fn":"renderLatex","args":["F(0,0,-\\tfrac14) = F(1,-\\tfrac32,\\tfrac{13}{2}) = F(-1,\\tfrac32,\\tfrac{13}{2}) = (-\\tfrac14, 0, 0)"],"ok":"F(0,0,-1/4) = F(1,-3/2,13/2) = F(-1,3/2,13/2) = (-1/4, 0, 0)"}
+{"fn":"renderLatex","args":["\\mathbb{C}^3"],"ok":"ℂ³"}
+{"fn":"renderLatex","args":["\\begin{aligned}\nf_1 &= \\frac{f_1^{\\text{ut}}(u,t)}{x^2}, \\quad\nf_2 = \\frac{f_2^{\\text{ut}}(u,t)}{x}, \\quad\nf_3 = x\\,(2 - 3u - t)\n\\end{aligned}"],"ok":"f₁ = (f₁ᵘᵗ(u,t))/(x²), f₂ = (f₂ᵘᵗ(u,t))/x, f₃ = x (2 - 3u - t)"}
+{"fn":"renderLatex","args":["\\det J_F"],"ok":"det J_F"}
+{"fn":"renderLatex","args":["(-\\tfrac14, 0, 0)"],"ok":"(-1/4, 0, 0)"}
+{"fn":"renderLatex","args":["u = xy"],"ok":"u = xy"}
+{"fn":"renderLatex","args":["t = x^2z"],"ok":"t = x²z"}
+{"fn":"renderLatex","args":["x \\neq 0"],"ok":"x ≠ 0"}
+{"fn":"renderLatex","args":["f_1^{\\text{ut}}, f_2^{\\text{ut}}"],"ok":"f₁ᵘᵗ, f₂ᵘᵗ"}
+{"fn":"renderLatex","args":["u,t"],"ok":"u,t"}
+{"fn":"renderLatex","args":["x"],"ok":"x"}
+{"fn":"renderLatex","args":["x, x^2"],"ok":"x, x²"}
+{"fn":"renderLatex","args":["\\mathbb{C}^n \\to \\mathbb{C}^n"],"ok":"ℂⁿ → ℂⁿ"}
+{"fn":"renderLatex","args":["n \\geq 2"],"ok":"n ≥ 2"}
+{"fn":"renderLatex","args":["\\mathbb{P}^3"],"ok":"ℙ³"}
+{"fn":"renderLatex","args":["e^{i\\pi}+1=0"],"ok":"e^(iπ)+1 = 0"}
+{"fn":"renderLatex","args":["\\boxed{\n\\mathcal{Z}(\\beta)\n=\n\\int_{\\mathcal M}\n\\exp\\!\\left(\n-\\beta\\left[\n\\frac12 g^{ij}(x)\\,\\partial_i\\phi\\,\\partial_j\\phi\n+V(\\phi)\n\\right]\\right)\n\\mathcal D\\phi\n}"],"ok":"[Z(β) = ∫_M exp( -β[ 1/2 gⁱʲ(x) ∂ᵢϕ ∂ⱼϕ +V(ϕ) ]) Dϕ]"}
+{"fn":"renderLatex","args":["\\begin{aligned}\n\\nabla_\\mu T^{\\mu\\nu}\n&=\n\\frac{1}{\\sqrt{-g}}\n\\partial_\\mu\\!\\left(\\sqrt{-g}\\,T^{\\mu\\nu}\\right)\n+\\Gamma^\\nu_{\\mu\\lambda}T^{\\mu\\lambda}\n=0, \\\\[4pt]\nR_{\\mu\\nu}-\\frac12 Rg_{\\mu\\nu}+\\Lambda g_{\\mu\\nu}\n&=\n\\frac{8\\pi G}{c^4}T_{\\mu\\nu}.\n\\end{aligned}"],"ok":"∇_μ T^(μν) = 1/(√(-g)) ∂_μ(√(-g) T^(μν)) +Γ^ν_(μλ)T^(μλ) = 0,\nR_(μν)-1/2 Rg_(μν)+Λ g_(μν) = (8π G)/(c⁴)T_(μν)."}
+{"fn":"renderLatex","args":["f(z)\n=\n\\frac{1}{2\\pi i}\n\\oint_{\\gamma}\n\\frac{f(\\zeta)}{\\zeta-z}\\,d\\zeta,\n\\qquad\n\\det\\!\\begin{pmatrix}\n\\lambda-a & -b & 0\\\\\n-c & \\lambda-d & -e\\\\\n0 & -f & \\lambda-g\n\\end{pmatrix}\n=0."],"ok":"f(z) = 1/(2π i) ∮_γ (f(ζ))/(ζ-z) dζ, det⎛ λ-a │ -b  │ 0   ⎞ = 0.\n                                        ⎜ -c  │ λ-d │ -e  ⎟\n                                        ⎝ 0   │ -f  │ λ-g ⎠"}
+{"fn":"renderLatex","args":["\\Psi(x,t)=\n\\sum_{n=1}^{\\infty}\n\\underbrace{\nc_n\n\\sqrt{\\frac{2}{L}}\n\\sin\\!\\left(\\frac{n\\pi x}{L}\\right)\n}_{\\text{spatial eigenmode}}\n\\exp\\!\\left(-\\frac{i\\hbar n^2\\pi^2}{2mL^2}t\\right),\n\\qquad\n|\\Psi(x,t)|^2\n=\n\\begin{cases}\n\\Psi^\\ast\\Psi, & 0<x<L,\\\\\n0, & \\text{otherwise}.\n\\end{cases}"],"ok":"                                                                                                 ⎧ Ψ^∗Ψ if 0 < x < L,\nΨ(x,t) = ∑ₙ₌₁^∞ cₙ √(2/L) sin((nπ x)/L)_(spatial eigenmode) exp(-(iℏ n²π²)/(2mL²)t), |Ψ(x,t)|² = ⎨\n                                                                                                 ⎩ 0    otherwise."}
+{"fn":"renderLatex","args":["x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}"],"ok":"x = (-b±√(b²-4ac))/(2a)"}
+{"fn":"renderLatex","args":["\\int_0^\\infty e^{-x^2}\\,dx=\\frac{\\sqrt{\\pi}}{2}"],"ok":"∫₀^∞ e^(-x²) dx = (√π)/2"}
+{"fn":"renderLatex","args":["e^{i\\theta}=\\cos\\theta+i\\sin\\theta"],"ok":"e^(iθ) = cos θ+i sin θ"}
+{"fn":"renderLatex","args":["\\sum_{n=1}^{\\infty}\\frac{1}{n^2}=\\frac{\\pi^2}{6}"],"ok":"∑ₙ₌₁^∞1/(n²) = π²/6"}
+{"fn":"renderLatex","args":["\\lim_{x\\to 0}\\frac{\\sin x}{x}=1"],"ok":"lim[x→0] (sin x)/x = 1"}
+{"fn":"renderLatex","args":["\\lim_{n\\to\\infty}\n\\left(1+\\frac{1}{n}\\right)^n=e"],"ok":"lim[n→∞] (1+1/n)ⁿ = e"}
+{"fn":"renderLatex","args":["\\int_0^1 \\frac{x^2}{1+x^3}\\,dx\n=\\frac{1}{3}\\ln 2"],"ok":"∫₀¹ x²/(1+x³) dx = 1/3 ln 2"}
+{"fn":"renderLatex","args":["\\sum_{k=1}^{n}\\frac{k}{k+1}\n=n+1-H_{n+1}"],"ok":"∑ₖ₌₁ⁿk/(k+1) = n+1-Hₙ₊₁"}
+{"fn":"renderLatex","args":["\\frac{\n  \\displaystyle \\frac{x^2+1}{x-1}\n  -\n  \\displaystyle \\frac{2x}{x+1}\n}{\n  \\displaystyle \\frac{x}{x^2-1}\n}"],"ok":"((x²+1)/(x-1) - 2x/(x+1))/(x/(x²-1))"}
+{"fn":"renderLatex","args":["\\lim_{x\\to 0}\n\\frac{\n  \\displaystyle \\frac{\\sin x}{x}-1\n}{\n  \\displaystyle \\frac{e^x-1}{x}-1\n}\n=0"],"ok":"lim[x→0] ((sin x)/x-1)/((eˣ-1)/x-1) = 0"}
+{"fn":"renderLatex","args":["\\frac{\n  1+\\displaystyle\\frac{1}{1+\\frac{1}{x}}\n}{\n  1-\\displaystyle\\frac{1}{1-\\frac{1}{x}}\n}"],"ok":"(1+1/(1+1/x))/(1-1/(1-1/x))"}
+{"fn":"renderLatex","args":["\\sum_{n=1}^{\\infty}\n\\frac{\n  \\displaystyle \\frac{1}{n}-\\frac{1}{n+1}\n}{\n  \\displaystyle 1+\\frac{1}{n^2}\n}"],"ok":"∑ₙ₌₁^∞ (1/n-1/(n+1))/(1+1/(n²))"}
+{"fn":"renderLatex","args":["\\sum_{i=0}^n \\alpha_i + \\int_0^\\infty e^{-x^2}\\,dx = \\sqrt{\\pi}"],"ok":"∑ᵢ₌₀ⁿ αᵢ + ∫₀^∞ e^(-x²) dx = √π"}
+{"fn":"renderLatex","args":["\\binom{n}{k}+\\vec{x}+\\hat{y}+\\overline{AB}"],"ok":"(n choose k)+x⃗+ŷ+overline(AB)"}
+{"fn":"renderLatex","args":["\\epsilon+\\varepsilon+\\varsigma+\\varkappa+\\oplus+\\otimes+\\therefore+\\because"],"ok":"ϵ+ε+ς+ϰ+⊕+⊗+∴+∵"}
+{"fn":"renderLatex","args":["A\\not\\subseteq B,\\quad x\\not\\in X"],"ok":"A ⊈ B, x ∉ X"}
+{"fn":"renderLatex","args":["R\\bowtie S,\\quad R\\Join S"],"ok":"R ⋈ S, R ⋈ S"}
+{"fn":"renderLatex","args":["R\\ltimes S,\\quad R\\rtimes S"],"ok":"R ⋉ S, R ⋊ S"}
+{"fn":"renderLatex","args":["R\\leftouterjoin S,\\quad R\\rightouterjoin S,\\quad R\\fullouterjoin S"],"ok":"R ⟕ S, R ⟖ S, R ⟗ S"}
+{"fn":"renderLatex","args":["\\lvert{x}\\rvert+\\lVert{v}\\rVert+\\left.\\frac{dy}{dx}\\right|_{x=0}"],"ok":"|x|+‖v‖+dy/(dx)|ₓ₌₀"}
+{"fn":"renderLatex","args":["\\left\\lbrace x \\middle| x>0 \\right\\rbrace"],"ok":"{ x | x > 0 }"}
+{"fn":"renderLatex","args":["\\operatorname*{arg\\,max}_{x\\in X} f(x)"],"ok":"arg max[x∈X] f(x)"}
+{"fn":"renderLatex","args":["a\\bmod n,\\quad a\\equiv b\\pmod n"],"ok":"a mod n, a ≡ b (mod n)"}
+{"fn":"renderLatex","args":["\\overset{!}{=}+\\underset{n}{x}+\\stackrel{def}{=}"],"ok":"=^!+xₙ+=ᵈᵉᶠ"}
+{"fn":"renderLatex","args":["\\sqrt[2]{x}+\\sqrt[3]{x}+\\sqrt[4]{x}+\\sqrt[n]{x}+\\sqrt[k]{x+1}"],"ok":"√x+∛x+∜x+ⁿ√x+ᵏ√(x+1)"}
+{"fn":"renderLatex","args":["\\acute{x}+\\grave{y}+\\widehat{xyz}+\\overrightarrow{AB}"],"ok":"x́+ỳ+widehat(xyz)+overrightarrow(AB)"}
+{"fn":"renderLatex","args":["\\textnormal{hello}+\\mbox{world}+\\boldsymbol{x}+{\\rm roman}+{\\bf bold}+{\\it italic}+{\\sf sans}+{\\tt mono}+{\\cal calligraphic}+{\\sl slanted}"],"ok":"hello+world+x+roman+bold+italic+sans+mono+calligraphic+slanted"}
+{"fn":"renderLatex","args":["\\begin{equation}\\begin{split}a&=b\\\\&=c\\end{split}\\end{equation}"],"ok":"a = b\n= c"}
+{"fn":"renderLatex","args":["\\begin{alignedat}{2}a&=b&\\quad c&=d\\\\e&=f&g&=h\\end{alignedat}"],"ok":"a = b c = d\ne = f g = h"}
+{"fn":"renderLatex","args":["f(x)=\\begin{cases}a & x<0 \\\\ b & \\text{if }x=0 \\\\ c & \\text{otherwise}\\end{cases}"],"ok":"       ⎧ a if x < 0\nf(x) = ⎨ b if x = 0\n       ⎩ c otherwise"}
+{"fn":"renderLatex","args":["\\begin{pmatrix}1&200\\\\3000&4\\end{pmatrix}"],"ok":"⎛ 1    │ 200 ⎞\n⎝ 3000 │ 4   ⎠"}
+{"fn":"renderLatex","args":["R\\left(\\frac{\\pi}{4}\\right)\n=\n\\begin{pmatrix}\n\\frac{\\sqrt{2}}{2} & -\\frac{\\sqrt{2}}{2}\\\\\n\\frac{\\sqrt{2}}{2} & \\frac{\\sqrt{2}}{2}\n\\end{pmatrix}.",{"display":true}],"ok":"   π\nR( ─ ) = ⎛ (√2)/2 │ -(√2)/2 ⎞\n   4     ⎝ (√2)/2 │ (√2)/2  ⎠."}
+{"fn":"renderLatex","args":["\\mathbf w\n=\nR\\left(\\frac{\\pi}{4}\\right)\n\\begin{pmatrix}1\\\\0\\end{pmatrix}\n=\n\\begin{pmatrix}\\frac{\\sqrt{2}}{2}\\\\\\frac{\\sqrt{2}}{2}\\end{pmatrix}.",{"display":true}],"ok":"       π\nw = R( ─ ) ⎛ 1 ⎞ = ⎛ (√2)/2 ⎞\n       4   ⎝ 0 ⎠   ⎝ (√2)/2 ⎠."}
+{"fn":"renderLatex","args":["A\\mathbf e_1=\\begin{pmatrix}\\pi\\\\0\\end{pmatrix},\\qquad A\\mathbf e_2=\\begin{pmatrix}0\\\\\\frac{1}{\\pi}\\end{pmatrix}.",{"display":true}],"ok":"Ae₁ = ⎛ π ⎞, Ae₂ = ⎛ 0   ⎞\n      ⎝ 0 ⎠        ⎝ 1/π ⎠."}
+{"fn":"renderLatex","args":["\\sum_{i=0}^n x_i=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}.",{"display":true}],"ok":" n\n ∑  xᵢ = ⎛ a │ b ⎞\ni=0      ⎝ c │ d ⎠."}
+{"fn":"renderLatex","args":["x=y"],"ok":"x = y"}
+{"fn":"renderLatex","args":["x =y"],"ok":"x = y"}
+{"fn":"renderLatex","args":["x=\ny"],"ok":"x = y"}
+{"fn":"renderLatex","args":["x\n=\ny"],"ok":"x = y"}
+{"fn":"renderLatex","args":["x_{i=0}"],"ok":"xᵢ₌₀"}
+{"fn":"renderLatex","args":["x\\neq0"],"ok":"x ≠ 0"}
+{"fn":"renderLatex","args":["A\\to B"],"ok":"A → B"}
+{"fn":"renderLatex","args":["\\pi\\cdot\\frac{1}{\\pi}"],"ok":"π · 1/π"}
+{"fn":"renderLatex","args":["\\sin\\theta"],"ok":"sin θ"}
+{"fn":"renderLatex","args":["\\sin^2 x"],"ok":"sin² x"}
+{"fn":"renderLatex","args":["-\\sin\\theta"],"ok":"-sin θ"}
+{"fn":"renderLatex","args":["i\\sin\\theta"],"ok":"i sin θ"}
+{"fn":"renderLatex","args":["\\det(A)"],"ok":"det(A)"}
+{"fn":"renderLatex","args":["\\boxed{\n(1,1,1),\\ (1,1,2),\\ (1,2,5),\\ (1,5,13),\\ (2,5,29),\\\n(1,13,34),\\ (1,34,89)\n}.",{"display":true}],"ok":"[(1,1,1), (1,1,2), (1,2,5), (1,5,13), (2,5,29), (1,13,34), (1,34,89)]."}
+{"fn":"renderLatex","args":["a\\\r\nb"],"ok":"a b"}
+{"fn":"renderLatex","args":["\\sum_{i=0}^n x_i",{"display":true}],"ok":" n\n ∑  xᵢ\ni=0"}
+{"fn":"renderLatex","args":["\\min_{x\\in X} f(x)",{"display":true}],"ok":"min f(x)\nx∈X"}
+{"fn":"renderLatex","args":["\\operatorname*{arg\\,max}_{x\\in X} f(x)",{"display":true}],"ok":"arg max f(x)\n  x∈X"}
+{"fn":"renderLatex","args":["\\int\\nolimits_0^1 f(x)\\,dx",{"display":true}],"ok":"∫₀¹ f(x) dx"}
+{"fn":"renderLatex","args":["\\int\\limits_0^1 f(x)\\,dx",{"display":true}],"ok":"1\n∫ f(x) dx\n0"}
+{"fn":"renderLatex","args":["f(x) = \\begin{cases} x^{2} & x \\geq 0 \\\\ -x & x < 0 \\end{cases}"],"ok":"       ⎧ x² if x ≥ 0\nf(x) = ⎨\n       ⎩ -x if x < 0"}
+{"fn":"renderLatex","args":["x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}",{"display":true}],"ok":"    -b±√(b²-4ac)\nx = ────────────\n         2a"}
+{"fn":"renderLatex","args":["\\frac{x^2+1}{x-1}",{"display":true}],"ok":"x²+1\n────\nx-1"}
+{"fn":"renderLatex","args":["\\frac{1}\n{2}",{"display":true}],"ok":"1\n─\n2"}
+{"fn":"renderLatex","args":["\\frac{\\frac{x^2+1}{x-1}-\\frac{2x}{x+1}}{\\frac{x}{x^2-1}}",{"display":true}],"ok":"(x²+1)/(x-1)-2x/(x+1)\n─────────────────────\n      x/(x²-1)"}
+{"fn":"renderLatex","args":["\\lim_{x\\to 0}\\frac{\\frac{\\sin x}{x}-1}{\\frac{e^x-1}{x}-1}=0",{"display":true}],"ok":"     (sin x)/x-1\nlim  ─────────── = 0\nx→0  (eˣ-1)/x-1"}
+{"fn":"renderLatex","args":["\\frac{1+\\frac{1}{1+\\frac{1}{x}}}{1-\\frac{1}{1-\\frac{1}{x}}}",{"display":true}],"ok":"1+1/(1+1/x)\n───────────\n1-1/(1-1/x)"}
+{"fn":"renderLatex","args":["\\partial_tU_2(t,0)=Aj_*(1-t)^{-A-1}.\\qquad x^{n^2}+x_{i_j}",{"display":true}],"ok":"                            2\n                    -A-1   n\n∂ₜU₂(t,0) = Aj (1-t)    . x  +x\n              *                i\n                                j"}
+{"fn":"renderLatex","args":["e^{\\frac{1}{2}}+\\tfrac{1}{2}",{"display":true}],"ok":"e^(1/2)+1/2"}
+{"fn":"renderLatex","args":["x + \\unknown{y}"],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["\\frac{1}{x"],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["x}"],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["\\begin{matrix}1 & 2"],"ok":{"$undefined":true}}
+{"fn":"renderLatex","args":["x\\"],"ok":{"$undefined":true}}

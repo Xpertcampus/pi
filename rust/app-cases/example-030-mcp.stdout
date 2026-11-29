@@ -1,0 +1,2 @@
+Added global MCP server "docs" in .pi-agent/mcp.json.
+Check it with: pi mcp list

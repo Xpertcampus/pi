@@ -1,0 +1,187 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/ramakrishna/Developer/pi",
+  "unit": "packages/mcp/src/protocol/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "protocol-rs",
+  "exports": [
+    {
+      "name": "toLlmContent",
+      "file": "packages/mcp/src/protocol/content.ts",
+      "line": 112,
+      "params": [
+        {
+          "name": "result",
+          "ts_type": "Pick<CallToolResult, \"content\" | \"structuredContent\">",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "({ type: \"text\"; text: string } | { type: \"image\"; data: string; mimeType: string })[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "normalizeOwnRequestId",
+      "file": "packages/mcp/src/protocol/jsonrpc.ts",
+      "line": 7,
+      "params": [
+        {
+          "name": "id",
+          "ts_type": "(string | number)",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "(string | number)",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isObject",
+      "file": "packages/mcp/src/protocol/jsonrpc.ts",
+      "line": 89,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "value is Record<string, unknown>",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isJsonRpcId",
+      "file": "packages/mcp/src/protocol/jsonrpc.ts",
+      "line": 97,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "value is (string | number)",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isJsonRpcRequest",
+      "file": "packages/mcp/src/protocol/jsonrpc.ts",
+      "line": 101,
+      "params": [
+        {
+          "name": "message",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "message is JsonRpcRequest",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isJsonRpcNotification",
+      "file": "packages/mcp/src/protocol/jsonrpc.ts",
+      "line": 107,
+      "params": [
+        {
+          "name": "message",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "message is JsonRpcNotification",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isJsonRpcResponse",
+      "file": "packages/mcp/src/protocol/jsonrpc.ts",
+      "line": 111,
+      "params": [
+        {
+          "name": "message",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "message is (JsonRpcSuccessResponse | JsonRpcErrorResponse)",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "parseJsonRpcMessage",
+      "file": "packages/mcp/src/protocol/jsonrpc.ts",
+      "line": 118,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "(JsonRpcRequest | JsonRpcNotification | (JsonRpcSuccessResponse | JsonRpcErrorResponse))",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "McpError",
+      "file": "packages/mcp/src/protocol/jsonrpc.ts",
+      "line": 53,
+      "reason": "class: extends another class, public field `code`, public field `data`"
+    },
+    {
+      "name": "McpConnectionClosedError",
+      "file": "packages/mcp/src/protocol/jsonrpc.ts",
+      "line": 65,
+      "reason": "class: extends another class"
+    },
+    {
+      "name": "McpTimeoutError",
+      "file": "packages/mcp/src/protocol/jsonrpc.ts",
+      "line": 72,
+      "reason": "class: extends another class, public field `timeoutMs`"
+    },
+    {
+      "name": "McpAbortError",
+      "file": "packages/mcp/src/protocol/jsonrpc.ts",
+      "line": 82,
+      "reason": "class: extends another class"
+    },
+    {
+      "name": "toError",
+      "file": "packages/mcp/src/protocol/jsonrpc.ts",
+      "line": 93,
+      "reason": "checks `instanceof`: class identity does not survive the bridge"
+    }
+  ]
+}

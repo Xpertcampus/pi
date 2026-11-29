@@ -1,0 +1,27 @@
+{"fn": "mcpNamespace", "args": ["github"]}
+{"fn": "mcpNamespace", "args": ["my-server"]}
+{"fn": "mcpNamespace", "args": ["my_server"]}
+{"fn": "mcpNamespace", "args": ["a-b-c--d"]}
+{"fn": "mcpNamespace", "args": ["server.with.dots"]}
+{"fn": "mcpNamespace", "args": ["\u65e5\u672c-\u30b5\u30fc\u30d0\u30fc"]}
+{"fn": "mcpNamespace", "args": ["\u00e9moji-\ud83d\ude00"]}
+{"fn": "mcpNamespace", "args": [""]}
+{"fn": "mcpNamespace", "args": ["-"]}
+{"fn": "mcpNamespace", "args": ["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-y"]}
+{"fn": "mcpNamespace", "args": ["mcp--weird"]}
+{"fn": "mcpServerSummary", "args": ["Searches the docs.\nSecond line.", "ignored"]}
+{"fn": "mcpServerSummary", "args": [null, "  Server instructions first line\r\nmore"]}
+{"fn": "mcpServerSummary", "args": ["   ", "fallback instructions"]}
+{"fn": "mcpServerSummary", "args": ["", ""]}
+{"fn": "mcpServerSummary", "args": [null, null]}
+{"fn": "mcpServerSummary", "args": ["\u00a0\ufeffDocs\u3000\n", null]}
+{"fn": "mcpServerSummary", "args": [null, "\n\nleading blank lines\nsecond"]}
+{"fn": "mcpServerSummary", "args": ["line one\r\nline two", null]}
+{"fn": "mcpServerSummary", "args": ["  only one line  ", "x"]}
+{"fn": "mcpServerSummary", "args": ["Tools for GitHub: issues, PRs, and repos.", null]}
+{"fn": "mcpServerSummary", "args": [null, "\u2028separator\u2029line"]}
+{"fn": "mcpServerSummary", "args": ["\u0085nel\u0085", null]}
+{"fn": "mcpServerSummary", "args": ["\u65e5\u672c\u8a9e\u306e\u8aac\u660e\n\u4e8c\u884c\u76ee", null]}
+{"fn": "mcpServerSummary", "args": ["\ud83d\ude00 emoji first\n", null]}
+{"fn": "mcpServerSummary", "args": []}
+{"fn": "mcpServerSummary", "args": ["only description"]}

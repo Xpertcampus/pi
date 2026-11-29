@@ -1,0 +1,4 @@
+bin.name = "pi"
+args = ["update", "[target]", "[options]"]
+status.code = 1
+fs.sandbox = true

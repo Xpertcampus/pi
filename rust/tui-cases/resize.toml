@@ -1,0 +1,14 @@
+args = ["--model", "fake/fake-1", "--no-session"]
+deterministic = true
+steps = [
+  "wait fake-1$",
+  "resize 80x24",
+  "wait ^0\\.0%.{70}fake-1$",
+  "snapshot small",
+  "resize 120x40",
+  "wait ^0\\.0%.{110}fake-1$",
+  "snapshot large",
+  "send ctrl+c ctrl+c",
+  "expect-exit 0",
+  "snapshot exit",
+]

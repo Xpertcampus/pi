@@ -1,0 +1,155 @@
+# snapshot startup
+size 100x30
+active normal
+cursor 13 1 hidden
+modes bracketed-paste
+title π - proj
+text
+  1|
+  2| ▀▀█  v<VERSION>                                                                                        
+  3| █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more               
+  4| Press ctrl+o to show full startup help and loaded resources.                                       
+  5|                                                                                                    
+  6| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+  7|
+  8|
+  9| Warning: fd not found. Offline mode enabled, skipping download.                                    
+ 10| Warning: ripgrep not found. Offline mode enabled, skipping download.                               
+ 11|
+ 12|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 13|                                                                                                    
+ 14|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 15|~/proj
+ 16|0.0%/128k (auto)                                                                              fake-1
+ 17|
+ 18|
+ 19|
+ 20|
+ 21|
+ 22|
+ 23|
+ 24|
+ 25|
+ 26|
+ 27|
+ 28|
+ 29|
+ 30|
+attrs
+2: 1-1 fg=#e48a7a bg=#4f8eb3; 2-3 fg=#e48a7a; 6-11 fg=#818181
+3: 1-2 fg=#4f8eb3; 4-4 fg=#eab65d; 6-11 fg=#818181; 12-24 fg=#9f9f9f; 25-37 fg=#818181; 38-51 fg=#9f9f9f; 52-52 fg=#818181; 53-64 fg=#9f9f9f; 65-65 fg=#818181; 66-73 fg=#9f9f9f; 74-79 fg=#818181; 80-84 fg=#9f9f9f
+4: 1-60 fg=#818181
+6: 1-85 fg=#818181
+9: 1-63 fg=#a6a600
+10: 1-68 fg=#a6a600
+12: 0-99 fg=#6e6e6e
+13: 0-0 inverse
+14: 0-99 fg=#6e6e6e
+15: 0-5 fg=#818181
+16: 0-99 fg=#818181
+scrollback 0
+# snapshot reply
+size 100x30
+active normal
+cursor 19 1 hidden
+modes bracketed-paste
+title π - proj
+text
+  1|
+  2| ▀▀█  v<VERSION>                                                                                        
+  3| █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more               
+  4| Press ctrl+o to show full startup help and loaded resources.                                       
+  5|                                                                                                    
+  6| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+  7|
+  8|
+  9| Warning: fd not found. Offline mode enabled, skipping download.                                    
+ 10| Warning: ripgrep not found. Offline mode enabled, skipping download.                               
+ 11|
+ 12|                                                                                                    
+ 13| say hi                                                                                             
+ 14|                                                                                                    
+ 15|
+ 16| fake reply 31eb78404125                                                                            
+ 17|
+ 18|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 19|                                                                                                    
+ 20|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 21|~/proj
+ 22|↑100 ↓5 0.1%/128k (auto)                                                                      fake-1
+ 23|
+ 24|
+ 25|
+ 26|
+ 27|
+ 28|
+ 29|
+ 30|
+attrs
+2: 1-1 fg=#e48a7a bg=#4f8eb3; 2-3 fg=#e48a7a; 6-11 fg=#818181
+3: 1-2 fg=#4f8eb3; 4-4 fg=#eab65d; 6-11 fg=#818181; 12-24 fg=#9f9f9f; 25-37 fg=#818181; 38-51 fg=#9f9f9f; 52-52 fg=#818181; 53-64 fg=#9f9f9f; 65-65 fg=#818181; 66-73 fg=#9f9f9f; 74-79 fg=#818181; 80-84 fg=#9f9f9f
+4: 1-60 fg=#818181
+6: 1-85 fg=#818181
+9: 1-63 fg=#a6a600
+10: 1-68 fg=#a6a600
+12: 0-99 bg=#1b2e58
+13: 0-99 bg=#1b2e58
+14: 0-99 bg=#1b2e58
+18: 0-99 fg=#6e6e6e
+19: 0-0 inverse
+20: 0-99 fg=#6e6e6e
+21: 0-5 fg=#818181
+22: 0-99 fg=#818181
+scrollback 0
+# snapshot exit
+size 100x30
+active normal
+cursor 24 1 visible
+modes 
+title π - proj
+text
+  1|
+  2| ▀▀█  v<VERSION>                                                                                        
+  3| █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more               
+  4| Press ctrl+o to show full startup help and loaded resources.                                       
+  5|                                                                                                    
+  6| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+  7|
+  8|
+  9| Warning: fd not found. Offline mode enabled, skipping download.                                    
+ 10| Warning: ripgrep not found. Offline mode enabled, skipping download.                               
+ 11|
+ 12|                                                                                                    
+ 13| say hi                                                                                             
+ 14|                                                                                                    
+ 15|
+ 16| fake reply 31eb78404125                                                                            
+ 17|
+ 18|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 19|                                                                                                    
+ 20|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 21|~/proj
+ 22|↑100 ↓5 0.1%/128k (auto)                                                                      fake-1
+ 23|
+ 24|
+ 25|
+ 26|
+ 27|
+ 28|
+ 29|
+ 30|
+attrs
+2: 1-1 fg=#e48a7a bg=#4f8eb3; 2-3 fg=#e48a7a; 6-11 fg=#818181
+3: 1-2 fg=#4f8eb3; 4-4 fg=#eab65d; 6-11 fg=#818181; 12-24 fg=#9f9f9f; 25-37 fg=#818181; 38-51 fg=#9f9f9f; 52-52 fg=#818181; 53-64 fg=#9f9f9f; 65-65 fg=#818181; 66-73 fg=#9f9f9f; 74-79 fg=#818181; 80-84 fg=#9f9f9f
+4: 1-60 fg=#818181
+6: 1-85 fg=#818181
+9: 1-63 fg=#a6a600
+10: 1-68 fg=#a6a600
+12: 0-99 bg=#1b2e58
+13: 0-99 bg=#1b2e58
+14: 0-99 bg=#1b2e58
+18: 0-99 fg=#6e6e6e
+20: 0-99 fg=#6e6e6e
+21: 0-5 fg=#818181
+22: 0-99 fg=#818181
+scrollback 0

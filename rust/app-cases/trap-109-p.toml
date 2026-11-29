@@ -1,0 +1,7 @@
+bin.name = "pi"
+args = ["-p", "--no-session", "--model", "héllo wörld", 'TOOL:read {"path": "a.txt"}']
+env.add.ANTHROPIC_OAUTH_TOKEN = "sk-ant-oat01-fake"
+env.add.PI_CODING_AGENT_DIR = "agent"
+status.code = 1
+fs.sandbox = true
+fs.base = "trap-109-p.in"

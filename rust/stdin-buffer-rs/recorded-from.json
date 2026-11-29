@@ -1,0 +1,25 @@
+{
+  "unit": "rust/stdin-buffer-wrap/wrap.ts",
+  "files": 1,
+  "fingerprint": "2e6bf9247f1e9866",
+  "cases": 2225,
+  "cases_hash": "28b87582f468e3a9",
+  "coverage": {
+    "lines": 487,
+    "reached": 461,
+    "files": [
+      {
+        "file": "packages/tui/src/stdin-buffer.ts",
+        "lines": 421,
+        "reached": 395,
+        "missed": "40-41, 85-86, 95-96, 119, 121-126, 128-129, 143-144, 161-162, 179-180, 261-265"
+      },
+      {
+        "file": "rust/stdin-buffer-wrap/wrap.ts",
+        "lines": 66,
+        "reached": 66,
+        "missed": ""
+      }
+    ]
+  }
+}

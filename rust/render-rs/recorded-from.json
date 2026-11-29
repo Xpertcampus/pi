@@ -1,0 +1,19 @@
+{
+  "unit": "packages/telemetry/src/render.ts",
+  "files": 1,
+  "fingerprint": "c56ae0d2c7d76c2a",
+  "cases": 236,
+  "cases_hash": "2ff35aba6f081d54",
+  "coverage": {
+    "lines": 66,
+    "reached": 66,
+    "files": [
+      {
+        "file": "packages/telemetry/src/render.ts",
+        "lines": 66,
+        "reached": 66,
+        "missed": ""
+      }
+    ]
+  }
+}

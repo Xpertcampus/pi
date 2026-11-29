@@ -1,0 +1,19 @@
+{
+  "unit": "packages/tui/src/fuzzy.ts",
+  "files": 1,
+  "fingerprint": "f18a4fef588055dd",
+  "cases": 412,
+  "cases_hash": "7eec4d287d0f3d66",
+  "coverage": {
+    "lines": 131,
+    "reached": 98,
+    "files": [
+      {
+        "file": "packages/tui/src/fuzzy.ts",
+        "lines": 131,
+        "reached": 98,
+        "missed": "111-112, 122-124, 126-129, 131-133, 135, 137-140, 142-150, 152-155, 157-159"
+      }
+    ]
+  }
+}

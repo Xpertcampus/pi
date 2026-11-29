@@ -1,0 +1,193 @@
+# snapshot resumed
+size 100x30
+active normal
+cursor 27 1 hidden
+modes bracketed-paste
+title π - proj
+text
+  1| █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more               
+  2| Press ctrl+o to show full startup help and loaded resources.                                       
+  3|                                                                                                    
+  4| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+  5|
+  6|
+  7| Warning: fd not found. Offline mode enabled, skipping download.                                    
+  8| Warning: ripgrep not found. Offline mode enabled, skipping download.                               
+  9|
+ 10|                                                                                                    
+ 11| Say hi in bold                                                                                     
+ 12|                                                                                                    
+ 13|
+ 14| fake reply 7184c8ba83c0                                                                            
+ 15|
+ 16|                                                                                                    
+ 17| TOOL:read {"path": "notes.md"}                                                                     
+ 18|                                                                                                    
+ 19|
+ 20|                                                                                                    
+ 21| read notes.md                                                                                      
+ 22|                                                                                                    
+ 23|
+ 24| tool said 22 chars. fake reply 88579677fae7                                                        
+ 25|
+ 26|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 27|                                                                                                    
+ 28|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 29|~/proj
+ 30|↑300 ↓15 0.1%/128k (auto)                                                                     fake-1
+attrs
+1: 1-2 fg=p67; 4-4 fg=p179; 6-11 fg=p244; 12-24 fg=p247; 25-37 fg=p244; 38-51 fg=p247; 52-52 fg=p244; 53-64 fg=p247; 65-65 fg=p244; 66-73 fg=p247; 74-79 fg=p244; 80-84 fg=p247
+2: 1-60 fg=p244
+4: 1-85 fg=p244
+7: 1-63 fg=p142
+8: 1-68 fg=p142
+10: 0-99 bg=p17
+11: 0-10 bg=p17; 11-14 bg=p17 bold; 15-99 bg=p17
+12: 0-99 bg=p17
+16: 0-99 bg=p17
+17: 0-99 bg=p17
+18: 0-99 bg=p17
+20: 0-99 bg=p22
+21: 0-0 bg=p22; 1-4 bg=p22 bold; 5-5 bg=p22; 6-13 fg=p170 bg=p22; 14-99 bg=p22
+22: 0-99 bg=p22
+26: 0-99 fg=p242
+27: 0-0 inverse
+28: 0-99 fg=p242
+29: 0-5 fg=p244
+30: 0-99 fg=p244
+scrollback 2
+   |
+   | ▀▀█  v<VERSION>                                                                                        
+# snapshot reply
+size 100x30
+active normal
+cursor 27 1 hidden
+modes bracketed-paste
+title π - proj
+text
+  1| Warning: fd not found. Offline mode enabled, skipping download.                                    
+  2| Warning: ripgrep not found. Offline mode enabled, skipping download.                               
+  3|
+  4|                                                                                                    
+  5| Say hi in bold                                                                                     
+  6|                                                                                                    
+  7|
+  8| fake reply 7184c8ba83c0                                                                            
+  9|
+ 10|                                                                                                    
+ 11| TOOL:read {"path": "notes.md"}                                                                     
+ 12|                                                                                                    
+ 13|
+ 14|                                                                                                    
+ 15| read notes.md                                                                                      
+ 16|                                                                                                    
+ 17|
+ 18| tool said 22 chars. fake reply 88579677fae7                                                        
+ 19|
+ 20|                                                                                                    
+ 21| and again                                                                                          
+ 22|                                                                                                    
+ 23|
+ 24| fake reply 4812d3dc790d                                                                            
+ 25|
+ 26|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 27|                                                                                                    
+ 28|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 29|~/proj
+ 30|↑400 ↓20 0.1%/128k (auto)                                                                     fake-1
+attrs
+1: 1-63 fg=p142
+2: 1-68 fg=p142
+4: 0-99 bg=p17
+5: 0-10 bg=p17; 11-14 bg=p17 bold; 15-99 bg=p17
+6: 0-99 bg=p17
+10: 0-99 bg=p17
+11: 0-99 bg=p17
+12: 0-99 bg=p17
+14: 0-99 bg=p22
+15: 0-0 bg=p22; 1-4 bg=p22 bold; 5-5 bg=p22; 6-13 fg=p170 bg=p22; 14-99 bg=p22
+16: 0-99 bg=p22
+20: 0-99 bg=p17
+21: 0-99 bg=p17
+22: 0-99 bg=p17
+26: 0-99 fg=p242
+27: 0-0 inverse
+28: 0-99 fg=p242
+29: 0-5 fg=p244
+30: 0-99 fg=p244
+scrollback 8
+   |
+   | ▀▀█  v<VERSION>                                                                                        
+   | █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more               
+   | Press ctrl+o to show full startup help and loaded resources.                                       
+   |                                                                                                    
+   | Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+   |
+   |
+# snapshot exit
+size 100x30
+active normal
+cursor 30 1 visible
+modes 
+title π - proj
+text
+  1| Say hi in bold                                                                                     
+  2|                                                                                                    
+  3|
+  4| fake reply 7184c8ba83c0                                                                            
+  5|
+  6|                                                                                                    
+  7| TOOL:read {"path": "notes.md"}                                                                     
+  8|                                                                                                    
+  9|
+ 10|                                                                                                    
+ 11| read notes.md                                                                                      
+ 12|                                                                                                    
+ 13|
+ 14| tool said 22 chars. fake reply 88579677fae7                                                        
+ 15|
+ 16|                                                                                                    
+ 17| and again                                                                                          
+ 18|                                                                                                    
+ 19|
+ 20| fake reply 4812d3dc790d                                                                            
+ 21|
+ 22|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 23|                                                                                                    
+ 24|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 25|~/proj
+ 26|↑400 ↓20 0.1%/128k (auto)                                                                     fake-1
+ 27|To resume this session:
+ 28|pi --agent-dir <RUN>/home/proj/.pi-agent --session 01a2242f-c1ae-7377-a9c2-ffd4b8de779
+ 29|a
+ 30|
+attrs
+1: 0-10 bg=p17; 11-14 bg=p17 bold; 15-99 bg=p17
+2: 0-99 bg=p17
+6: 0-99 bg=p17
+7: 0-99 bg=p17
+8: 0-99 bg=p17
+10: 0-99 bg=p22
+11: 0-0 bg=p22; 1-4 bg=p22 bold; 5-5 bg=p22; 6-13 fg=p170 bg=p22; 14-99 bg=p22
+12: 0-99 bg=p22
+16: 0-99 bg=p17
+17: 0-99 bg=p17
+18: 0-99 bg=p17
+22: 0-99 fg=p242
+24: 0-99 fg=p242
+25: 0-5 fg=p244
+26: 0-99 fg=p244
+27: 0-22 dim
+scrollback 12
+   |
+   | ▀▀█  v<VERSION>                                                                                        
+   | █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more               
+   | Press ctrl+o to show full startup help and loaded resources.                                       
+   |                                                                                                    
+   | Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+   |
+   |
+   | Warning: fd not found. Offline mode enabled, skipping download.                                    
+   | Warning: ripgrep not found. Offline mode enabled, skipping download.                               
+   |
+   |                                                                                                    

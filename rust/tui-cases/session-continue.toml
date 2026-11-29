@@ -1,0 +1,12 @@
+args = ["--model", "fake/fake-1", "--continue"]
+steps = [
+  "wait fake reply 88579677fae7",
+  "snapshot resumed",
+  "type and again",
+  "send enter",
+  "wait (?s:fake reply 88579677fae7.*fake reply [0-9a-f]{12})",
+  "snapshot reply",
+  "send ctrl+c ctrl+c",
+  "expect-exit 0",
+  "snapshot exit",
+]

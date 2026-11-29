@@ -1,0 +1,4 @@
+bin.name = "pi"
+args = ["-e", "npm:@example/pi-tools"]
+status.code = 0
+fs.sandbox = true

@@ -1,0 +1,4 @@
+bin.name = "pi"
+args = ["update", "héllo wörld", "[options]"]
+status.code = 1
+fs.sandbox = true

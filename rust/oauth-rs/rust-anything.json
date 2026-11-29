@@ -1,0 +1,415 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/ramakrishna/Developer/pi",
+  "unit": "packages/mcp/src/oauth/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "oauth-rs",
+  "exports": [
+    {
+      "name": "serverSpecificPath",
+      "file": "packages/mcp/src/oauth/client-settings.ts",
+      "line": 158,
+      "params": [
+        {
+          "name": "path",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "serverUrl",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "registeredRedirectUrls",
+      "file": "packages/mcp/src/oauth/client-settings.ts",
+      "line": 170,
+      "params": [
+        {
+          "name": "client",
+          "ts_type": "(OAuthClientInformation | OAuthClientInformation & OAuthClientMetadata) | undefined",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "loopbackSettings",
+      "file": "packages/mcp/src/oauth/client-settings.ts",
+      "line": 209,
+      "params": [
+        {
+          "name": "settings",
+          "ts_type": "McpOAuthSettings",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "LoopbackSettings",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "selectResource",
+      "file": "packages/mcp/src/oauth/discovery.ts",
+      "line": 202,
+      "params": [
+        {
+          "name": "serverUrl",
+          "ts_type": "string | URL",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "metadata",
+          "ts_type": "OAuthProtectedResourceMetadata",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "string | undefined",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "stepUpScope",
+      "file": "packages/mcp/src/oauth/flow.ts",
+      "line": 327,
+      "params": [
+        {
+          "name": "granted",
+          "ts_type": "string | undefined",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "challenged",
+          "ts_type": "string | undefined",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string | undefined",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "responseFromRedirectUrl",
+      "file": "packages/mcp/src/oauth/loopback.ts",
+      "line": 114,
+      "params": [
+        {
+          "name": "input",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "authorization",
+          "ts_type": "Pick<McpSignInRedirect, \"state\" | \"redirectUrl\">",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "OAuthCallback",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "parseProtectedResourceMetadata",
+      "file": "packages/mcp/src/oauth/types.ts",
+      "line": 145,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "OAuthProtectedResourceMetadata",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "parseAuthorizationServerMetadata",
+      "file": "packages/mcp/src/oauth/types.ts",
+      "line": 157,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "AuthorizationServerMetadata",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "parseOAuthTokens",
+      "file": "packages/mcp/src/oauth/types.ts",
+      "line": 189,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "OAuthTokens",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "parseClientInformation",
+      "file": "packages/mcp/src/oauth/types.ts",
+      "line": 204,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "OAuthClientInformation & OAuthClientMetadata",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "createMcpAuthProvider",
+      "file": "packages/mcp/src/oauth/auth-provider.ts",
+      "line": 45,
+      "reason": "takes or returns a function"
+    },
+    {
+      "name": "refreshStoredTokens",
+      "file": "packages/mcp/src/oauth/auth-provider.ts",
+      "line": 109,
+      "reason": "takes or returns a function"
+    },
+    {
+      "name": "OAuthCallbackServer",
+      "file": "packages/mcp/src/oauth/callback.ts",
+      "line": 34,
+      "reason": "class: public field `redirectUrl`, static method `listen`, async or generator method `close`"
+    },
+    {
+      "name": "createOAuthClientProvider",
+      "file": "packages/mcp/src/oauth/client-settings.ts",
+      "line": 86,
+      "reason": "takes or returns a function"
+    },
+    {
+      "name": "offersClientMetadataDocument",
+      "file": "packages/mcp/src/oauth/client-settings.ts",
+      "line": 123,
+      "reason": "uses `McpClientMetadataDocuments`, which has function members"
+    },
+    {
+      "name": "timedFetch",
+      "file": "packages/mcp/src/oauth/client-settings.ts",
+      "line": 181,
+      "reason": "takes or returns a function"
+    },
+    {
+      "name": "parseWwwAuthenticate",
+      "file": "packages/mcp/src/oauth/discovery.ts",
+      "line": 39,
+      "reason": "returns a live URL object; the bridge and the recording both carry a URL as {} (no own enumerable properties), so its value is lost"
+    },
+    {
+      "name": "discoverProtectedResourceMetadata",
+      "file": "packages/mcp/src/oauth/discovery.ts",
+      "line": 70,
+      "reason": "takes or returns a function"
+    },
+    {
+      "name": "buildAuthorizationServerDiscoveryUrls",
+      "file": "packages/mcp/src/oauth/discovery.ts",
+      "line": 106,
+      "reason": "returns a live URL object; the bridge and the recording both carry a URL as {} (no own enumerable properties), so its value is lost"
+    },
+    {
+      "name": "discoverAuthorizationServerMetadata",
+      "file": "packages/mcp/src/oauth/discovery.ts",
+      "line": 119,
+      "reason": "takes or returns a function"
+    },
+    {
+      "name": "discoverOAuthServerInfo",
+      "file": "packages/mcp/src/oauth/discovery.ts",
+      "line": 148,
+      "reason": "checks `instanceof`: class identity does not survive the bridge"
+    },
+    {
+      "name": "resourceUrlFromServerUrl",
+      "file": "packages/mcp/src/oauth/discovery.ts",
+      "line": 196,
+      "reason": "returns a live URL object; the bridge and the recording both carry a URL as {} (no own enumerable properties), so its value is lost"
+    },
+    {
+      "name": "OAuthError",
+      "file": "packages/mcp/src/oauth/errors.ts",
+      "line": 1,
+      "reason": "class: extends another class, public field `code`, public field `errorUri`"
+    },
+    {
+      "name": "OAuthIssuerMismatchError",
+      "file": "packages/mcp/src/oauth/errors.ts",
+      "line": 13,
+      "reason": "class: extends another class, public field `expected`, public field `received`"
+    },
+    {
+      "name": "OAuthInsecureEndpointError",
+      "file": "packages/mcp/src/oauth/errors.ts",
+      "line": 28,
+      "reason": "class: extends another class, public field `endpoint`"
+    },
+    {
+      "name": "OAuthRegistrationError",
+      "file": "packages/mcp/src/oauth/errors.ts",
+      "line": 38,
+      "reason": "class: extends another class, public field `status`, public field `body`"
+    },
+    {
+      "name": "McpOAuthAuthorizationRequiredError",
+      "file": "packages/mcp/src/oauth/errors.ts",
+      "line": 50,
+      "reason": "class: extends another class"
+    },
+    {
+      "name": "McpRefreshLockBusyError",
+      "file": "packages/mcp/src/oauth/errors.ts",
+      "line": 61,
+      "reason": "class: extends another class"
+    },
+    {
+      "name": "startAuthorization",
+      "file": "packages/mcp/src/oauth/flow.ts",
+      "line": 181,
+      "reason": "PKCE verifier comes from crypto.getRandomValues, which --pin-clock does not pin; also returns a live URL"
+    },
+    {
+      "name": "registerClient",
+      "file": "packages/mcp/src/oauth/flow.ts",
+      "line": 259,
+      "reason": "takes or returns a function"
+    },
+    {
+      "name": "exchangeAuthorizationCode",
+      "file": "packages/mcp/src/oauth/flow.ts",
+      "line": 290,
+      "reason": "uses `TokenRequestOptions`, which has function members"
+    },
+    {
+      "name": "refreshAuthorization",
+      "file": "packages/mcp/src/oauth/flow.ts",
+      "line": 306,
+      "reason": "uses `TokenRequestOptions`, which has function members"
+    },
+    {
+      "name": "authorizeMcp",
+      "file": "packages/mcp/src/oauth/flow.ts",
+      "line": 468,
+      "reason": "checks `instanceof`: class identity does not survive the bridge"
+    },
+    {
+      "name": "adaptOAuthProvider",
+      "file": "packages/mcp/src/oauth/flow.ts",
+      "line": 500,
+      "reason": "uses `OAuthClientProvider`, which has function members"
+    },
+    {
+      "name": "listenForLoopbackSignIn",
+      "file": "packages/mcp/src/oauth/loopback.ts",
+      "line": 36,
+      "reason": "takes or returns a function"
+    },
+    {
+      "name": "waitForLoopbackSignIn",
+      "file": "packages/mcp/src/oauth/loopback.ts",
+      "line": 73,
+      "reason": "takes or returns a function"
+    },
+    {
+      "name": "MemoryOAuthStateStore",
+      "file": "packages/mcp/src/oauth/provider.ts",
+      "line": 40,
+      "reason": "class: in-memory state holder for McpOAuthProvider (kept in TS); structuredClone semantics, no data-in/data-out work"
+    },
+    {
+      "name": "McpOAuthProvider",
+      "file": "packages/mcp/src/oauth/provider.ts",
+      "line": 53,
+      "reason": "class: public field `redirectUrl`, public field `clientMetadata`, public field `clientMetadataDocument`, async or generator method `state`, async or generator method `clientInformation`, async or generator method `saveClientInformation`, async or generator method `tokens`, async or generator method `saveTokens`, async or generator method `redirectToAuthorization`, async or generator method `saveCodeVerifier`, async or generator method `codeVerifier`, async or generator method `invalidateCredentials`, async or generator method `saveDiscoveryState`, async or generator method `discoveryState`"
+    },
+    {
+      "name": "McpSignInCancelledError",
+      "file": "packages/mcp/src/oauth/sign-in.ts",
+      "line": 60,
+      "reason": "class: extends another class"
+    },
+    {
+      "name": "startMcpSignIn",
+      "file": "packages/mcp/src/oauth/sign-in.ts",
+      "line": 76,
+      "reason": "uses `McpSignInOptions`, which has function members"
+    },
+    {
+      "name": "completeMcpSignIn",
+      "file": "packages/mcp/src/oauth/sign-in.ts",
+      "line": 185,
+      "reason": "uses `McpSignInOptions`, which has function members"
+    },
+    {
+      "name": "cancellable",
+      "file": "packages/mcp/src/oauth/sign-in.ts",
+      "line": 225,
+      "reason": "takes or returns a function"
+    },
+    {
+      "name": "isHttpUrl",
+      "file": "packages/mcp/src/oauth/types.ts",
+      "line": 137,
+      "reason": "takes a live URL object; across the bridge a URL becomes {}/a string, which the original reads as having no protocol"
+    }
+  ]
+}

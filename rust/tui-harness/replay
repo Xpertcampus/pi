@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Replays TUI cases: rust/tui-harness/replay [--build <cmd>] <case|all> (default build: the original)
+here="$(cd "$(dirname "$0")" && pwd)"
+exec "$here/../pi-env.sh" python3 "$here/harness.py" replay "$@"

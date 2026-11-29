@@ -1,0 +1,15 @@
+args = [
+  "--model",
+  "fake/fake-1",
+  "--no-session",
+  "--tui-mode",
+  "regular",
+]
+steps = [
+  "wait fake-1$",
+  "type unsent text",
+  "wait unsent text",
+  "signal TERM",
+  "expect-exit 0",
+  "snapshot exit",
+]
