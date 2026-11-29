@@ -165,6 +165,17 @@ case("tool-write-long", [STARTED, 'type TOOL:write {"path": "notes.txt", "conten
 case("tool-write-error", [STARTED, 'type TOOL:write {"path": "src", "content": "x"}', "send enter",
                           r"wait tool said \d+ chars", "snapshot reply", *EXIT])
 
+# edit: a one-line change (the word diff), two edits with added lines in one call, text the file lacks, a missing
+# file. The row shows the preview diff once the arguments are complete, then the result.
+case("tool-edit", [STARTED, 'type TOOL:edit {"path": "src/main.ts", "edits": [{"oldText": "x = 1", "newText": "count = 2"}]}',
+                   "send enter", r"wait tool said \d+ chars", "snapshot reply", *EXIT])
+case("tool-edit-multi", [STARTED, r'type TOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Notes", "newText": "# Notes\n\nadded line"}, {"oldText": "🚀", "newText": "🚀 done"}]}',
+                         "send enter", r"wait tool said \d+ chars", "snapshot reply", *EXIT], size="100x40")
+case("tool-edit-fail", [STARTED, 'type TOOL:edit {"path": "a.txt", "edits": [{"oldText": "goodbye", "newText": "hi"}]}',
+                        "send enter", r"wait tool said \d+ chars", "snapshot reply", *EXIT])
+case("tool-edit-missing", [STARTED, 'type TOOL:edit {"path": "nope.txt", "edits": [{"oldText": "a", "newText": "b"}]}',
+                           "send enter", r"wait tool said \d+ chars", "snapshot reply", *EXIT])
+
 
 def toml_value(v):
     if isinstance(v, bool):

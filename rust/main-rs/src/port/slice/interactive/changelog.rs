@@ -7,12 +7,10 @@ use std::sync::LazyLock;
 use regex::{Captures, Regex};
 
 use super::super::config::json::js_trim;
+use super::super::tools::jsdiff::JS_SPACE;
 
 const GITHUB_REPO: &str = "earendil-works/pi";
 const CHANGELOG_LINK_BASE_PATH: &str = "packages/coding-agent";
-/// JS `\s`: the regex crate's `\s` adds U+0085 and lacks U+FEFF.
-const JS_SPACE: &str = r"\t\n\x0B\x0C\r \x{A0}\x{1680}\x{2000}-\x{200A}\x{2028}\x{2029}\x{202F}\x{205F}\x{3000}\x{FEFF}";
-
 static VERSION_RE: LazyLock<Regex> = LazyLock::new(|| {
     // INFALLIBLE: a fixed pattern.
     Regex::new(&format!(r"##[{JS_SPACE}]+\[?([0-9]+)\.([0-9]+)\.([0-9]+)"))

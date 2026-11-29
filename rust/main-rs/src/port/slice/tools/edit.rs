@@ -111,6 +111,41 @@ pub fn execute(params: &Value, ctx: &ToolContext) -> Result<ToolOutcome, String>
     ))
 }
 
+/// `computeEditsDiff(path, edits, cwd)`: the diff the edit would make, without writing it (the edit row's preview).
+/// Errors carry the tool's own messages, so a failed call shows its error once.
+pub fn compute_edits_diff(
+    path: &str,
+    edits: &[(String, String)],
+    cwd: &std::path::Path,
+    home: &str,
+) -> Result<Value, String> {
+    let absolute = resolve_to_cwd(path, cwd, home)?;
+    if let Err(e) = access(&absolute, true) {
+        return Err(format!(
+            "Could not edit file: {path}. Error code: {}.",
+            error_code(&e).0
+        ));
+    }
+    let buffer = std::fs::read(&absolute).map_err(|e| fs_error(&e, "read", Some(&absolute)))?;
+    let raw = String::from_utf8_lossy(&buffer);
+    let content = raw.strip_prefix('\u{feff}').unwrap_or(&raw);
+    let normalized = normalize_to_lf(content);
+    let edits: Vec<Edit> = edits
+        .iter()
+        .map(|(old_text, new_text)| Edit {
+            old_text: old_text.clone(),
+            new_text: new_text.clone(),
+        })
+        .collect();
+    let applied = apply_edits_to_normalized_content(&normalized, &edits, path)?;
+    Ok(generate_edit_diff(
+        path,
+        &normalized,
+        &applied.new_content,
+        &applied.replacements,
+    ))
+}
+
 pub fn normalize_to_lf(text: &str) -> String {
     text.replace("\r\n", "\n").replace('\r', "\n")
 }

@@ -1,0 +1,11 @@
+args = ["--model", "fake/fake-1", "--no-session"]
+steps = [
+  "wait fake-1$",
+  "type TOOL:edit {\"path\": \"nope.txt\", \"edits\": [{\"oldText\": \"a\", \"newText\": \"b\"}]}",
+  "send enter",
+  "wait tool said \\d+ chars",
+  "snapshot reply",
+  "send ctrl+c ctrl+c",
+  "expect-exit 0",
+  "snapshot exit",
+]

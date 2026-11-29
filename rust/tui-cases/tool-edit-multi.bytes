@@ -1,0 +1,190 @@
+\e[?1049h\e[?7l\e[?1000h\e[?1002h\e[?1003h\e[?1004h\e[?1006h\e[2J\e[H\e[?25l\e[?2004h\e[>7u\e[?u\e]7501;?\e\\\e[c\e[?25l\e[?2031h\e]10;?\x07\e]11;?\x07\e]4;0;?\x07\e]4;1;?\x07\e]4;2;?\x07\e]4;3;?\x07\e]4;4;?\x07\e]4;5;?\x07\e]4;6;?\x07\e]4;7;?\x07\e]4;8;?\x07\e]4;9;?\x07\e]4;10;?\x07\e]4;11;?\x07\e]4;12;?\x07\e]4;13;?\x07\e]4;14;?\x07\e]4;15;?\x07\e[c\e[?2026h\e[2J\e[1;1H\e[2K\e[0m\e]8;;\x07\e[2;1H\e[2K\e[0m\e]8;;\x07\e[3;1H\e[2K\e[0m\e]8;;\x07\e[4;1H\e[2K\e[0m\e]8;;\x07\e[5;1H\e[2K\e[0m\e]8;;\x07\e[6;1H\e[2K\e[0m\e]8;;\x07\e[7;1H\e[2K\e[0m\e]8;;\x07\e[8;1H\e[2K\e[0m\e]8;;\x07\e[9;1H\e[2K\e[0m\e]8;;\x07\e[10;1H\e[2K\e[0m\e]8;;\x07\e[11;1H\e[2K\e[0m\e]8;;\x07\e[12;1H\e[2K\e[0m\e]8;;\x07\e[13;1H\e[2K\e[0m\e]8;;\x07\e[14;1H\e[2K\e[0m\e]8;;\x07\e[15;1H\e[2K\e[0m\e]8;;\x07\e[16;1H\e[2K\e[0m\e]8;;\x07\e[17;1H\e[2K\e[0m\e]8;;\x07\e[18;1H\e[2K\e[0m\e]8;;\x07\e[19;1H\e[2K\e[0m\e]8;;\x07\e[20;1H\e[2K\e[0m\e]8;;\x07\e[21;1H\e[2K\e[0m\e]8;;\x07\e[22;1H\e[2K\e[0m\e]8;;\x07\e[23;1H\e[2K\e[0m\e]8;;\x07\e[24;1H\e[2K\e[0m\e]8;;\x07\e[25;1H\e[2K\e[0m\e]8;;\x07\e[26;1H\e[2K\e[0m\e]8;;\x07\e[27;1H\e[2K\e[0m\e]8;;\x07\e[28;1H\e[2K\e[0m\e]8;;\x07\e[29;1H\e[2K\e[0m\e]8;;\x07\e[30;1H\e[2K\e[0m\e]8;;\x07\e[31;1H\e[2K\e[0m\e]8;;\x07\e[32;1H\e[2K\e[0m\e]8;;\x07\e[33;1H\e[2K\e[0m\e]8;;\x07\e[34;1H\e[2K\e[0m\e]8;;\x07\e[35;1H\e[2K\e[0m\e]8;;\x07\e[36;1H\e[2K\e[39m\e[2m────────────────────────────────────────────────────────────────────────────────────────────────────\e[22;39m\e[0m\e]8;;\x07\e[37;1H\e[2K\e[7m \e[27m                                                                                                   \e[0m\e]8;;\x07\e[38;1H\e[2K\e[39m\e[2m────────────────────────────────────────────────────────────────────────────────────────────────────\e[22;39m\e[0m\e]8;;\x07\e[39;1H\e[2K\e[39m\e[2m~/proj\e[22;39m\e[0m\e]8;;\x07\e[40;1H\e[2K\e[39m\e[2m0.0%/128k (auto)\e[22;39m\e[39m\e[2m                                                                              fake-1\e[22;39m\e[0m\e]8;;\x07\e[37;1H\e[?25l\e[?2026l
+\e]0;π - proj\x07\e[?2026h\e[2;1H\e[2K \e[38;5;174m\e[48;5;67m▀\e[0m\e[38;5;174m▀█\e[0m  \e[38;5;244mv<VERSION>\e[39m                                                                                        \e[0m\e]8;;\x07\e[3;1H\e[2K \e[38;5;67m█▀\e[0m \e[38;5;179m█\e[0m \e[38;5;244mescape\e[39m\e[38;5;247m interrupt\e[39m\e[38;5;247m · \e[39m\e[38;5;244mctrl+c/ctrl+d\e[39m\e[38;5;247m clear/exit\e[39m\e[38;5;247m · \e[39m\e[38;5;244m/\e[39m\e[38;5;247m commands\e[39m\e[38;5;247m · \e[39m\e[38;5;244m!\e[39m\e[38;5;247m bash\e[39m\e[38;5;247m · \e[39m\e[38;5;244mctrl+o\e[39m\e[38;5;247m more\e[39m               \e[0m\e]8;;\x07\e[4;1H\e[2K \e[38;5;244mPress ctrl+o to show full startup help and loaded resources.\e[39m                                       \e[0m\e]8;;\x07\e[5;1H\e[2K                                                                                                    \e[0m\e]8;;\x07\e[6;1H\e[2K \e[38;5;244mPi can explain its own features and look up its docs. Ask it how to use or extend Pi.\e[39m              \e[0m\e]8;;\x07\e[9;1H\e[2K \e[38;5;142mWarning: fd not found. Offline mode enabled, skipping download.\e[39m                                    \e[0m\e]8;;\x07\e[10;1H\e[2K \e[38;5;142mWarning: ripgrep not found. Offline mode enabled, skipping download.\e[39m                               \e[0m\e]8;;\x07\e[36;1H\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\e[38;1H\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\e[39;1H\e[2K\e[38;5;244m~/proj\e[39m\e[0m\e]8;;\x07\e[40;1H\e[2K\e[38;5;244m0.0%/128k (auto)\e[39m\e[38;5;244m                                                                              fake-1\e[39m\e[0m\e]8;;\x07\e[37;1H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KT\e[7m \e[27m                                                                                                  \e[0m\e]8;;\x07\e[37;2H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTO\e[7m \e[27m                                                                                                 \e[0m\e]8;;\x07\e[37;3H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOO\e[7m \e[27m                                                                                                \e[0m\e]8;;\x07\e[37;4H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL\e[7m \e[27m                                                                                               \e[0m\e]8;;\x07\e[37;5H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:\e[7m \e[27m                                                                                              \e[0m\e]8;;\x07\e[37;6H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:e\e[7m \e[27m                                                                                             \e[0m\e]8;;\x07\e[37;7H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:ed\e[7m \e[27m                                                                                            \e[0m\e]8;;\x07\e[37;8H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edi\e[7m \e[27m                                                                                           \e[0m\e]8;;\x07\e[37;9H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit\e[7m \e[27m                                                                                          \e[0m\e]8;;\x07\e[37;10H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit \e[7m \e[27m                                                                                         \e[0m\e]8;;\x07\e[37;11H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {\e[7m \e[27m                                                                                        \e[0m\e]8;;\x07\e[37;12H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"\e[7m \e[27m                                                                                       \e[0m\e]8;;\x07\e[37;13H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"p\e[7m \e[27m                                                                                      \e[0m\e]8;;\x07\e[37;14H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"pa\e[7m \e[27m                                                                                     \e[0m\e]8;;\x07\e[37;15H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"pat\e[7m \e[27m                                                                                    \e[0m\e]8;;\x07\e[37;16H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path\e[7m \e[27m                                                                                   \e[0m\e]8;;\x07\e[37;17H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path"\e[7m \e[27m                                                                                  \e[0m\e]8;;\x07\e[37;18H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path":\e[7m \e[27m                                                                                 \e[0m\e]8;;\x07\e[37;19H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": \e[7m \e[27m                                                                                \e[0m\e]8;;\x07\e[37;20H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "\e[7m \e[27m                                                                               \e[0m\e]8;;\x07\e[37;21H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "n\e[7m \e[27m                                                                              \e[0m\e]8;;\x07\e[37;22H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "no\e[7m \e[27m                                                                             \e[0m\e]8;;\x07\e[37;23H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "not\e[7m \e[27m                                                                            \e[0m\e]8;;\x07\e[37;24H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "note\e[7m \e[27m                                                                           \e[0m\e]8;;\x07\e[37;25H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes\e[7m \e[27m                                                                          \e[0m\e]8;;\x07\e[37;26H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.\e[7m \e[27m                                                                         \e[0m\e]8;;\x07\e[37;27H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.m\e[7m \e[27m                                                                        \e[0m\e]8;;\x07\e[37;28H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md\e[7m \e[27m                                                                       \e[0m\e]8;;\x07\e[37;29H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md"\e[7m \e[27m                                                                      \e[0m\e]8;;\x07\e[37;30H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md",\e[7m \e[27m                                                                     \e[0m\e]8;;\x07\e[37;31H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", \e[7m \e[27m                                                                    \e[0m\e]8;;\x07\e[37;32H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "\e[7m \e[27m                                                                   \e[0m\e]8;;\x07\e[37;33H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "e\e[7m \e[27m                                                                  \e[0m\e]8;;\x07\e[37;34H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "ed\e[7m \e[27m                                                                 \e[0m\e]8;;\x07\e[37;35H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edi\e[7m \e[27m                                                                \e[0m\e]8;;\x07\e[37;36H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edit\e[7m \e[27m                                                               \e[0m\e]8;;\x07\e[37;37H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits\e[7m \e[27m                                                              \e[0m\e]8;;\x07\e[37;38H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits"\e[7m \e[27m                                                             \e[0m\e]8;;\x07\e[37;39H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits":\e[7m \e[27m                                                            \e[0m\e]8;;\x07\e[37;40H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": \e[7m \e[27m                                                           \e[0m\e]8;;\x07\e[37;41H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [\e[7m \e[27m                                                          \e[0m\e]8;;\x07\e[37;42H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{\e[7m \e[27m                                                         \e[0m\e]8;;\x07\e[37;43H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"\e[7m \e[27m                                                        \e[0m\e]8;;\x07\e[37;44H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"o\e[7m \e[27m                                                       \e[0m\e]8;;\x07\e[37;45H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"ol\e[7m \e[27m                                                      \e[0m\e]8;;\x07\e[37;46H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"old\e[7m \e[27m                                                     \e[0m\e]8;;\x07\e[37;47H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldT\e[7m \e[27m                                                    \e[0m\e]8;;\x07\e[37;48H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldTe\e[7m \e[27m                                                   \e[0m\e]8;;\x07\e[37;49H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldTex\e[7m \e[27m                                                  \e[0m\e]8;;\x07\e[37;50H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText\e[7m \e[27m                                                 \e[0m\e]8;;\x07\e[37;51H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText"\e[7m \e[27m                                                \e[0m\e]8;;\x07\e[37;52H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText":\e[7m \e[27m                                               \e[0m\e]8;;\x07\e[37;53H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": \e[7m \e[27m                                              \e[0m\e]8;;\x07\e[37;54H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "\e[7m \e[27m                                             \e[0m\e]8;;\x07\e[37;55H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "#\e[7m \e[27m                                            \e[0m\e]8;;\x07\e[37;56H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# \e[7m \e[27m                                           \e[0m\e]8;;\x07\e[37;57H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# N\e[7m \e[27m                                          \e[0m\e]8;;\x07\e[37;58H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# No\e[7m \e[27m                                         \e[0m\e]8;;\x07\e[37;59H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Not\e[7m \e[27m                                        \e[0m\e]8;;\x07\e[37;60H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Note\e[7m \e[27m                                       \e[0m\e]8;;\x07\e[37;61H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Notes\e[7m \e[27m                                      \e[0m\e]8;;\x07\e[37;62H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Notes"\e[7m \e[27m                                     \e[0m\e]8;;\x07\e[37;63H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Notes",\e[7m \e[27m                                    \e[0m\e]8;;\x07\e[37;64H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Notes", \e[7m \e[27m                                   \e[0m\e]8;;\x07\e[37;65H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Notes", "\e[7m \e[27m                                  \e[0m\e]8;;\x07\e[37;66H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Notes", "n\e[7m \e[27m                                 \e[0m\e]8;;\x07\e[37;67H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Notes", "ne\e[7m \e[27m                                \e[0m\e]8;;\x07\e[37;68H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Notes", "new\e[7m \e[27m                               \e[0m\e]8;;\x07\e[37;69H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Notes", "newT\e[7m \e[27m                              \e[0m\e]8;;\x07\e[37;70H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Notes", "newTe\e[7m \e[27m                             \e[0m\e]8;;\x07\e[37;71H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Notes", "newTex\e[7m \e[27m                            \e[0m\e]8;;\x07\e[37;72H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Notes", "newText\e[7m \e[27m                           \e[0m\e]8;;\x07\e[37;73H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Notes", "newText"\e[7m \e[27m                          \e[0m\e]8;;\x07\e[37;74H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Notes", "newText":\e[7m \e[27m                         \e[0m\e]8;;\x07\e[37;75H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Notes", "newText": \e[7m \e[27m                        \e[0m\e]8;;\x07\e[37;76H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Notes", "newText": "\e[7m \e[27m                       \e[0m\e]8;;\x07\e[37;77H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Notes", "newText": "#\e[7m \e[27m                      \e[0m\e]8;;\x07\e[37;78H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Notes", "newText": "# \e[7m \e[27m                     \e[0m\e]8;;\x07\e[37;79H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Notes", "newText": "# N\e[7m \e[27m                    \e[0m\e]8;;\x07\e[37;80H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Notes", "newText": "# No\e[7m \e[27m                   \e[0m\e]8;;\x07\e[37;81H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Notes", "newText": "# Not\e[7m \e[27m                  \e[0m\e]8;;\x07\e[37;82H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Notes", "newText": "# Note\e[7m \e[27m                 \e[0m\e]8;;\x07\e[37;83H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Notes", "newText": "# Notes\e[7m \e[27m                \e[0m\e]8;;\x07\e[37;84H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Notes", "newText": "# Notes\\\e[7m \e[27m               \e[0m\e]8;;\x07\e[37;85H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Notes", "newText": "# Notes\\n\e[7m \e[27m              \e[0m\e]8;;\x07\e[37;86H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Notes", "newText": "# Notes\\n\\\e[7m \e[27m             \e[0m\e]8;;\x07\e[37;87H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Notes", "newText": "# Notes\\n\\n\e[7m \e[27m            \e[0m\e]8;;\x07\e[37;88H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Notes", "newText": "# Notes\\n\\na\e[7m \e[27m           \e[0m\e]8;;\x07\e[37;89H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Notes", "newText": "# Notes\\n\\nad\e[7m \e[27m          \e[0m\e]8;;\x07\e[37;90H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Notes", "newText": "# Notes\\n\\nadd\e[7m \e[27m         \e[0m\e]8;;\x07\e[37;91H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Notes", "newText": "# Notes\\n\\nadde\e[7m \e[27m        \e[0m\e]8;;\x07\e[37;92H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Notes", "newText": "# Notes\\n\\nadded\e[7m \e[27m       \e[0m\e]8;;\x07\e[37;93H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Notes", "newText": "# Notes\\n\\nadded \e[7m \e[27m      \e[0m\e]8;;\x07\e[37;94H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Notes", "newText": "# Notes\\n\\nadded l\e[7m \e[27m     \e[0m\e]8;;\x07\e[37;95H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Notes", "newText": "# Notes\\n\\nadded li\e[7m \e[27m    \e[0m\e]8;;\x07\e[37;96H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Notes", "newText": "# Notes\\n\\nadded lin\e[7m \e[27m   \e[0m\e]8;;\x07\e[37;97H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Notes", "newText": "# Notes\\n\\nadded line\e[7m \e[27m  \e[0m\e]8;;\x07\e[37;98H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Notes", "newText": "# Notes\\n\\nadded line"\e[7m \e[27m \e[0m\e]8;;\x07\e[37;99H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Notes", "newText": "# Notes\\n\\nadded line"}\e[7m \e[27m\e[0m\e]8;;\x07\e[37;100H\e[?25l\e[?2026l
+\e[?2026h\e[35;1H\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\e[36;1H\e[2KTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Notes", "newText": "# Notes\\n\\nadded        \e[0m\e]8;;\x07\e[37;1H\e[2Kline"},\e[7m \e[27m                                                                                            \e[0m\e]8;;\x07\e[37;8H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2Kline"}, \e[7m \e[27m                                                                                           \e[0m\e]8;;\x07\e[37;9H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2Kline"}, {\e[7m \e[27m                                                                                          \e[0m\e]8;;\x07\e[37;10H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2Kline"}, {"\e[7m \e[27m                                                                                         \e[0m\e]8;;\x07\e[37;11H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2Kline"}, {"o\e[7m \e[27m                                                                                        \e[0m\e]8;;\x07\e[37;12H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2Kline"}, {"ol\e[7m \e[27m                                                                                       \e[0m\e]8;;\x07\e[37;13H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2Kline"}, {"old\e[7m \e[27m                                                                                      \e[0m\e]8;;\x07\e[37;14H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2Kline"}, {"oldT\e[7m \e[27m                                                                                     \e[0m\e]8;;\x07\e[37;15H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2Kline"}, {"oldTe\e[7m \e[27m                                                                                    \e[0m\e]8;;\x07\e[37;16H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2Kline"}, {"oldTex\e[7m \e[27m                                                                                   \e[0m\e]8;;\x07\e[37;17H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2Kline"}, {"oldText\e[7m \e[27m                                                                                  \e[0m\e]8;;\x07\e[37;18H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2Kline"}, {"oldText"\e[7m \e[27m                                                                                 \e[0m\e]8;;\x07\e[37;19H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2Kline"}, {"oldText":\e[7m \e[27m                                                                                \e[0m\e]8;;\x07\e[37;20H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2Kline"}, {"oldText": \e[7m \e[27m                                                                               \e[0m\e]8;;\x07\e[37;21H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2Kline"}, {"oldText": "\e[7m \e[27m                                                                              \e[0m\e]8;;\x07\e[37;22H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2Kline"}, {"oldText": "🚀\e[7m \e[27m                                                                            \e[0m\e]8;;\x07\e[37;24H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2Kline"}, {"oldText": "🚀"\e[7m \e[27m                                                                           \e[0m\e]8;;\x07\e[37;25H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2Kline"}, {"oldText": "🚀",\e[7m \e[27m                                                                          \e[0m\e]8;;\x07\e[37;26H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2Kline"}, {"oldText": "🚀", \e[7m \e[27m                                                                         \e[0m\e]8;;\x07\e[37;27H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2Kline"}, {"oldText": "🚀", "\e[7m \e[27m                                                                        \e[0m\e]8;;\x07\e[37;28H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2Kline"}, {"oldText": "🚀", "n\e[7m \e[27m                                                                       \e[0m\e]8;;\x07\e[37;29H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2Kline"}, {"oldText": "🚀", "ne\e[7m \e[27m                                                                      \e[0m\e]8;;\x07\e[37;30H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2Kline"}, {"oldText": "🚀", "new\e[7m \e[27m                                                                     \e[0m\e]8;;\x07\e[37;31H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2Kline"}, {"oldText": "🚀", "newT\e[7m \e[27m                                                                    \e[0m\e]8;;\x07\e[37;32H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2Kline"}, {"oldText": "🚀", "newTe\e[7m \e[27m                                                                   \e[0m\e]8;;\x07\e[37;33H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2Kline"}, {"oldText": "🚀", "newTex\e[7m \e[27m                                                                  \e[0m\e]8;;\x07\e[37;34H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2Kline"}, {"oldText": "🚀", "newText\e[7m \e[27m                                                                 \e[0m\e]8;;\x07\e[37;35H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2Kline"}, {"oldText": "🚀", "newText"\e[7m \e[27m                                                                \e[0m\e]8;;\x07\e[37;36H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2Kline"}, {"oldText": "🚀", "newText":\e[7m \e[27m                                                               \e[0m\e]8;;\x07\e[37;37H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2Kline"}, {"oldText": "🚀", "newText": \e[7m \e[27m                                                              \e[0m\e]8;;\x07\e[37;38H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2Kline"}, {"oldText": "🚀", "newText": "\e[7m \e[27m                                                             \e[0m\e]8;;\x07\e[37;39H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2Kline"}, {"oldText": "🚀", "newText": "🚀\e[7m \e[27m                                                           \e[0m\e]8;;\x07\e[37;41H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2Kline"}, {"oldText": "🚀", "newText": "🚀 \e[7m \e[27m                                                          \e[0m\e]8;;\x07\e[37;42H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2Kline"}, {"oldText": "🚀", "newText": "🚀 d\e[7m \e[27m                                                         \e[0m\e]8;;\x07\e[37;43H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2Kline"}, {"oldText": "🚀", "newText": "🚀 do\e[7m \e[27m                                                        \e[0m\e]8;;\x07\e[37;44H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2Kline"}, {"oldText": "🚀", "newText": "🚀 don\e[7m \e[27m                                                       \e[0m\e]8;;\x07\e[37;45H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2Kline"}, {"oldText": "🚀", "newText": "🚀 done\e[7m \e[27m                                                      \e[0m\e]8;;\x07\e[37;46H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2Kline"}, {"oldText": "🚀", "newText": "🚀 done"\e[7m \e[27m                                                     \e[0m\e]8;;\x07\e[37;47H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2Kline"}, {"oldText": "🚀", "newText": "🚀 done"}\e[7m \e[27m                                                    \e[0m\e]8;;\x07\e[37;48H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2Kline"}, {"oldText": "🚀", "newText": "🚀 done"}]\e[7m \e[27m                                                   \e[0m\e]8;;\x07\e[37;49H\e[?25l\e[?2026l
+\e[?2026h\e[37;1H\e[2Kline"}, {"oldText": "🚀", "newText": "🚀 done"}]}\e[7m \e[27m                                                  \e[0m\e]8;;\x07\e[37;50H\e[?25l\e[?2026l
+\e[?2026h\e[35;1H\e[2K\e[0m\e]8;;\x07\e[36;1H\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\e[37;1H\e[2K\e[7m \e[27m                                                                                                   \e[0m\e]8;;\x07\e[37;1H\e[?25l\e[?2026l
+\e[?2026h\e[12;1H\e[2K\e[48;5;17m                                                                                                    \e[49m\e[0m\e]8;;\x07\e[13;1H\e[2K\e[48;5;17m \e[39mTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Notes", "newText": "# Notes\\n\\nadded       \e[49m\e[0m\e]8;;\x07\e[14;1H\e[2K\e[48;5;17m line"}, {"oldText": "🚀", "newText": "🚀 done"}]}                                                  \e[49m\e[0m\e]8;;\x07\e[15;1H\e[2K\e[48;5;17m                                                                                                    \e[49m\e[0m\e]8;;\x07\e[36;1H\e[2K\e[38;5;242m── \e[39m\e[38;5;242m⠋\e[39m \e[38;5;242mWorking\e[39m\e[38;5;242m ───────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\e[40;1H\e[2K\e[38;5;244m1.0%/128k (auto)\e[39m\e[38;5;244m                                                                              fake-1\e[39m\e[0m\e]8;;\x07\e[37;1H\e[?25l\e[?2026l
+\e[?2026h\e[17;1H\e[2K\e[48;5;22m                                                                                                    \e[49m\e[0m\e]8;;\x07\e[18;1H\e[2K\e[48;5;22m \e[39m\e[1medit\e[22m\e[39m \e[38;5;170mnotes.md\e[39m                                                                                      \e[49m\e[0m\e]8;;\x07\e[19;1H\e[2K\e[48;5;22m                                                                                                    \e[49m\e[0m\e]8;;\x07\e[20;1H\e[2K\e[48;5;22m \e[38;5;247m 1 # Notes\e[39m                                                                                         \e[49m\e[0m\e]8;;\x07\e[21;1H\e[2K\e[48;5;22m \e[38;5;247m 2 \e[39m                                                                                                \e[49m\e[0m\e]8;;\x07\e[22;1H\e[2K\e[48;5;22m \e[38;5;209m-3 ünïcødé ✓ 🚀\e[39m                                                                                    \e[49m\e[0m\e]8;;\x07\e[23;1H\e[2K\e[48;5;22m \e[38;5;34m+3 added line\e[39m                                                                                      \e[49m\e[0m\e]8;;\x07\e[24;1H\e[2K\e[48;5;22m \e[38;5;34m+4 \e[39m                                                                                                \e[49m\e[0m\e]8;;\x07\e[25;1H\e[2K\e[48;5;22m \e[38;5;34m+5 ünïcødé ✓ 🚀 done\e[39m                                                                               \e[49m\e[0m\e]8;;\x07\e[26;1H\e[2K\e[48;5;22m                                                                                                    \e[49m\e[0m\e]8;;\x07\e[40;1H\e[2K\e[38;5;244m↑100 ↓5 0.1%/128k (auto)\e[39m\e[38;5;244m                                                                      fake-1\e[39m\e[0m\e]8;;\x07\e[37;1H\e[?25l\e[?2026l
+\e[?2026h\e[28;1H\e[2K tool said 45 chars. fake reply 474d279bc4f9                                                        \e[0m\e]8;;\x07\e[36;1H\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\e[40;1H\e[2K\e[38;5;244m↑200 ↓10 0.1%/128k (auto)\e[39m\e[38;5;244m                                                                     fake-1\e[39m\e[0m\e]8;;\x07\e[37;1H\e[?25l\e[?2026l
+# snapshot reply
+\e[?2026h\e[37;1H\e[?25l\e[?2026l
+\e[?2031l\e[<u\e[?2026h\e[37;1H\e[?25l\e[?2026l
+\e[?2026h\e[?1006l\e[?1004l\e[?1003l\e[?1002l\e[?1000l\e[?7h\e[?2026l
+\e[?25h\e[?2004l\e[?2026h\e[?1049l\e[?25h\e[?2026l
+\e[?2026h\e[0m\e]8;;\x07\x0d\x0a
+ \e[38;5;174m\e[48;5;67m▀\e[0m\e[38;5;174m▀█\e[0m  \e[38;5;244mv<VERSION>\e[39m                                                                                        \e[0m\e]8;;\x07\x0d\x0a
+ \e[38;5;67m█▀\e[0m \e[38;5;179m█\e[0m \e[38;5;244mescape\e[39m\e[38;5;247m interrupt\e[39m\e[38;5;247m · \e[39m\e[38;5;244mctrl+c/ctrl+d\e[39m\e[38;5;247m clear/exit\e[39m\e[38;5;247m · \e[39m\e[38;5;244m/\e[39m\e[38;5;247m commands\e[39m\e[38;5;247m · \e[39m\e[38;5;244m!\e[39m\e[38;5;247m bash\e[39m\e[38;5;247m · \e[39m\e[38;5;244mctrl+o\e[39m\e[38;5;247m more\e[39m               \e[0m\e]8;;\x07\x0d\x0a
+ \e[38;5;244mPress ctrl+o to show full startup help and loaded resources.\e[39m                                       \e[0m\e]8;;\x07\x0d\x0a
+                                                                                                    \e[0m\e]8;;\x07\x0d\x0a
+ \e[38;5;244mPi can explain its own features and look up its docs. Ask it how to use or extend Pi.\e[39m              \e[0m\e]8;;\x07\x0d\x0a
+\e[0m\e]8;;\x07\x0d\x0a
+\e[0m\e]8;;\x07\x0d\x0a
+ \e[38;5;142mWarning: fd not found. Offline mode enabled, skipping download.\e[39m                                    \e[0m\e]8;;\x07\x0d\x0a
+ \e[38;5;142mWarning: ripgrep not found. Offline mode enabled, skipping download.\e[39m                               \e[0m\e]8;;\x07\x0d\x0a
+\e[0m\e]8;;\x07\x0d\x0a
+\e[48;5;17m                                                                                                    \e[49m\e[0m\e]8;;\x07\x0d\x0a
+\e[48;5;17m \e[39mTOOL:edit {"path": "notes.md", "edits": [{"oldText": "# Notes", "newText": "# Notes\\n\\nadded       \e[49m\e[0m\e]8;;\x07\x0d\x0a
+\e[48;5;17m line"}, {"oldText": "🚀", "newText": "🚀 done"}]}                                                  \e[49m\e[0m\e]8;;\x07\x0d\x0a
+\e[48;5;17m                                                                                                    \e[49m\e[0m\e]8;;\x07\x0d\x0a
+\e[0m\e]8;;\x07\x0d\x0a
+\e[48;5;22m                                                                                                    \e[49m\e[0m\e]8;;\x07\x0d\x0a
+\e[48;5;22m \e[39m\e[1medit\e[22m\e[39m \e[38;5;170mnotes.md\e[39m                                                                                      \e[49m\e[0m\e]8;;\x07\x0d\x0a
+\e[48;5;22m                                                                                                    \e[49m\e[0m\e]8;;\x07\x0d\x0a
+\e[48;5;22m \e[38;5;247m 1 # Notes\e[39m                                                                                         \e[49m\e[0m\e]8;;\x07\x0d\x0a
+\e[48;5;22m \e[38;5;247m 2 \e[39m                                                                                                \e[49m\e[0m\e]8;;\x07\x0d\x0a
+\e[48;5;22m \e[38;5;209m-3 ünïcødé ✓ 🚀\e[39m                                                                                    \e[49m\e[0m\e]8;;\x07\x0d\x0a
+\e[48;5;22m \e[38;5;34m+3 added line\e[39m                                                                                      \e[49m\e[0m\e]8;;\x07\x0d\x0a
+\e[48;5;22m \e[38;5;34m+4 \e[39m                                                                                                \e[49m\e[0m\e]8;;\x07\x0d\x0a
+\e[48;5;22m \e[38;5;34m+5 ünïcødé ✓ 🚀 done\e[39m                                                                               \e[49m\e[0m\e]8;;\x07\x0d\x0a
+\e[48;5;22m                                                                                                    \e[49m\e[0m\e]8;;\x07\x0d\x0a
+\e[0m\e]8;;\x07\x0d\x0a
+ tool said 45 chars. fake reply 474d279bc4f9                                                        \e[0m\e]8;;\x07\x0d\x0a
+\e[0m\e]8;;\x07\x0d\x0a
+\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[7m \e[27m                                                                                                   \e[0m\e]8;;\x07\x0d\x0a
+\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[38;5;244m~/proj\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[38;5;244m↑200 ↓10 0.1%/128k (auto)\e[39m\e[38;5;244m                                                                     fake-1\e[39m\e[0m\e]8;;\x07\e[?2026l
+\e[3A\e[1G\e[?25l \e[4B\x0d\x0a
+\e[?25h\e[?2004l\e]0;π - proj\x07
+# snapshot exit
+# snapshot <end>

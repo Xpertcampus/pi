@@ -1200,6 +1200,11 @@ impl Theme {
         chalk("\x1b[9m", "\x1b[29m", text)
     }
 
+    /// `inverse(text)`.
+    pub fn inverse(&self, text: &str) -> String {
+        chalk("\x1b[7m", "\x1b[27m", text)
+    }
+
     /// The token `getThinkingBorderColor(level)` draws with.
     pub fn thinking_border_token(level: &str) -> &'static str {
         match level {

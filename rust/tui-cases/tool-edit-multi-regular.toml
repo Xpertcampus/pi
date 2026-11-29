@@ -1,0 +1,18 @@
+args = [
+  "--model",
+  "fake/fake-1",
+  "--no-session",
+  "--tui-mode",
+  "regular",
+]
+size = "100x40"
+steps = [
+  "wait fake-1$",
+  "type TOOL:edit {\"path\": \"notes.md\", \"edits\": [{\"oldText\": \"# Notes\", \"newText\": \"# Notes\\n\\nadded line\"}, {\"oldText\": \"🚀\", \"newText\": \"🚀 done\"}]}",
+  "send enter",
+  "wait tool said \\d+ chars",
+  "snapshot reply",
+  "send ctrl+c ctrl+c",
+  "expect-exit 0",
+  "snapshot exit",
+]

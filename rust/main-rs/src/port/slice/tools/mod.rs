@@ -47,10 +47,10 @@
 
 mod bash;
 mod collate;
-mod edit;
+pub mod edit;
 mod find;
 mod grep;
-mod jsdiff;
+pub mod jsdiff;
 mod ls;
 pub mod path_utils;
 mod read;

@@ -1,0 +1,17 @@
+args = [
+  "--model",
+  "fake/fake-1",
+  "--no-session",
+  "--tui-mode",
+  "regular",
+]
+steps = [
+  "wait fake-1$",
+  "type TOOL:edit {\"path\": \"a.txt\", \"edits\": [{\"oldText\": \"goodbye\", \"newText\": \"hi\"}]}",
+  "send enter",
+  "wait tool said \\d+ chars",
+  "snapshot reply",
+  "send ctrl+c ctrl+c",
+  "expect-exit 0",
+  "snapshot exit",
+]

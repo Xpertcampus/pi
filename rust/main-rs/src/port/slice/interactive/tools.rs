@@ -1,8 +1,8 @@
 //! The tool call rows: `ToolExecutionComponent` (`modes/interactive/components/tool-execution.ts`) with the
-//! built-in renderers of read, bash, ls, grep, find and write (`core/tools/renderers/*.ts`), the helpers of
+//! built-in renderers of read, bash, ls, grep, find, write and edit (`core/tools/renderers/*.ts`), the helpers of
 //! `core/tools/render-utils.ts` they use and `VisualLinePreview` (`components/visual-truncate.ts`).
 //!
-//! shortcut: the other renderers (edit with its diff, extension tools) and the generic fallback are not ported:
+//! shortcut: extension tools' renderers and the generic fallback are not ported:
 //! [`has_renderer`] says which tools get a row, the session shows a warning for the rest.
 //! The rows stay collapsed: expanding (Ctrl+O, a click on the row) is not ported, and images are off.
 
@@ -33,6 +33,7 @@ enum Renderer {
     Grep,
     Find,
     Write,
+    Edit,
 }
 
 fn renderer_of(tool_name: &str) -> Option<Renderer> {
@@ -43,6 +44,7 @@ fn renderer_of(tool_name: &str) -> Option<Renderer> {
         "grep" => Some(Renderer::Grep),
         "find" => Some(Renderer::Find),
         "write" => Some(Renderer::Write),
+        "edit" => Some(Renderer::Edit),
         _ => None,
     }
 }
@@ -119,6 +121,9 @@ pub struct ToolExecution {
     timer: RefCell<TimerState>,
     container: Rc<Container>,
     content_box: Rc<BgBox>,
+    /// `selfRenderContainer`: edit draws its own background (`renderShell: "self"`).
+    self_render: Rc<Container>,
+    edit: RefCell<EditState>,
     ui: TuiRef,
     paths: Rc<Paths>,
 }
@@ -152,11 +157,17 @@ impl ToolExecution {
             timer: RefCell::default(),
             container: Container::new(),
             content_box: Rc::new(BgBox::new(1.0, 1.0, Some(bg("toolPendingBg")))),
+            self_render: Container::new(),
+            edit: RefCell::default(),
             ui,
             paths,
         });
         component.container.add_child(Rc::new(Spacer::new(1.0)));
-        let content: ComponentRef = component.content_box.clone();
+        let content: ComponentRef = if renderer == Renderer::Edit {
+            component.self_render.clone()
+        } else {
+            component.content_box.clone()
+        };
         component.container.add_child(content);
         component.update_display();
         Some(component)
@@ -194,6 +205,10 @@ impl ToolExecution {
 
     fn update_display(&self) {
         self.args_pending.set(false);
+        if self.renderer == Renderer::Edit {
+            self.update_edit_display();
+            return;
+        }
         let token = if self.is_partial.get() {
             "toolPendingBg"
         } else if self.is_error() {
@@ -235,6 +250,8 @@ impl ToolExecution {
             Renderer::Grep => format_search_call("grep", &args, &self.paths),
             Renderer::Find => format_search_call("find", &args, &self.paths),
             Renderer::Write => format_write_call(&args, self.expanded, &self.paths),
+            // Edit draws its own box (`update_edit_display`).
+            Renderer::Edit => String::new(),
         };
         Rc::new(Text::new(&text, 0.0, 0.0))
     }
@@ -268,6 +285,7 @@ impl ToolExecution {
                 0.0,
             )),
             // formatWriteResult: only an error's text; otherwise an empty container.
+            Renderer::Edit => Container::new(),
             Renderer::Write => match format_write_result(result, self.is_error()) {
                 Some(text) => Rc::new(Text::new(&text, 0.0, 0.0)),
                 None => Container::new(),
@@ -279,6 +297,106 @@ impl ToolExecution {
                 component
             }
         }
+    }
+
+    /// `updateDisplay()` for edit: its `renderCall` and `renderResult` with the state they share. The state the
+    /// result sets (its diff replaces the preview, a settled error) is applied before the call box is built, as the
+    /// original rebuilds the box in `renderResult`.
+    /// shortcut: the preview (`computeEditsDiff`) is computed when the arguments complete, synchronously; the
+    /// original awaits it, so its first frame with the preview can come later. The tool runs on the worker, so a
+    /// preview read after the write fails, and the result's diff then replaces it, as there.
+    fn update_edit_display(&self) {
+        let args = self.args.borrow().clone();
+        let input = renderable_preview_input(&args);
+        let key = input.as_ref().map(|i| json!(i).to_string());
+        let result = self.result.borrow().clone();
+        {
+            let mut st = self.edit.borrow_mut();
+            if st.key != key {
+                *st = EditState {
+                    key,
+                    ..EditState::default()
+                };
+            }
+            if self.args_complete.get()
+                && st.preview.is_none()
+                && let Some((path, edits)) = &input
+            {
+                let cwd = Path::new(&self.paths.cwd);
+                let preview = super::super::tools::edit::compute_edits_diff(
+                    path,
+                    edits,
+                    cwd,
+                    &self.paths.home,
+                );
+                st.preview = Some(preview.map(|v| v["diff"].as_str().unwrap_or("").to_string()));
+            }
+            if let Some(result) = &result {
+                if let Some(diff) = result.details["diff"].as_str().filter(|_| !result.is_error) {
+                    st.preview = Some(Ok(diff.to_string()));
+                }
+                st.settled_error = result.is_error;
+            }
+        }
+        self.self_render.clear();
+        self.self_render.add_child(self.build_edit_call(&args));
+        if let Some(result) = result {
+            let component = Container::new();
+            if let Some(output) = self.format_edit_result(&result) {
+                component.add_child(Rc::new(Spacer::new(1.0)));
+                component.add_child(Rc::new(Text::new(&output, self.output_pad, 0.0)));
+            }
+            self.self_render.add_child(component);
+        }
+        self.hide_component.set(false);
+    }
+
+    /// `buildEditCallComponent`: the header on the preview's background, then the preview's diff or error.
+    fn build_edit_call(&self, args: &Value) -> ComponentRef {
+        let t = theme::theme();
+        let st = self.edit.borrow();
+        let token = match &st.preview {
+            Some(Err(_)) => "toolErrorBg",
+            Some(Ok(_)) => "toolSuccessBg",
+            None if st.settled_error => "toolErrorBg",
+            None => "toolPendingBg",
+        };
+        let component = Rc::new(BgBox::new(1.0, 1.0, Some(bg(token))));
+        component.set_padding_x(self.output_pad);
+        let raw_path = str_arg(arg(args, "file_path").or_else(|| arg(args, "path")));
+        let call = format!(
+            "{} {}",
+            t.fg("toolTitle", &t.bold("edit")),
+            render_tool_path(raw_path, &self.paths, None)
+        );
+        component.add_child(Rc::new(Text::new(&call, 0.0, 0.0)));
+        if let Some(preview) = &st.preview {
+            let body = match preview {
+                Err(e) => t.fg("error", e),
+                Ok(diff) => super::diff::render_diff(diff),
+            };
+            component.add_child(Rc::new(Spacer::new(1.0)));
+            component.add_child(Rc::new(Text::new(&body, 0.0, 0.0)));
+        }
+        component
+    }
+
+    /// `formatEditResult`: an error the preview did not already show, or a result diff other than the preview's.
+    fn format_edit_result(&self, result: &ToolResult) -> Option<String> {
+        let st = self.edit.borrow();
+        if result.is_error {
+            let content = result.content.as_array().into_iter().flatten();
+            let texts: Vec<&str> = content
+                .filter(|c| c["type"] == "text")
+                .map(|c| c["text"].as_str().unwrap_or(""))
+                .collect();
+            let text = texts.join("\n");
+            let shown = matches!(&st.preview, Some(Err(e)) if *e == text);
+            return (!text.is_empty() && !shown).then(|| theme::theme().fg("error", &text));
+        }
+        let diff = result.details["diff"].as_str()?;
+        let same = matches!(&st.preview, Some(Ok(d)) if d == diff);
+        (!same).then(|| super::diff::render_diff(diff))
     }
 
     /// `startToolTimer(context)`.
@@ -858,6 +976,40 @@ fn format_listing_result(
     text
 }
 
+// ---- renderers/edit.ts ----
+
+/// `EditRenderState` with the call component's fields: the preview (the diff, or the error the edit would fail
+/// with), the arguments it was computed for, and whether the call ended in an error.
+#[derive(Default)]
+struct EditState {
+    preview: Option<Result<String, String>>,
+    key: Option<String>,
+    settled_error: bool,
+}
+
+/// `getRenderablePreviewInput(args)`: the path and the edits, from `edits` or the legacy `oldText`/`newText`.
+fn renderable_preview_input(args: &Value) -> Option<(String, Vec<(String, String)>)> {
+    let path = args["path"]
+        .as_str()
+        .or_else(|| args["file_path"].as_str())?;
+    if path.is_empty() {
+        return None;
+    }
+    let pair = |e: &Value| {
+        Some((
+            e["oldText"].as_str()?.to_string(),
+            e["newText"].as_str()?.to_string(),
+        ))
+    };
+    if let Some(edits) = args["edits"].as_array().filter(|e| !e.is_empty()) {
+        let pairs: Option<Vec<_>> = edits.iter().map(pair).collect();
+        if let Some(pairs) = pairs {
+            return Some((path.to_string(), pairs));
+        }
+    }
+    Some((path.to_string(), vec![pair(args)?]))
+}
+
 // ---- renderers/write.ts ----
 
 /// `getLanguageFromPath(filePath)`: the text after the last `.` (the whole name without one), lowercased, looked up
@@ -1361,7 +1513,9 @@ mod tests {
         assert_eq!(file_url("/a b/#?%é"), "file:///a%20b/%23%3F%25%C3%A9");
         assert_eq!(relative("/a/b", "/a/b/docs/x.md"), "docs/x.md");
         assert_eq!(relative("/a/b", "/a/c"), "../c");
-        assert!(!has_renderer("edit"));
-        assert!(has_renderer("read") && has_renderer("bash") && has_renderer("ls"));
+        // Extension tools have no ported row; every built-in one does.
+        assert!(!has_renderer("my_extension_tool"));
+        let builtin = ["read", "bash", "ls", "grep", "find", "write", "edit"];
+        assert!(builtin.iter().all(|t| has_renderer(t)));
     }
 }

@@ -24,6 +24,7 @@
 mod agent;
 mod changelog;
 pub mod components;
+mod diff;
 mod git;
 pub mod messages;
 pub mod theme;
