@@ -1,9 +1,9 @@
 //! The tool call rows: `ToolExecutionComponent` (`modes/interactive/components/tool-execution.ts`) with the
-//! built-in renderers of read, bash and ls (`core/tools/renderers/read.ts`, `bash.ts`, `ls.ts`), the helpers of
+//! built-in renderers of read, bash, ls, grep, find and write (`core/tools/renderers/*.ts`), the helpers of
 //! `core/tools/render-utils.ts` they use and `VisualLinePreview` (`components/visual-truncate.ts`).
 //!
-//! shortcut: the other renderers (edit with its diff, write, grep, find, extension tools) and the generic
-//! fallback are not ported: [`has_renderer`] says which tools get a row, the session shows a warning for the rest.
+//! shortcut: the other renderers (edit with its diff, extension tools) and the generic fallback are not ported:
+//! [`has_renderer`] says which tools get a row, the session shows a warning for the rest.
 //! The rows stay collapsed: expanding (Ctrl+O, a click on the row) is not ported, and images are off.
 
 use std::cell::{Cell, RefCell};
@@ -30,6 +30,9 @@ enum Renderer {
     Read,
     Bash,
     Ls,
+    Grep,
+    Find,
+    Write,
 }
 
 fn renderer_of(tool_name: &str) -> Option<Renderer> {
@@ -37,6 +40,9 @@ fn renderer_of(tool_name: &str) -> Option<Renderer> {
         "read" => Some(Renderer::Read),
         "bash" => Some(Renderer::Bash),
         "ls" => Some(Renderer::Ls),
+        "grep" => Some(Renderer::Grep),
+        "find" => Some(Renderer::Find),
+        "write" => Some(Renderer::Write),
         _ => None,
     }
 }
@@ -226,6 +232,9 @@ impl ToolExecution {
                 format_shell_call(&args, "$")
             }
             Renderer::Ls => format_ls_call(&args, &self.paths),
+            Renderer::Grep => format_search_call("grep", &args, &self.paths),
+            Renderer::Find => format_search_call("find", &args, &self.paths),
+            Renderer::Write => format_write_call(&args, self.expanded, &self.paths),
         };
         Rc::new(Text::new(&text, 0.0, 0.0))
     }
@@ -239,10 +248,30 @@ impl ToolExecution {
                 Rc::new(Text::new(&text, 0.0, 0.0))
             }
             Renderer::Ls => Rc::new(Text::new(
-                &format_ls_result(result, self.expanded),
+                &format_listing_result(result, self.expanded, 20, ("entryLimitReached", "entries")),
                 0.0,
                 0.0,
             )),
+            Renderer::Grep => Rc::new(Text::new(
+                &format_listing_result(result, self.expanded, 15, ("matchLimitReached", "matches")),
+                0.0,
+                0.0,
+            )),
+            Renderer::Find => Rc::new(Text::new(
+                &format_listing_result(
+                    result,
+                    self.expanded,
+                    20,
+                    ("resultLimitReached", "results"),
+                ),
+                0.0,
+                0.0,
+            )),
+            // formatWriteResult: only an error's text; otherwise an empty container.
+            Renderer::Write => match format_write_result(result, self.is_error()) {
+                Some(text) => Rc::new(Text::new(&text, 0.0, 0.0)),
+                None => Container::new(),
+            },
             Renderer::Bash => {
                 let timer_text = self.tool_timer_text(is_partial);
                 let component = Container::new();
@@ -745,14 +774,56 @@ fn format_ls_call(args: &Value, paths: &Paths) -> String {
     text
 }
 
-fn format_ls_result(result: &ToolResult, expanded: bool) -> String {
+/// `formatGrepCall` and `formatFindCall`: the pattern, the path as typed (shortened, no link), and grep's glob.
+fn format_search_call(tool: &str, args: &Value, paths: &Paths) -> String {
+    let t = theme::theme();
+    let invalid = t.fg("error", "[invalid arg]");
+    let pattern = str_arg(args.get("pattern"));
+    let path = str_arg(args.get("path"))
+        .map(|p| shorten_path(if p.is_empty() { "." } else { &p }, &paths.home));
+    let pattern = match pattern {
+        None => invalid.clone(),
+        Some(p) if tool == "grep" => t.fg("accent", &format!("/{p}/")),
+        Some(p) => t.fg("accent", &p),
+    };
+    let mut text = format!(
+        "{} {pattern}{}",
+        t.fg("toolTitle", &t.bold(tool)),
+        t.fg("toolOutput", &format!(" in {}", path.unwrap_or(invalid)))
+    );
+    if tool == "grep"
+        && let Some(glob) = str_arg(args.get("glob")).filter(|g| !g.is_empty())
+    {
+        text += &t.fg("toolOutput", &format!(" ({glob})"));
+    }
+    // `limit !== undefined`: a JSON null counts.
+    if let Some(limit) = args.get("limit") {
+        let limit = js_string(limit);
+        let shown = if tool == "grep" {
+            format!(" limit {limit}")
+        } else {
+            format!(" (limit {limit})")
+        };
+        text += &t.fg("toolOutput", &shown);
+    }
+    text
+}
+
+/// `formatLsResult`, `formatGrepResult` and `formatFindResult`: the first `max_lines` lines, then the warnings for
+/// the tool's limit detail (key, noun), a byte truncation and (grep) truncated lines.
+fn format_listing_result(
+    result: &ToolResult,
+    expanded: bool,
+    max_lines: usize,
+    (limit_key, limit_noun): (&str, &str),
+) -> String {
     let t = theme::theme();
     let output = get_text_output(result);
     let output = output.trim_matches(utils::is_js_space);
     let mut text = String::new();
     if !output.is_empty() {
         let lines: Vec<&str> = output.split('\n').collect();
-        let max_lines = if expanded { lines.len() } else { 20 };
+        let max_lines = if expanded { lines.len() } else { max_lines };
         let shown: Vec<String> = lines
             .iter()
             .take(max_lines)
@@ -764,16 +835,20 @@ fn format_ls_result(result: &ToolResult, expanded: bool) -> String {
         }
     }
     let details = &result.details;
-    let entry_limit = &details["entryLimitReached"];
+    let limit = &details[limit_key];
     let truncation = &details["truncation"];
-    let limited = super::super::ai::is_truthy(entry_limit);
-    if limited || truncation["truncated"] == true {
+    let limited = super::super::ai::is_truthy(limit);
+    let lines_truncated = super::super::ai::is_truthy(&details["linesTruncated"]);
+    if limited || truncation["truncated"] == true || lines_truncated {
         let mut warnings = Vec::new();
         if limited {
-            warnings.push(format!("{} entries limit", js_string(entry_limit)));
+            warnings.push(format!("{} {limit_noun} limit", js_string(limit)));
         }
         if truncation["truncated"] == true {
             warnings.push(format!("{} limit", max_bytes_size(truncation)));
+        }
+        if lines_truncated {
+            warnings.push("some lines truncated".to_string());
         }
         text += &format!(
             "\n{}",
@@ -781,6 +856,153 @@ fn format_ls_result(result: &ToolResult, expanded: bool) -> String {
         );
     }
     text
+}
+
+// ---- renderers/write.ts ----
+
+/// `getLanguageFromPath(filePath)`: the text after the last `.` (the whole name without one), lowercased, looked up
+/// in the extension table. The original looks it up in a plain object, so `Object.prototype`'s member names find a
+/// function: a truthy "language" that highlighting rejects (plain code block colour).
+fn get_language_from_path(file_path: &str) -> Option<String> {
+    let ext = file_path.rsplit('.').next().unwrap_or("").to_lowercase();
+    let lang = match ext.as_str() {
+        "" => return None,
+        "ts" | "tsx" => "typescript",
+        "js" | "jsx" | "mjs" | "cjs" => "javascript",
+        "py" => "python",
+        "rb" => "ruby",
+        "rs" => "rust",
+        "go" => "go",
+        "java" => "java",
+        "kt" => "kotlin",
+        "swift" => "swift",
+        "dart" => "dart",
+        "groovy" | "gradle" => "groovy",
+        "nix" => "nix",
+        "c" | "h" => "c",
+        "cpp" | "cc" | "cxx" | "hpp" => "cpp",
+        "cs" => "csharp",
+        "php" => "php",
+        "sh" | "bash" | "zsh" => "bash",
+        "fish" => "fish",
+        "ps1" => "powershell",
+        "sql" => "sql",
+        "html" | "htm" => "html",
+        "css" => "css",
+        "scss" => "scss",
+        "sass" => "sass",
+        "less" => "less",
+        "json" => "json",
+        "yaml" | "yml" => "yaml",
+        "toml" => "toml",
+        "xml" => "xml",
+        "md" | "markdown" => "markdown",
+        "dockerfile" => "dockerfile",
+        "makefile" => "makefile",
+        "cmake" => "cmake",
+        "lua" => "lua",
+        "perl" => "perl",
+        "r" => "r",
+        "scala" => "scala",
+        "clj" => "clojure",
+        "ex" | "exs" => "elixir",
+        "erl" => "erlang",
+        "hs" => "haskell",
+        "ml" => "ocaml",
+        "vim" => "vim",
+        "graphql" => "graphql",
+        "proto" => "protobuf",
+        "tf" | "hcl" => "hcl",
+        "constructor"
+        | "hasownproperty"
+        | "isprototypeof"
+        | "propertyisenumerable"
+        | "tolocalestring"
+        | "tostring"
+        | "valueof"
+        | "__proto__"
+        | "__definegetter__"
+        | "__definesetter__"
+        | "__lookupgetter__"
+        | "__lookupsetter__" => "\0object-member",
+        _ => return None,
+    };
+    Some(lang.to_string())
+}
+
+/// `formatWriteCall(args, options, theme, cache, highlighter, cwd)` for a complete call.
+/// shortcut: while the content streams, the original highlights new lines one by one (re-highlighting the first 50
+/// together); this highlights the whole content each time. Only frames before the call completes can differ.
+fn format_write_call(args: &Value, expanded: bool, paths: &Paths) -> String {
+    let t = theme::theme();
+    let raw_path = str_arg(arg(args, "file_path").or_else(|| arg(args, "path")));
+    let mut text = format!(
+        "{} {}",
+        t.fg("toolTitle", &t.bold("write")),
+        render_tool_path(raw_path.clone(), paths, None)
+    );
+    let Some(content) = str_arg(args.get("content")) else {
+        return text
+            + &format!(
+                "\n\n{}",
+                t.fg("error", "[invalid content arg - expected string]")
+            );
+    };
+    if content.is_empty() {
+        return text;
+    }
+    let lang = raw_path
+        .as_deref()
+        .filter(|p| !p.is_empty())
+        .and_then(get_language_from_path);
+    let display = content.replace('\r', "");
+    let rendered: Vec<String> = match &lang {
+        Some(lang) => super::messages::highlight_code(&replace_tabs(&display), Some(lang)),
+        None => display.split('\n').map(str::to_string).collect(),
+    };
+    // trimTrailingEmptyLines
+    let end = rendered
+        .iter()
+        .rposition(|l| !l.is_empty())
+        .map_or(0, |i| i + 1);
+    let lines = &rendered[..end];
+    let max_lines = if expanded { lines.len() } else { 10 };
+    let shown: Vec<String> = lines
+        .iter()
+        .take(max_lines)
+        .map(|l| match lang {
+            Some(_) => l.clone(),
+            None => t.fg("toolOutput", &replace_tabs(l)),
+        })
+        .collect();
+    text += &format!("\n\n{}", shown.join("\n"));
+    if lines.len() > max_lines {
+        let remaining = lines.len() - max_lines;
+        text += &format!(
+            "{} {}{}",
+            t.fg(
+                "muted",
+                &format!("\n... ({remaining} more lines, {} total,", lines.len())
+            ),
+            key_hint("app.tools.expand", "to expand"),
+            t.fg("muted", ")")
+        );
+    }
+    text
+}
+
+/// `formatWriteResult(result, theme)`: an error's text blocks, else nothing.
+fn format_write_result(result: &ToolResult, is_error: bool) -> Option<String> {
+    if !is_error {
+        return None;
+    }
+    let content = result.content.as_array().into_iter().flatten();
+    let texts: Vec<&str> = content
+        .filter(|c| c["type"] == "text")
+        .map(|c| c["text"].as_str().unwrap_or(""))
+        .collect();
+    let output = texts.join("\n");
+    (!output.is_empty()).then(|| format!("\n{}", theme::theme().fg("error", &output)))
 }
 
 // ---- renderers/bash.ts ----
@@ -974,6 +1196,68 @@ mod tests {
             .next()
             .unwrap_or("")
             .to_string()
+    }
+
+    #[test]
+    fn languages_from_paths() {
+        let lang = |p: &str| get_language_from_path(p);
+        assert_eq!(lang("src/main.RS").as_deref(), Some("rust"));
+        assert_eq!(lang("Makefile").as_deref(), Some("makefile"));
+        assert_eq!(lang("notes.txt"), None);
+        assert_eq!(lang("dir.v2/"), None);
+        // Object.prototype members are found too: truthy, and no highlighter knows them.
+        let member = lang("x.toString");
+        assert!(member.is_some());
+        assert_eq!(
+            super::super::messages::highlight_code("a", member.as_deref()).len(),
+            1
+        );
+    }
+
+    #[test]
+    fn search_rows_cut_at_their_own_line_limits() {
+        let output: Vec<String> = (1..=25).map(|i| format!("m{i}")).collect();
+        let result = |details: Value| ToolResult {
+            content: json!([{"type": "text", "text": output.join("\n")}]),
+            details,
+            is_error: false,
+            duration_ms: None,
+        };
+        let grep = row(
+            "grep",
+            json!({"pattern": "m", "path": "/home/u/src", "glob": "*.rs", "limit": 9}),
+        );
+        grep.update_result(
+            result(json!({"matchLimitReached": 9, "truncation": {"truncated": true}, "linesTruncated": true})),
+            false,
+        );
+        let lines: Vec<String> = plain(&grep.render(80.0))
+            .iter()
+            .map(|l| l.trim().to_string())
+            .collect();
+        let shown: Vec<&String> = lines.iter().filter(|l| l.starts_with("m")).collect();
+        assert_eq!(shown.len(), 15);
+        assert!(
+            lines
+                .iter()
+                .any(|l| l == "grep /m/ in ~/src (*.rs) limit 9")
+        );
+        assert!(lines.iter().any(|l| l.starts_with("... (10 more lines,")));
+        assert!(
+            lines
+                .iter()
+                .any(|l| l == "[Truncated: 9 matches limit, 50.0KB limit, some lines truncated]")
+        );
+
+        let find = row("find", json!({"pattern": "*.rs", "limit": 4}));
+        find.update_result(result(json!({"resultLimitReached": 4})), false);
+        let lines: Vec<String> = plain(&find.render(80.0))
+            .iter()
+            .map(|l| l.trim().to_string())
+            .collect();
+        assert_eq!(lines.iter().filter(|l| l.starts_with("m")).count(), 20);
+        assert!(lines.iter().any(|l| l == "find *.rs in . (limit 4)"));
+        assert!(lines.iter().any(|l| l == "[Truncated: 4 results limit]"));
     }
 
     #[test]

@@ -1,0 +1,160 @@
+# snapshot reply
+size 100x40
+active normal
+cursor 37 1 hidden
+modes bracketed-paste
+title π - proj
+text
+  1|
+  2| ▀▀█  v<VERSION>                                                                                        
+  3| █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more               
+  4| Press ctrl+o to show full startup help and loaded resources.                                       
+  5|                                                                                                    
+  6| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+  7|
+  8|
+  9| Warning: fd not found. Offline mode enabled, skipping download.                                    
+ 10| Warning: ripgrep not found. Offline mode enabled, skipping download.                               
+ 11|
+ 12|                                                                                                    
+ 13| TOOL:write {"path": "notes.txt", "content": "line 1\\tend\\nline 2\\tend\\nline 3\\tend\\nline           
+ 14| 4\\tend\\nline 5\\tend\\nline 6\\tend\\nline 7\\tend\\nline 8\\tend\\nline 9\\tend\\nline 10\\tend\\nline        
+ 15| 11\\tend\\nline 12\\tend\\n\\n"}                                                                        
+ 16|                                                                                                    
+ 17|
+ 18|                                                                                                    
+ 19| write notes.txt                                                                                    
+ 20|                                                                                                    
+ 21| line 1   end                                                                                       
+ 22| line 2   end                                                                                       
+ 23| line 3   end                                                                                       
+ 24| line 4   end                                                                                       
+ 25| line 5   end                                                                                       
+ 26| line 6   end                                                                                       
+ 27| line 7   end                                                                                       
+ 28| line 8   end                                                                                       
+ 29| line 9   end                                                                                       
+ 30| line 10   end                                                                                      
+ 31| ... (2 more lines, 12 total, ctrl+o to expand)                                                     
+ 32|                                                                                                    
+ 33|
+ 34| tool said 31 chars. fake reply 2881a8b05b3d                                                        
+ 35|
+ 36|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 37|                                                                                                    
+ 38|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 39|~/proj
+ 40|↑200 ↓10 0.1%/128k (auto)                                                                     fake-1
+attrs
+2: 1-1 fg=p174 bg=p67; 2-3 fg=p174; 6-11 fg=p244
+3: 1-2 fg=p67; 4-4 fg=p179; 6-11 fg=p244; 12-24 fg=p247; 25-37 fg=p244; 38-51 fg=p247; 52-52 fg=p244; 53-64 fg=p247; 65-65 fg=p244; 66-73 fg=p247; 74-79 fg=p244; 80-84 fg=p247
+4: 1-60 fg=p244
+6: 1-85 fg=p244
+9: 1-63 fg=p142
+10: 1-68 fg=p142
+12: 0-99 bg=p17
+13: 0-99 bg=p17
+14: 0-99 bg=p17
+15: 0-99 bg=p17
+16: 0-99 bg=p17
+18: 0-99 bg=p22
+19: 0-0 bg=p22; 1-5 bg=p22 bold; 6-6 bg=p22; 7-15 fg=p170 bg=p22; 16-99 bg=p22
+20: 0-99 bg=p22
+21: 0-0 bg=p22; 1-12 fg=p247 bg=p22; 13-99 bg=p22
+22: 0-0 bg=p22; 1-12 fg=p247 bg=p22; 13-99 bg=p22
+23: 0-0 bg=p22; 1-12 fg=p247 bg=p22; 13-99 bg=p22
+24: 0-0 bg=p22; 1-12 fg=p247 bg=p22; 13-99 bg=p22
+25: 0-0 bg=p22; 1-12 fg=p247 bg=p22; 13-99 bg=p22
+26: 0-0 bg=p22; 1-12 fg=p247 bg=p22; 13-99 bg=p22
+27: 0-0 bg=p22; 1-12 fg=p247 bg=p22; 13-99 bg=p22
+28: 0-0 bg=p22; 1-12 fg=p247 bg=p22; 13-99 bg=p22
+29: 0-0 bg=p22; 1-12 fg=p247 bg=p22; 13-99 bg=p22
+30: 0-0 bg=p22; 1-99 fg=p247 bg=p22
+31: 0-0 bg=p22; 1-28 fg=p247 bg=p22; 29-29 bg=p22; 30-35 fg=p244 bg=p22; 36-46 fg=p247 bg=p22; 47-99 bg=p22
+32: 0-99 bg=p22
+36: 0-99 fg=p242
+37: 0-0 inverse
+38: 0-99 fg=p242
+39: 0-5 fg=p244
+40: 0-99 fg=p244
+scrollback 0
+# snapshot exit
+size 100x40
+active normal
+cursor 40 1 visible
+modes 
+title π - proj
+text
+  1| ▀▀█  v<VERSION>                                                                                        
+  2| █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more               
+  3| Press ctrl+o to show full startup help and loaded resources.                                       
+  4|                                                                                                    
+  5| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+  6|
+  7|
+  8| Warning: fd not found. Offline mode enabled, skipping download.                                    
+  9| Warning: ripgrep not found. Offline mode enabled, skipping download.                               
+ 10|
+ 11|                                                                                                    
+ 12| TOOL:write {"path": "notes.txt", "content": "line 1\\tend\\nline 2\\tend\\nline 3\\tend\\nline           
+ 13| 4\\tend\\nline 5\\tend\\nline 6\\tend\\nline 7\\tend\\nline 8\\tend\\nline 9\\tend\\nline 10\\tend\\nline        
+ 14| 11\\tend\\nline 12\\tend\\n\\n"}                                                                        
+ 15|                                                                                                    
+ 16|
+ 17|                                                                                                    
+ 18| write notes.txt                                                                                    
+ 19|                                                                                                    
+ 20| line 1   end                                                                                       
+ 21| line 2   end                                                                                       
+ 22| line 3   end                                                                                       
+ 23| line 4   end                                                                                       
+ 24| line 5   end                                                                                       
+ 25| line 6   end                                                                                       
+ 26| line 7   end                                                                                       
+ 27| line 8   end                                                                                       
+ 28| line 9   end                                                                                       
+ 29| line 10   end                                                                                      
+ 30| ... (2 more lines, 12 total, ctrl+o to expand)                                                     
+ 31|                                                                                                    
+ 32|
+ 33| tool said 31 chars. fake reply 2881a8b05b3d                                                        
+ 34|
+ 35|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 36|                                                                                                    
+ 37|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 38|~/proj
+ 39|↑200 ↓10 0.1%/128k (auto)                                                                     fake-1
+ 40|
+attrs
+1: 1-1 fg=p174 bg=p67; 2-3 fg=p174; 6-11 fg=p244
+2: 1-2 fg=p67; 4-4 fg=p179; 6-11 fg=p244; 12-24 fg=p247; 25-37 fg=p244; 38-51 fg=p247; 52-52 fg=p244; 53-64 fg=p247; 65-65 fg=p244; 66-73 fg=p247; 74-79 fg=p244; 80-84 fg=p247
+3: 1-60 fg=p244
+5: 1-85 fg=p244
+8: 1-63 fg=p142
+9: 1-68 fg=p142
+11: 0-99 bg=p17
+12: 0-99 bg=p17
+13: 0-99 bg=p17
+14: 0-99 bg=p17
+15: 0-99 bg=p17
+17: 0-99 bg=p22
+18: 0-0 bg=p22; 1-5 bg=p22 bold; 6-6 bg=p22; 7-15 fg=p170 bg=p22; 16-99 bg=p22
+19: 0-99 bg=p22
+20: 0-0 bg=p22; 1-12 fg=p247 bg=p22; 13-99 bg=p22
+21: 0-0 bg=p22; 1-12 fg=p247 bg=p22; 13-99 bg=p22
+22: 0-0 bg=p22; 1-12 fg=p247 bg=p22; 13-99 bg=p22
+23: 0-0 bg=p22; 1-12 fg=p247 bg=p22; 13-99 bg=p22
+24: 0-0 bg=p22; 1-12 fg=p247 bg=p22; 13-99 bg=p22
+25: 0-0 bg=p22; 1-12 fg=p247 bg=p22; 13-99 bg=p22
+26: 0-0 bg=p22; 1-12 fg=p247 bg=p22; 13-99 bg=p22
+27: 0-0 bg=p22; 1-12 fg=p247 bg=p22; 13-99 bg=p22
+28: 0-0 bg=p22; 1-12 fg=p247 bg=p22; 13-99 bg=p22
+29: 0-0 bg=p22; 1-99 fg=p247 bg=p22
+30: 0-0 bg=p22; 1-28 fg=p247 bg=p22; 29-29 bg=p22; 30-35 fg=p244 bg=p22; 36-46 fg=p247 bg=p22; 47-99 bg=p22
+31: 0-99 bg=p22
+35: 0-99 fg=p242
+37: 0-99 fg=p242
+38: 0-5 fg=p244
+39: 0-99 fg=p244
+scrollback 1
+   |

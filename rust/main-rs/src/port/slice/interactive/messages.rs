@@ -72,7 +72,7 @@ fn cli_highlight_theme(t: &theme::Theme) -> highlight::Theme {
 }
 
 /// `highlightCode(code, lang)`: a language highlight.js knows, else the plain code block colour.
-fn highlight_code(code: &str, lang: Option<&str>) -> Vec<String> {
+pub fn highlight_code(code: &str, lang: Option<&str>) -> Vec<String> {
     let t = theme::theme();
     let plain = || {
         code.split('\n')

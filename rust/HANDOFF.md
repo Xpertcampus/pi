@@ -1,4 +1,4 @@
-# Handoff (2026-11-29, interactive slice 4b: /quit, /hotkeys, /name, /session, /new, /changelog)
+# Handoff (2026-11-29, interactive slice 4b and tool rows: grep, find, write)
 
 Load the `rust-anything` skill (whole-app.md), then read [MAP.md](MAP.md), [DECISIONS.md](DECISIONS.md) (all of ADR-001 to ADR-007 apply) and [GLOSSARY.md](GLOSSARY.md).
 
@@ -51,5 +51,7 @@ Load the `rust-anything` skill (whole-app.md), then read [MAP.md](MAP.md), [DECI
 
 - Slice 4b, third batch: `/changelog` (`interactive/changelog.rs`: `parseChangelog`, `normalizeChangelogLinks`; unit tests hold the original's outputs for 20 link targets). New case cmd-changelog (both modes, 100x40, `timeout = 60`: a debug build takes about 36 s to render the 6,812-line changelog; a release build matches the original's 5.4 s). It changes with every release of CHANGELOG.md: re-record it then. Under the opt-in 66/66 with no case falling back; without it 66/66 and 460/460 at 18.7%.
 
+- Tool rows, first batch: grep, find and write (`interactive/tools.rs`; ls, grep and find share `format_listing_result`). New cases (both modes): tool-grep, tool-find (rg and fd are not on the harness PATH and grep and find are not active tools, so both end in `Tool grep not found`; unit tests cover the 15- and 20-line cuts and the warnings), tool-write (highlighted .rs), tool-write-long (12 lines past the 10-line preview), tool-write-error (EISDIR). Shortcut: a write call whose content is still streaming is highlighted whole on each update, not line by line; only frames before the call completes can differ. Under the opt-in 76/76 with no case falling back; without it 76/76 and 460/460 at 18.7%.
+
 ## Next
-The rest of slice 4b: the other 18 built-in commands (`/copy` is blocked: on macOS the original copies through a native clipboard module before any `PATH` command, so a recording would write the real clipboard and the harness cannot fake it without changing pi; then the pickers: `/model`, `/thinking`, `/settings`, `/resume`, `/tree`), then the remaining tool rows (edit, write, grep, find, extension tools) and expandable rows (Ctrl+O). Record each command's cases from the original first (`gen-cases.py`, then `record`). Before starting, run `rust-anything rules .`.
+The edit row (`renderers/edit.ts` with `components/diff.ts` and `core/tools/edit-diff.ts`: the preview diff before the call runs and the result's diff), then the rest of slice 4b: the other 18 built-in commands (`/copy` is blocked: on macOS the original copies through a native clipboard module before any `PATH` command, so a recording would write the real clipboard and the harness cannot fake it without changing pi; then the pickers: `/model`, `/thinking`, `/settings`, `/resume`, `/tree`), then the remaining tool rows (edit, write, grep, find, extension tools) and expandable rows (Ctrl+O). Record each command's cases from the original first (`gen-cases.py`, then `record`). Before starting, run `rust-anything rules .`.

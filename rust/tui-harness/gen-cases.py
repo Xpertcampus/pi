@@ -149,6 +149,22 @@ case("cmd-new-saved", [STARTED, "type say hi", "send enter", REPLY, "type /new",
 case("cmd-changelog", [STARTED, "type /changelog", "send enter", r"wait ^─{50}.*\n\n─{50}", "quiet 300", "snapshot changelog",
                        *EXIT], size="100x40", timeout=60)
 
+# Phase: the other built-in tool rows. rg and fd are not on the harness PATH and pi is offline, so grep and find end
+# in their missing-tool error; the rows still run the result renderer on it.
+case("tool-grep", [STARTED, 'type TOOL:grep {"pattern": "hello", "glob": "*.md", "limit": 5}', "send enter",
+                   r"wait tool said \d+ chars", "snapshot reply", *EXIT])
+case("tool-find", [STARTED, 'type TOOL:find {"pattern": "*.txt", "limit": 3}', "send enter",
+                   r"wait tool said \d+ chars", "snapshot reply", *EXIT])
+
+# write: a highlighted Rust file, a 12-line text file past the 10-line preview, and a path that is a directory.
+case("tool-write", [STARTED, r'type TOOL:write {"path": "out.rs", "content": "fn main() {\n    let x = \"hi\";\n}\n"}',
+                    "send enter", r"wait tool said \d+ chars", "snapshot reply", *EXIT])
+WRITE_LONG = r"\n".join(rf"line {i}\tend" for i in range(1, 13))
+case("tool-write-long", [STARTED, 'type TOOL:write {"path": "notes.txt", "content": "' + WRITE_LONG + r'\n\n"}',
+                         "send enter", r"wait tool said \d+ chars", "snapshot reply", *EXIT], size="100x40")
+case("tool-write-error", [STARTED, 'type TOOL:write {"path": "src", "content": "x"}', "send enter",
+                          r"wait tool said \d+ chars", "snapshot reply", *EXIT])
+
 
 def toml_value(v):
     if isinstance(v, bool):
