@@ -20,7 +20,7 @@ cases = {}
 # --no-session: with a session, exit prints "To resume this session" with a time-based UUID. `session` replaces it
 # (session cases pass a fixed id or a prerecorded file); `files` adds project files to the case's `.in/`.
 def case(name, steps, *, profile=None, size=None, deterministic=False, both=True, args=(), env=None,
-         session=("--no-session",), files=None):
+         session=("--no-session",), files=None, timeout=None):
     for mode in (["fullscreen", "regular"] if both else ["fullscreen"]):
         c = {"args": ["--model", "fake/fake-1", *session, *args] + (["--tui-mode", "regular"] if mode == "regular" else [])}
         if profile:
@@ -29,6 +29,8 @@ def case(name, steps, *, profile=None, size=None, deterministic=False, both=True
             c["size"] = size
         if deterministic:
             c["deterministic"] = True
+        if timeout:
+            c["timeout"] = timeout
         if env:
             c["env"] = env
         c["steps"] = steps
@@ -140,6 +142,12 @@ case("cmd-new-saved", [STARTED, "type say hi", "send enter", REPLY, "type /new",
                        r"wait and again(?s:.*)fake reply [0-9a-f]{12}", "type /session", "send enter",
                        "wait Assistant: 1", "snapshot session", *EXIT],
      size="160x60", session=("--session-id", "tui-new-saved"))
+
+# `/changelog`: every version of the package's CHANGELOG.md, oldest first, so the screen ends on the newest. A new
+# release changes it: re-record then. A debug Rust build takes over 10 s to render it (a release build is as fast as
+# the original), hence the timeout.
+case("cmd-changelog", [STARTED, "type /changelog", "send enter", r"wait ^─{50}.*\n\n─{50}", "quiet 300", "snapshot changelog",
+                       *EXIT], size="100x40", timeout=60)
 
 
 def toml_value(v):

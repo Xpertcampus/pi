@@ -22,6 +22,7 @@
 //! editor.
 
 mod agent;
+mod changelog;
 pub mod components;
 mod git;
 pub mod messages;
@@ -1131,6 +1132,11 @@ impl Mode {
                     runtime::spawn(m.clone().shutdown(false));
                     return;
                 }
+                if text == "/changelog" {
+                    m.handle_changelog_command();
+                    m.editor.set_text("");
+                    return;
+                }
                 if text == "/hotkeys" {
                     m.handle_hotkeys_command();
                     m.editor.set_text("");
@@ -1342,6 +1348,45 @@ impl Mode {
             1.0,
             0.0,
         )));
+        self.ui().request_render(false);
+    }
+
+    /// `handleChangelogCommand()`: every version, oldest first. `createChangelogMarkdown` runs the `changelog`
+    /// Markdown transformers: the Mermaid one changes only `mermaid` code blocks, which the changelog has none of.
+    /// shortcut: a changelog with a `mermaid` block would show it as code; port the transformer with diagrams.
+    fn handle_changelog_command(&self) {
+        let path = Path::new(&self.plan.package_dir).join("CHANGELOG.md");
+        let entries = changelog::parse_changelog(&path);
+        let markdown = if entries.is_empty() {
+            "No changelog entries found.".to_string()
+        } else {
+            let shown: Vec<String> = entries
+                .iter()
+                .rev()
+                .map(|e| changelog::normalize_changelog_links(&e.content, &e.version))
+                .collect();
+            shown.join("\n\n")
+        };
+        self.chat_container.add_child(Rc::new(Spacer::new(1.0)));
+        self.chat_container.add_child(Rc::new(DynamicBorder));
+        self.chat_container.add_child(Rc::new(ThemedText::new(
+            || {
+                let t = theme::theme();
+                t.bold(&t.fg("accent", "What's New"))
+            },
+            1.0,
+            0.0,
+        )));
+        self.chat_container.add_child(Rc::new(Spacer::new(1.0)));
+        self.chat_container.add_child(Rc::new(Markdown::new(
+            &markdown,
+            1.0,
+            1.0,
+            messages::markdown_theme(),
+            None,
+            messages::markdown_options(false, self.plan.hyperlinks),
+        )));
+        self.chat_container.add_child(Rc::new(DynamicBorder));
         self.ui().request_render(false);
     }
 
