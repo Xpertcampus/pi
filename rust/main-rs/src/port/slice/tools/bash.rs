@@ -389,65 +389,8 @@ fn exec(
         }
         Some(t) => Some(t * 1000.0),
     };
-    let path = env
-        .iter()
-        .find(|(k, _)| k == "PATH")
-        .map_or("", |(_, v)| v.as_str());
-    let shell = shell_config(ctx.shell_path.as_deref(), path)?;
-    if std::fs::metadata(cwd).is_err() {
-        return Err(format!(
-            "Working directory does not exist: {cwd}\nCannot execute bash commands."
-        ));
-    }
-    let mut child = {
-        use std::os::unix::process::CommandExt;
-        Command::new(&shell)
-            .arg("-c")
-            .arg(command)
-            .current_dir(cwd)
-            .env_clear()
-            .envs(env.iter().map(|(k, v)| (k, v)))
-            .stdin(Stdio::null())
-            .stdout(Stdio::piped())
-            .stderr(Stdio::piped())
-            // `detached: true`: its own process group, so a timeout kills the whole tree.
-            .process_group(0)
-            .spawn()
-            .map_err(|e| {
-                let (code, _) = super::path_utils::error_code(&e);
-                format!("spawn {shell} {code}")
-            })?
-    };
-    let pid = child.id();
+    let (pid, rx) = spawn_shell(command, cwd, env, ctx.shell_path.as_deref())?;
     let started = Instant::now();
-    let (tx, rx) = mpsc::channel();
-    let pipes: Vec<mio::unix::pipe::Receiver> = [
-        child.stdout.take().map(mio::unix::pipe::Receiver::from),
-        child.stderr.take().map(mio::unix::pipe::Receiver::from),
-    ]
-    .into_iter()
-    .flatten()
-    .collect();
-    {
-        let tx = tx.clone();
-        std::thread::spawn(move || read_pipes(pipes, &tx));
-    }
-    {
-        let tx = tx.clone();
-        std::thread::spawn(move || {
-            use std::os::unix::process::ExitStatusExt;
-            let code = match child.wait() {
-                Ok(status) => status
-                    .code()
-                    .map(i64::from)
-                    .or_else(|| status.signal().map(|s| 128 + i64::from(s)))
-                    .unwrap_or(1),
-                Err(_) => 1,
-            };
-            let _ = tx.send(Msg::Exit(code));
-        });
-    }
-    drop(tx);
     let deadline = timeout_ms.map(|ms| started + Duration::from_secs_f64(ms / 1000.0));
     let mut eofs = 0;
     let mut exit: Option<i64> = None;
@@ -524,7 +467,162 @@ fn exec(
             )
         })
     });
+    untrack_detached_child(pid);
     Ok(ExecResult { exit_code, timeout })
+}
+
+/// The spawning half of `createLocalShellOperations(...).exec`: the shell, the cwd check, the child in its own
+/// process group, and the messages of its pipes and its exit. `Err` is a thrown error.
+fn spawn_shell(
+    command: &str,
+    cwd: &str,
+    env: &[(String, String)],
+    shell_path: Option<&str>,
+) -> Result<(u32, mpsc::Receiver<Msg>), String> {
+    let path = env
+        .iter()
+        .find(|(k, _)| k == "PATH")
+        .map_or("", |(_, v)| v.as_str());
+    let shell = shell_config(shell_path, path)?;
+    if std::fs::metadata(cwd).is_err() {
+        return Err(format!(
+            "Working directory does not exist: {cwd}\nCannot execute bash commands."
+        ));
+    }
+    let mut child = {
+        use std::os::unix::process::CommandExt;
+        Command::new(&shell)
+            .arg("-c")
+            .arg(command)
+            .current_dir(cwd)
+            .env_clear()
+            .envs(env.iter().map(|(k, v)| (k, v)))
+            .stdin(Stdio::null())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            // `detached: true`: its own process group, so a timeout kills the whole tree.
+            .process_group(0)
+            .spawn()
+            .map_err(|e| {
+                let (code, _) = super::path_utils::error_code(&e);
+                format!("spawn {shell} {code}")
+            })?
+    };
+    let pid = child.id();
+    track_detached_child(pid);
+    let (tx, rx) = mpsc::channel();
+    let pipes: Vec<mio::unix::pipe::Receiver> = [
+        child.stdout.take().map(mio::unix::pipe::Receiver::from),
+        child.stderr.take().map(mio::unix::pipe::Receiver::from),
+    ]
+    .into_iter()
+    .flatten()
+    .collect();
+    {
+        let tx = tx.clone();
+        std::thread::spawn(move || read_pipes(pipes, &tx));
+    }
+    {
+        let tx = tx.clone();
+        std::thread::spawn(move || {
+            use std::os::unix::process::ExitStatusExt;
+            let code = match child.wait() {
+                Ok(status) => status
+                    .code()
+                    .map(i64::from)
+                    .or_else(|| status.signal().map(|s| 128 + i64::from(s)))
+                    .unwrap_or(1),
+                Err(_) => 1,
+            };
+            let _ = tx.send(Msg::Exit(code));
+        });
+    }
+    drop(tx);
+    Ok((pid, rx))
+}
+
+/// `createLocalBashOperations({ shellPath }).exec` for a user `!` command (`executeBash`): no timeout, and an abort
+/// (polled every 50 ms) kills the process tree, after which the wait ends as usual. The exit code is `None` once
+/// aborted (the original throws `aborted`). `Err` is a thrown error.
+pub fn run_user_command(
+    command: &str,
+    ctx: &ToolContext,
+    aborted: &dyn Fn() -> bool,
+    on_data: &mut dyn FnMut(&[u8]),
+) -> Result<Option<i64>, String> {
+    let cwd = ctx.cwd.to_string_lossy().into_owned();
+    let (pid, rx) = spawn_shell(command, &cwd, &spawn_env(ctx), ctx.shell_path.as_deref())?;
+    let (mut eofs, mut exit, mut grace, mut killed) = (0, None, None::<Instant>, false);
+    loop {
+        let poll = Duration::from_millis(50);
+        let wait = grace.map_or(poll, |g| {
+            g.saturating_duration_since(Instant::now()).min(poll)
+        });
+        match rx.recv_timeout(wait) {
+            Ok(Msg::Data(data)) => {
+                on_data(&data);
+                if exit.is_some() {
+                    grace = Some(Instant::now() + Duration::from_millis(EXIT_STDIO_GRACE_MS));
+                }
+            }
+            Ok(Msg::Eof) => {
+                eofs += 1;
+                if exit.is_some() && eofs == 2 {
+                    break;
+                }
+            }
+            Ok(Msg::Exit(code)) => {
+                exit = Some(code);
+                if eofs == 2 {
+                    break;
+                }
+                grace = Some(Instant::now() + Duration::from_millis(EXIT_STDIO_GRACE_MS));
+            }
+            Err(mpsc::RecvTimeoutError::Timeout) => {
+                if grace.is_some_and(|g| Instant::now() >= g) {
+                    break;
+                }
+            }
+            Err(mpsc::RecvTimeoutError::Disconnected) => break,
+        }
+        if !killed && aborted() {
+            killed = true;
+            kill_process_tree(pid);
+        }
+    }
+    untrack_detached_child(pid);
+    Ok(if aborted() {
+        None
+    } else {
+        Some(exit.unwrap_or(1))
+    })
+}
+
+/// `trackDetachedChildPid`: shells run in their own process group, which outlives pi unless it is killed on exit.
+static DETACHED_CHILDREN: std::sync::Mutex<Vec<u32>> = std::sync::Mutex::new(Vec::new());
+
+fn track_detached_child(pid: u32) {
+    if let Ok(mut pids) = DETACHED_CHILDREN.lock() {
+        pids.push(pid);
+    }
+}
+
+/// `untrackDetachedChildPid` once the wait for the shell ended.
+fn untrack_detached_child(pid: u32) {
+    if let Ok(mut pids) = DETACHED_CHILDREN.lock() {
+        pids.retain(|p| *p != pid);
+    }
+}
+
+/// `killTrackedDetachedChildren()`: the process trees of shells still running, at exit.
+pub fn kill_tracked_detached_children() {
+    let pids = DETACHED_CHILDREN
+        .lock()
+        .map(|mut p| std::mem::take(&mut *p))
+        .unwrap_or_default();
+    for pid in pids {
+        kill_process_tree(pid);
+    }
 }
 
 /// `killProcessTree` on Unix: stop (macOS) and kill the process group, else the process.
@@ -562,13 +660,13 @@ struct Snapshot {
 
 /// A streaming UTF-8 decoder as `TextDecoder` (replacement characters, a leading BOM dropped).
 #[derive(Default)]
-struct Utf8Decoder {
+pub struct Utf8Decoder {
     pending: Vec<u8>,
     started: bool,
 }
 
 impl Utf8Decoder {
-    fn decode(&mut self, data: &[u8], stream: bool) -> String {
+    pub fn decode(&mut self, data: &[u8], stream: bool) -> String {
         self.pending.extend_from_slice(data);
         let mut out = String::new();
         let mut rest: &[u8] = &self.pending;
@@ -875,7 +973,7 @@ impl OutputAccumulator {
 }
 
 /// `<tmpdir>/<prefix>-<16 random hex digits><extension>`.
-fn create_output_file_path(prefix: &str, extension: &str) -> String {
+pub fn create_output_file_path(prefix: &str, extension: &str) -> String {
     let mut random = [0u8; 8];
     if let Ok(mut f) = std::fs::File::open("/dev/urandom") {
         let _ = f.read_exact(&mut random);

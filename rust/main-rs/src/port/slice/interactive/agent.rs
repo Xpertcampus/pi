@@ -39,6 +39,9 @@ pub enum Request {
     /// `session.setThinkingLevel(level)` with a level the model supports: the agent's level and, when it changes,
     /// a `thinking_level_change` entry.
     ThinkingLevel(String),
+    /// `session.executeBash(command, onChunk, { excludeFromContext })`: `bash_chunk` messages while it runs, then
+    /// `bash_done` (the result and the footer's stats) or `bash_failed`.
+    Bash { command: String, exclude: bool },
 }
 
 /// The session's subscriber on the worker: events are held until the run waits.
@@ -218,13 +221,13 @@ pub fn spawn(
     auth: RequestAuth,
     header: Value,
     file: Option<std::path::PathBuf>,
-) -> (Sender<Request>, Arc<Abort>) {
+) -> (Sender<Request>, Arc<Abort>, Arc<Abort>) {
     let (tx, rx) = channel::<Request>();
     let io = runtime::io_sender();
-    let abort = Arc::new(Abort::default());
-    let signal = abort.clone();
-    std::thread::spawn(move || work(&prepared, &ctx, auth, (header, file), &rx, io, signal));
-    (tx, abort)
+    let (abort, bash_abort) = (Arc::new(Abort::default()), Arc::new(Abort::default()));
+    let signals = (abort.clone(), bash_abort.clone());
+    std::thread::spawn(move || work(&prepared, &ctx, auth, (header, file), &rx, io, signals));
+    (tx, abort, bash_abort)
 }
 
 fn work(
@@ -234,7 +237,7 @@ fn work(
     (header, file): (Value, Option<std::path::PathBuf>),
     prompts: &Receiver<Request>,
     io: Sender<Io>,
-    abort: Arc<Abort>,
+    (abort, bash_abort): (Arc<Abort>, Arc<Abort>),
 ) {
     let send = |message: Value| {
         let _ = io.send(Io::Message(message));
@@ -278,6 +281,49 @@ fn work(
                         send(json!({"type": "stopped", "why": why}));
                         stopped = Some(why);
                     }
+                }
+                continue;
+            }
+            Request::Bash { command, exclude } => {
+                let ctx = session.user_bash_context();
+                let mut on_chunk =
+                    |delta: &str| send(json!({"type": "bash_chunk", "delta": delta}));
+                let aborted = || bash_abort.is_aborted();
+                match super::super::bash_executor::execute_bash(
+                    &command,
+                    &ctx,
+                    &aborted,
+                    &mut on_chunk,
+                ) {
+                    Ok(r) => {
+                        // recordBashResult: undefined fields are left out, as JSON.stringify does.
+                        let mut message = serde_json::Map::new();
+                        message.insert("role".into(), json!("bashExecution"));
+                        message.insert("command".into(), json!(command));
+                        message.insert("output".into(), json!(r.output));
+                        if let Some(code) = r.exit_code {
+                            message.insert("exitCode".into(), json!(code));
+                        }
+                        message.insert("cancelled".into(), json!(r.cancelled));
+                        message.insert("truncated".into(), json!(r.truncated));
+                        if let Some(path) = &r.full_output_path {
+                            message.insert("fullOutputPath".into(), json!(path));
+                        }
+                        if let Some(error) = &r.full_output_error {
+                            message.insert("fullOutputError".into(), json!(error));
+                        }
+                        message.insert("timestamp".into(), json!(super::super::ai::now_ms()));
+                        message.insert("excludeFromContext".into(), json!(exclude));
+                        let message = Value::Object(message);
+                        if let Err(e) = session.record_bash_result(message.clone()) {
+                            let why = format!("session file ({e})");
+                            send(json!({"type": "stopped", "why": why}));
+                            stopped = Some(why);
+                        }
+                        send(json!({"type": "bash_done", "message": message,
+                            "stats": stats_json(&session.footer_stats())}));
+                    }
+                    Err(error) => send(json!({"type": "bash_failed", "error": error})),
                 }
                 continue;
             }

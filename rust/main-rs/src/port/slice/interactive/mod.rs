@@ -22,6 +22,7 @@
 //! editor.
 
 mod agent;
+mod bash;
 mod changelog;
 pub mod components;
 mod diff;
@@ -507,6 +508,12 @@ struct Mode {
     agent: RefCell<Option<std::sync::mpsc::Sender<agent::Request>>>,
     /// The worker session's abort signal (`session.abort()`).
     agent_abort: RefCell<Option<std::sync::Arc<super::http::Abort>>>,
+    /// The worker's `abortBash()` signal.
+    bash_abort: RefCell<Option<std::sync::Arc<super::http::Abort>>>,
+    /// `bashComponent`: the `!` command that is running.
+    bash_component: RefCell<Option<Rc<bash::BashExecution>>>,
+    /// Every `!` command's row in the chat, for `setToolsExpanded`.
+    bash_rows: RefCell<Vec<Rc<bash::BashExecution>>>,
     /// A prompt runs on the worker (`session.isStreaming`, as the submit handler reads it).
     is_streaming: Cell<bool>,
     active_status_indicator: RefCell<Option<Rc<StatusIndicator>>>,
@@ -593,6 +600,9 @@ impl Mode {
             scheme_listener: Cell::new(None),
             agent: RefCell::new(None),
             agent_abort: RefCell::new(None),
+            bash_abort: RefCell::new(None),
+            bash_component: RefCell::new(None),
+            bash_rows: RefCell::new(Vec::new()),
             is_streaming: Cell::new(false),
             active_status_indicator: RefCell::new(None),
             streaming_component: RefCell::new(None),
@@ -1130,6 +1140,11 @@ impl Mode {
             let Some(m) = weak.upgrade() else { return };
             if m.is_streaming.get() {
                 m.restore_queued_messages_to_editor_and_abort();
+            } else if m.bash_component.borrow().is_some() {
+                // session.abortBash()
+                if let Some(abort) = m.bash_abort.borrow().as_ref() {
+                    abort.abort();
+                }
             } else if m.is_bash_mode.get() {
                 m.editor.set_text("");
                 m.is_bash_mode.set(false);
@@ -1198,7 +1213,7 @@ impl Mode {
             let is_bash =
                 bash.is_some_and(|c| !c.trim_matches(tui_rs::utils::is_js_space).is_empty());
             // The built-in commands that are ported; the original also takes them while the agent works.
-            if !m.is_streaming.get() {
+            if !m.is_streaming.get() && m.bash_component.borrow().is_none() {
                 if text == "/quit" {
                     m.editor.set_text("");
                     runtime::spawn(m.clone().shutdown(false));
@@ -1231,9 +1246,30 @@ impl Mode {
                     return;
                 }
             }
-            // shortcut: the other commands (built-in, extension, templates, skills), `!` bash, commands while the
-            // agent works and prompts then (steering) are later slices; keep the text and say so.
-            if text.starts_with('/') || is_bash || m.is_streaming.get() {
+            // `!command` and `!!command` (excluded from the context).
+            if is_bash && !m.is_streaming.get() {
+                if m.bash_component.borrow().is_some() {
+                    let key = key_text("app.interrupt");
+                    m.show_warning(&format!(
+                        "A bash command is already running. Press {key} to cancel it first."
+                    ));
+                    m.editor.set_text(&text);
+                    return;
+                }
+                let excluded = text.starts_with("!!");
+                let command =
+                    text[if excluded { 2 } else { 1 }..].trim_matches(tui_rs::utils::is_js_space);
+                m.editor.add_to_history(&text);
+                m.handle_bash_command(command, excluded);
+                m.is_bash_mode.set(false);
+                m.update_editor_border_color();
+                return;
+            }
+            // shortcut: the other commands (built-in, extension, templates, skills), commands and prompts while the
+            // agent works (steering) or a `!` command runs (the worker runs one request at a time) are later
+            // slices; keep the text and say so.
+            let busy = m.is_streaming.get() || m.bash_component.borrow().is_some();
+            if text.starts_with('/') || is_bash || busy {
                 m.not_ported(&text);
                 return;
             }
@@ -1358,6 +1394,7 @@ impl Mode {
             m.loaded_resources_container.clear();
             m.chat_container.clear();
             m.tool_rows.borrow_mut().clear();
+            m.bash_rows.borrow_mut().clear();
             m.pending_messages_container.clear();
             *m.streaming_component.borrow_mut() = None;
             m.pending_tools.borrow_mut().clear();
@@ -1444,7 +1481,8 @@ impl Mode {
             shown.join("\n\n")
         };
         self.chat_container.add_child(Rc::new(Spacer::new(1.0)));
-        self.chat_container.add_child(Rc::new(DynamicBorder));
+        self.chat_container
+            .add_child(Rc::new(DynamicBorder("border")));
         self.chat_container.add_child(Rc::new(ThemedText::new(
             || {
                 let t = theme::theme();
@@ -1462,7 +1500,8 @@ impl Mode {
             None,
             messages::markdown_options(false, self.plan.hyperlinks),
         )));
-        self.chat_container.add_child(Rc::new(DynamicBorder));
+        self.chat_container
+            .add_child(Rc::new(DynamicBorder("border")));
         self.ui().request_render(false);
     }
 
@@ -1561,7 +1600,8 @@ impl Mode {
             k("app.clipboard.pasteImage"),
         );
         self.chat_container.add_child(Rc::new(Spacer::new(1.0)));
-        self.chat_container.add_child(Rc::new(DynamicBorder));
+        self.chat_container
+            .add_child(Rc::new(DynamicBorder("border")));
         self.chat_container.add_child(Rc::new(ThemedText::new(
             || {
                 let t = theme::theme();
@@ -1579,7 +1619,8 @@ impl Mode {
             None,
             messages::markdown_options(false, self.plan.hyperlinks),
         )));
-        self.chat_container.add_child(Rc::new(DynamicBorder));
+        self.chat_container
+            .add_child(Rc::new(DynamicBorder("border")));
         self.ui().request_render(false);
     }
 
@@ -1624,6 +1665,37 @@ impl Mode {
                 }
             }
             Some("session_stats") => self.handle_session_stats(message),
+            Some("bash_chunk") => {
+                if let Some(row) = self.bash_component.borrow().as_ref() {
+                    row.append_output(message["delta"].as_str().unwrap_or(""));
+                }
+                self.ui().request_render(false);
+            }
+            Some("bash_done") => {
+                let m = &message["message"];
+                if let Some(row) = self.bash_component.borrow_mut().take() {
+                    let text = |k: &str| m[k].as_str().map(String::from);
+                    let truncated = m["truncated"] == true;
+                    let cancelled = m["cancelled"] == true;
+                    row.set_complete(
+                        m["exitCode"].as_i64(),
+                        cancelled,
+                        truncated,
+                        text("fullOutputPath"),
+                        text("fullOutputError"),
+                    );
+                }
+                *self.footer.stats.borrow_mut() = agent::stats_from_json(&message["stats"]);
+                self.ui().request_render(false);
+            }
+            Some("bash_failed") => {
+                if let Some(row) = self.bash_component.borrow_mut().take() {
+                    row.set_complete(None, false, false, None, None);
+                }
+                let error = message["error"].as_str().unwrap_or("Unknown error");
+                self.show_error(&format!("Bash command failed: {error}"));
+                self.ui().request_render(false);
+            }
             Some("new_session") => self.handle_new_session(message),
             Some("declined") => {
                 self.is_streaming.set(false);
@@ -1858,6 +1930,31 @@ impl Mode {
         self.show_status(&format!("Thinking level: {level}"));
     }
 
+    /// `handleBashCommand(command, excludeFromContext)` while the agent is idle: the row in the chat, then the
+    /// command on the worker (`bash_chunk`, `bash_done`, `bash_failed`). No extensions intercept `user_bash`.
+    fn handle_bash_command(&self, command: &str, excluded: bool) {
+        let row = self.new_bash_row(command, excluded);
+        self.chat_container.add_child(row.clone());
+        *self.bash_component.borrow_mut() = Some(row);
+        self.ui().request_render(false);
+        if let Some(abort) = self.bash_abort.borrow().as_ref() {
+            abort.reset();
+        }
+        self.send_agent(agent::Request::Bash {
+            command: command.to_string(),
+            exclude: excluded,
+        });
+    }
+
+    /// `new BashExecutionComponent(command, ui, excludeFromContext, outputPad)` with `setExpanded`.
+    fn new_bash_row(&self, command: &str, excluded: bool) -> Rc<bash::BashExecution> {
+        let row =
+            bash::BashExecution::new(command, self.ui.clone(), excluded, messages::OUTPUT_PAD);
+        row.set_expanded(self.tool_output_expanded.get());
+        self.bash_rows.borrow_mut().push(row.clone());
+        row
+    }
+
     /// `setToolsExpanded(expanded)`: the header and every expandable chat row (only tool rows are ported).
     fn set_tools_expanded(&self, expanded: bool) {
         if expanded == self.tool_output_expanded.get() {
@@ -1868,6 +1965,9 @@ impl Mode {
             header.set_expanded(expanded);
         }
         for row in self.tool_rows.borrow().iter() {
+            row.set_expanded(expanded);
+        }
+        for row in self.bash_rows.borrow().iter() {
             row.set_expanded(expanded);
         }
         let state = if expanded { "expanded" } else { "collapsed" };
@@ -1926,6 +2026,22 @@ impl Mode {
                             false,
                         );
                     }
+                }
+                Some("bashExecution") => {
+                    let command = message["command"].as_str().unwrap_or("");
+                    let row = self.new_bash_row(command, message["excludeFromContext"] == true);
+                    if let Some(output) = message["output"].as_str().filter(|o| !o.is_empty()) {
+                        row.append_output(output);
+                    }
+                    let text = |k: &str| message[k].as_str().map(String::from);
+                    row.set_complete(
+                        message["exitCode"].as_i64(),
+                        message["cancelled"] == true,
+                        message["truncated"] == true,
+                        text("fullOutputPath"),
+                        text("fullOutputError"),
+                    );
+                    self.chat_container.add_child(row);
                 }
                 Some("user") => {
                     if let Some(text) = self.add_user_message_to_chat(message) {
@@ -2114,6 +2230,7 @@ impl Mode {
             self.disable_auto_sync();
             terminal.drain_input(1000.0, 50.0).await;
             self.stop();
+            super::tools::bash::kill_tracked_detached_children();
             runtime::exit(0);
         }
         self.disable_auto_sync();
@@ -2128,6 +2245,8 @@ impl Mode {
             let hint = theme::chalk("\x1b[2m", "\x1b[22m", "To resume this session:");
             runtime::write_stdout(&format!("{hint}\n{}\n", resume.command()));
         }
+        // dispose() only starts killing a running `!` command; after the last await, as there.
+        super::tools::bash::kill_tracked_detached_children();
         runtime::exit(0);
     }
 
@@ -2326,9 +2445,10 @@ pub fn run(plan: Plan, prepared: Prepared, ctx: Context) -> ! {
     );
     // Held here for the life of the process: the handlers only keep weak references, as nothing else owns it.
     let mode = Mode::new(plan);
-    let (prompts, abort) = agent::spawn(prepared, ctx, auth, header, file);
+    let (prompts, abort, bash_abort) = agent::spawn(prepared, ctx, auth, header, file);
     *mode.agent.borrow_mut() = Some(prompts);
     *mode.agent_abort.borrow_mut() = Some(abort);
+    *mode.bash_abort.borrow_mut() = Some(bash_abort);
     let crashed = mode.weak();
     runtime::set_uncaught_handler(move |e| {
         if let Some(m) = crashed.upgrade() {

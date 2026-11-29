@@ -1,0 +1,22 @@
+args = [
+  "--model",
+  "fake/fake-1",
+  "--no-session",
+  "--tui-mode",
+  "regular",
+]
+size = "100x40"
+steps = [
+  "wait fake-1$",
+  "type !echo hello",
+  "send enter",
+  "wait (?s:\\$ .*─{50}.*─{50}.*─{50})",
+  "snapshot done",
+  "type what did it print",
+  "send enter",
+  "wait fake reply [0-9a-f]{12}",
+  "snapshot reply",
+  "send ctrl+c ctrl+c",
+  "expect-exit 0",
+  "snapshot exit",
+]

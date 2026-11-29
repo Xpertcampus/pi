@@ -63,6 +63,7 @@ Cases use `--no-session`: with a session, exit prints "To resume this session" w
 | `wait row <n> <regex>` | until row n (1-based) matches |
 | `wait cursor <row>,<col>` | until the cursor is there (1-based) |
 | `wait not <predicate>` | until the predicate stops holding |
+| `see <regex>` | as `wait`, without the `quiet 200`: for a screen with a running spinner (never snapshot then) |
 | `quiet <ms>` | until no output for ms, counted from the start of the step |
 | `send <key> ...` | named keys, one write each, 30 ms apart (60 ms after a lone ESC, past pi's 10 ms ESC timeout) |
 | `type <text>` | the rest of the line, one code point per write, 30 ms apart |

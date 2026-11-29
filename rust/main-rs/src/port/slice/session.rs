@@ -442,7 +442,7 @@ impl SessionLog {
                         .is_some_and(|c| c.iter().any(|b| b["type"] == "image"));
                     matches!(
                         m["role"].as_str(),
-                        Some("user" | "assistant" | "toolResult" | "system")
+                        Some("user" | "assistant" | "toolResult" | "system" | "bashExecution")
                     ) && !images
                 }
                 _ => false,
@@ -689,6 +689,55 @@ pub struct SessionContext {
 /// `settings.compaction.reserveTokens` default.
 const RESERVE_TOKENS: f64 = 16384.0;
 
+/// `bashExecutionToText(msg)`: how a `!` command reaches the model.
+pub fn bash_execution_to_text(msg: &Value) -> String {
+    let mut text = format!("Ran `{}`\n", msg["command"].as_str().unwrap_or(""));
+    match msg["output"].as_str().filter(|o| !o.is_empty()) {
+        Some(output) => text += &format!("```\n{output}\n```"),
+        None => text += "(no output)",
+    }
+    if msg["cancelled"] == true {
+        text += "\n\n(command cancelled)";
+    } else if let Some(code) = msg["exitCode"].as_f64().filter(|c| *c != 0.0) {
+        text += &format!(
+            "\n\nCommand exited with code {}",
+            crate::js::number_to_string(code)
+        );
+    }
+    if msg["truncated"] == true {
+        text += &format!("\n\n[{}]", bash_truncation_note(msg));
+    }
+    text
+}
+
+/// `bashTruncationNote(msg)`.
+pub fn bash_truncation_note(msg: &Value) -> String {
+    let field = |k: &str| msg[k].as_str().filter(|v| !v.is_empty());
+    match (field("fullOutputPath"), field("fullOutputError")) {
+        (Some(path), _) => format!("Output truncated. Full output: {path}"),
+        (None, Some(error)) => format!("Output truncated. Could not save the full output: {error}"),
+        _ => "Output truncated".into(),
+    }
+}
+
+/// `convertToLlm` for the roles the provider code does not take as they are: a `bashExecution` becomes a user
+/// message, or nothing for `!!`. Every other message passes unchanged.
+fn convert_to_llm(messages: &[Value]) -> std::borrow::Cow<'_, [Value]> {
+    if !messages.iter().any(|m| m["role"] == "bashExecution") {
+        return std::borrow::Cow::Borrowed(messages);
+    }
+    let converted = messages.iter().filter_map(|m| {
+        if m["role"] != "bashExecution" {
+            return Some(m.clone());
+        }
+        (m["excludeFromContext"] != true).then(|| {
+            json!({"role": "user", "content": [{"type": "text", "text": bash_execution_to_text(m)}],
+                "timestamp": m["timestamp"]})
+        })
+    });
+    std::borrow::Cow::Owned(converted.collect())
+}
+
 /// `estimateTokens` of `core/compaction/compaction.ts`: characters (UTF-16 units) / 4.
 fn estimate_tokens(message: &Value) -> f64 {
     let len = |v: &Value| v.as_str().map_or(0, |s| s.encode_utf16().count()) as f64;
@@ -715,6 +764,9 @@ fn estimate_tokens(message: &Value) -> f64 {
             content(&message["content"]) + sections + tools
         }
         Some("user" | "toolResult" | "custom") => content(&message["content"]),
+        // `!!` output is excluded from the model context.
+        Some("bashExecution") if message["excludeFromContext"] == true => 0.0,
+        Some("bashExecution") => len(&message["command"]) + len(&message["output"]),
         Some("assistant") => message["content"]
             .as_array()
             .into_iter()
@@ -1142,21 +1194,17 @@ impl<'a> Session<'a> {
         // shortcut: the agent loop stays sync and blocks on each request; make it async when rpc mode or the TUI needs concurrency.
         let response = match self.provider.clone() {
             Provider::OpenAi(compat) => {
-                let body = ai::build_request(model, &compat, &self.messages, &thinking)?;
+                let transcript = convert_to_llm(&self.messages);
+                let body = ai::build_request(model, &compat, &transcript, &thinking)?;
                 let key = auth.api_key.clone().unwrap_or_default();
                 runtime.block_on(ai::stream(model, &key, &body, &route, &mut |step| {
                     self.stream_step(step)
                 }))
             }
             Provider::Anthropic(compat) => {
-                let request = anthropic::build_request(
-                    model,
-                    &compat,
-                    &self.messages,
-                    &thinking,
-                    &auth,
-                    false,
-                )?;
+                let transcript = convert_to_llm(&self.messages);
+                let request =
+                    anthropic::build_request(model, &compat, &transcript, &thinking, &auth, false)?;
                 let tools = ai::current_tools(&self.messages);
                 let mut threads = std::mem::take(&mut self.threads);
                 let response = runtime.block_on(anthropic::stream(
@@ -1232,6 +1280,22 @@ impl<'a> Session<'a> {
         self.tools
             .iter()
             .any(|t| tools::needs_download(t["name"].as_str().unwrap_or(""), &ctx))
+    }
+
+    /// `recordBashResult(command, result, { excludeFromContext })` while the agent is idle: the message in the
+    /// session file and the agent's context.
+    pub fn record_bash_result(&mut self, message: Value) -> std::io::Result<()> {
+        self.log.append_message(&message)?;
+        self.messages.push(message);
+        Ok(())
+    }
+
+    /// The tool context a user `!` command runs in: the tools' environment without the session variables
+    /// (`createLocalBashOperations` uses `getShellEnv()`).
+    pub fn user_bash_context(&self) -> tools::ToolContext<'static> {
+        let mut ctx = self.tool_context();
+        ctx.session_env = None;
+        ctx
     }
 
     /// `createToolResultMessage`.
@@ -1948,6 +2012,28 @@ pub fn stopped(why: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn bash_executions_reach_the_model_as_user_text() {
+        // Expected values from the original's bashExecutionToText and convertToLlm.
+        let messages = vec![
+            json!({"role": "bashExecution", "command": "ls", "output": "a\nb", "exitCode": 2, "cancelled": false,
+                "truncated": true, "fullOutputPath": "/tmp/x.log", "timestamp": 5, "excludeFromContext": false}),
+            json!({"role": "bashExecution", "command": "q", "output": "", "cancelled": true, "truncated": false,
+                "timestamp": 6, "excludeFromContext": true}),
+        ];
+        let first = "Ran `ls`\n```\na\nb\n```\n\nCommand exited with code 2\n\n[Output truncated. Full output: /tmp/x.log]";
+        assert_eq!(bash_execution_to_text(&messages[0]), first);
+        assert_eq!(
+            bash_execution_to_text(&messages[1]),
+            "Ran `q`\n(no output)\n\n(command cancelled)"
+        );
+        let converted = convert_to_llm(&messages);
+        assert_eq!(
+            converted.as_ref(),
+            [json!({"role": "user", "content": [{"type": "text", "text": first}], "timestamp": 5})]
+        );
+    }
 
     fn options(tools: &[&str]) -> SystemPromptOptions {
         SystemPromptOptions {

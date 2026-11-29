@@ -45,7 +45,7 @@
 
 #![forbid(unsafe_code)]
 
-mod bash;
+pub mod bash;
 mod collate;
 pub mod edit;
 mod find;

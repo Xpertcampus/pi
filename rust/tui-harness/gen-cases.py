@@ -192,6 +192,19 @@ case("thinking-cycle", [r"wait fake-2", "snapshot startup", "send shift+tab", "w
                         "type say hi", "send enter", REPLY, "snapshot reply", *EXIT], args=("--model", "fake/fake-2"))
 case("thinking-none", [STARTED, "send shift+tab", "wait does not support thinking", "snapshot status", *EXIT])
 
+# `!command` and `!!command`: the row, its exit status, Escape to cancel, the 20-line preview, and the next prompt's
+# request with the command in its context (`!`) or without it (`!!`).
+BASH_DONE = r"wait (?s:\$ .*─{50}.*─{50}.*─{50})"
+case("bash-cmd", [STARTED, "type !echo hello", "send enter", BASH_DONE, "snapshot done", "type what did it print",
+                  "send enter", REPLY, "snapshot reply", *EXIT], size="100x40")
+case("bash-excluded", [STARTED, "type !!echo secret", "send enter", BASH_DONE, "snapshot done", "type say hi",
+                       "send enter", REPLY, "snapshot reply", *EXIT], size="100x40")
+case("bash-error", [STARTED, "type !echo oops; exit 3", "send enter", r"wait \(exit 3\)", "snapshot done", *EXIT])
+case("bash-cancel", [STARTED, "type !sleep 10", "send enter", r"see Running\.\.\.", "send esc",
+                     r"wait \(cancelled\)", "snapshot cancelled", *EXIT])
+case("bash-long", [STARTED, "type !seq 1 30", "send enter", r"wait \d+ more lines \(", "snapshot done", *EXIT],
+     size="100x40")
+
 
 def toml_value(v):
     if isinstance(v, bool):

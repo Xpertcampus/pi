@@ -220,6 +220,9 @@ class Run:
             if not self.pump(self.timeout, self.predicate(rest)):
                 raise CaseError(f"timed out: {step!r}\n" + "\n".join(self.ask({"text": 1})["rows"]))
             self.quiet(QUIET_MS)
+        elif cmd == "see":  # as wait, without the quiet: for a screen with a running spinner
+            if not self.pump(self.timeout, self.predicate(rest)):
+                raise CaseError(f"timed out: {step!r}\n" + "\n".join(self.ask({"text": 1})["rows"]))
         elif cmd == "quiet":
             self.quiet(int(rest))
         elif cmd == "send":  # named keys; a lone ESC gets 60 ms so the next key is not read as Alt+key

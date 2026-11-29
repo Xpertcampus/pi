@@ -9,7 +9,6 @@
 use std::cell::{Cell, RefCell};
 use std::path::Path;
 use std::rc::{Rc, Weak};
-use std::sync::LazyLock;
 use std::time::Instant;
 
 use serde_json::{Value, json};
@@ -18,6 +17,7 @@ use tui_rs::runtime::{self, Interval};
 use tui_rs::tui::{Component, ComponentRef, Container, TuiRef};
 use tui_rs::utils;
 
+use super::super::ansi::{sanitize_binary_output, strip_ansi};
 use super::super::config::collate::to_fixed;
 use super::super::tools::path_utils;
 use super::super::tools::truncate::{DEFAULT_MAX_BYTES, DEFAULT_MAX_LINES, format_size};
@@ -619,34 +619,6 @@ fn format_read_line_range(offset: Option<&Value>, limit: Option<&Value>) -> Stri
 
 fn replace_tabs(text: &str) -> String {
     text.replace('\t', "   ")
-}
-
-/// ansi-regex as `utils/ansi.ts` builds it: OSC to its first ST, or a CSI-like sequence.
-static ANSI: LazyLock<regex::Regex> = LazyLock::new(|| {
-    let st = r"(?:\x07|\x1B\x5C|\x{9C})";
-    let csi_start =
-        r"(?:(?:\x1B\[|\x{9B})[<=>]|[\x1B\x{9B}][\[\]()#;?]*)(?:[0-9]{1,4}(?:[;:][0-9]{0,4})*)?";
-    let csi_final = r"[0-9A-PR-TZcf-nq-uy=><~]";
-    regex::Regex::new(&format!(r"(?:\x1B\](?s:.)*?{st})|{csi_start}{csi_final}"))
-        .expect("valid pattern")
-});
-
-/// `stripAnsi(value)`.
-fn strip_ansi(value: &str) -> String {
-    if !value.contains(['\x1b', '\u{9b}']) {
-        return value.to_string();
-    }
-    ANSI.replace_all(value, "").into_owned()
-}
-
-/// `sanitizeBinaryOutput(str)`.
-fn sanitize_binary_output(s: &str) -> String {
-    s.chars()
-        .filter(|&c| {
-            !(matches!(c, '\x00'..='\x08' | '\x0b' | '\x0c' | '\x0e'..='\x1f')
-                || ('\u{fff9}'..='\u{fffb}').contains(&c))
-        })
-        .collect()
 }
 
 /// `getTextOutput(result, showImages)` with images off.

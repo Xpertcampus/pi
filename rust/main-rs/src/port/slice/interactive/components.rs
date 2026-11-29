@@ -99,13 +99,13 @@ fn keys_of(id: &str) -> &'static [&'static str] {
     }
 }
 
-/// `DynamicBorder` with the default `border` colour.
-pub struct DynamicBorder;
+/// `DynamicBorder` drawn in a theme colour (`border` by default).
+pub struct DynamicBorder(pub &'static str);
 
 impl Component for DynamicBorder {
     fn render(&self, width: f64) -> Vec<String> {
         let width = width.max(1.0) as usize;
-        vec![theme::theme().fg("border", &"─".repeat(width))]
+        vec![theme::theme().fg(self.0, &"─".repeat(width))]
     }
 
     fn invalidate(&self) {}
