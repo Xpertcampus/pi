@@ -8,7 +8,7 @@ Load the `rust-anything` skill (whole-app.md), then read [MAP.md](MAP.md), [DECI
 - Waves 0 to 4: 43 units pass gate and 37 are deferred with reasons (80 of 145); `terminal-image.ts`'s stateful parts, `tui.ts`'s pure parts, all 18 TUI components and `syntax-highlight.ts` also pass. pi-schema's validator is ported as one unit (ADR-014, `schema-validator-rs`, recorded through the wrapper `schema-validator/check.ts`); `tui.ts` waits for the TUI snapshot harness (ADR-013, `research/tui.md` section 6).
 - The punycode, bidi and label code is copied in format-rs, label-rs and idna-rs. At the lift keep idna-rs's copy (Unicode 18, UTF-16-exact decode) and fold the others into it. See MAP.md and the measured state in PORT_MAP.md.
 - Ported functions are copied between crates where one unit imports another (`// shared with <crate>`). The lift folds them into one crate.
-- Nothing is committed.
+- Committed on branch `rust-port` (2026-11-29); not pushed. Build outputs, `.pi-home` and graphify output are gitignored.
 
 ## Open
 - rust-anything generator bugs seen in wave 2, all worked around inside the unit crate:
