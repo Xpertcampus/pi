@@ -1,0 +1,15 @@
+args = [
+  "--model",
+  "fake/fake-1",
+  "--no-session",
+  "--tui-mode",
+  "regular",
+]
+deterministic = true
+steps = [
+  "wait fake-1$",
+  "snapshot startup",
+  "send ctrl+c ctrl+c",
+  "expect-exit 0",
+  "snapshot exit",
+]

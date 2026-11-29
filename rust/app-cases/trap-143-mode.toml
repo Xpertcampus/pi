@@ -1,0 +1,4 @@
+bin.name = "pi"
+args = ["--mode", "👍🏽 thumbs", "--no-session"]
+status.code = 1
+fs.sandbox = true

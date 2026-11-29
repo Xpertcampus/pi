@@ -1,0 +1,5 @@
+{"fn":"isMcpServerOverride","args":[{"enabled":false}]}
+{"fn":"isMcpServerOverride","args":[{}]}
+{"fn":"isMcpServerOverride","args":[{"command":"x"}]}
+{"fn":"isMcpServerOverride","args":[{"url":"https://a.example"}]}
+{"fn":"isMcpServerOverride","args":[{"type":"stdio","enabled":false}]}

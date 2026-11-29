@@ -1,0 +1,493 @@
+{"fn":"isProgramStatusReply","args":["ab"],"ok":false}
+{"fn":"isProgramStatusReply","args":["ns:key.path"],"ok":false}
+{"fn":"isProgramStatusReply","args":["./x/**/*.jsonns:key.path"],"ok":false}
+{"fn":"isProgramStatusReply","args":[".leading"],"ok":false}
+{"fn":"isProgramStatusReply","args":[""],"ok":false}
+{"fn":"isProgramStatusReply","args":["ünïcödé"],"ok":false}
+{"fn":"isProgramStatusReply","args":["  padded  "],"ok":false}
+{"fn":"isProgramStatusReply","args":["hello world"],"ok":false}
+{"fn":"isProgramStatusReply","args":["a..bHELLO"],"ok":false}
+{"fn":"isProgramStatusReply","args":["aa😀b😀c"],"ok":false}
+{"fn":"isProgramStatusReply","args":["Hello World"],"ok":false}
+{"fn":"isProgramStatusReply","args":["src/a/b.ts"],"ok":false}
+{"fn":"isProgramStatusReply","args":["./x/**/*.json"],"ok":false}
+{"fn":"isProgramStatusReply","args":["é"],"ok":false}
+{"fn":"isProgramStatusReply","args":["日本語のテキスト"],"ok":false}
+{"fn":"isProgramStatusReply","args":["a..b"],"ok":false}
+{"fn":"isProgramStatusReply","args":["line1\nline2"],"ok":false}
+{"fn":"isProgramStatusReply","args":["emoji 👍🏽 mix"],"ok":false}
+{"fn":"isProgramStatusReply","args":["ΣΊΣΥΦΟΣ"],"ok":false}
+{"fn":"isProgramStatusReply","args":["ΣΊΣΥΦΟΣ  padded  "],"ok":false}
+{"fn":"isProgramStatusReply","args":["straße"],"ok":false}
+{"fn":"isProgramStatusReply","args":["﻿bomHELLO"],"ok":false}
+{"fn":"isProgramStatusReply","args":["a😀b😀c"],"ok":false}
+{"fn":"isProgramStatusReply","args":["ns:key.path.leading"],"ok":false}
+{"fn":"isProgramStatusReply","args":["HELLO"],"ok":false}
+{"fn":"isProgramStatusReply","args":["hello"],"ok":false}
+{"fn":"isProgramStatusReply","args":["abc"],"ok":false}
+{"fn":"isProgramStatusReply","args":["a"],"ok":false}
+{"fn":"isProgramStatusReply","args":["a:b:c"],"ok":false}
+{"fn":"isProgramStatusReply","args":["a.b.c"],"ok":false}
+{"fn":"isProgramStatusReply","args":["ünïcödéİstanbul"],"ok":false}
+{"fn":"isProgramStatusReply","args":["./x/**/*.json{name} has {count} items"],"ok":false}
+{"fn":"isProgramStatusReply","args":["a.b.c﻿bom"],"ok":false}
+{"fn":"isProgramStatusReply","args":["tab\tseparated.leading"],"ok":false}
+{"fn":"isProgramStatusReply","args":["straßesrc/a/b.ts"],"ok":false}
+{"fn":"isProgramStatusReply","args":["﻿bom"],"ok":false}
+{"fn":"isProgramStatusReply","args":["trailing.  padded  "],"ok":false}
+{"fn":"isProgramStatusReply","args":["key_name-1😀"],"ok":false}
+{"fn":"isProgramStatusReply","args":["trailing..leading"],"ok":false}
+{"fn":"isProgramStatusReply","args":[".leadingabc"],"ok":false}
+{"fn":"isProgramStatusReply","args":[":"],"ok":false}
+{"fn":"isProgramStatusReply","args":["key_name-1"],"ok":false}
+{"fn":"isProgramStatusReply","args":["HELLO:"],"ok":false}
+{"fn":"isProgramStatusReply","args":["{name} has {count} items"],"ok":false}
+{"fn":"isProgramStatusReply","args":[":hello world"],"ok":false}
+{"fn":"isProgramStatusReply","args":["﻿boma.b.c"],"ok":false}
+{"fn":"isProgramStatusReply","args":["{name} has {count} items  padded  "],"ok":false}
+{"fn":"isProgramStatusReply","args":["{name} has {count} itemsİstanbul"],"ok":false}
+{"fn":"isProgramStatusReply","args":["a:b:cünïcödé"],"ok":false}
+{"fn":"isProgramStatusReply","args":["日本語のテキストé"],"ok":false}
+{"fn":"isProgramStatusReply","args":[":hello"],"ok":false}
+{"fn":"isProgramStatusReply","args":["İstanbul"],"ok":false}
+{"fn":"isProgramStatusReply","args":["a.b.cabc"],"ok":false}
+{"fn":"isProgramStatusReply","args":["line1\nline2﻿bom"],"ok":false}
+{"fn":"isProgramStatusReply","args":["key_name-1a..b"],"ok":false}
+{"fn":"isProgramStatusReply","args":["trailing."],"ok":false}
+{"fn":"isProgramStatusReply","args":["😀"],"ok":false}
+{"fn":"isProgramStatusReply","args":["./x/**/*.jsonHELLO"],"ok":false}
+{"fn":"isProgramStatusReply","args":["﻿bomhello world"],"ok":false}
+{"fn":"isProgramStatusReply","args":["a😀b😀cns:key.path"],"ok":false}
+{"fn":"isProgramStatusReply","args":["emoji 👍🏽 mixé"],"ok":false}
+{"fn":"isProgramStatusReply","args":["./x/**/*.jsonhello world"],"ok":false}
+{"fn":"isProgramStatusReply","args":["key_name-1tab\tseparated"],"ok":false}
+{"fn":"isProgramStatusReply","args":["﻿bomemoji 👍🏽 mix"],"ok":false}
+{"fn":"isProgramStatusReply","args":["straßekey_name-1"],"ok":false}
+{"fn":"isProgramStatusReply","args":["a日本語のテキスト"],"ok":false}
+{"fn":"isProgramStatusReply","args":["straßeab"],"ok":false}
+{"fn":"isProgramStatusReply","args":["./x/**/*.jsona:b:c"],"ok":false}
+{"fn":"isProgramStatusReply","args":["key_name-1hello world"],"ok":false}
+{"fn":"isProgramStatusReply","args":["﻿boma..b"],"ok":false}
+{"fn":"isProgramStatusReply","args":["ns:key.patha.b.c"],"ok":false}
+{"fn":"isProgramStatusReply","args":[":tab\tseparated"],"ok":false}
+{"fn":"isProgramStatusReply","args":["abhello"],"ok":false}
+{"fn":"isProgramStatusReply","args":["abHELLO"],"ok":false}
+{"fn":"isProgramStatusReply","args":["a:b:cline1\nline2"],"ok":false}
+{"fn":"isProgramStatusReply","args":["Hello Worlda"],"ok":false}
+{"fn":"isProgramStatusReply","args":["./x/**/*.jsontab\tseparated"],"ok":false}
+{"fn":"isProgramStatusReply","args":["ns:key.pathsrc/a/b.ts"],"ok":false}
+{"fn":"isProgramStatusReply","args":["line1\nline2straße"],"ok":false}
+{"fn":"isProgramStatusReply","args":["tab\tseparated"],"ok":false}
+{"fn":"isProgramStatusReply","args":["straßeline1\nline2"],"ok":false}
+{"fn":"isProgramStatusReply","args":["line1\nline2trailing."],"ok":false}
+{"fn":"isProgramStatusReply","args":["﻿boma"],"ok":false}
+{"fn":"isProgramStatusReply","args":["a..b:"],"ok":false}
+{"fn":"isProgramStatusReply","args":["abns:key.path"],"ok":false}
+{"fn":"isProgramStatusReply","args":["emoji 👍🏽 mixtrailing."],"ok":false}
+{"fn":"isProgramStatusReply","args":["line1\nline2ünïcödé"],"ok":false}
+{"fn":"isProgramStatusReply","args":["a..b﻿bom"],"ok":false}
+{"fn":"isProgramStatusReply","args":["ΣΊΣΥΦΟΣemoji 👍🏽 mix"],"ok":false}
+{"fn":"isProgramStatusReply","args":["ns:key.pathline1\nline2"],"ok":false}
+{"fn":"isProgramStatusReply","args":["İstanbulline1\nline2"],"ok":false}
+{"fn":"isProgramStatusReply","args":[":a"],"ok":false}
+{"fn":"isProgramStatusReply","args":["emoji 👍🏽 mixHELLO"],"ok":false}
+{"fn":"isProgramStatusReply","args":["﻿bomé"],"ok":false}
+{"fn":"isProgramStatusReply","args":["abünïcödé"],"ok":false}
+{"fn":"isProgramStatusReply","args":["trailing.a..b"],"ok":false}
+{"fn":"isProgramStatusReply","args":["tab\tseparatedhello"],"ok":false}
+{"fn":"isProgramStatusReply","args":["😀ns:key.path"],"ok":false}
+{"fn":"isProgramStatusReply","args":[":emoji 👍🏽 mix"],"ok":false}
+{"fn":"isProgramStatusReply","args":["abc  padded  "],"ok":false}
+{"fn":"isProgramStatusReply","args":["tab\tseparatedemoji 👍🏽 mix"],"ok":false}
+{"fn":"isProgramStatusReply","args":["a😀b😀cé"],"ok":false}
+{"fn":"isProgramStatusReply","args":["hello worlda"],"ok":false}
+{"fn":"isProgramStatusReply","args":["ünïcödéünïcödé"],"ok":false}
+{"fn":"isProgramStatusReply","args":["Hello Worldns:key.path"],"ok":false}
+{"fn":"isProgramStatusReply","args":["İstanbultab\tseparated"],"ok":false}
+{"fn":"isProgramStatusReply","args":["a..ba:b:c"],"ok":false}
+{"fn":"isProgramStatusReply","args":["src/a/b.tssrc/a/b.ts"],"ok":false}
+{"fn":"isProgramStatusReply","args":["line1\nline2emoji 👍🏽 mix"],"ok":false}
+{"fn":"isProgramStatusReply","args":["emoji 👍🏽 mix😀"],"ok":false}
+{"fn":"isProgramStatusReply","args":["a:b:c{name} has {count} items"],"ok":false}
+{"fn":"isProgramStatusReply","args":["Hello Worldİstanbul"],"ok":false}
+{"fn":"isProgramStatusReply","args":["tab\tseparated./x/**/*.json"],"ok":false}
+{"fn":"isProgramStatusReply","args":["Hello Worlda:b:c"],"ok":false}
+{"fn":"isProgramStatusReply","args":["line1\nline2a..b"],"ok":false}
+{"fn":"isProgramStatusReply","args":["a.b.cemoji 👍🏽 mix"],"ok":false}
+{"fn":"isProgramStatusReply","args":["ünïcödéa"],"ok":false}
+{"fn":"isProgramStatusReply","args":["helloa..b"],"ok":false}
+{"fn":"isProgramStatusReply","args":["hello﻿bom"],"ok":false}
+{"fn":"isProgramStatusReply","args":["key_name-1a😀b😀c"],"ok":false}
+{"fn":"isProgramStatusReply","args":["Hello World😀"],"ok":false}
+{"fn":"isProgramStatusReply","args":["İstanbulhello"],"ok":false}
+{"fn":"isProgramStatusReply","args":["😀{name} has {count} items"],"ok":false}
+{"fn":"isProgramStatusReply","args":["abcline1\nline2"],"ok":false}
+{"fn":"isProgramStatusReply","args":["src/a/b.tsé"],"ok":false}
+{"fn":"isProgramStatusReply","args":["{name} has {count} items日本語のテキスト"],"ok":false}
+{"fn":"isProgramStatusReply","args":["ünïcödéab"],"ok":false}
+{"fn":"isProgramStatusReply","args":["emoji 👍🏽 mix.leading"],"ok":false}
+{"fn":"isProgramStatusReply","args":["abcab"],"ok":false}
+{"fn":"isProgramStatusReply","args":["a😀b😀ckey_name-1"],"ok":false}
+{"fn":"isProgramStatusReply","args":["ab  padded  "],"ok":false}
+{"fn":"isProgramStatusReply","args":["hello worlda.b.c"],"ok":false}
+{"fn":"isProgramStatusReply","args":[":./x/**/*.json"],"ok":false}
+{"fn":"isProgramStatusReply","args":["  padded    padded  "],"ok":false}
+{"fn":"isProgramStatusReply","args":["éΣΊΣΥΦΟΣ"],"ok":false}
+{"fn":"isProgramStatusReply","args":["日本語のテキストa😀b😀c"],"ok":false}
+{"fn":"isProgramStatusReply","args":["日本語のテキストstraße"],"ok":false}
+{"fn":"isProgramStatusReply","args":["Hello Worlda.b.c"],"ok":false}
+{"fn":"isProgramStatusReply","args":["key_name-1:"],"ok":false}
+{"fn":"isProgramStatusReply","args":["line1\nline2Hello World"],"ok":false}
+{"fn":"isProgramStatusReply","args":["  padded  line1\nline2"],"ok":false}
+{"fn":"isProgramStatusReply","args":["absrc/a/b.ts"],"ok":false}
+{"fn":"isProgramStatusReply","args":["日本語のテキストtab\tseparated"],"ok":false}
+{"fn":"isProgramStatusReply","args":["trailing.😀"],"ok":false}
+{"fn":"isProgramStatusReply","args":["a.b.c.leading"],"ok":false}
+{"fn":"isProgramStatusReply","args":["İstanbultrailing."],"ok":false}
+{"fn":"isProgramStatusReply","args":["key_name-1straße"],"ok":false}
+{"fn":"isProgramStatusReply","args":[".leadinga:b:c"],"ok":false}
+{"fn":"isProgramStatusReply","args":["HELLOtab\tseparated"],"ok":false}
+{"fn":"isProgramStatusReply","args":["trailing.a:b:c"],"ok":false}
+{"fn":"isProgramStatusReply","args":["ns:key.pathab"],"ok":false}
+{"fn":"isProgramStatusReply","args":["./x/**/*.json.leading"],"ok":false}
+{"fn":"isProgramStatusReply","args":["./x/**/*.jsona..b"],"ok":false}
+{"fn":"isProgramStatusReply","args":["straßeé"],"ok":false}
+{"fn":"isProgramStatusReply","args":["src/a/b.tsa.b.c"],"ok":false}
+{"fn":"isProgramStatusReply","args":[".leadinga..b"],"ok":false}
+{"fn":"isProgramStatusReply","args":["{name} has {count} itemsab"],"ok":false}
+{"fn":"isProgramStatusReply","args":["Hello Worldab"],"ok":false}
+{"fn":"isProgramStatusReply","args":["src/a/b.tstab\tseparated"],"ok":false}
+{"fn":"isProgramStatusReply","args":["ésrc/a/b.ts"],"ok":false}
+{"fn":"isProgramStatusReply","args":["ns:key.path😀"],"ok":false}
+{"fn":"isProgramStatusReply","args":["atrailing."],"ok":false}
+{"fn":"isProgramStatusReply","args":["ΣΊΣΥΦΟΣ{name} has {count} items"],"ok":false}
+{"fn":"isProgramStatusReply","args":["src/a/b.ts😀"],"ok":false}
+{"fn":"isProgramStatusReply","args":["tab\tseparatedİstanbul"],"ok":false}
+{"fn":"isProgramStatusReply","args":["trailing.abc"],"ok":false}
+{"fn":"isProgramStatusReply","args":["hello./x/**/*.json"],"ok":false}
+{"fn":"isProgramStatusReply","args":["ns:key.patha"],"ok":false}
+{"fn":"isProgramStatusReply","args":["Hello WorldHello World"],"ok":false}
+{"fn":"isProgramStatusReply","args":["a😀b😀chello world"],"ok":false}
+{"fn":"isProgramStatusReply","args":["ΣΊΣΥΦΟΣa.b.c"],"ok":false}
+{"fn":"isProgramStatusReply","args":["aHELLO"],"ok":false}
+{"fn":"isProgramStatusReply","args":["ΣΊΣΥΦΟΣ😀"],"ok":false}
+{"fn":"isProgramStatusReply","args":["src/a/b.tsabc"],"ok":false}
+{"fn":"isProgramStatusReply","args":[":straße"],"ok":false}
+{"fn":"isProgramStatusReply","args":["{name} has {count} itemsé"],"ok":false}
+{"fn":"isProgramStatusReply","args":["a:b:c.leading"],"ok":false}
+{"fn":"isProgramStatusReply","args":["aba😀b😀c"],"ok":false}
+{"fn":"isProgramStatusReply","args":["aab"],"ok":false}
+{"fn":"isProgramStatusReply","args":[":日本語のテキスト"],"ok":false}
+{"fn":"isProgramStatusReply","args":["İstanbul./x/**/*.json"],"ok":false}
+{"fn":"isProgramStatusReply","args":["emoji 👍🏽 mixΣΊΣΥΦΟΣ"],"ok":false}
+{"fn":"isProgramStatusReply","args":[".leadingΣΊΣΥΦΟΣ"],"ok":false}
+{"fn":"isProgramStatusReply","args":["line1\nline2src/a/b.ts"],"ok":false}
+{"fn":"isProgramStatusReply","args":["﻿bom  padded  "],"ok":false}
+{"fn":"isProgramStatusReply","args":["{name} has {count} itemstrailing."],"ok":false}
+{"fn":"isProgramStatusReply","args":["ünïcödéHELLO"],"ok":false}
+{"fn":"isProgramStatusReply","args":["a😀"],"ok":false}
+{"fn":"isProgramStatusReply","args":["  padded  日本語のテキスト"],"ok":false}
+{"fn":"isProgramStatusReply","args":["ünïcödé{name} has {count} items"],"ok":false}
+{"fn":"isProgramStatusReply","args":["ünïcödé😀"],"ok":false}
+{"fn":"isProgramStatusReply","args":[".leading日本語のテキスト"],"ok":false}
+{"fn":"isProgramStatusReply","args":["key_name-1emoji 👍🏽 mix"],"ok":false}
+{"fn":"isProgramStatusReply","args":["Hello World﻿bom"],"ok":false}
+{"fn":"isProgramStatusReply","args":["ns:key.pathİstanbul"],"ok":false}
+{"fn":"isProgramStatusReply","args":["trailing.ab"],"ok":false}
+{"fn":"isProgramStatusReply","args":["trailing.key_name-1"],"ok":false}
+{"fn":"isProgramStatusReply","args":["a.b.cHello World"],"ok":false}
+{"fn":"isProgramStatusReply","args":["src/a/b.tsemoji 👍🏽 mix"],"ok":false}
+{"fn":"isProgramStatusReply","args":["Hello Worldabc"],"ok":false}
+{"fn":"isProgramStatusReply","args":["héllo wörld"],"ok":false}
+{"fn":"isProgramStatusReply","args":["👍🏽 thumbs"],"ok":false}
+{"fn":"isProgramStatusReply","args":["日本語"],"ok":false}
+{"fn":"isProgramStatusReply","args":["ılık ırmak"],"ok":false}
+{"fn":"isProgramStatusReply","args":["👨‍👩‍👧 family"],"ok":false}
+{"fn":"isProgramStatusReply","args":["a b"],"ok":false}
+{"fn":"isProgramStatusReply","args":["a😀b"],"ok":false}
+{"fn":"isProgramStatusReply","args":["a²b x½ y①"],"ok":false}
+{"fn":"isProgramStatusReply","args":["aⅠb Ⅻ"],"ok":false}
+{"fn":"isProgramStatusReply","args":["a𐐀b 𝐀bc"],"ok":false}
+{"fn":"isProgramStatusReply","args":["कि ٣٤"],"ok":false}
+{"fn":"isProgramStatusReply","args":["Iı İi"],"ok":false}
+{"fn":"isProgramStatusReply","args":["K K k"],"ok":false}
+{"fn":"isProgramStatusReply","args":["ſ s S"],"ok":false}
+{"fn":"isProgramStatusReply","args":["x‍y 👨‍👩‍👧"],"ok":false}
+{"fn":"isProgramStatusReply","args":["a b c　d"],"ok":false}
+{"fn":"isProgramStatusReply","args":["١٢٣ ٤٥"],"ok":false}
+{"fn":"isProgramStatusReply","args":["𝟘𝟙 ²³"],"ok":false}
+{"fn":"isProgramStatusReply","args":["snake_case foo-bar o'neil"],"ok":false}
+{"fn":"isProgramStatusReply","args":["ǅungla Ǆ"],"ok":false}
+{"fn":"isProgramStatusReply","args":["one\r\ntwo threefour"],"ok":false}
+{"fn":"isProgramStatusReply","args":["café café"],"ok":false}
+{"fn":"isProgramStatusReply","args":["ΣΑΣ σας ς"],"ok":false}
+{"fn":"formatProgramStatus","args":[{"state":"error","app":"  padded  ","kind":"auth","message":"atab\tseparated"}],"ok":"\u001b]7501;state=error:msg=YXRhYiBzZXBhcmF0ZWQ=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","kind":"question"}],"ok":"\u001b]7501;state=idle\u001b\\"}
+{"fn":"formatProgramStatus","args":[0],"ok":"\u001b]7501;state=undefined\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","app":"﻿bom","kind":"auth","message":"ΣΊΣΥΦΟΣ"}],"ok":"\u001b]7501;state=idle:msg=zqPOis6jzqXOps6fzqM=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","app":"./x/**/*.jsonHELLO","kind":"permission","message":"é"}],"ok":"\u001b]7501;state=idle:msg=ZcyB\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"clear","kind":"auth","message":":"}],"ok":"\u001b]7501;state=clear:msg=Og==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"error","app":"straße","kind":"auth"}],"ok":"\u001b]7501;state=error\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"clear","app":"a😀b😀c"}],"ok":"\u001b]7501;state=clear\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"done","kind":"question"}],"ok":"\u001b]7501;state=done\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"error","app":"HELLO😀","kind":"permission","message":"ab"}],"ok":"\u001b]7501;state=error:msg=YWI=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"error","app":"aba:b:c","kind":"auth","message":"é"}],"ok":"\u001b]7501;state=error:msg=ZcyB\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","kind":"question","message":"a:b:c"}],"ok":"\u001b]7501;state=idle:msg=YTpiOmM=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","kind":"question","message":"line1\nline2emoji 👍🏽 mix"}],"ok":"\u001b]7501;state=idle:msg=bGluZTEgbGluZTJlbW9qaSDwn5GN8J+PvSBtaXg=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"trailing.","kind":"permission","message":"abc"}],"ok":"\u001b]7501;state=working:app=trailing.:msg=YWJj\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"clear","app":"é","kind":"permission","message":"a:b:c"}],"ok":"\u001b]7501;state=clear:msg=YTpiOmM=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"error","message":"😀"}],"ok":"\u001b]7501;state=error:msg=8J+YgA==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"﻿bom","kind":"auth"}],"ok":"\u001b]7501;state=working\u001b\\"}
+{"fn":"formatProgramStatus","args":[true],"ok":"\u001b]7501;state=undefined\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","kind":"auth","message":".leading"}],"ok":"\u001b]7501;state=idle:msg=LmxlYWRpbmc=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"error","kind":"question","message":"ns:key.patha.b.c"}],"ok":"\u001b]7501;state=error:msg=bnM6a2V5LnBhdGhhLmIuYw==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"line1\nline2","message":"abc"}],"ok":"\u001b]7501;state=working:msg=YWJj\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"blocked","app":"{name} has {count} items","kind":"auth"}],"ok":"\u001b]7501;state=blocked:kind=auth\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"a":{"b":"c"}}],"ok":"\u001b]7501;state=undefined\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","kind":"question","message":"  padded  a:b:c"}],"ok":"\u001b]7501;state=working:msg=cGFkZGVkICBhOmI6Yw==\u001b\\"}
+{"fn":"formatProgramStatus","args":[["a",1]],"ok":"\u001b]7501;state=undefined\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"a":"b"}],"ok":"\u001b]7501;state=undefined\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"blocked","app":"emoji 👍🏽 mix","kind":"permission","message":"src/a/b.ts"}],"ok":"\u001b]7501;state=blocked:kind=permission:msg=c3JjL2EvYi50cw==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"clear","app":".leading","kind":"question","message":"ab"}],"ok":"\u001b]7501;state=clear:app=.leading:msg=YWI=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"blocked","app":"hello world","kind":"question"}],"ok":"\u001b]7501;state=blocked:kind=question\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"error","app":"Hello Worldünïcödé","kind":"question","message":""}],"ok":"\u001b]7501;state=error\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"done","app":"ünïcödé","kind":"auth","message":"src/a/b.ts"}],"ok":"\u001b]7501;state=done:msg=c3JjL2EvYi50cw==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"done","kind":"permission","message":"ΣΊΣΥΦΟΣ"}],"ok":"\u001b]7501;state=done:msg=zqPOis6jzqXOps6fzqM=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","app":"emoji 👍🏽 mix","kind":"auth","message":".leading"}],"ok":"\u001b]7501;state=idle:msg=LmxlYWRpbmc=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"clear","app":"hello","kind":"permission"}],"ok":"\u001b]7501;state=clear:app=hello\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"error","app":".leading","kind":"permission","message":"ΣΊΣΥΦΟΣ"}],"ok":"\u001b]7501;state=error:app=.leading:msg=zqPOis6jzqXOps6fzqM=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"key_name-1","kind":"auth"}],"ok":"\u001b]7501;state=working:app=key_name-1\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"key_name-1"}],"ok":"\u001b]7501;state=working:app=key_name-1\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","app":"ünïcödé","kind":"question","message":".leading"}],"ok":"\u001b]7501;state=idle:msg=LmxlYWRpbmc=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"done","app":":","kind":"question","message":"trailing."}],"ok":"\u001b]7501;state=done:msg=dHJhaWxpbmcu\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"﻿bom","kind":"permission","message":"ns:key.path"}],"ok":"\u001b]7501;state=working:msg=bnM6a2V5LnBhdGg=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"done","app":"hello worldns:key.path","kind":"auth","message":"src/a/b.ts"}],"ok":"\u001b]7501;state=done:msg=c3JjL2EvYi50cw==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"blocked","app":"straße","message":"./x/**/*.jsoné"}],"ok":"\u001b]7501;state=blocked:msg=Li94LyoqLyouanNvbmXMgQ==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"blocked","app":"{name} has {count} items","kind":"question"}],"ok":"\u001b]7501;state=blocked:kind=question\u001b\\"}
+{"fn":"formatProgramStatus","args":[null],"error":"Cannot read properties of null (reading 'state')"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"./x/**/*.json","kind":"question","message":"ab"}],"ok":"\u001b]7501;state=working:msg=YWI=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"blocked","app":"HELLO","message":"a..b"}],"ok":"\u001b]7501;state=blocked:app=HELLO:msg=YS4uYg==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"error","app":".leadingab","kind":"question","message":"Hello World"}],"ok":"\u001b]7501;state=error:app=.leadingab:msg=SGVsbG8gV29ybGQ=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"done","app":".leadinghello","kind":"permission","message":"é"}],"ok":"\u001b]7501;state=done:app=.leadinghello:msg=ZcyB\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","app":"a:b:c","message":"HELLOhello world"}],"ok":"\u001b]7501;state=idle:msg=SEVMTE9oZWxsbyB3b3JsZA==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{}],"ok":"\u001b]7501;state=undefined\u001b\\"}
+{"fn":"formatProgramStatus","args":["x"],"ok":"\u001b]7501;state=undefined\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"é","message":"straße"}],"ok":"\u001b]7501;state=working:msg=c3RyYcOfZQ==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"done","app":"emoji 👍🏽 mix","message":"😀"}],"ok":"\u001b]7501;state=done:msg=8J+YgA==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","app":"a😀b😀c","kind":"question","message":".leading"}],"ok":"\u001b]7501;state=idle:msg=LmxlYWRpbmc=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"error","app":"line1\nline2é","kind":"auth","message":"a.b.c😀"}],"ok":"\u001b]7501;state=error:msg=YS5iLmPwn5iA\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","kind":"permission","message":"é"}],"ok":"\u001b]7501;state=working:msg=ZcyB\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"error","kind":"auth","message":"tab\tseparated"}],"ok":"\u001b]7501;state=error:msg=dGFiIHNlcGFyYXRlZA==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"😀straße","kind":"auth","message":"{name} has {count} items"}],"ok":"\u001b]7501;state=working:msg=e25hbWV9IGhhcyB7Y291bnR9IGl0ZW1z\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"error","kind":"auth","message":"HELLO.leading"}],"ok":"\u001b]7501;state=error:msg=SEVMTE8ubGVhZGluZw==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"ΣΊΣΥΦΟΣ","kind":"question","message":"😀"}],"ok":"\u001b]7501;state=working:msg=8J+YgA==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","app":"hello world","message":"a.b.c"}],"ok":"\u001b]7501;state=idle:msg=YS5iLmM=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"clear","app":"日本語のテキスト","kind":"question"}],"ok":"\u001b]7501;state=clear\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"done","app":"ΣΊΣΥΦΟΣ","message":"line1\nline2"}],"ok":"\u001b]7501;state=done:msg=bGluZTEgbGluZTI=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":".leading","kind":"question"}],"ok":"\u001b]7501;state=working:app=.leading\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"done","app":"é","kind":"question"}],"ok":"\u001b]7501;state=done\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","app":"{name} has {count} itemsline1\nline2","message":"ΣΊΣΥΦΟΣ"}],"ok":"\u001b]7501;state=idle:msg=zqPOis6jzqXOps6fzqM=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"done","app":"ΣΊΣΥΦΟΣ","kind":"permission","message":"é"}],"ok":"\u001b]7501;state=done:msg=ZcyB\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"straße","kind":"question","message":"a😀b😀c"}],"ok":"\u001b]7501;state=working:msg=YfCfmIBi8J+YgGM=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"done","app":"HELLO","kind":"permission"}],"ok":"\u001b]7501;state=done:app=HELLO\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"clear","app":"abctab\tseparated","kind":"question","message":"İstanbul"}],"ok":"\u001b]7501;state=clear:msg=xLBzdGFuYnVs\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","app":"a:b:csrc/a/b.ts"}],"ok":"\u001b]7501;state=idle\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","app":"emoji 👍🏽 mix","kind":"auth","message":"ab"}],"ok":"\u001b]7501;state=idle:msg=YWI=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle"}],"ok":"\u001b]7501;state=idle\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"aa","message":"😀a.b.c"}],"ok":"\u001b]7501;state=working:app=aa:msg=8J+YgGEuYi5j\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","app":"  padded  src/a/b.ts","kind":"question","message":"é"}],"ok":"\u001b]7501;state=idle:msg=ZcyB\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"done","message":"Hello World"}],"ok":"\u001b]7501;state=done:msg=SGVsbG8gV29ybGQ=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","app":"İstanbul","kind":"auth"}],"ok":"\u001b]7501;state=idle\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"trailing.","kind":"question","message":"日本語のテキスト"}],"ok":"\u001b]7501;state=working:app=trailing.:msg=5pel5pys6Kqe44Gu44OG44Kt44K544OI\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"error","kind":"auth","message":"ünïcödé"}],"ok":"\u001b]7501;state=error:msg=w7xuw69jw7Zkw6k=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","app":"{name} has {count} items","kind":"question"}],"ok":"\u001b]7501;state=idle\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"{name} has {count} items","message":".leadinghello world"}],"ok":"\u001b]7501;state=working:msg=LmxlYWRpbmdoZWxsbyB3b3JsZA==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","kind":"question"}],"ok":"\u001b]7501;state=working\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"clear","app":"a.b.c","kind":"permission","message":"ns:key.path"}],"ok":"\u001b]7501;state=clear:app=a.b.c:msg=bnM6a2V5LnBhdGg=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"done","app":"a😀b😀c","kind":"permission","message":"日本語のテキストtrailing."}],"ok":"\u001b]7501;state=done:msg=5pel5pys6Kqe44Gu44OG44Kt44K544OIdHJhaWxpbmcu\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"a😀b😀c","kind":"permission","message":"ns:key.path"}],"ok":"\u001b]7501;state=working:msg=bnM6a2V5LnBhdGg=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"error","app":"{name} has {count} items","kind":"permission","message":":"}],"ok":"\u001b]7501;state=error:msg=Og==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"error","message":"abc"}],"ok":"\u001b]7501;state=error:msg=YWJj\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"tab\tseparated","kind":"permission","message":"﻿bom"}],"ok":"\u001b]7501;state=working:msg=Ym9t\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"done","kind":"permission","message":"ab"}],"ok":"\u001b]7501;state=done:msg=YWI=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"blocked","app":"é","kind":"question"}],"ok":"\u001b]7501;state=blocked:kind=question\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"clear","app":"trailing.","kind":"permission","message":"a..btab\tseparated"}],"ok":"\u001b]7501;state=clear:app=trailing.:msg=YS4uYnRhYiBzZXBhcmF0ZWQ=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"done"}],"ok":"\u001b]7501;state=done\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"error","app":"aünïcödé","kind":"auth","message":"src/a/b.ts"}],"ok":"\u001b]7501;state=error:msg=c3JjL2EvYi50cw==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"error","kind":"question"}],"ok":"\u001b]7501;state=error\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"error","app":"aline1\nline2","kind":"question","message":"😀"}],"ok":"\u001b]7501;state=error:msg=8J+YgA==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","app":"ΣΊΣΥΦΟΣ","kind":"question","message":"{name} has {count} items"}],"ok":"\u001b]7501;state=idle:msg=e25hbWV9IGhhcyB7Y291bnR9IGl0ZW1z\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","app":"ab","kind":"permission","message":".leading"}],"ok":"\u001b]7501;state=idle:app=ab:msg=LmxlYWRpbmc=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"error","app":"a","kind":"question","message":"key_name-1"}],"ok":"\u001b]7501;state=error:app=a:msg=a2V5X25hbWUtMQ==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","app":"日本語のテキスト","kind":"question","message":"HELLOhello"}],"ok":"\u001b]7501;state=idle:msg=SEVMTE9oZWxsbw==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"İstanbul","kind":"auth"}],"ok":"\u001b]7501;state=working\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","kind":"question","message":"trailing."}],"ok":"\u001b]7501;state=working:msg=dHJhaWxpbmcu\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"  padded  ","kind":"permission","message":"  padded  "}],"ok":"\u001b]7501;state=working:msg=cGFkZGVk\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"a.b.c","kind":"permission","message":":"}],"ok":"\u001b]7501;state=working:app=a.b.c:msg=Og==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"blocked","app":"emoji 👍🏽 mix","kind":"auth"}],"ok":"\u001b]7501;state=blocked:kind=auth\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"done","app":"a😀b😀c","kind":"permission","message":"hello world"}],"ok":"\u001b]7501;state=done:msg=aGVsbG8gd29ybGQ=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"blocked","kind":"question","message":"tab\tseparatedHELLO"}],"ok":"\u001b]7501;state=blocked:kind=question:msg=dGFiIHNlcGFyYXRlZEhFTExP\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"clear","kind":"permission","message":"é.leading"}],"ok":"\u001b]7501;state=clear:msg=ZcyBLmxlYWRpbmc=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","app":"hello world","kind":"auth","message":"hello worldHello World"}],"ok":"\u001b]7501;state=idle:msg=aGVsbG8gd29ybGRIZWxsbyBXb3JsZA==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"blocked","kind":"question","message":"é"}],"ok":"\u001b]7501;state=blocked:kind=question:msg=ZcyB\u001b\\"}
+{"fn":"formatProgramStatus","args":[[]],"ok":"\u001b]7501;state=undefined\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"line1\nline2","kind":"permission"}],"ok":"\u001b]7501;state=working\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"error","app":"key_name-1","kind":"question"}],"ok":"\u001b]7501;state=error:app=key_name-1\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"error","app":"src/a/b.ts","message":"abc"}],"ok":"\u001b]7501;state=error:msg=YWJj\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"blocked","app":"tab\tseparated"}],"ok":"\u001b]7501;state=blocked\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"clear","kind":"auth","message":"ΣΊΣΥΦΟΣ"}],"ok":"\u001b]7501;state=clear:msg=zqPOis6jzqXOps6fzqM=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"","kind":"question"}],"ok":"\u001b]7501;state=working\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"done","app":"emoji 👍🏽 mix","kind":"question","message":".leadingHELLO"}],"ok":"\u001b]7501;state=done:msg=LmxlYWRpbmdIRUxMTw==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"clear","app":"ab","kind":"permission"}],"ok":"\u001b]7501;state=clear:app=ab\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"clear","app":"a","kind":"question","message":"Hello World"}],"ok":"\u001b]7501;state=clear:app=a:msg=SGVsbG8gV29ybGQ=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","kind":"auth"}],"ok":"\u001b]7501;state=working\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","kind":"question","message":"﻿bom"}],"ok":"\u001b]7501;state=idle:msg=Ym9t\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"blocked","app":"ns:key.pathtab\tseparated","message":"HELLO"}],"ok":"\u001b]7501;state=blocked:msg=SEVMTE8=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"error","app":"tab\tseparatedkey_name-1","kind":"permission"}],"ok":"\u001b]7501;state=error\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"error","app":"ünïcödé","kind":"permission"}],"ok":"\u001b]7501;state=error\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"blocked","app":"Hello World","message":"İstanbulHELLO"}],"ok":"\u001b]7501;state=blocked:msg=xLBzdGFuYnVsSEVMTE8=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"done","app":"ns:key.patha:b:c","kind":"permission","message":"﻿bomhello world"}],"ok":"\u001b]7501;state=done:msg=Ym9taGVsbG8gd29ybGQ=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"blocked","kind":"question"}],"ok":"\u001b]7501;state=blocked:kind=question\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"./x/**/*.json","kind":"question"}],"ok":"\u001b]7501;state=working\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"done","kind":"permission","message":"hello"}],"ok":"\u001b]7501;state=done:msg=aGVsbG8=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"blocked","app":"","kind":"permission","message":"a"}],"ok":"\u001b]7501;state=blocked:kind=permission:msg=YQ==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","app":"abcHello World","message":"ΣΊΣΥΦΟΣ"}],"ok":"\u001b]7501;state=idle:msg=zqPOis6jzqXOps6fzqM=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"done","app":"a:b:cHello World","kind":"permission","message":""}],"ok":"\u001b]7501;state=done\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"blocked","app":"ünïcödé","kind":"auth","message":"src/a/b.ts"}],"ok":"\u001b]7501;state=blocked:kind=auth:msg=c3JjL2EvYi50cw==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"clear","kind":"question","message":"a😀b😀c"}],"ok":"\u001b]7501;state=clear:msg=YfCfmIBi8J+YgGM=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"clear","app":"﻿bom","message":"﻿bom"}],"ok":"\u001b]7501;state=clear:msg=Ym9t\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"error","kind":"auth","message":"./x/**/*.json😀"}],"ok":"\u001b]7501;state=error:msg=Li94LyoqLyouanNvbvCfmIA=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","kind":"permission"}],"ok":"\u001b]7501;state=idle\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"clear","app":"a.b.c","kind":"auth","message":"İstanbul"}],"ok":"\u001b]7501;state=clear:app=a.b.c:msg=xLBzdGFuYnVs\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"error","app":"a..bemoji 👍🏽 mix","kind":"question","message":"İstanbul"}],"ok":"\u001b]7501;state=error:msg=xLBzdGFuYnVs\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","app":"a.b.c","message":"a..b"}],"ok":"\u001b]7501;state=idle:app=a.b.c:msg=YS4uYg==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"error","kind":"permission","message":"trailing."}],"ok":"\u001b]7501;state=error:msg=dHJhaWxpbmcu\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","kind":"question","message":"src/a/b.ts"}],"ok":"\u001b]7501;state=working:msg=c3JjL2EvYi50cw==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","app":"abc","message":"hello world"}],"ok":"\u001b]7501;state=idle:app=abc:msg=aGVsbG8gd29ybGQ=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"error","app":"","kind":"question","message":"﻿bom"}],"ok":"\u001b]7501;state=error:msg=Ym9t\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"clear","kind":"permission"}],"ok":"\u001b]7501;state=clear\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"tab\tseparated","kind":"question","message":"ns:key.path"}],"ok":"\u001b]7501;state=working:msg=bnM6a2V5LnBhdGg=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"blocked","app":"a.b.c","kind":"permission","message":"abc"}],"ok":"\u001b]7501;state=blocked:app=a.b.c:kind=permission:msg=YWJj\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"error","app":"a.b.c","message":"HELLO"}],"ok":"\u001b]7501;state=error:app=a.b.c:msg=SEVMTE8=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"blocked","app":"ünïcödéa..b","kind":"question"}],"ok":"\u001b]7501;state=blocked:kind=question\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","app":"ns:key.path","kind":"question"}],"ok":"\u001b]7501;state=idle\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"error","app":"{name} has {count} items"}],"ok":"\u001b]7501;state=error\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"","kind":"permission","message":"İstanbul"}],"ok":"\u001b]7501;state=working:msg=xLBzdGFuYnVs\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"clear","app":"hello","message":"é"}],"ok":"\u001b]7501;state=clear:app=hello:msg=ZcyB\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","app":":","kind":"auth","message":"﻿bomemoji 👍🏽 mix"}],"ok":"\u001b]7501;state=idle:msg=Ym9tZW1vamkg8J+RjfCfj70gbWl4\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"error","message":":"}],"ok":"\u001b]7501;state=error:msg=Og==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"blocked","app":"","kind":"auth","message":"a..ba..b"}],"ok":"\u001b]7501;state=blocked:kind=auth:msg=YS4uYmEuLmI=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"hellosrc/a/b.ts","kind":"permission"}],"ok":"\u001b]7501;state=working\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"clear","app":"","kind":"question","message":"emoji 👍🏽 mix"}],"ok":"\u001b]7501;state=clear:msg=ZW1vamkg8J+RjfCfj70gbWl4\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"done","app":"ns:key.path","kind":"auth","message":"Hello World"}],"ok":"\u001b]7501;state=done:msg=SGVsbG8gV29ybGQ=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","app":"Hello World","kind":"permission","message":".leading"}],"ok":"\u001b]7501;state=idle:msg=LmxlYWRpbmc=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"blocked","app":"hellokey_name-1","kind":"permission","message":"é"}],"ok":"\u001b]7501;state=blocked:app=hellokey_name-1:kind=permission:msg=ZcyB\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"blocked","app":"日本語のテキスト﻿bom","message":"😀"}],"ok":"\u001b]7501;state=blocked:msg=8J+YgA==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","app":"Hello World","kind":"permission","message":"日本語のテキスト"}],"ok":"\u001b]7501;state=idle:msg=5pel5pys6Kqe44Gu44OG44Kt44K544OI\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"blocked","app":"./x/**/*.json","message":"a😀b😀c"}],"ok":"\u001b]7501;state=blocked:msg=YfCfmIBi8J+YgGM=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"error","app":"emoji 👍🏽 mix","kind":"permission","message":"ünïcödé"}],"ok":"\u001b]7501;state=error:msg=w7xuw69jw7Zkw6k=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"error","kind":"permission","message":"  padded  "}],"ok":"\u001b]7501;state=error:msg=cGFkZGVk\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"error","app":"key_name-1","kind":"auth","message":"ΣΊΣΥΦΟΣ"}],"ok":"\u001b]7501;state=error:app=key_name-1:msg=zqPOis6jzqXOps6fzqM=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"done","app":"hello world","kind":"auth","message":"src/a/b.ts"}],"ok":"\u001b]7501;state=done:msg=c3JjL2EvYi50cw==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"clear","kind":"auth","message":"tab\tseparated"}],"ok":"\u001b]7501;state=clear:msg=dGFiIHNlcGFyYXRlZA==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","app":"﻿bom","message":"straßeabc"}],"ok":"\u001b]7501;state=idle:msg=c3RyYcOfZWFiYw==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","kind":"question","message":"日本語のテキスト"}],"ok":"\u001b]7501;state=working:msg=5pel5pys6Kqe44Gu44OG44Kt44K544OI\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","app":"ünïcödé","kind":"question","message":"a😀b😀c"}],"ok":"\u001b]7501;state=idle:msg=YfCfmIBi8J+YgGM=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","message":"key_name-1ünïcödé"}],"ok":"\u001b]7501;state=working:msg=a2V5X25hbWUtMcO8bsOvY8O2ZMOp\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"key_name-1","kind":"permission","message":"src/a/b.tsns:key.path"}],"ok":"\u001b]7501;state=working:app=key_name-1:msg=c3JjL2EvYi50c25zOmtleS5wYXRo\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","app":"a","kind":"auth","message":".leading"}],"ok":"\u001b]7501;state=idle:app=a:msg=LmxlYWRpbmc=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"error","kind":"question","message":"{name} has {count} items"}],"ok":"\u001b]7501;state=error:msg=e25hbWV9IGhhcyB7Y291bnR9IGl0ZW1z\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"clear","app":"line1\nline2a","kind":"auth","message":"./x/**/*.json"}],"ok":"\u001b]7501;state=clear:msg=Li94LyoqLyouanNvbg==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","app":"a:b:c","kind":"permission","message":":"}],"ok":"\u001b]7501;state=idle:msg=Og==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"blocked","kind":"permission","message":"a:b:c"}],"ok":"\u001b]7501;state=blocked:kind=permission:msg=YTpiOmM=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"clear","app":"hellosrc/a/b.ts","message":"{name} has {count} items"}],"ok":"\u001b]7501;state=clear:msg=e25hbWV9IGhhcyB7Y291bnR9IGl0ZW1z\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"blocked","kind":"question","message":"line1\nline2"}],"ok":"\u001b]7501;state=blocked:kind=question:msg=bGluZTEgbGluZTI=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"日本語のテキスト","kind":"permission","message":"trailing.straße"}],"ok":"\u001b]7501;state=working:msg=dHJhaWxpbmcuc3RyYcOfZQ==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","app":"{name} has {count} items","kind":"question","message":"trailing."}],"ok":"\u001b]7501;state=idle:msg=dHJhaWxpbmcu\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","message":"tab\tseparated"}],"ok":"\u001b]7501;state=idle:msg=dGFiIHNlcGFyYXRlZA==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"clear","app":"emoji 👍🏽 mix","kind":"question","message":"HELLO"}],"ok":"\u001b]7501;state=clear:msg=SEVMTE8=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"error","app":"tab\tseparated","message":"İstanbul"}],"ok":"\u001b]7501;state=error:msg=xLBzdGFuYnVs\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","kind":"auth","message":"straße"}],"ok":"\u001b]7501;state=idle:msg=c3RyYcOfZQ==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"done","app":"./x/**/*.json","message":"./x/**/*.json"}],"ok":"\u001b]7501;state=done:msg=Li94LyoqLyouanNvbg==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"line1\nline2","kind":"auth"}],"ok":"\u001b]7501;state=working\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","kind":"auth","message":"a"}],"ok":"\u001b]7501;state=working:msg=YQ==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","app":"trailing.","kind":"auth"}],"ok":"\u001b]7501;state=idle:app=trailing.\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"blocked","app":"a:b:c","kind":"auth","message":"😀"}],"ok":"\u001b]7501;state=blocked:kind=auth:msg=8J+YgA==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"clear","app":"a","kind":"auth"}],"ok":"\u001b]7501;state=clear:app=a\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"error","app":"abc","kind":"auth","message":"emoji 👍🏽 mix"}],"ok":"\u001b]7501;state=error:app=abc:msg=ZW1vamkg8J+RjfCfj70gbWl4\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","app":"{name} has {count} items","kind":"auth"}],"ok":"\u001b]7501;state=idle\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"error","app":"ns:key.path","message":".leading"}],"ok":"\u001b]7501;state=error:msg=LmxlYWRpbmc=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"日本語のテキスト","kind":"permission","message":":"}],"ok":"\u001b]7501;state=working:msg=Og==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"done","app":"key_name-1","message":"a😀b😀c"}],"ok":"\u001b]7501;state=done:app=key_name-1:msg=YfCfmIBi8J+YgGM=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"clear","message":"key_name-1"}],"ok":"\u001b]7501;state=clear:msg=a2V5X25hbWUtMQ==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","app":"﻿bom","kind":"permission"}],"ok":"\u001b]7501;state=idle\u001b\\"}
+{"fn":"isProgramStatusReply","args":["\u001b]7501;?\u001b\\"],"ok":true}
+{"fn":"isProgramStatusReply","args":["\u001b]7501;?\u0007"],"ok":true}
+{"fn":"isProgramStatusReply","args":["\u001b]7501;?version=2\u001b\\"],"ok":true}
+{"fn":"isProgramStatusReply","args":["\u001b]7501;?a=1:b=2\u0007"],"ok":true}
+{"fn":"isProgramStatusReply","args":["\u001b]7501;?\u001b"],"ok":false}
+{"fn":"isProgramStatusReply","args":["\u001b]7501;?x\u0007y"],"ok":false}
+{"fn":"isProgramStatusReply","args":["\u001b]7501;?x\u001bz\u0007"],"ok":false}
+{"fn":"isProgramStatusReply","args":["x\u001b]7501;?\u0007"],"ok":false}
+{"fn":"isProgramStatusReply","args":["\u001b]7501;?é😀\u0007"],"ok":true}
+{"fn":"isProgramStatusReply","args":["\u001b]7501;?\u0007\u0007"],"ok":false}
+{"fn":"isProgramStatusReply","args":["\u001b]7501;?\n\u0007"],"ok":true}
+{"fn":"isProgramStatusReply","args":["\u001b]7501;state=idle\u001b\\"],"ok":false}
+{"fn":"isProgramStatusReply","args":[""],"ok":false}
+{"fn":"isProgramStatusReply","args":["\u001b]7501;?\u001b\\\n"],"ok":false}
+{"fn":"isProgramStatusReply","args":["\u001b]7501;?\u0007\n"],"ok":false}
+{"fn":"formatProgramStatus","args":[{"state":"idle"}],"ok":"\u001b]7501;state=idle\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","app":"pi","kind":"question","message":"hi"}],"ok":"\u001b]7501;state=idle:app=pi:msg=aGk=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working"}],"ok":"\u001b]7501;state=working\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"pi","kind":"question","message":"hi"}],"ok":"\u001b]7501;state=working:app=pi:msg=aGk=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"blocked"}],"ok":"\u001b]7501;state=blocked\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"blocked","app":"pi","kind":"question","message":"hi"}],"ok":"\u001b]7501;state=blocked:app=pi:kind=question:msg=aGk=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"done"}],"ok":"\u001b]7501;state=done\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"done","app":"pi","kind":"question","message":"hi"}],"ok":"\u001b]7501;state=done:app=pi:msg=aGk=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"error"}],"ok":"\u001b]7501;state=error\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"error","app":"pi","kind":"question","message":"hi"}],"ok":"\u001b]7501;state=error:app=pi:msg=aGk=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"clear"}],"ok":"\u001b]7501;state=clear\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"clear","app":"pi","kind":"question","message":"hi"}],"ok":"\u001b]7501;state=clear:app=pi:msg=aGk=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","app":""}],"ok":"\u001b]7501;state=idle\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","app":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}],"ok":"\u001b]7501;state=idle:app=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","app":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}],"ok":"\u001b]7501;state=idle\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","app":"my app"}],"ok":"\u001b]7501;state=idle\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","app":"A-z_0.9+"}],"ok":"\u001b]7501;state=idle:app=A-z_0.9+\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","app":"é"}],"ok":"\u001b]7501;state=idle\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","app":"pi\n"}],"ok":"\u001b]7501;state=idle\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","app":"piK"}],"ok":"\u001b]7501;state=idle\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"blocked","kind":"permission"}],"ok":"\u001b]7501;state=blocked:kind=permission\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"blocked","kind":"question"}],"ok":"\u001b]7501;state=blocked:kind=question\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"blocked","kind":"auth"}],"ok":"\u001b]7501;state=blocked:kind=auth\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"blocked","kind":""}],"ok":"\u001b]7501;state=blocked\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"pi","message":""}],"ok":"\u001b]7501;state=working:app=pi\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"pi","message":" \n "}],"ok":"\u001b]7501;state=working:app=pi\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"pi","message":"Allow bash?"}],"ok":"\u001b]7501;state=working:app=pi:msg=QWxsb3cgYmFzaD8=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"pi","message":"first\nsecond\u001b[31mthird\t"}],"ok":"\u001b]7501;state=working:app=pi:msg=Zmlyc3Qgc2Vjb25kIFszMW0gdGhpcmQ=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"pi","message":" x　"}],"ok":"\u001b]7501;state=working:app=pi:msg=eA==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"pi","message":"﻿x "}],"ok":"\u001b]7501;state=working:app=pi:msg=eA==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"pi","message":"éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"}],"ok":"\u001b]7501;state=working:app=pi:msg=w6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6k=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"pi","message":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}],"ok":"\u001b]7501;state=working:app=pi:msg=YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWE=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"pi","message":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}],"ok":"\u001b]7501;state=working:app=pi:msg=YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWE=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"pi","message":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaé"}],"ok":"\u001b]7501;state=working:app=pi:msg=YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYQ==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"pi","message":"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"}],"ok":"\u001b]7501;state=working:app=pi:msg=8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIDwn5iA8J+YgPCfmIA=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"pi","message":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa😀"}],"ok":"\u001b]7501;state=working:app=pi:msg=YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFh\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"pi","message":"\u0000\u0001 "}],"ok":"\u001b]7501;state=working:app=pi\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"pi","message":"xy"}],"ok":"\u001b]7501;state=working:app=pi:msg=eCB5\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"pi","message":"😀"}],"ok":"\u001b]7501;state=working:app=pi:msg=8J+YgA==\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"pi","message":"中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文"}],"ok":"\u001b]7501;state=working:app=pi:msg=5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH5Lit5paH\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"pi","message":"  trailing  "}],"ok":"\u001b]7501;state=working:app=pi:msg=dHJhaWxpbmc=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"done","message":null}],"ok":"\u001b]7501;state=done\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"error","app":null}],"ok":"\u001b]7501;state=error:app=null\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"blocked","app":"pi","kind":"permission","message":"Allow bash?"}],"ok":"\u001b]7501;state=blocked:app=pi:kind=permission:msg=QWxsb3cgYmFzaD8=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"clear"}],"ok":"\u001b]7501;state=clear\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"my app","kind":"auth","message":" \n "}],"ok":"\u001b]7501;state=working\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","app":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}],"ok":"\u001b]7501;state=idle:app=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"idle","app":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}],"ok":"\u001b]7501;state=idle\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"error","message":"first\nsecond\u001b[31mthird\t"}],"ok":"\u001b]7501;state=error:msg=Zmlyc3Qgc2Vjb25kIFszMW0gdGhpcmQ=\u001b\\"}
+{"fn":"formatProgramStatus","args":[{"state":"working","app":"pi","message":"éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"}],"ok":"\u001b]7501;state=working:app=pi:msg=w6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6k=\u001b\\"}
+{"fn":"isProgramStatusReply","args":["\u001b]7501;?\u001b\\"],"ok":true}
+{"fn":"isProgramStatusReply","args":["\u001b]7501;?\u0007"],"ok":true}
+{"fn":"isProgramStatusReply","args":["\u001b]7501;?version=2\u001b\\"],"ok":true}
+{"fn":"isProgramStatusReply","args":["\u001b]7501;state=idle\u001b\\"],"ok":false}
+{"fn":"isProgramStatusReply","args":["\u001b]11;rgb:0000/0000/0000\u0007"],"ok":false}

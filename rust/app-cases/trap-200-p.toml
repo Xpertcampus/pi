@@ -1,0 +1,6 @@
+bin.name = "pi"
+args = ["-p", "--no-session", "--model", "👍🏽 thumbs", 'TOOL:read {"path": "notes.md", "offset": 2, "limit": 1}']
+env.add.PI_CODING_AGENT_DIR = "agent"
+status.code = 1
+fs.sandbox = true
+fs.base = "trap-200-p.in"

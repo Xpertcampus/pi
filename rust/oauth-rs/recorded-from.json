@@ -1,0 +1,85 @@
+{
+  "unit": "packages/mcp/src/oauth/",
+  "files": 11,
+  "fingerprint": "c3db1da340845bbe",
+  "cases": 2424,
+  "cases_hash": "384ec77026f8d15d",
+  "coverage": {
+    "lines": 2160,
+    "reached": 1011,
+    "files": [
+      {
+        "file": "packages/mcp/src/oauth/auth-provider.ts",
+        "lines": 123,
+        "reached": 50,
+        "missed": "46-58, 60-75, 77-99, 110-130"
+      },
+      {
+        "file": "packages/mcp/src/oauth/callback.ts",
+        "lines": 157,
+        "reached": 36,
+        "missed": "29-32, 36-47, 51-62, 65-87, 93-102, 104-117, 120-126, 129-167"
+      },
+      {
+        "file": "packages/mcp/src/oauth/client-settings.ts",
+        "lines": 213,
+        "reached": 152,
+        "missed": "87-117, 124-131, 139-155, 182-186"
+      },
+      {
+        "file": "packages/mcp/src/oauth/discovery.ts",
+        "lines": 202,
+        "reached": 42,
+        "missed": "19-21, 24-26, 29-31, 33-37, 40-56, 58-68, 71-104, 107-117, 120-146, 149-194"
+      },
+      {
+        "file": "packages/mcp/src/oauth/errors.ts",
+        "lines": 57,
+        "reached": 24,
+        "missed": "5-10, 16, 19-25, 31-35, 42-47, 51-54, 62-65"
+      },
+      {
+        "file": "packages/mcp/src/oauth/flow.ts",
+        "lines": 506,
+        "reached": 138,
+        "missed": "116-118, 124-131, 133-137, 139-153, 155-172, 174-179, 182-213, 215-257, 260-288, 291-304, 307-316, 318-320, 339-466, 469-492, 501-530"
+      },
+      {
+        "file": "packages/mcp/src/oauth/loopback.ts",
+        "lines": 132,
+        "reached": 67,
+        "missed": "37-66, 74-108"
+      },
+      {
+        "file": "packages/mcp/src/oauth/provider.ts",
+        "lines": 146,
+        "reached": 47,
+        "missed": "43-45, 47-49, 55-62, 65-82, 84-90, 92-94, 96-99, 101-103, 105-113, 115-117, 119-121, 123-127, 129-142, 144-146, 148-150, 153-155, 158-162, 166-167"
+      },
+      {
+        "file": "packages/mcp/src/oauth/sign-in.ts",
+        "lines": 219,
+        "reached": 89,
+        "missed": "61-64, 77-82, 88-105, 111-118, 120-145, 151-170, 173-176, 186-211, 214-222, 226-234"
+      },
+      {
+        "file": "packages/mcp/src/oauth/types.ts",
+        "lines": 192,
+        "reached": 192,
+        "missed": ""
+      },
+      {
+        "file": "packages/mcp/src/protocol/jsonrpc.ts",
+        "lines": 100,
+        "reached": 61,
+        "missed": "8-9, 57-62, 66-69, 75-79, 83-86, 94-95, 98-99, 102-105, 108-109, 112-116, 119-121"
+      },
+      {
+        "file": "packages/mcp/src/protocol/types.ts",
+        "lines": 113,
+        "reached": 113,
+        "missed": ""
+      }
+    ]
+  }
+}

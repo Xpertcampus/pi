@@ -1,0 +1,8 @@
+bin.name = "pi"
+args = []
+env.add.P2MAC_CHECKOUT = "~/Development/pi-mono/apps/p2"
+env.add.P2MAC_DATA_DIR = "/tmp/p2mac-data"
+env.add.P2MAC_FAKE = "1"
+env.add.P2MAC_PORT = "8798"
+status.code = 0
+fs.sandbox = true

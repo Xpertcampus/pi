@@ -1,0 +1,4 @@
+bin.name = "pi"
+args = ["auth", "logout", "radius"]
+status.code = 0
+fs.sandbox = true

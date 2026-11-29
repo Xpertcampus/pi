@@ -1,0 +1,4 @@
+bin.name = "pi"
+args = ["config", "[options]"]
+status.code = 1
+fs.sandbox = true

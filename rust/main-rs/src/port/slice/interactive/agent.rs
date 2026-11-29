@@ -1,0 +1,325 @@
+//! The agent session of an interactive run, on its own thread: `AgentSession.prompt` and `session.subscribe` as
+//! `interactive-mode.ts` drives them (`run()`'s input loop, `handleEvent`).
+//!
+//! The session (`session::Session`, print mode's agent loop) blocks on each request and tool, so it runs on a worker
+//! thread. Its events reach the UI thread's loop as one [`runtime::Io::Message`] per batch: everything emitted
+//! between two waits (the network, a tool, a retry delay, the end of the run), which is what the original's handlers
+//! see before its event loop gets to render. Each batch carries the footer's stats as they were at its end.
+//!
+//! Messages, as JSON: `{"type": "batch", "events": [{"event", "partial"}], "stats": {...}}`, then once a prompt is
+//! done `{"type": "done"}`; a prompt the port declines before sending anything is `{"type": "declined", "text",
+//! "why"}`; something it does not have after a request was sent is `{"type": "stopped", "why"}`, after which the
+//! session takes no more prompts.
+//!
+//! Escape sets the session's [`Abort`] from the UI thread. The worker sees it at its next wait (a connect, send or
+//! read), ends the response as aborted and sends the rest of the run as usual. Batches already queued before the
+//! abort are still shown first, as the original had handled those events before its Escape.
+
+use std::sync::Arc;
+use std::sync::mpsc::{Receiver, Sender, channel};
+
+use serde_json::{Value, json};
+use tui_rs::runtime::{self, Io};
+
+use super::super::config::auth::RequestAuth;
+use super::super::config::{Context, Prepared, SessionTarget};
+use super::super::http::Abort;
+use super::super::session::{self, FooterStats, Observer, Unsupported};
+
+/// What the UI asks of the session, in order.
+pub enum Request {
+    /// `session.prompt(text)`.
+    Prompt(String),
+    /// `session.setSessionName(name)`: only the entry; the UI shows the name itself.
+    Name(String),
+    /// `getSessionStats()` and what `/session` shows besides: answered with a `session_stats` message.
+    Stats,
+    /// `runtimeHost.newSession()`: answered with a `new_session` message.
+    New,
+}
+
+/// The session's subscriber on the worker: events are held until the run waits.
+struct Forward {
+    io: Sender<Io>,
+    batch: Vec<Value>,
+}
+
+impl Observer for Forward {
+    fn event(&mut self, event: &Value, partial: Option<&Value>) {
+        self.batch
+            .push(json!({"event": event, "partial": partial.cloned()}));
+    }
+
+    fn flush(&mut self, stats: FooterStats) {
+        if self.batch.is_empty() {
+            return;
+        }
+        let events = std::mem::take(&mut self.batch);
+        let _ = self.io.send(Io::Message(json!({
+            "type": "batch",
+            "events": events,
+            "stats": stats_json(&stats),
+        })));
+    }
+}
+
+pub fn stats_json(s: &FooterStats) -> Value {
+    json!({"input": s.input, "output": s.output, "cacheRead": s.cache_read, "cacheWrite": s.cache_write,
+        "cost": s.cost, "latestCacheHitRate": s.latest_cache_hit_rate, "contextTokens": s.context_tokens})
+}
+
+pub fn stats_from_json(v: &Value) -> FooterStats {
+    let n = |k: &str| v[k].as_f64().unwrap_or(0.0);
+    FooterStats {
+        input: n("input"),
+        output: n("output"),
+        cache_read: n("cacheRead"),
+        cache_write: n("cacheWrite"),
+        cost: n("cost"),
+        latest_cache_hit_rate: v["latestCacheHitRate"].as_f64(),
+        context_tokens: n("contextTokens"),
+    }
+}
+
+/// `getSessionStats()` over the session's entries, plus whether a request was sent (the cache warmer's state).
+fn session_stats(session: &session::Session) -> Value {
+    let (mut user, mut assistant, mut tool_results, mut total, mut tool_calls) = (0, 0, 0, 0, 0);
+    let (mut input, mut output, mut cache_read, mut cache_write, mut cost) =
+        (0.0, 0.0, 0.0, 0.0, 0.0);
+    let mut add = |usage: &Value| {
+        let n = |k: &str| usage[k].as_f64().unwrap_or(0.0);
+        input += n("input");
+        output += n("output");
+        cache_read += n("cacheRead");
+        cache_write += n("cacheWrite");
+        cost += usage["cost"]["total"].as_f64().unwrap_or(0.0);
+    };
+    for entry in session
+        .log
+        .entries()
+        .iter()
+        .filter(|e| e["type"] == "message")
+    {
+        total += 1;
+        let message = &entry["message"];
+        match message["role"].as_str() {
+            Some("user") => user += 1,
+            Some("toolResult") => {
+                tool_results += 1;
+                if message["usage"].is_object() {
+                    add(&message["usage"]);
+                }
+            }
+            Some("assistant") => {
+                assistant += 1;
+                let content = message["content"].as_array().into_iter().flatten();
+                tool_calls += content.filter(|c| c["type"] == "toolCall").count();
+                add(&message["usage"]);
+            }
+            _ => {}
+        }
+    }
+    json!({
+        "type": "session_stats",
+        "file": session.log.file.as_ref().map(|f| f.to_string_lossy()),
+        "id": session.log.session_id(),
+        "totalMessages": total, "userMessages": user, "assistantMessages": assistant,
+        "toolCalls": tool_calls, "toolResults": tool_results,
+        "tokens": {"input": input, "output": output, "cacheRead": cache_read, "cacheWrite": cache_write,
+            "total": input + output + cache_read + cache_write},
+        "cost": cost,
+        "requested": session.requested,
+    })
+}
+
+/// What the UI shows of the session before any prompt, from [`check`].
+pub struct Checked {
+    /// The request auth, so a `!command` key runs once for the first request, as there.
+    pub auth: RequestAuth,
+    /// The session header and file the worker writes (a new session's random id is drawn once, here).
+    pub header: Value,
+    pub file: Option<std::path::PathBuf>,
+    /// The resumed session's transcript (`renderInitialMessages`), empty for a new one.
+    pub transcript: Vec<Value>,
+    pub session_name: Option<String>,
+    pub stats: FooterStats,
+}
+
+/// What `interactive::prepare` checks before the terminal is touched: the session builds and its first request has
+/// auth, as on the worker. Its initial entries stay in memory: the worker writes them.
+pub fn check(prepared: &Prepared, ctx: &Context) -> Result<Checked, Unsupported> {
+    let mut session = session::build_session(prepared, ctx)?;
+    let file = session.log.file.take();
+    let session = start(prepared, ctx, None, session, true)?;
+    Ok(Checked {
+        auth: session.auth.clone(),
+        header: session.log.header.clone(),
+        file,
+        transcript: session
+            .resumed
+            .as_ref()
+            .map(|c| c.shown.clone())
+            .unwrap_or_default(),
+        session_name: session.log.session_name(),
+        stats: session.footer_stats(),
+    })
+}
+
+/// `createAgentSession`'s initial entries and the request auth, on a built session.
+fn start<'a>(
+    prepared: &'a Prepared,
+    ctx: &'a Context,
+    auth: Option<RequestAuth>,
+    mut session: session::Session<'a>,
+    initial: bool,
+) -> Result<session::Session<'a>, Unsupported> {
+    if session.needs_download() {
+        return Err(Unsupported("interactive: tool download".into()));
+    }
+    let registry = &prepared.config.registry;
+    let provider = prepared.model.provider.as_str();
+    // `prompt()`'s auth check, which the original shows as an error: only a resolved key is in scope.
+    let configured = registry.has_configured_auth(provider)
+        || registry.check_auth(provider, &ctx.env).unwrap_or(false);
+    match auth
+        .map(|a| Ok(Some(a)))
+        .unwrap_or_else(|| registry.request_auth(provider, &ctx.env))
+    {
+        Ok(Some(auth)) if configured => session.auth = auth,
+        _ => return Err(Unsupported("interactive: request auth".into())),
+    }
+    let thinking = session.thinking_level.clone();
+    let model = &prepared.model;
+    // createSessionManager's `--name` (the first session only), then createAgentSession's entries: a new session
+    // records its model and thinking level, an existing one only a missing thinking level.
+    let resumed = session.resumed.as_ref().map(|c| c.has_thinking_entry);
+    let log = &mut session.log;
+    let name = prepared.parsed.name.as_deref().filter(|_| initial);
+    name.map_or(Ok(()), |name| log.append_session_info(name))
+        .and_then(|()| match resumed {
+            Some(true) => Ok(()),
+            Some(false) => log.append_thinking_level_change(&thinking),
+            None => log
+                .append_model_change(&model.provider, &model.id)
+                .and_then(|()| log.append_thinking_level_change(&thinking)),
+        })
+        .map_err(|e| Unsupported(format!("interactive: session ({e})")))?;
+    Ok(session)
+}
+
+/// Starts the worker; prompts sent on the returned channel run one after another. The returned signal is the
+/// session's `abort()`: the UI resets it before it sends a prompt and sets it to stop the run.
+pub fn spawn(
+    prepared: Prepared,
+    ctx: Context,
+    auth: RequestAuth,
+    header: Value,
+    file: Option<std::path::PathBuf>,
+) -> (Sender<Request>, Arc<Abort>) {
+    let (tx, rx) = channel::<Request>();
+    let io = runtime::io_sender();
+    let abort = Arc::new(Abort::default());
+    let signal = abort.clone();
+    std::thread::spawn(move || work(&prepared, &ctx, auth, (header, file), &rx, io, signal));
+    (tx, abort)
+}
+
+fn work(
+    prepared: &Prepared,
+    ctx: &Context,
+    auth: RequestAuth,
+    (header, file): (Value, Option<std::path::PathBuf>),
+    prompts: &Receiver<Request>,
+    io: Sender<Io>,
+    abort: Arc<Abort>,
+) {
+    let send = |message: Value| {
+        let _ = io.send(Io::Message(message));
+    };
+    // The session `check` built, with its header and file: a new session's id is the one the UI shows.
+    let built = session::build_session(prepared, ctx).and_then(|mut s| {
+        s.log.header = header;
+        s.log.file = file;
+        start(prepared, ctx, Some(auth.clone()), s, true)
+    });
+    let mut session = match built {
+        Ok(s) => s,
+        Err(Unsupported(why)) => {
+            // `check` built the same session before the terminal was touched.
+            send(json!({"type": "stopped", "why": why}));
+            return;
+        }
+    };
+    session.set_abort(abort.clone());
+    session.observer = Some(Box::new(Forward {
+        io: io.clone(),
+        batch: Vec::new(),
+    }));
+    let mut stopped: Option<String> = None;
+    for request in prompts {
+        let text = match request {
+            Request::Prompt(text) => text,
+            Request::Name(name) => {
+                if let Err(e) = session.log.append_session_info(&name) {
+                    let why = format!("session file ({e})");
+                    send(json!({"type": "stopped", "why": why}));
+                    stopped = Some(why);
+                }
+                continue;
+            }
+            Request::Stats => {
+                send(session_stats(&session));
+                continue;
+            }
+            Request::New => {
+                // `SessionManager.create(cwd, sessionDir)` for a persisted session, else in memory; the new
+                // runtime takes the CLI's model and thinking level again, without `--name`.
+                let target = prepared
+                    .session
+                    .session_dir()
+                    .map_or(SessionTarget::InMemory, SessionTarget::NewIn);
+                let next = session::build_session_for(prepared, ctx, &target)
+                    .and_then(|s| start(prepared, ctx, Some(auth.clone()), s, false));
+                match next {
+                    Ok(mut next) => {
+                        next.set_abort(abort.clone());
+                        next.observer = session.observer.take();
+                        session = next;
+                        stopped = None;
+                        send(
+                            json!({"type": "new_session", "id": session.log.session_id(),
+                            "file": session.log.file.as_ref().map(|f| f.to_string_lossy())}),
+                        );
+                    }
+                    Err(Unsupported(why)) => {
+                        send(json!({"type": "stopped", "why": why}));
+                        stopped = Some(why);
+                    }
+                }
+                continue;
+            }
+        };
+        if let Some(why) = &stopped {
+            send(json!({"type": "declined", "text": text, "why": why}));
+            continue;
+        }
+        let requested = session.requested;
+        if let Err(Unsupported(why)) = session.check_prompt(&text, !requested) {
+            send(json!({"type": "declined", "text": text, "why": why}));
+            continue;
+        }
+        // The UI keeps what it shows; the session's own copy of the events is not needed here.
+        session.events.clear();
+        let result = session.prompt(&text);
+        session.flush_events();
+        if let Err(Unsupported(why)) = result {
+            if session.events.is_empty() {
+                send(json!({"type": "declined", "text": text, "why": why}));
+                continue;
+            }
+            send(json!({"type": "stopped", "why": why}));
+            stopped = Some(why);
+        }
+        send(json!({"type": "done"}));
+    }
+}

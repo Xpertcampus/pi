@@ -1,0 +1,189 @@
+\e[33mWarning: No project session found with id 'tui-new-saved'; creating a new session with that id.\e[39m\x0d\x0a
+\e[?2004h\e[>7u\e[?u\e]7501;?\e\\\e[c\e[?25l\e[?2031h\e]10;?\x07\e]11;?\x07\e]4;0;?\x07\e]4;1;?\x07\e]4;2;?\x07\e]4;3;?\x07\e]4;4;?\x07\e]4;5;?\x07\e]4;6;?\x07\e]4;7;?\x07\e]4;8;?\x07\e]4;9;?\x07\e]4;10;?\x07\e]4;11;?\x07\e]4;12;?\x07\e]4;13;?\x07\e]4;14;?\x07\e]4;15;?\x07\e[c\e[?2026h\e[0m\e]8;;\x07\x0d\x0a
+\e[39m\e[2m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\e[22;39m\e[0m\e]8;;\x07\x0d\x0a
+\e[7m \e[27m                                                                                                                                                               \e[0m\e]8;;\x07\x0d\x0a
+\e[39m\e[2m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\e[22;39m\e[0m\e]8;;\x07\x0d\x0a
+\e[39m\e[2m~/proj\e[22;39m\e[0m\e]8;;\x07\x0d\x0a
+\e[39m\e[2m0.0%/128k (auto)\e[22;39m\e[39m\e[2m                                                                                                                                          fake-1\e[22;39m\e[0m\e]8;;\x07\e[?2026l
+\e[3A\e[1G\e[?25l\e]0;π - proj\x07\e[?2026h\e[1A\x0d\e[2K \e[38;5;174m\e[48;5;67m▀\e[0m\e[38;5;174m▀█\e[0m  \e[38;5;244mv<VERSION>\e[39m                                                                                                                                                    \e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;67m█▀\e[0m \e[38;5;179m█\e[0m \e[38;5;244mescape\e[39m\e[38;5;247m interrupt\e[39m\e[38;5;247m · \e[39m\e[38;5;244mctrl+c/ctrl+d\e[39m\e[38;5;247m clear/exit\e[39m\e[38;5;247m · \e[39m\e[38;5;244m/\e[39m\e[38;5;247m commands\e[39m\e[38;5;247m · \e[39m\e[38;5;244m!\e[39m\e[38;5;247m bash\e[39m\e[38;5;247m · \e[39m\e[38;5;244mctrl+o\e[39m\e[38;5;247m more\e[39m                                                                           \e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;244mPress ctrl+o to show full startup help and loaded resources.\e[39m                                                                                                   \e[0m\e]8;;\x07\x0d\x0a
+\e[2K                                                                                                                                                                \e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;244mPi can explain its own features and look up its docs. Ask it how to use or extend Pi.\e[39m                                                                          \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;142mWarning: fd not found. Offline mode enabled, skipping download.\e[39m                                                                                                \e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;142mWarning: ripgrep not found. Offline mode enabled, skipping download.\e[39m                                                                                           \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[7m \e[27m                                                                                                                                                               \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m~/proj\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m0.0%/128k (auto)\e[39m\e[38;5;244m                                                                                                                                          fake-1\e[39m\e[0m\e]8;;\x07\e[?2026l
+\e[3A\e[1G\e[?25l\e[1G\e[?25l\e[?2026h\x0d\e[2Ks\e[7m \e[27m                                                                                                                                                              \e[0m\e]8;;\x07\e[?2026l
+\e[2G\e[?25l\e[?2026h\x0d\e[2Ksa\e[7m \e[27m                                                                                                                                                             \e[0m\e]8;;\x07\e[?2026l
+\e[3G\e[?25l\e[?2026h\x0d\e[2Ksay\e[7m \e[27m                                                                                                                                                            \e[0m\e]8;;\x07\e[?2026l
+\e[4G\e[?25l\e[?2026h\x0d\e[2Ksay \e[7m \e[27m                                                                                                                                                           \e[0m\e]8;;\x07\e[?2026l
+\e[5G\e[?25l\e[?2026h\x0d\e[2Ksay h\e[7m \e[27m                                                                                                                                                          \e[0m\e]8;;\x07\e[?2026l
+\e[6G\e[?25l\e[?2026h\x0d\e[2Ksay hi\e[7m \e[27m                                                                                                                                                         \e[0m\e]8;;\x07\e[?2026l
+\e[7G\e[?25l\e[?2026h\x0d\e[2K\e[7m \e[27m                                                                                                                                                               \e[0m\e]8;;\x07\e[?2026l
+\e[1G\e[?25l\e[?2026h\e[1A\x0d\e[2K\e[48;5;17m                                                                                                                                                                \e[49m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[48;5;17m \e[39msay hi                                                                                                                                                         \e[49m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[48;5;17m                                                                                                                                                                \e[49m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;242m── \e[39m\e[38;5;242m⠋\e[39m \e[38;5;242mWorking\e[39m\e[38;5;242m ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[7m \e[27m                                                                                                                                                               \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m~/proj\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m1.0%/128k (auto)\e[39m\e[38;5;244m                                                                                                                                          fake-1\e[39m\e[0m\e]8;;\x07\e[?2026l
+\e[3A\e[1G\e[?25l\e[?2026h\e[1A\x0d\e[2K fake reply 31eb78404125                                                                                                                                        \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[7m \e[27m                                                                                                                                                               \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m~/proj\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m↑100 ↓5 0.1%/128k (auto)\e[39m\e[38;5;244m                                                                                                                                  fake-1\e[39m\e[0m\e]8;;\x07\e[?2026l
+\e[3A\e[1G\e[?25l\e[?2026h\x0d\e[2K/\e[7m \e[27m                                                                                                                                                              \e[0m\e]8;;\x07\e[?2026l
+\e[2G\e[?25l\e[?2026h\e[2B\x0d\e[2K\e[38;5;170m→ settings       Open settings menu\e[39m                                                                                                                             \e[0m\e]8;;\x07\x0d\x0a
+\e[2K  model\e[38;5;247m          <provider/model> — Select model (opens selector UI)\e[39m                                                                                            \e[0m\e]8;;\x07\x0d\x0a
+\e[2K  tree\e[38;5;247m           Navigate session tree (switch branches)\e[39m                                                                                                        \e[0m\e]8;;\x07\x0d\x0a
+\e[2K  thinking\e[38;5;247m       <level> — Set thinking level\e[39m                                                                                                                   \e[0m\e]8;;\x07\x0d\x0a
+\e[2K  scoped-models\e[38;5;247m  Enable/disable models for Ctrl+P cycling\e[39m                                                                                                       \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;247m  (1/26)\e[39m                                                                                                                                                        \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m~/proj\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m↑100 ↓5 0.1%/128k (auto)\e[39m\e[38;5;244m                                                                                                                                  fake-1\e[39m\e[0m\e]8;;\x07\e[?2026l
+\e[9A\e[2G\e[?25l\e[?2026h\x0d\e[2K/n\e[7m \e[27m                                                                                                                                                             \e[0m\e]8;;\x07\e[?2026l
+\e[3G\e[?25l\e[?2026h\e[2B\x0d\e[2K\e[38;5;170m→ name        Set session display name\e[39m                                                                                                                          \e[0m\e]8;;\x07\x0d\x0a
+\e[2K  new\e[38;5;247m         Start a new session\e[39m                                                                                                                               \e[0m\e]8;;\x07\x0d\x0a
+\e[2K  thinking\e[38;5;247m    <level> — Set thinking level\e[39m                                                                                                                      \e[0m\e]8;;\x07\x0d\x0a
+\e[2K  changelog\e[38;5;247m   Show changelog entries\e[39m                                                                                                                            \e[0m\e]8;;\x07\x0d\x0a
+\e[2K  clone\e[38;5;247m       Duplicate the current session at the current position\e[39m                                                                                             \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;247m  (1/8)\e[39m                                                                                                                                                         \e[0m\e]8;;\x07\e[?2026l
+\e[7A\e[3G\e[?25l\e[?2026h\x0d\e[2K/ne\e[7m \e[27m                                                                                                                                                            \e[0m\e]8;;\x07\e[?2026l
+\e[4G\e[?25l\e[?2026h\e[2B\x0d\e[2K\e[38;5;170m→ new         Start a new session\e[39m                                                                                                                               \e[0m\e]8;;\x07\x0d\x0a
+\e[2K  name\e[38;5;247m        Set session display name\e[39m                                                                                                                          \e[0m\e]8;;\x07\x0d\x0a
+\e[2K  clone\e[38;5;247m       Duplicate the current session at the current position\e[39m                                                                                             \e[0m\e]8;;\x07\x0d\x0a
+\e[2K  changelog\e[38;5;247m   Show changelog entries\e[39m                                                                                                                            \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m~/proj\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m↑100 ↓5 0.1%/128k (auto)\e[39m\e[38;5;244m                                                                                                                                  fake-1\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\e[2A\e[?2026l
+\e[7A\e[4G\e[?25l\e[?2026h\x0d\e[2K/new\e[7m \e[27m                                                                                                                                                           \e[0m\e]8;;\x07\e[?2026l
+\e[5G\e[?25l\e[?2026h\e[3B\x0d\e[2K\e[38;5;244m~/proj\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m↑100 ↓5 0.1%/128k (auto)\e[39m\e[38;5;244m                                                                                                                                  fake-1\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\e[3A\e[?2026l
+\e[4A\e[5G\e[?25l\e[?2026h\x0d\e[2K\e[7m \e[27m                                                                                                                                                               \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m~/proj\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m↑100 ↓5 0.1%/128k (auto)\e[39m\e[38;5;244m                                                                                                                                  fake-1\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[1A\e[?2026l
+\e[3A\e[1G\e[?25l\e]0;π - proj\x07\e[1G\e[?25l\e]0;π - proj\x07\e]10;?\x07\e]11;?\x07\e]4;0;?\x07\e]4;1;?\x07\e]4;2;?\x07\e]4;3;?\x07\e]4;4;?\x07\e]4;5;?\x07\e]4;6;?\x07\e]4;7;?\x07\e]4;8;?\x07\e]4;9;?\x07\e]4;10;?\x07\e]4;11;?\x07\e]4;12;?\x07\e]4;13;?\x07\e]4;14;?\x07\e]4;15;?\x07\e[c\e[?2026h\e[10A\x0d\e[2K                                                                                                                                                                \e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;170m✓ New session started\e[39m                                                                                                                                          \e[0m\e]8;;\x07\x0d\x0a
+\e[2K                                                                                                                                                                \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[7m \e[27m                                                                                                                                                               \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m~/proj\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m0.0%/128k (auto)\e[39m\e[38;5;244m                                                                                                                                          fake-1\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\e[5A\e[?2026l
+\e[3A\e[1G\e[?25l\e[?2026h\x0d\e[2Ka\e[7m \e[27m                                                                                                                                                              \e[0m\e]8;;\x07\e[?2026l
+\e[2G\e[?25l\e[?2026h\x0d\e[2Kan\e[7m \e[27m                                                                                                                                                             \e[0m\e]8;;\x07\e[?2026l
+\e[3G\e[?25l\e[?2026h\x0d\e[2Kand\e[7m \e[27m                                                                                                                                                            \e[0m\e]8;;\x07\e[?2026l
+\e[4G\e[?25l\e[?2026h\x0d\e[2Kand \e[7m \e[27m                                                                                                                                                           \e[0m\e]8;;\x07\e[?2026l
+\e[5G\e[?25l\e[?2026h\x0d\e[2Kand a\e[7m \e[27m                                                                                                                                                          \e[0m\e]8;;\x07\e[?2026l
+\e[6G\e[?25l\e[?2026h\x0d\e[2Kand ag\e[7m \e[27m                                                                                                                                                         \e[0m\e]8;;\x07\e[?2026l
+\e[7G\e[?25l\e[?2026h\x0d\e[2Kand aga\e[7m \e[27m                                                                                                                                                        \e[0m\e]8;;\x07\e[?2026l
+\e[8G\e[?25l\e[?2026h\x0d\e[2Kand agai\e[7m \e[27m                                                                                                                                                       \e[0m\e]8;;\x07\e[?2026l
+\e[9G\e[?25l\e[?2026h\x0d\e[2Kand again\e[7m \e[27m                                                                                                                                                      \e[0m\e]8;;\x07\e[?2026l
+\e[10G\e[?25l\e[?2026h\x0d\e[2K\e[7m \e[27m                                                                                                                                                               \e[0m\e]8;;\x07\e[?2026l
+\e[1G\e[?25l\e[?2026h\e[1A\x0d\e[2K\e[48;5;17m                                                                                                                                                                \e[49m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[48;5;17m \e[39mand again                                                                                                                                                      \e[49m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[48;5;17m                                                                                                                                                                \e[49m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[0m\e]8;;\x07\x0d\x0a
+\e[2K fake reply b7c4acb79851                                                                                                                                        \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[7m \e[27m                                                                                                                                                               \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m~/proj\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m↑100 ↓5 0.1%/128k (auto)\e[39m\e[38;5;244m                                                                                                                                  fake-1\e[39m\e[0m\e]8;;\x07\e[?2026l
+\e[3A\e[1G\e[?25l\e[?2026h\x0d\e[2K/\e[7m \e[27m                                                                                                                                                              \e[0m\e]8;;\x07\e[?2026l
+\e[2G\e[?25l\e[?2026h\e[2B\x0d\e[2K\e[38;5;170m→ settings       Open settings menu\e[39m                                                                                                                             \e[0m\e]8;;\x07\x0d\x0a
+\e[2K  model\e[38;5;247m          <provider/model> — Select model (opens selector UI)\e[39m                                                                                            \e[0m\e]8;;\x07\x0d\x0a
+\e[2K  tree\e[38;5;247m           Navigate session tree (switch branches)\e[39m                                                                                                        \e[0m\e]8;;\x07\x0d\x0a
+\e[2K  thinking\e[38;5;247m       <level> — Set thinking level\e[39m                                                                                                                   \e[0m\e]8;;\x07\x0d\x0a
+\e[2K  scoped-models\e[38;5;247m  Enable/disable models for Ctrl+P cycling\e[39m                                                                                                       \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;247m  (1/26)\e[39m                                                                                                                                                        \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m~/proj\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m↑100 ↓5 0.1%/128k (auto)\e[39m\e[38;5;244m                                                                                                                                  fake-1\e[39m\e[0m\e]8;;\x07\e[?2026l
+\e[9A\e[2G\e[?25l\e[?2026h\x0d\e[2K/s\e[7m \e[27m                                                                                                                                                             \e[0m\e]8;;\x07\e[?2026l
+\e[3G\e[?25l\e[?2026h\e[3B\x0d\e[2K  scoped-models\e[38;5;247m  Enable/disable models for Ctrl+P cycling\e[39m                                                                                                       \e[0m\e]8;;\x07\x0d\x0a
+\e[2K  share\e[38;5;247m          Share session via a Radius artifact or a GitHub gist\e[39m                                                                                           \e[0m\e]8;;\x07\x0d\x0a
+\e[2K  session\e[38;5;247m        Show session info and stats\e[39m                                                                                                                    \e[0m\e]8;;\x07\x0d\x0a
+\e[2K  resume\e[38;5;247m         Resume another session\e[39m                                                                                                                         \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;247m  (1/7)\e[39m                                                                                                                                                         \e[0m\e]8;;\x07\e[?2026l
+\e[7A\e[3G\e[?25l\e[?2026h\x0d\e[2K/se\e[7m \e[27m                                                                                                                                                            \e[0m\e]8;;\x07\e[?2026l
+\e[4G\e[?25l\e[?2026h\e[3B\x0d\e[2K  session\e[38;5;247m        Show session info and stats\e[39m                                                                                                                    \e[0m\e]8;;\x07\x0d\x0a
+\e[2K  scoped-models\e[38;5;247m  Enable/disable models for Ctrl+P cycling\e[39m                                                                                                       \e[0m\e]8;;\x07\x0d\x0a
+\e[2K  share\e[38;5;247m          Share session via a Radius artifact or a GitHub gist\e[39m                                                                                           \e[0m\e]8;;\x07\x0d\x0a
+\e[2K  resume\e[38;5;247m         Resume another session\e[39m                                                                                                                         \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m~/proj\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m↑100 ↓5 0.1%/128k (auto)\e[39m\e[38;5;244m                                                                                                                                  fake-1\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[1A\e[?2026l
+\e[8A\e[4G\e[?25l\e[?2026h\x0d\e[2K/ses\e[7m \e[27m                                                                                                                                                           \e[0m\e]8;;\x07\e[?2026l
+\e[5G\e[?25l\e[?2026h\e[2B\x0d\e[2K\e[38;5;170m→ session        Show session info and stats\e[39m                                                                                                                    \e[0m\e]8;;\x07\x0d\x0a
+\e[2K  settings\e[38;5;247m       Open settings menu\e[39m                                                                                                                             \e[0m\e]8;;\x07\x0d\x0a
+\e[2K  scoped-models\e[38;5;247m  Enable/disable models for Ctrl+P cycling\e[39m                                                                                                       \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m~/proj\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m↑100 ↓5 0.1%/128k (auto)\e[39m\e[38;5;244m                                                                                                                                  fake-1\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\e[2A\e[?2026l
+\e[6A\e[5G\e[?25l\e[?2026h\x0d\e[2K/sess\e[7m \e[27m                                                                                                                                                          \e[0m\e]8;;\x07\e[?2026l
+\e[6G\e[?25l\e[?2026h\e[2B\x0d\e[2K\e[38;5;170m→ session     Show session info and stats\e[39m                                                                                                                       \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m~/proj\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m↑100 ↓5 0.1%/128k (auto)\e[39m\e[38;5;244m                                                                                                                                  fake-1\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\e[2A\e[?2026l
+\e[4A\e[6G\e[?25l\e[?2026h\x0d\e[2K/sessi\e[7m \e[27m                                                                                                                                                         \e[0m\e]8;;\x07\e[?2026l
+\e[7G\e[?25l\e[7G\e[?25l\e[?2026h\x0d\e[2K/sessio\e[7m \e[27m                                                                                                                                                        \e[0m\e]8;;\x07\e[?2026l
+\e[8G\e[?25l\e[8G\e[?25l\e[?2026h\x0d\e[2K/session\e[7m \e[27m                                                                                                                                                       \e[0m\e]8;;\x07\e[?2026l
+\e[9G\e[?25l\e[9G\e[?25l\e[?2026h\e[1A\x0d\e[2K \e[1mSession Info\e[22m                                                                                                                                                   \e[0m\e]8;;\x07\x0d\x0a
+\e[2K                                                                                                                                                                \e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;244mFile:\e[39m <RUN>/home/proj/.pi-agent/sessions/--private-tmp-pi-tui-home-proj--/<DATE>_<UUID>.jsonl    \e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;244mID:\e[39m <UUID>                                                                                                                       \e[0m\e]8;;\x07\x0d\x0a
+\e[2K                                                                                                                                                                \e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[1mMessages\e[22m                                                                                                                                                       \e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;244mTotal:\e[39m 3                                                                                                                                                       \e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;244mUser:\e[39m 1                                                                                                                                                        \e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;244mAssistant:\e[39m 1                                                                                                                                                   \e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;244mTools:\e[39m 0 calls, 0 results                                                                                                                                      \e[0m\e]8;;\x07\x0d\x0a
+\e[2K                                                                                                                                                                \e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[1mTokens\e[22m                                                                                                                                                         \e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;244mInput:\e[39m 100                                                                                                                                                     \e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;244mOutput:\e[39m 5                                                                                                                                                      \e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;244mTotal:\e[39m 105                                                                                                                                                     \e[0m\e]8;;\x07\x0d\x0a
+\e[2K                                                                                                                                                                \e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[1mCache Warming\e[22m                                                                                                                                                  \e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;244mMode:\e[39m idle                                                                                                                                                     \e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;244mStatus:\e[39m Inactive (cache lifetime unavailable)                                                                                                                  \e[0m\e]8;;\x07\x0d\x0a
+\e[2K                                                                                                                                                                \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[7m \e[27m                                                                                                                                                               \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m~/proj\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m↑100 ↓5 0.1%/128k (auto)\e[39m\e[38;5;244m                                                                                                                                  fake-1\e[39m\e[0m\e]8;;\x07\e[?2026l
+\e[3A\e[1G\e[?25l
+# snapshot session
+\e[1G\e[?25l\e[?2031l\e[<u\e[1G\e[?25l \e[4B\x0d\x0a
+\e[?25h\e[?2004l\e]0;π - proj\x07\e[2mTo resume this session:\e[22m\x0d\x0a
+pi --agent-dir <RUN>/home/proj/.pi-agent --session <UUID>\x0d\x0a
+# snapshot exit
+# snapshot <end>

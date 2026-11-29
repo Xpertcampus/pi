@@ -1,0 +1,2 @@
+Warning: models.json error: Availability refresh: Credential store read failed for anthropic: config.startsWith is not a function
+Credential store read failed for anthropic: config.startsWith is not a function

@@ -1,0 +1,7 @@
+bin.name = "pi"
+args = ["-p", "--no-session", "--model", "fake/fake-1", "héllo wörld"]
+env.add.FAKE_KEY = "env-key"
+env.add.PI_CODING_AGENT_DIR = "agent"
+status.code = 0
+fs.sandbox = true
+fs.base = "trap-277-p.in"

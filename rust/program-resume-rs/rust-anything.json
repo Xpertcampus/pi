@@ -1,0 +1,61 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/ramakrishna/Developer/pi",
+  "unit": "packages/tui/src/program-resume.ts",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "program-resume-rs",
+  "exports": [
+    {
+      "name": "formatProgramResume",
+      "file": "packages/tui/src/program-resume.ts",
+      "line": 50,
+      "params": [
+        {
+          "name": "command",
+          "ts_type": "ProgramResumeCommand",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "sender",
+          "ts_type": "ProgramResumeSender",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string | undefined",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "formatProgramResumeClear",
+      "file": "packages/tui/src/program-resume.ts",
+      "line": 59,
+      "params": [
+        {
+          "name": "sender",
+          "ts_type": "ProgramResumeSender",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "takeProgramResumeToken",
+      "file": "packages/tui/src/program-resume.ts",
+      "line": 35,
+      "reason": "deletes the token from the caller's env object in place (default process.env); a JSON copy across the bridge cannot mutate it"
+    }
+  ]
+}

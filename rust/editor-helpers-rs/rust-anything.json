@@ -1,0 +1,108 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/ramakrishna/Developer/pi",
+  "unit": "rust/editor-helpers-wrap/wrap.ts",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "editor-helpers-rs",
+  "exports": [
+    {
+      "name": "killRing",
+      "file": "rust/editor-helpers-wrap/wrap.ts",
+      "line": 17,
+      "params": [
+        {
+          "name": "ops",
+          "ts_type": "KillRingOp[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "[string | null, number][]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "undoStack",
+      "file": "rust/editor-helpers-wrap/wrap.ts",
+      "line": 33,
+      "params": [
+        {
+          "name": "ops",
+          "ts_type": "UndoStackOp[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown[][]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "findWordBackward",
+      "file": "rust/editor-helpers-wrap/wrap.ts",
+      "line": 64,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "cursor",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "opts",
+          "ts_type": "NavOptions",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "findWordForward",
+      "file": "rust/editor-helpers-wrap/wrap.ts",
+      "line": 69,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "cursor",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "opts",
+          "ts_type": "NavOptions",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

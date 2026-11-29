@@ -1,0 +1,7 @@
+bin.name = "pi"
+args = ["-p", "--no-session", "hi"]
+env.add.ANTHROPIC_API_KEY = "sk-ant-env-key"
+env.add.PI_CODING_AGENT_DIR = "agent"
+status.code = 0
+fs.sandbox = true
+fs.base = "anth-thread-print-hi.in"

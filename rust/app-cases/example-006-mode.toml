@@ -1,0 +1,4 @@
+bin.name = "pi"
+args = ["--mode", "rpc", "--no-session"]
+status.code = 0
+fs.sandbox = true

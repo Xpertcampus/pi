@@ -1,0 +1,36 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/ramakrishna/Developer/pi",
+  "unit": "rust/stdin-buffer-wrap/wrap.ts",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "stdin-buffer-rs",
+  "exports": [
+    {
+      "name": "stdinBuffer",
+      "file": "rust/stdin-buffer-wrap/wrap.ts",
+      "line": 30,
+      "params": [
+        {
+          "name": "options",
+          "ts_type": "{\n\t/**\n\t * Maximum time to wait for an incomplete keyboard or mouse sequence\n\t * (default: 50ms). Strings with a recognized terminal reply header wait for\n\t * their terminator instead, so delayed replies cannot become keypresses.\n\t * Ambiguous legacy Alt-key input still uses this timeout.\n\t */\n\ttimeout?: number;\n\t/**\n\t * Maximum time to wait after a lone ESC before treating it as Escape\n\t * (default: 10ms). Increase for high-latency Alt+key input (SSH).\n\t */\n\tescapeTimeout?: number;\n} | undefined",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "ops",
+          "ts_type": "Op[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "([string, string | number[] | (string | number[])[]])[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

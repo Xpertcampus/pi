@@ -1,0 +1,6 @@
+bin.name = "pi"
+args = ["-p", "--no-session", "--model", "fake/fake-1", "hi"]
+env.add.PI_CODING_AGENT_DIR = "agent"
+status.code = 1
+fs.sandbox = true
+fs.base = "fake-key-models-env-missing.in"

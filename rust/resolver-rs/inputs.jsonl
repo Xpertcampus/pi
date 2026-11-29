@@ -1,0 +1,520 @@
+{"fn": "resolveUri", "args": ["#", "https://json-schema.invalid/root.json"]}
+{"fn": "resolveUri", "args": ["#", "https://example.com/schemas/tool.json"]}
+{"fn": "resolveUri", "args": ["#", "http://localhost:1234/draft2020-12/tree"]}
+{"fn": "resolveUri", "args": ["#", "urn:uuid:deadbeef-1234-ffff-ffff-4321feebdaed"]}
+{"fn": "resolveUri", "args": ["#", "urn:example:root"]}
+{"fn": "resolveUri", "args": ["#", "tag:x"]}
+{"fn": "resolveUri", "args": ["#", "file:///home/u/s.json"]}
+{"fn": "resolveUri", "args": ["#", "https://ex.com/a/b/c?q=1#frag"]}
+{"fn": "resolveUri", "args": ["#", "not a url"]}
+{"fn": "resolveUri", "args": ["#", ""]}
+{"fn": "resolveUri", "args": ["#", "https://Ex.COM:443/A/../b"]}
+{"fn": "resolveUri", "args": ["#", "https://münchen.de/s.json"]}
+{"fn": "resolveUri", "args": ["#", "http://[::1]:80/x"]}
+{"fn": "resolveUri", "args": ["#", "https://example.com/%7e/~x"]}
+{"fn": "resolveUri", "args": ["#/$defs/Tool", "https://json-schema.invalid/root.json"]}
+{"fn": "resolveUri", "args": ["#/$defs/Tool", "https://example.com/schemas/tool.json"]}
+{"fn": "resolveUri", "args": ["#/$defs/Tool", "http://localhost:1234/draft2020-12/tree"]}
+{"fn": "resolveUri", "args": ["#/$defs/Tool", "urn:uuid:deadbeef-1234-ffff-ffff-4321feebdaed"]}
+{"fn": "resolveUri", "args": ["#/$defs/Tool", "urn:example:root"]}
+{"fn": "resolveUri", "args": ["#/$defs/Tool", "tag:x"]}
+{"fn": "resolveUri", "args": ["#/$defs/Tool", "file:///home/u/s.json"]}
+{"fn": "resolveUri", "args": ["#/$defs/Tool", "https://ex.com/a/b/c?q=1#frag"]}
+{"fn": "resolveUri", "args": ["#/$defs/Tool", "not a url"]}
+{"fn": "resolveUri", "args": ["#/$defs/Tool", ""]}
+{"fn": "resolveUri", "args": ["#/$defs/Tool", "https://Ex.COM:443/A/../b"]}
+{"fn": "resolveUri", "args": ["#/$defs/Tool", "https://münchen.de/s.json"]}
+{"fn": "resolveUri", "args": ["#/$defs/Tool", "http://[::1]:80/x"]}
+{"fn": "resolveUri", "args": ["#/$defs/Tool", "https://example.com/%7e/~x"]}
+{"fn": "resolveUri", "args": ["#/properties/command", "https://json-schema.invalid/root.json"]}
+{"fn": "resolveUri", "args": ["#/properties/command", "https://example.com/schemas/tool.json"]}
+{"fn": "resolveUri", "args": ["#/properties/command", "http://localhost:1234/draft2020-12/tree"]}
+{"fn": "resolveUri", "args": ["#/properties/command", "urn:uuid:deadbeef-1234-ffff-ffff-4321feebdaed"]}
+{"fn": "resolveUri", "args": ["#/properties/command", "urn:example:root"]}
+{"fn": "resolveUri", "args": ["#/properties/command", "tag:x"]}
+{"fn": "resolveUri", "args": ["#/properties/command", "file:///home/u/s.json"]}
+{"fn": "resolveUri", "args": ["#/properties/command", "https://ex.com/a/b/c?q=1#frag"]}
+{"fn": "resolveUri", "args": ["#/properties/command", "not a url"]}
+{"fn": "resolveUri", "args": ["#/properties/command", ""]}
+{"fn": "resolveUri", "args": ["#/properties/command", "https://Ex.COM:443/A/../b"]}
+{"fn": "resolveUri", "args": ["#/properties/command", "https://münchen.de/s.json"]}
+{"fn": "resolveUri", "args": ["#/properties/command", "http://[::1]:80/x"]}
+{"fn": "resolveUri", "args": ["#/properties/command", "https://example.com/%7e/~x"]}
+{"fn": "resolveUri", "args": ["#foo", "https://json-schema.invalid/root.json"]}
+{"fn": "resolveUri", "args": ["#foo", "https://example.com/schemas/tool.json"]}
+{"fn": "resolveUri", "args": ["#foo", "http://localhost:1234/draft2020-12/tree"]}
+{"fn": "resolveUri", "args": ["#foo", "urn:uuid:deadbeef-1234-ffff-ffff-4321feebdaed"]}
+{"fn": "resolveUri", "args": ["#foo", "urn:example:root"]}
+{"fn": "resolveUri", "args": ["#foo", "tag:x"]}
+{"fn": "resolveUri", "args": ["#foo", "file:///home/u/s.json"]}
+{"fn": "resolveUri", "args": ["#foo", "https://ex.com/a/b/c?q=1#frag"]}
+{"fn": "resolveUri", "args": ["#foo", "not a url"]}
+{"fn": "resolveUri", "args": ["#foo", ""]}
+{"fn": "resolveUri", "args": ["#foo", "https://Ex.COM:443/A/../b"]}
+{"fn": "resolveUri", "args": ["#foo", "https://münchen.de/s.json"]}
+{"fn": "resolveUri", "args": ["#foo", "http://[::1]:80/x"]}
+{"fn": "resolveUri", "args": ["#foo", "https://example.com/%7e/~x"]}
+{"fn": "resolveUri", "args": ["#/definitions/a%25b", "https://json-schema.invalid/root.json"]}
+{"fn": "resolveUri", "args": ["#/definitions/a%25b", "https://example.com/schemas/tool.json"]}
+{"fn": "resolveUri", "args": ["#/definitions/a%25b", "http://localhost:1234/draft2020-12/tree"]}
+{"fn": "resolveUri", "args": ["#/definitions/a%25b", "urn:uuid:deadbeef-1234-ffff-ffff-4321feebdaed"]}
+{"fn": "resolveUri", "args": ["#/definitions/a%25b", "urn:example:root"]}
+{"fn": "resolveUri", "args": ["#/definitions/a%25b", "tag:x"]}
+{"fn": "resolveUri", "args": ["#/definitions/a%25b", "file:///home/u/s.json"]}
+{"fn": "resolveUri", "args": ["#/definitions/a%25b", "https://ex.com/a/b/c?q=1#frag"]}
+{"fn": "resolveUri", "args": ["#/definitions/a%25b", "not a url"]}
+{"fn": "resolveUri", "args": ["#/definitions/a%25b", ""]}
+{"fn": "resolveUri", "args": ["#/definitions/a%25b", "https://Ex.COM:443/A/../b"]}
+{"fn": "resolveUri", "args": ["#/definitions/a%25b", "https://münchen.de/s.json"]}
+{"fn": "resolveUri", "args": ["#/definitions/a%25b", "http://[::1]:80/x"]}
+{"fn": "resolveUri", "args": ["#/definitions/a%25b", "https://example.com/%7e/~x"]}
+{"fn": "resolveUri", "args": ["#/$defs/a~1b~0c", "https://json-schema.invalid/root.json"]}
+{"fn": "resolveUri", "args": ["#/$defs/a~1b~0c", "https://example.com/schemas/tool.json"]}
+{"fn": "resolveUri", "args": ["#/$defs/a~1b~0c", "http://localhost:1234/draft2020-12/tree"]}
+{"fn": "resolveUri", "args": ["#/$defs/a~1b~0c", "urn:uuid:deadbeef-1234-ffff-ffff-4321feebdaed"]}
+{"fn": "resolveUri", "args": ["#/$defs/a~1b~0c", "urn:example:root"]}
+{"fn": "resolveUri", "args": ["#/$defs/a~1b~0c", "tag:x"]}
+{"fn": "resolveUri", "args": ["#/$defs/a~1b~0c", "file:///home/u/s.json"]}
+{"fn": "resolveUri", "args": ["#/$defs/a~1b~0c", "https://ex.com/a/b/c?q=1#frag"]}
+{"fn": "resolveUri", "args": ["#/$defs/a~1b~0c", "not a url"]}
+{"fn": "resolveUri", "args": ["#/$defs/a~1b~0c", ""]}
+{"fn": "resolveUri", "args": ["#/$defs/a~1b~0c", "https://Ex.COM:443/A/../b"]}
+{"fn": "resolveUri", "args": ["#/$defs/a~1b~0c", "https://münchen.de/s.json"]}
+{"fn": "resolveUri", "args": ["#/$defs/a~1b~0c", "http://[::1]:80/x"]}
+{"fn": "resolveUri", "args": ["#/$defs/a~1b~0c", "https://example.com/%7e/~x"]}
+{"fn": "resolveUri", "args": ["other.json", "https://json-schema.invalid/root.json"]}
+{"fn": "resolveUri", "args": ["other.json", "https://example.com/schemas/tool.json"]}
+{"fn": "resolveUri", "args": ["other.json", "http://localhost:1234/draft2020-12/tree"]}
+{"fn": "resolveUri", "args": ["other.json", "urn:uuid:deadbeef-1234-ffff-ffff-4321feebdaed"]}
+{"fn": "resolveUri", "args": ["other.json", "urn:example:root"]}
+{"fn": "resolveUri", "args": ["other.json", "tag:x"]}
+{"fn": "resolveUri", "args": ["other.json", "file:///home/u/s.json"]}
+{"fn": "resolveUri", "args": ["other.json", "https://ex.com/a/b/c?q=1#frag"]}
+{"fn": "resolveUri", "args": ["other.json", "not a url"]}
+{"fn": "resolveUri", "args": ["other.json", ""]}
+{"fn": "resolveUri", "args": ["other.json", "https://Ex.COM:443/A/../b"]}
+{"fn": "resolveUri", "args": ["other.json", "https://münchen.de/s.json"]}
+{"fn": "resolveUri", "args": ["other.json", "http://[::1]:80/x"]}
+{"fn": "resolveUri", "args": ["other.json", "https://example.com/%7e/~x"]}
+{"fn": "resolveUri", "args": ["other.json#/x", "https://json-schema.invalid/root.json"]}
+{"fn": "resolveUri", "args": ["other.json#/x", "https://example.com/schemas/tool.json"]}
+{"fn": "resolveUri", "args": ["other.json#/x", "http://localhost:1234/draft2020-12/tree"]}
+{"fn": "resolveUri", "args": ["other.json#/x", "urn:uuid:deadbeef-1234-ffff-ffff-4321feebdaed"]}
+{"fn": "resolveUri", "args": ["other.json#/x", "urn:example:root"]}
+{"fn": "resolveUri", "args": ["other.json#/x", "tag:x"]}
+{"fn": "resolveUri", "args": ["other.json#/x", "file:///home/u/s.json"]}
+{"fn": "resolveUri", "args": ["other.json#/x", "https://ex.com/a/b/c?q=1#frag"]}
+{"fn": "resolveUri", "args": ["other.json#/x", "not a url"]}
+{"fn": "resolveUri", "args": ["other.json#/x", ""]}
+{"fn": "resolveUri", "args": ["other.json#/x", "https://Ex.COM:443/A/../b"]}
+{"fn": "resolveUri", "args": ["other.json#/x", "https://münchen.de/s.json"]}
+{"fn": "resolveUri", "args": ["other.json#/x", "http://[::1]:80/x"]}
+{"fn": "resolveUri", "args": ["other.json#/x", "https://example.com/%7e/~x"]}
+{"fn": "resolveUri", "args": ["../up.json", "https://json-schema.invalid/root.json"]}
+{"fn": "resolveUri", "args": ["../up.json", "https://example.com/schemas/tool.json"]}
+{"fn": "resolveUri", "args": ["../up.json", "http://localhost:1234/draft2020-12/tree"]}
+{"fn": "resolveUri", "args": ["../up.json", "urn:uuid:deadbeef-1234-ffff-ffff-4321feebdaed"]}
+{"fn": "resolveUri", "args": ["../up.json", "urn:example:root"]}
+{"fn": "resolveUri", "args": ["../up.json", "tag:x"]}
+{"fn": "resolveUri", "args": ["../up.json", "file:///home/u/s.json"]}
+{"fn": "resolveUri", "args": ["../up.json", "https://ex.com/a/b/c?q=1#frag"]}
+{"fn": "resolveUri", "args": ["../up.json", "not a url"]}
+{"fn": "resolveUri", "args": ["../up.json", ""]}
+{"fn": "resolveUri", "args": ["../up.json", "https://Ex.COM:443/A/../b"]}
+{"fn": "resolveUri", "args": ["../up.json", "https://münchen.de/s.json"]}
+{"fn": "resolveUri", "args": ["../up.json", "http://[::1]:80/x"]}
+{"fn": "resolveUri", "args": ["../up.json", "https://example.com/%7e/~x"]}
+{"fn": "resolveUri", "args": ["/abs.json", "https://json-schema.invalid/root.json"]}
+{"fn": "resolveUri", "args": ["/abs.json", "https://example.com/schemas/tool.json"]}
+{"fn": "resolveUri", "args": ["/abs.json", "http://localhost:1234/draft2020-12/tree"]}
+{"fn": "resolveUri", "args": ["/abs.json", "urn:uuid:deadbeef-1234-ffff-ffff-4321feebdaed"]}
+{"fn": "resolveUri", "args": ["/abs.json", "urn:example:root"]}
+{"fn": "resolveUri", "args": ["/abs.json", "tag:x"]}
+{"fn": "resolveUri", "args": ["/abs.json", "file:///home/u/s.json"]}
+{"fn": "resolveUri", "args": ["/abs.json", "https://ex.com/a/b/c?q=1#frag"]}
+{"fn": "resolveUri", "args": ["/abs.json", "not a url"]}
+{"fn": "resolveUri", "args": ["/abs.json", ""]}
+{"fn": "resolveUri", "args": ["/abs.json", "https://Ex.COM:443/A/../b"]}
+{"fn": "resolveUri", "args": ["/abs.json", "https://münchen.de/s.json"]}
+{"fn": "resolveUri", "args": ["/abs.json", "http://[::1]:80/x"]}
+{"fn": "resolveUri", "args": ["/abs.json", "https://example.com/%7e/~x"]}
+{"fn": "resolveUri", "args": ["//host.org/x", "https://json-schema.invalid/root.json"]}
+{"fn": "resolveUri", "args": ["//host.org/x", "https://example.com/schemas/tool.json"]}
+{"fn": "resolveUri", "args": ["//host.org/x", "http://localhost:1234/draft2020-12/tree"]}
+{"fn": "resolveUri", "args": ["//host.org/x", "urn:uuid:deadbeef-1234-ffff-ffff-4321feebdaed"]}
+{"fn": "resolveUri", "args": ["//host.org/x", "urn:example:root"]}
+{"fn": "resolveUri", "args": ["//host.org/x", "tag:x"]}
+{"fn": "resolveUri", "args": ["//host.org/x", "file:///home/u/s.json"]}
+{"fn": "resolveUri", "args": ["//host.org/x", "https://ex.com/a/b/c?q=1#frag"]}
+{"fn": "resolveUri", "args": ["//host.org/x", "not a url"]}
+{"fn": "resolveUri", "args": ["//host.org/x", ""]}
+{"fn": "resolveUri", "args": ["//host.org/x", "https://Ex.COM:443/A/../b"]}
+{"fn": "resolveUri", "args": ["//host.org/x", "https://münchen.de/s.json"]}
+{"fn": "resolveUri", "args": ["//host.org/x", "http://[::1]:80/x"]}
+{"fn": "resolveUri", "args": ["//host.org/x", "https://example.com/%7e/~x"]}
+{"fn": "resolveUri", "args": ["https://json-schema.org/draft/2020-12/schema", "https://json-schema.invalid/root.json"]}
+{"fn": "resolveUri", "args": ["https://json-schema.org/draft/2020-12/schema", "https://example.com/schemas/tool.json"]}
+{"fn": "resolveUri", "args": ["https://json-schema.org/draft/2020-12/schema", "http://localhost:1234/draft2020-12/tree"]}
+{"fn": "resolveUri", "args": ["https://json-schema.org/draft/2020-12/schema", "urn:uuid:deadbeef-1234-ffff-ffff-4321feebdaed"]}
+{"fn": "resolveUri", "args": ["https://json-schema.org/draft/2020-12/schema", "urn:example:root"]}
+{"fn": "resolveUri", "args": ["https://json-schema.org/draft/2020-12/schema", "tag:x"]}
+{"fn": "resolveUri", "args": ["https://json-schema.org/draft/2020-12/schema", "file:///home/u/s.json"]}
+{"fn": "resolveUri", "args": ["https://json-schema.org/draft/2020-12/schema", "https://ex.com/a/b/c?q=1#frag"]}
+{"fn": "resolveUri", "args": ["https://json-schema.org/draft/2020-12/schema", "not a url"]}
+{"fn": "resolveUri", "args": ["https://json-schema.org/draft/2020-12/schema", ""]}
+{"fn": "resolveUri", "args": ["https://json-schema.org/draft/2020-12/schema", "https://Ex.COM:443/A/../b"]}
+{"fn": "resolveUri", "args": ["https://json-schema.org/draft/2020-12/schema", "https://münchen.de/s.json"]}
+{"fn": "resolveUri", "args": ["https://json-schema.org/draft/2020-12/schema", "http://[::1]:80/x"]}
+{"fn": "resolveUri", "args": ["https://json-schema.org/draft/2020-12/schema", "https://example.com/%7e/~x"]}
+{"fn": "resolveUri", "args": ["http://json-schema.org/draft-07/schema#", "https://json-schema.invalid/root.json"]}
+{"fn": "resolveUri", "args": ["http://json-schema.org/draft-07/schema#", "https://example.com/schemas/tool.json"]}
+{"fn": "resolveUri", "args": ["http://json-schema.org/draft-07/schema#", "http://localhost:1234/draft2020-12/tree"]}
+{"fn": "resolveUri", "args": ["http://json-schema.org/draft-07/schema#", "urn:uuid:deadbeef-1234-ffff-ffff-4321feebdaed"]}
+{"fn": "resolveUri", "args": ["http://json-schema.org/draft-07/schema#", "urn:example:root"]}
+{"fn": "resolveUri", "args": ["http://json-schema.org/draft-07/schema#", "tag:x"]}
+{"fn": "resolveUri", "args": ["http://json-schema.org/draft-07/schema#", "file:///home/u/s.json"]}
+{"fn": "resolveUri", "args": ["http://json-schema.org/draft-07/schema#", "https://ex.com/a/b/c?q=1#frag"]}
+{"fn": "resolveUri", "args": ["http://json-schema.org/draft-07/schema#", "not a url"]}
+{"fn": "resolveUri", "args": ["http://json-schema.org/draft-07/schema#", ""]}
+{"fn": "resolveUri", "args": ["http://json-schema.org/draft-07/schema#", "https://Ex.COM:443/A/../b"]}
+{"fn": "resolveUri", "args": ["http://json-schema.org/draft-07/schema#", "https://münchen.de/s.json"]}
+{"fn": "resolveUri", "args": ["http://json-schema.org/draft-07/schema#", "http://[::1]:80/x"]}
+{"fn": "resolveUri", "args": ["http://json-schema.org/draft-07/schema#", "https://example.com/%7e/~x"]}
+{"fn": "resolveUri", "args": ["urn:uuid:ee564b8a-7a87-4125-8c96-e9f123d6766f#/$defs/bar", "https://json-schema.invalid/root.json"]}
+{"fn": "resolveUri", "args": ["urn:uuid:ee564b8a-7a87-4125-8c96-e9f123d6766f#/$defs/bar", "https://example.com/schemas/tool.json"]}
+{"fn": "resolveUri", "args": ["urn:uuid:ee564b8a-7a87-4125-8c96-e9f123d6766f#/$defs/bar", "http://localhost:1234/draft2020-12/tree"]}
+{"fn": "resolveUri", "args": ["urn:uuid:ee564b8a-7a87-4125-8c96-e9f123d6766f#/$defs/bar", "urn:uuid:deadbeef-1234-ffff-ffff-4321feebdaed"]}
+{"fn": "resolveUri", "args": ["urn:uuid:ee564b8a-7a87-4125-8c96-e9f123d6766f#/$defs/bar", "urn:example:root"]}
+{"fn": "resolveUri", "args": ["urn:uuid:ee564b8a-7a87-4125-8c96-e9f123d6766f#/$defs/bar", "tag:x"]}
+{"fn": "resolveUri", "args": ["urn:uuid:ee564b8a-7a87-4125-8c96-e9f123d6766f#/$defs/bar", "file:///home/u/s.json"]}
+{"fn": "resolveUri", "args": ["urn:uuid:ee564b8a-7a87-4125-8c96-e9f123d6766f#/$defs/bar", "https://ex.com/a/b/c?q=1#frag"]}
+{"fn": "resolveUri", "args": ["urn:uuid:ee564b8a-7a87-4125-8c96-e9f123d6766f#/$defs/bar", "not a url"]}
+{"fn": "resolveUri", "args": ["urn:uuid:ee564b8a-7a87-4125-8c96-e9f123d6766f#/$defs/bar", ""]}
+{"fn": "resolveUri", "args": ["urn:uuid:ee564b8a-7a87-4125-8c96-e9f123d6766f#/$defs/bar", "https://Ex.COM:443/A/../b"]}
+{"fn": "resolveUri", "args": ["urn:uuid:ee564b8a-7a87-4125-8c96-e9f123d6766f#/$defs/bar", "https://münchen.de/s.json"]}
+{"fn": "resolveUri", "args": ["urn:uuid:ee564b8a-7a87-4125-8c96-e9f123d6766f#/$defs/bar", "http://[::1]:80/x"]}
+{"fn": "resolveUri", "args": ["urn:uuid:ee564b8a-7a87-4125-8c96-e9f123d6766f#/$defs/bar", "https://example.com/%7e/~x"]}
+{"fn": "resolveUri", "args": ["tree#", "https://json-schema.invalid/root.json"]}
+{"fn": "resolveUri", "args": ["tree#", "https://example.com/schemas/tool.json"]}
+{"fn": "resolveUri", "args": ["tree#", "http://localhost:1234/draft2020-12/tree"]}
+{"fn": "resolveUri", "args": ["tree#", "urn:uuid:deadbeef-1234-ffff-ffff-4321feebdaed"]}
+{"fn": "resolveUri", "args": ["tree#", "urn:example:root"]}
+{"fn": "resolveUri", "args": ["tree#", "tag:x"]}
+{"fn": "resolveUri", "args": ["tree#", "file:///home/u/s.json"]}
+{"fn": "resolveUri", "args": ["tree#", "https://ex.com/a/b/c?q=1#frag"]}
+{"fn": "resolveUri", "args": ["tree#", "not a url"]}
+{"fn": "resolveUri", "args": ["tree#", ""]}
+{"fn": "resolveUri", "args": ["tree#", "https://Ex.COM:443/A/../b"]}
+{"fn": "resolveUri", "args": ["tree#", "https://münchen.de/s.json"]}
+{"fn": "resolveUri", "args": ["tree#", "http://[::1]:80/x"]}
+{"fn": "resolveUri", "args": ["tree#", "https://example.com/%7e/~x"]}
+{"fn": "resolveUri", "args": ["?q=2", "https://json-schema.invalid/root.json"]}
+{"fn": "resolveUri", "args": ["?q=2", "https://example.com/schemas/tool.json"]}
+{"fn": "resolveUri", "args": ["?q=2", "http://localhost:1234/draft2020-12/tree"]}
+{"fn": "resolveUri", "args": ["?q=2", "urn:uuid:deadbeef-1234-ffff-ffff-4321feebdaed"]}
+{"fn": "resolveUri", "args": ["?q=2", "urn:example:root"]}
+{"fn": "resolveUri", "args": ["?q=2", "tag:x"]}
+{"fn": "resolveUri", "args": ["?q=2", "file:///home/u/s.json"]}
+{"fn": "resolveUri", "args": ["?q=2", "https://ex.com/a/b/c?q=1#frag"]}
+{"fn": "resolveUri", "args": ["?q=2", "not a url"]}
+{"fn": "resolveUri", "args": ["?q=2", ""]}
+{"fn": "resolveUri", "args": ["?q=2", "https://Ex.COM:443/A/../b"]}
+{"fn": "resolveUri", "args": ["?q=2", "https://münchen.de/s.json"]}
+{"fn": "resolveUri", "args": ["?q=2", "http://[::1]:80/x"]}
+{"fn": "resolveUri", "args": ["?q=2", "https://example.com/%7e/~x"]}
+{"fn": "resolveUri", "args": ["", "https://json-schema.invalid/root.json"]}
+{"fn": "resolveUri", "args": ["", "https://example.com/schemas/tool.json"]}
+{"fn": "resolveUri", "args": ["", "http://localhost:1234/draft2020-12/tree"]}
+{"fn": "resolveUri", "args": ["", "urn:uuid:deadbeef-1234-ffff-ffff-4321feebdaed"]}
+{"fn": "resolveUri", "args": ["", "urn:example:root"]}
+{"fn": "resolveUri", "args": ["", "tag:x"]}
+{"fn": "resolveUri", "args": ["", "file:///home/u/s.json"]}
+{"fn": "resolveUri", "args": ["", "https://ex.com/a/b/c?q=1#frag"]}
+{"fn": "resolveUri", "args": ["", "not a url"]}
+{"fn": "resolveUri", "args": ["", ""]}
+{"fn": "resolveUri", "args": ["", "https://Ex.COM:443/A/../b"]}
+{"fn": "resolveUri", "args": ["", "https://münchen.de/s.json"]}
+{"fn": "resolveUri", "args": ["", "http://[::1]:80/x"]}
+{"fn": "resolveUri", "args": ["", "https://example.com/%7e/~x"]}
+{"fn": "resolveUri", "args": [" spaced ref ", "https://json-schema.invalid/root.json"]}
+{"fn": "resolveUri", "args": [" spaced ref ", "https://example.com/schemas/tool.json"]}
+{"fn": "resolveUri", "args": [" spaced ref ", "http://localhost:1234/draft2020-12/tree"]}
+{"fn": "resolveUri", "args": [" spaced ref ", "urn:uuid:deadbeef-1234-ffff-ffff-4321feebdaed"]}
+{"fn": "resolveUri", "args": [" spaced ref ", "urn:example:root"]}
+{"fn": "resolveUri", "args": [" spaced ref ", "tag:x"]}
+{"fn": "resolveUri", "args": [" spaced ref ", "file:///home/u/s.json"]}
+{"fn": "resolveUri", "args": [" spaced ref ", "https://ex.com/a/b/c?q=1#frag"]}
+{"fn": "resolveUri", "args": [" spaced ref ", "not a url"]}
+{"fn": "resolveUri", "args": [" spaced ref ", ""]}
+{"fn": "resolveUri", "args": [" spaced ref ", "https://Ex.COM:443/A/../b"]}
+{"fn": "resolveUri", "args": [" spaced ref ", "https://münchen.de/s.json"]}
+{"fn": "resolveUri", "args": [" spaced ref ", "http://[::1]:80/x"]}
+{"fn": "resolveUri", "args": [" spaced ref ", "https://example.com/%7e/~x"]}
+{"fn": "resolveUri", "args": ["item.json#/properties/ü", "https://json-schema.invalid/root.json"]}
+{"fn": "resolveUri", "args": ["item.json#/properties/ü", "https://example.com/schemas/tool.json"]}
+{"fn": "resolveUri", "args": ["item.json#/properties/ü", "http://localhost:1234/draft2020-12/tree"]}
+{"fn": "resolveUri", "args": ["item.json#/properties/ü", "urn:uuid:deadbeef-1234-ffff-ffff-4321feebdaed"]}
+{"fn": "resolveUri", "args": ["item.json#/properties/ü", "urn:example:root"]}
+{"fn": "resolveUri", "args": ["item.json#/properties/ü", "tag:x"]}
+{"fn": "resolveUri", "args": ["item.json#/properties/ü", "file:///home/u/s.json"]}
+{"fn": "resolveUri", "args": ["item.json#/properties/ü", "https://ex.com/a/b/c?q=1#frag"]}
+{"fn": "resolveUri", "args": ["item.json#/properties/ü", "not a url"]}
+{"fn": "resolveUri", "args": ["item.json#/properties/ü", ""]}
+{"fn": "resolveUri", "args": ["item.json#/properties/ü", "https://Ex.COM:443/A/../b"]}
+{"fn": "resolveUri", "args": ["item.json#/properties/ü", "https://münchen.de/s.json"]}
+{"fn": "resolveUri", "args": ["item.json#/properties/ü", "http://[::1]:80/x"]}
+{"fn": "resolveUri", "args": ["item.json#/properties/ü", "https://example.com/%7e/~x"]}
+{"fn": "resolveUri", "args": ["https://ex.com/a b", "https://json-schema.invalid/root.json"]}
+{"fn": "resolveUri", "args": ["https://ex.com/a b", "https://example.com/schemas/tool.json"]}
+{"fn": "resolveUri", "args": ["https://ex.com/a b", "http://localhost:1234/draft2020-12/tree"]}
+{"fn": "resolveUri", "args": ["https://ex.com/a b", "urn:uuid:deadbeef-1234-ffff-ffff-4321feebdaed"]}
+{"fn": "resolveUri", "args": ["https://ex.com/a b", "urn:example:root"]}
+{"fn": "resolveUri", "args": ["https://ex.com/a b", "tag:x"]}
+{"fn": "resolveUri", "args": ["https://ex.com/a b", "file:///home/u/s.json"]}
+{"fn": "resolveUri", "args": ["https://ex.com/a b", "https://ex.com/a/b/c?q=1#frag"]}
+{"fn": "resolveUri", "args": ["https://ex.com/a b", "not a url"]}
+{"fn": "resolveUri", "args": ["https://ex.com/a b", ""]}
+{"fn": "resolveUri", "args": ["https://ex.com/a b", "https://Ex.COM:443/A/../b"]}
+{"fn": "resolveUri", "args": ["https://ex.com/a b", "https://münchen.de/s.json"]}
+{"fn": "resolveUri", "args": ["https://ex.com/a b", "http://[::1]:80/x"]}
+{"fn": "resolveUri", "args": ["https://ex.com/a b", "https://example.com/%7e/~x"]}
+{"fn": "resolveUri", "args": ["x:y", "https://json-schema.invalid/root.json"]}
+{"fn": "resolveUri", "args": ["x:y", "https://example.com/schemas/tool.json"]}
+{"fn": "resolveUri", "args": ["x:y", "http://localhost:1234/draft2020-12/tree"]}
+{"fn": "resolveUri", "args": ["x:y", "urn:uuid:deadbeef-1234-ffff-ffff-4321feebdaed"]}
+{"fn": "resolveUri", "args": ["x:y", "urn:example:root"]}
+{"fn": "resolveUri", "args": ["x:y", "tag:x"]}
+{"fn": "resolveUri", "args": ["x:y", "file:///home/u/s.json"]}
+{"fn": "resolveUri", "args": ["x:y", "https://ex.com/a/b/c?q=1#frag"]}
+{"fn": "resolveUri", "args": ["x:y", "not a url"]}
+{"fn": "resolveUri", "args": ["x:y", ""]}
+{"fn": "resolveUri", "args": ["x:y", "https://Ex.COM:443/A/../b"]}
+{"fn": "resolveUri", "args": ["x:y", "https://münchen.de/s.json"]}
+{"fn": "resolveUri", "args": ["x:y", "http://[::1]:80/x"]}
+{"fn": "resolveUri", "args": ["x:y", "https://example.com/%7e/~x"]}
+{"fn": "resolveUri", "args": ["mailto:a@b.c", "https://json-schema.invalid/root.json"]}
+{"fn": "resolveUri", "args": ["mailto:a@b.c", "https://example.com/schemas/tool.json"]}
+{"fn": "resolveUri", "args": ["mailto:a@b.c", "http://localhost:1234/draft2020-12/tree"]}
+{"fn": "resolveUri", "args": ["mailto:a@b.c", "urn:uuid:deadbeef-1234-ffff-ffff-4321feebdaed"]}
+{"fn": "resolveUri", "args": ["mailto:a@b.c", "urn:example:root"]}
+{"fn": "resolveUri", "args": ["mailto:a@b.c", "tag:x"]}
+{"fn": "resolveUri", "args": ["mailto:a@b.c", "file:///home/u/s.json"]}
+{"fn": "resolveUri", "args": ["mailto:a@b.c", "https://ex.com/a/b/c?q=1#frag"]}
+{"fn": "resolveUri", "args": ["mailto:a@b.c", "not a url"]}
+{"fn": "resolveUri", "args": ["mailto:a@b.c", ""]}
+{"fn": "resolveUri", "args": ["mailto:a@b.c", "https://Ex.COM:443/A/../b"]}
+{"fn": "resolveUri", "args": ["mailto:a@b.c", "https://münchen.de/s.json"]}
+{"fn": "resolveUri", "args": ["mailto:a@b.c", "http://[::1]:80/x"]}
+{"fn": "resolveUri", "args": ["mailto:a@b.c", "https://example.com/%7e/~x"]}
+{"fn": "resolveUri", "args": ["#/%22quoted%22", "https://json-schema.invalid/root.json"]}
+{"fn": "resolveUri", "args": ["#/%22quoted%22", "https://example.com/schemas/tool.json"]}
+{"fn": "resolveUri", "args": ["#/%22quoted%22", "http://localhost:1234/draft2020-12/tree"]}
+{"fn": "resolveUri", "args": ["#/%22quoted%22", "urn:uuid:deadbeef-1234-ffff-ffff-4321feebdaed"]}
+{"fn": "resolveUri", "args": ["#/%22quoted%22", "urn:example:root"]}
+{"fn": "resolveUri", "args": ["#/%22quoted%22", "tag:x"]}
+{"fn": "resolveUri", "args": ["#/%22quoted%22", "file:///home/u/s.json"]}
+{"fn": "resolveUri", "args": ["#/%22quoted%22", "https://ex.com/a/b/c?q=1#frag"]}
+{"fn": "resolveUri", "args": ["#/%22quoted%22", "not a url"]}
+{"fn": "resolveUri", "args": ["#/%22quoted%22", ""]}
+{"fn": "resolveUri", "args": ["#/%22quoted%22", "https://Ex.COM:443/A/../b"]}
+{"fn": "resolveUri", "args": ["#/%22quoted%22", "https://münchen.de/s.json"]}
+{"fn": "resolveUri", "args": ["#/%22quoted%22", "http://[::1]:80/x"]}
+{"fn": "resolveUri", "args": ["#/%22quoted%22", "https://example.com/%7e/~x"]}
+{"fn": "resolveUri", "args": ["./node", "https://json-schema.invalid/root.json"]}
+{"fn": "resolveUri", "args": ["./node", "https://example.com/schemas/tool.json"]}
+{"fn": "resolveUri", "args": ["./node", "http://localhost:1234/draft2020-12/tree"]}
+{"fn": "resolveUri", "args": ["./node", "urn:uuid:deadbeef-1234-ffff-ffff-4321feebdaed"]}
+{"fn": "resolveUri", "args": ["./node", "urn:example:root"]}
+{"fn": "resolveUri", "args": ["./node", "tag:x"]}
+{"fn": "resolveUri", "args": ["./node", "file:///home/u/s.json"]}
+{"fn": "resolveUri", "args": ["./node", "https://ex.com/a/b/c?q=1#frag"]}
+{"fn": "resolveUri", "args": ["./node", "not a url"]}
+{"fn": "resolveUri", "args": ["./node", ""]}
+{"fn": "resolveUri", "args": ["./node", "https://Ex.COM:443/A/../b"]}
+{"fn": "resolveUri", "args": ["./node", "https://münchen.de/s.json"]}
+{"fn": "resolveUri", "args": ["./node", "http://[::1]:80/x"]}
+{"fn": "resolveUri", "args": ["./node", "https://example.com/%7e/~x"]}
+{"fn": "resolveUri", "args": ["HTTPS://EXAMPLE.COM/X", "https://json-schema.invalid/root.json"]}
+{"fn": "resolveUri", "args": ["HTTPS://EXAMPLE.COM/X", "https://example.com/schemas/tool.json"]}
+{"fn": "resolveUri", "args": ["HTTPS://EXAMPLE.COM/X", "http://localhost:1234/draft2020-12/tree"]}
+{"fn": "resolveUri", "args": ["HTTPS://EXAMPLE.COM/X", "urn:uuid:deadbeef-1234-ffff-ffff-4321feebdaed"]}
+{"fn": "resolveUri", "args": ["HTTPS://EXAMPLE.COM/X", "urn:example:root"]}
+{"fn": "resolveUri", "args": ["HTTPS://EXAMPLE.COM/X", "tag:x"]}
+{"fn": "resolveUri", "args": ["HTTPS://EXAMPLE.COM/X", "file:///home/u/s.json"]}
+{"fn": "resolveUri", "args": ["HTTPS://EXAMPLE.COM/X", "https://ex.com/a/b/c?q=1#frag"]}
+{"fn": "resolveUri", "args": ["HTTPS://EXAMPLE.COM/X", "not a url"]}
+{"fn": "resolveUri", "args": ["HTTPS://EXAMPLE.COM/X", ""]}
+{"fn": "resolveUri", "args": ["HTTPS://EXAMPLE.COM/X", "https://Ex.COM:443/A/../b"]}
+{"fn": "resolveUri", "args": ["HTTPS://EXAMPLE.COM/X", "https://münchen.de/s.json"]}
+{"fn": "resolveUri", "args": ["HTTPS://EXAMPLE.COM/X", "http://[::1]:80/x"]}
+{"fn": "resolveUri", "args": ["HTTPS://EXAMPLE.COM/X", "https://example.com/%7e/~x"]}
+{"fn": "resolveUri", "args": ["http://ex.com:80/p", "https://json-schema.invalid/root.json"]}
+{"fn": "resolveUri", "args": ["http://ex.com:80/p", "https://example.com/schemas/tool.json"]}
+{"fn": "resolveUri", "args": ["http://ex.com:80/p", "http://localhost:1234/draft2020-12/tree"]}
+{"fn": "resolveUri", "args": ["http://ex.com:80/p", "urn:uuid:deadbeef-1234-ffff-ffff-4321feebdaed"]}
+{"fn": "resolveUri", "args": ["http://ex.com:80/p", "urn:example:root"]}
+{"fn": "resolveUri", "args": ["http://ex.com:80/p", "tag:x"]}
+{"fn": "resolveUri", "args": ["http://ex.com:80/p", "file:///home/u/s.json"]}
+{"fn": "resolveUri", "args": ["http://ex.com:80/p", "https://ex.com/a/b/c?q=1#frag"]}
+{"fn": "resolveUri", "args": ["http://ex.com:80/p", "not a url"]}
+{"fn": "resolveUri", "args": ["http://ex.com:80/p", ""]}
+{"fn": "resolveUri", "args": ["http://ex.com:80/p", "https://Ex.COM:443/A/../b"]}
+{"fn": "resolveUri", "args": ["http://ex.com:80/p", "https://münchen.de/s.json"]}
+{"fn": "resolveUri", "args": ["http://ex.com:80/p", "http://[::1]:80/x"]}
+{"fn": "resolveUri", "args": ["http://ex.com:80/p", "https://example.com/%7e/~x"]}
+{"fn": "resolveUri", "args": ["javascript:alert(1)", "https://json-schema.invalid/root.json"]}
+{"fn": "resolveUri", "args": ["javascript:alert(1)", "https://example.com/schemas/tool.json"]}
+{"fn": "resolveUri", "args": ["javascript:alert(1)", "http://localhost:1234/draft2020-12/tree"]}
+{"fn": "resolveUri", "args": ["javascript:alert(1)", "urn:uuid:deadbeef-1234-ffff-ffff-4321feebdaed"]}
+{"fn": "resolveUri", "args": ["javascript:alert(1)", "urn:example:root"]}
+{"fn": "resolveUri", "args": ["javascript:alert(1)", "tag:x"]}
+{"fn": "resolveUri", "args": ["javascript:alert(1)", "file:///home/u/s.json"]}
+{"fn": "resolveUri", "args": ["javascript:alert(1)", "https://ex.com/a/b/c?q=1#frag"]}
+{"fn": "resolveUri", "args": ["javascript:alert(1)", "not a url"]}
+{"fn": "resolveUri", "args": ["javascript:alert(1)", ""]}
+{"fn": "resolveUri", "args": ["javascript:alert(1)", "https://Ex.COM:443/A/../b"]}
+{"fn": "resolveUri", "args": ["javascript:alert(1)", "https://münchen.de/s.json"]}
+{"fn": "resolveUri", "args": ["javascript:alert(1)", "http://[::1]:80/x"]}
+{"fn": "resolveUri", "args": ["javascript:alert(1)", "https://example.com/%7e/~x"]}
+{"fn": "resolveUri", "args": ["\\back\\slash", "https://json-schema.invalid/root.json"]}
+{"fn": "resolveUri", "args": ["\\back\\slash", "https://example.com/schemas/tool.json"]}
+{"fn": "resolveUri", "args": ["\\back\\slash", "http://localhost:1234/draft2020-12/tree"]}
+{"fn": "resolveUri", "args": ["\\back\\slash", "urn:uuid:deadbeef-1234-ffff-ffff-4321feebdaed"]}
+{"fn": "resolveUri", "args": ["\\back\\slash", "urn:example:root"]}
+{"fn": "resolveUri", "args": ["\\back\\slash", "tag:x"]}
+{"fn": "resolveUri", "args": ["\\back\\slash", "file:///home/u/s.json"]}
+{"fn": "resolveUri", "args": ["\\back\\slash", "https://ex.com/a/b/c?q=1#frag"]}
+{"fn": "resolveUri", "args": ["\\back\\slash", "not a url"]}
+{"fn": "resolveUri", "args": ["\\back\\slash", ""]}
+{"fn": "resolveUri", "args": ["\\back\\slash", "https://Ex.COM:443/A/../b"]}
+{"fn": "resolveUri", "args": ["\\back\\slash", "https://münchen.de/s.json"]}
+{"fn": "resolveUri", "args": ["\\back\\slash", "http://[::1]:80/x"]}
+{"fn": "resolveUri", "args": ["\\back\\slash", "https://example.com/%7e/~x"]}
+{"fn": "resolveUri", "args": ["#é", "https://json-schema.invalid/root.json"]}
+{"fn": "resolveUri", "args": ["#é", "https://example.com/schemas/tool.json"]}
+{"fn": "resolveUri", "args": ["#é", "http://localhost:1234/draft2020-12/tree"]}
+{"fn": "resolveUri", "args": ["#é", "urn:uuid:deadbeef-1234-ffff-ffff-4321feebdaed"]}
+{"fn": "resolveUri", "args": ["#é", "urn:example:root"]}
+{"fn": "resolveUri", "args": ["#é", "tag:x"]}
+{"fn": "resolveUri", "args": ["#é", "file:///home/u/s.json"]}
+{"fn": "resolveUri", "args": ["#é", "https://ex.com/a/b/c?q=1#frag"]}
+{"fn": "resolveUri", "args": ["#é", "not a url"]}
+{"fn": "resolveUri", "args": ["#é", ""]}
+{"fn": "resolveUri", "args": ["#é", "https://Ex.COM:443/A/../b"]}
+{"fn": "resolveUri", "args": ["#é", "https://münchen.de/s.json"]}
+{"fn": "resolveUri", "args": ["#é", "http://[::1]:80/x"]}
+{"fn": "resolveUri", "args": ["#é", "https://example.com/%7e/~x"]}
+{"fn": "resolveUri", "args": ["https://xn--mnchen-3ya.de/", "https://json-schema.invalid/root.json"]}
+{"fn": "resolveUri", "args": ["https://xn--mnchen-3ya.de/", "https://example.com/schemas/tool.json"]}
+{"fn": "resolveUri", "args": ["https://xn--mnchen-3ya.de/", "http://localhost:1234/draft2020-12/tree"]}
+{"fn": "resolveUri", "args": ["https://xn--mnchen-3ya.de/", "urn:uuid:deadbeef-1234-ffff-ffff-4321feebdaed"]}
+{"fn": "resolveUri", "args": ["https://xn--mnchen-3ya.de/", "urn:example:root"]}
+{"fn": "resolveUri", "args": ["https://xn--mnchen-3ya.de/", "tag:x"]}
+{"fn": "resolveUri", "args": ["https://xn--mnchen-3ya.de/", "file:///home/u/s.json"]}
+{"fn": "resolveUri", "args": ["https://xn--mnchen-3ya.de/", "https://ex.com/a/b/c?q=1#frag"]}
+{"fn": "resolveUri", "args": ["https://xn--mnchen-3ya.de/", "not a url"]}
+{"fn": "resolveUri", "args": ["https://xn--mnchen-3ya.de/", ""]}
+{"fn": "resolveUri", "args": ["https://xn--mnchen-3ya.de/", "https://Ex.COM:443/A/../b"]}
+{"fn": "resolveUri", "args": ["https://xn--mnchen-3ya.de/", "https://münchen.de/s.json"]}
+{"fn": "resolveUri", "args": ["https://xn--mnchen-3ya.de/", "http://[::1]:80/x"]}
+{"fn": "resolveUri", "args": ["https://xn--mnchen-3ya.de/", "https://example.com/%7e/~x"]}
+{"fn": "resolveUri", "args": ["https://ex.com/./a/./b/../c", "https://json-schema.invalid/root.json"]}
+{"fn": "resolveUri", "args": ["https://ex.com/./a/./b/../c", "https://example.com/schemas/tool.json"]}
+{"fn": "resolveUri", "args": ["https://ex.com/./a/./b/../c", "http://localhost:1234/draft2020-12/tree"]}
+{"fn": "resolveUri", "args": ["https://ex.com/./a/./b/../c", "urn:uuid:deadbeef-1234-ffff-ffff-4321feebdaed"]}
+{"fn": "resolveUri", "args": ["https://ex.com/./a/./b/../c", "urn:example:root"]}
+{"fn": "resolveUri", "args": ["https://ex.com/./a/./b/../c", "tag:x"]}
+{"fn": "resolveUri", "args": ["https://ex.com/./a/./b/../c", "file:///home/u/s.json"]}
+{"fn": "resolveUri", "args": ["https://ex.com/./a/./b/../c", "https://ex.com/a/b/c?q=1#frag"]}
+{"fn": "resolveUri", "args": ["https://ex.com/./a/./b/../c", "not a url"]}
+{"fn": "resolveUri", "args": ["https://ex.com/./a/./b/../c", ""]}
+{"fn": "resolveUri", "args": ["https://ex.com/./a/./b/../c", "https://Ex.COM:443/A/../b"]}
+{"fn": "resolveUri", "args": ["https://ex.com/./a/./b/../c", "https://münchen.de/s.json"]}
+{"fn": "resolveUri", "args": ["https://ex.com/./a/./b/../c", "http://[::1]:80/x"]}
+{"fn": "resolveUri", "args": ["https://ex.com/./a/./b/../c", "https://example.com/%7e/~x"]}
+{"fn": "resolveUri", "args": ["data:text/plain,hi", "https://json-schema.invalid/root.json"]}
+{"fn": "resolveUri", "args": ["data:text/plain,hi", "https://example.com/schemas/tool.json"]}
+{"fn": "resolveUri", "args": ["data:text/plain,hi", "http://localhost:1234/draft2020-12/tree"]}
+{"fn": "resolveUri", "args": ["data:text/plain,hi", "urn:uuid:deadbeef-1234-ffff-ffff-4321feebdaed"]}
+{"fn": "resolveUri", "args": ["data:text/plain,hi", "urn:example:root"]}
+{"fn": "resolveUri", "args": ["data:text/plain,hi", "tag:x"]}
+{"fn": "resolveUri", "args": ["data:text/plain,hi", "file:///home/u/s.json"]}
+{"fn": "resolveUri", "args": ["data:text/plain,hi", "https://ex.com/a/b/c?q=1#frag"]}
+{"fn": "resolveUri", "args": ["data:text/plain,hi", "not a url"]}
+{"fn": "resolveUri", "args": ["data:text/plain,hi", ""]}
+{"fn": "resolveUri", "args": ["data:text/plain,hi", "https://Ex.COM:443/A/../b"]}
+{"fn": "resolveUri", "args": ["data:text/plain,hi", "https://münchen.de/s.json"]}
+{"fn": "resolveUri", "args": ["data:text/plain,hi", "http://[::1]:80/x"]}
+{"fn": "resolveUri", "args": ["data:text/plain,hi", "https://example.com/%7e/~x"]}
+{"fn": "documentOf", "args": [""]}
+{"fn": "documentOf", "args": ["#"]}
+{"fn": "documentOf", "args": ["a#b#c"]}
+{"fn": "documentOf", "args": ["https://x/y#/z"]}
+{"fn": "documentOf", "args": ["urn:x#"]}
+{"fn": "documentOf", "args": ["no-hash"]}
+{"fn": "documentOf", "args": ["#only"]}
+{"fn": "documentOf", "args": ["https://ex.com/a?b#"]}
+{"fn": "documentOf", "args": ["https://json-schema.invalid/root.json"]}
+{"fn": "documentOf", "args": ["https://example.com/schemas/tool.json"]}
+{"fn": "documentOf", "args": ["http://localhost:1234/draft2020-12/tree"]}
+{"fn": "documentOf", "args": ["urn:uuid:deadbeef-1234-ffff-ffff-4321feebdaed"]}
+{"fn": "documentOf", "args": ["urn:example:root"]}
+{"fn": "documentOf", "args": ["tag:x"]}
+{"fn": "documentOf", "args": ["file:///home/u/s.json"]}
+{"fn": "documentOf", "args": ["https://ex.com/a/b/c?q=1#frag"]}
+{"fn": "documentOf", "args": ["not a url"]}
+{"fn": "documentOf", "args": [""]}
+{"fn": "documentOf", "args": ["https://Ex.COM:443/A/../b"]}
+{"fn": "documentOf", "args": ["https://münchen.de/s.json"]}
+{"fn": "documentOf", "args": ["http://[::1]:80/x"]}
+{"fn": "documentOf", "args": ["https://example.com/%7e/~x"]}
+{"fn": "documentOf", "args": ["#"]}
+{"fn": "documentOf", "args": ["#/$defs/Tool"]}
+{"fn": "documentOf", "args": ["#/properties/command"]}
+{"fn": "documentOf", "args": ["#foo"]}
+{"fn": "documentOf", "args": ["#/definitions/a%25b"]}
+{"fn": "documentOf", "args": ["#/$defs/a~1b~0c"]}
+{"fn": "documentOf", "args": ["other.json"]}
+{"fn": "documentOf", "args": ["other.json#/x"]}
+{"fn": "documentOf", "args": ["../up.json"]}
+{"fn": "documentOf", "args": ["/abs.json"]}
+{"fn": "documentOf", "args": ["//host.org/x"]}
+{"fn": "documentOf", "args": ["https://json-schema.org/draft/2020-12/schema"]}
+{"fn": "documentOf", "args": ["http://json-schema.org/draft-07/schema#"]}
+{"fn": "documentOf", "args": ["urn:uuid:ee564b8a-7a87-4125-8c96-e9f123d6766f#/$defs/bar"]}
+{"fn": "documentOf", "args": ["tree#"]}
+{"fn": "documentOf", "args": ["?q=2"]}
+{"fn": "documentOf", "args": [""]}
+{"fn": "documentOf", "args": [" spaced ref "]}
+{"fn": "documentOf", "args": ["item.json#/properties/ü"]}
+{"fn": "documentOf", "args": ["https://ex.com/a b"]}
+{"fn": "documentOf", "args": ["x:y"]}
+{"fn": "documentOf", "args": ["mailto:a@b.c"]}
+{"fn": "documentOf", "args": ["#/%22quoted%22"]}
+{"fn": "documentOf", "args": ["./node"]}
+{"fn": "documentOf", "args": ["HTTPS://EXAMPLE.COM/X"]}
+{"fn": "documentOf", "args": ["http://ex.com:80/p"]}
+{"fn": "documentOf", "args": ["javascript:alert(1)"]}
+{"fn": "documentOf", "args": ["\\back\\slash"]}
+{"fn": "documentOf", "args": ["#é"]}
+{"fn": "documentOf", "args": ["https://xn--mnchen-3ya.de/"]}
+{"fn": "documentOf", "args": ["https://ex.com/./a/./b/../c"]}
+{"fn": "documentOf", "args": ["data:text/plain,hi"]}
+{"fn": "isSchemaObject", "args": [{}]}
+{"fn": "isSchemaObject", "args": [{"type": "object", "properties": {"command": {"type": "string"}}}]}
+{"fn": "isSchemaObject", "args": [[]]}
+{"fn": "isSchemaObject", "args": [[1]]}
+{"fn": "isSchemaObject", "args": [null]}
+{"fn": "isSchemaObject", "args": [true]}
+{"fn": "isSchemaObject", "args": [false]}
+{"fn": "isSchemaObject", "args": [0]}
+{"fn": "isSchemaObject", "args": ["s"]}
+{"fn": "isSchemaObject", "args": [{"$ref": "#"}]}
+{"fn": "isSchemaObject", "args": [{"$map": [[1, 2]]}]}
+{"fn": "isSchemaObject", "args": [{"$set": [1]}]}
+{"fn": "isSchemaObject", "args": [{"$date": "2020-01-01T00:00:00.000Z"}]}
+{"fn": "isSchemaObject", "args": [{"$bytes": [1]}]}
+{"fn": "isSchemaObject", "args": [{"$bigint": "5"}]}
+{"fn": "isSchemaObject", "args": [{"$num": "NaN"}]}
+{"fn": "isSchemaObject", "args": [{"$undefined": true}]}
+{"fn": "isSchemaObject", "args": [{"$utf16": [55296]}]}

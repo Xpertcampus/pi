@@ -1,0 +1,19 @@
+{
+  "unit": "packages/tui/src/terminal-colors.ts",
+  "files": 1,
+  "fingerprint": "f06c3959fce3eb9d",
+  "cases": 473,
+  "cases_hash": "61ee093504748ec0",
+  "coverage": {
+    "lines": 81,
+    "reached": 79,
+    "files": [
+      {
+        "file": "packages/tui/src/terminal-colors.ts",
+        "lines": 81,
+        "reached": 79,
+        "missed": "33-34"
+      }
+    ]
+  }
+}

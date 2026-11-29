@@ -1,0 +1,4 @@
+bin.name = "pi"
+args = ["auth", "héllo wörld", "--provider", "openai", "--json"]
+status.code = 1
+fs.sandbox = true

@@ -1,0 +1,4 @@
+bin.name = "pi"
+args = ["install", "straße"]
+status.code = 1
+fs.sandbox = true

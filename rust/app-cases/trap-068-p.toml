@@ -1,0 +1,6 @@
+bin.name = "pi"
+args = ["-p", "--no-session", "--model", "héllo wörld", "--tools", "read,grep,find,ls", "TOOL:ls {}"]
+env.add.PI_CODING_AGENT_DIR = "agent"
+status.code = 1
+fs.sandbox = true
+fs.base = "trap-068-p.in"

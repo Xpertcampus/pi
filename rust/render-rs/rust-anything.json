@@ -1,0 +1,30 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/ramakrishna/Developer/pi",
+  "unit": "packages/telemetry/src/render.ts",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "render-rs",
+  "exports": [
+    {
+      "name": "renderTrace",
+      "file": "packages/telemetry/src/render.ts",
+      "line": 28,
+      "params": [
+        {
+          "name": "spans",
+          "ts_type": "readonly StoredSpan[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

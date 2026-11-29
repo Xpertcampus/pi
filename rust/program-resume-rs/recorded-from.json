@@ -1,0 +1,19 @@
+{
+  "unit": "packages/tui/src/program-resume.ts",
+  "files": 1,
+  "fingerprint": "aba59ef8ec9ee875",
+  "cases": 475,
+  "cases_hash": "55994eb24329b818",
+  "coverage": {
+    "lines": 75,
+    "reached": 71,
+    "files": [
+      {
+        "file": "packages/tui/src/program-resume.ts",
+        "lines": 75,
+        "reached": 71,
+        "missed": "36-39"
+      }
+    ]
+  }
+}

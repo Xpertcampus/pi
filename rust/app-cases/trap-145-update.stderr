@@ -1,0 +1,2 @@
+Unexpected argument héllo wörld.
+Usage: pi update [source|self|pi] [--self|--extensions|--models|--all] [--extension <source>] [--approve|--no-approve] [--force]

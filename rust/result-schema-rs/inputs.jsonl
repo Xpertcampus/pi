@@ -1,0 +1,28 @@
+{"fn": "createMcpResultSchema", "args": [null]}
+{"fn": "createMcpResultSchema", "args": [{}]}
+{"fn": "createMcpResultSchema", "args": [0]}
+{"fn": "createMcpResultSchema", "args": [""]}
+{"fn": "createMcpResultSchema", "args": [false]}
+{"fn": "createMcpResultSchema", "args": ["abc"]}
+{"fn": "createMcpResultSchema", "args": [5]}
+{"fn": "createMcpResultSchema", "args": [true]}
+{"fn": "createMcpResultSchema", "args": [[{"$ref": "#"}]]}
+{"fn": "createMcpResultSchema", "args": [{"type": "object", "properties": {"temperature": {"type": "number"}, "conditions": {"type": "string"}}, "required": ["temperature"]}]}
+{"fn": "createMcpResultSchema", "args": [{"$ref": "#/$defs/Root", "$defs": {"Root": {"type": "object", "properties": {"child": {"$ref": "#/$defs/Root"}, "next": {"$ref": "#"}}}}}]}
+{"fn": "createMcpResultSchema", "args": [{"$ref": "#"}]}
+{"fn": "createMcpResultSchema", "args": [{"$ref": "#foo"}]}
+{"fn": "createMcpResultSchema", "args": [{"$ref": "other.json#/x"}]}
+{"fn": "createMcpResultSchema", "args": [{"$ref": 5}]}
+{"fn": "createMcpResultSchema", "args": [{"const": {"$ref": "#/x"}, "enum": [{"$ref": "#"}], "default": {"$ref": "#"}, "examples": [{"$ref": "#/a"}]}]}
+{"fn": "createMcpResultSchema", "args": [{"properties": {"$ref": {"$ref": "#/p"}, "const": {"$ref": "#/c"}}}]}
+{"fn": "createMcpResultSchema", "args": [{"patternProperties": {"^x-": {"$ref": "#/$defs/X"}}, "dependentSchemas": {"a": {"$ref": "#"}}, "dependencies": {"b": ["c"], "d": {"$ref": "#/d"}}}]}
+{"fn": "createMcpResultSchema", "args": [{"properties": ["not", "a", "map"], "definitions": null, "$defs": "str"}]}
+{"fn": "createMcpResultSchema", "args": [{"allOf": [{"$ref": "#/$defs/A"}, {"anyOf": [{"$ref": "#/$defs/B"}]}], "items": {"$ref": "#/items"}, "not": {"$ref": "#"}}]}
+{"fn": "createMcpResultSchema", "args": [{"__proto__": {"$ref": "#/proto"}, "type": "object"}]}
+{"fn": "createMcpResultSchema", "args": [{"__proto__": "x", "type": "object"}]}
+{"fn": "createMcpResultSchema", "args": [{"2": {"$ref": "#/2"}, "1": {"$ref": "#/1"}, "b": {"$ref": "#/b"}}]}
+{"fn": "createMcpResultSchema", "args": [{"properties": {"\u65e5\u672c\u8a9e": {"$ref": "#/$defs/\u65e5\u672c"}, "\ud83d\ude00": {"$ref": "#/\ud83d\ude00"}}}]}
+{"fn": "createMcpResultSchema", "args": [{"$ref": "#/~0tilde/~1slash/%25"}]}
+{"fn": "createMcpResultSchema", "args": [{"type": "array", "items": {"type": "object", "properties": {"id": {"type": "string"}}}}]}
+{"fn": "createMcpResultSchema", "args": [{"$ref": {"$ref": "#"}}]}
+{"fn": "createMcpResultSchema", "args": []}

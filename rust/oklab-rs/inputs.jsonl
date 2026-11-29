@@ -1,0 +1,1395 @@
+{"fn": "rgbToOklab", "args": [{"r": 0, "g": 0, "b": 0}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 0, "g": 0, "b": 0}]}
+{"fn": "rgbToOklab", "args": [{"r": 0, "g": 0, "b": 17}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 0, "g": 0, "b": 17}]}
+{"fn": "rgbToOklab", "args": [{"r": 0, "g": 0, "b": 128}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 0, "g": 0, "b": 128}]}
+{"fn": "rgbToOklab", "args": [{"r": 0, "g": 0, "b": 254}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 0, "g": 0, "b": 254}]}
+{"fn": "rgbToOklab", "args": [{"r": 0, "g": 0, "b": 255}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 0, "g": 0, "b": 255}]}
+{"fn": "rgbToOklab", "args": [{"r": 0, "g": 64, "b": 0}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 0, "g": 64, "b": 0}]}
+{"fn": "rgbToOklab", "args": [{"r": 0, "g": 64, "b": 17}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 0, "g": 64, "b": 17}]}
+{"fn": "rgbToOklab", "args": [{"r": 0, "g": 64, "b": 128}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 0, "g": 64, "b": 128}]}
+{"fn": "rgbToOklab", "args": [{"r": 0, "g": 64, "b": 254}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 0, "g": 64, "b": 254}]}
+{"fn": "rgbToOklab", "args": [{"r": 0, "g": 64, "b": 255}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 0, "g": 64, "b": 255}]}
+{"fn": "rgbToOklab", "args": [{"r": 0, "g": 128, "b": 0}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 0, "g": 128, "b": 0}]}
+{"fn": "rgbToOklab", "args": [{"r": 0, "g": 128, "b": 17}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 0, "g": 128, "b": 17}]}
+{"fn": "rgbToOklab", "args": [{"r": 0, "g": 128, "b": 128}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 0, "g": 128, "b": 128}]}
+{"fn": "rgbToOklab", "args": [{"r": 0, "g": 128, "b": 254}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 0, "g": 128, "b": 254}]}
+{"fn": "rgbToOklab", "args": [{"r": 0, "g": 128, "b": 255}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 0, "g": 128, "b": 255}]}
+{"fn": "rgbToOklab", "args": [{"r": 0, "g": 200, "b": 0}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 0, "g": 200, "b": 0}]}
+{"fn": "rgbToOklab", "args": [{"r": 0, "g": 200, "b": 17}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 0, "g": 200, "b": 17}]}
+{"fn": "rgbToOklab", "args": [{"r": 0, "g": 200, "b": 128}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 0, "g": 200, "b": 128}]}
+{"fn": "rgbToOklab", "args": [{"r": 0, "g": 200, "b": 254}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 0, "g": 200, "b": 254}]}
+{"fn": "rgbToOklab", "args": [{"r": 0, "g": 200, "b": 255}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 0, "g": 200, "b": 255}]}
+{"fn": "rgbToOklab", "args": [{"r": 0, "g": 255, "b": 0}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 0, "g": 255, "b": 0}]}
+{"fn": "rgbToOklab", "args": [{"r": 0, "g": 255, "b": 17}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 0, "g": 255, "b": 17}]}
+{"fn": "rgbToOklab", "args": [{"r": 0, "g": 255, "b": 128}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 0, "g": 255, "b": 128}]}
+{"fn": "rgbToOklab", "args": [{"r": 0, "g": 255, "b": 254}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 0, "g": 255, "b": 254}]}
+{"fn": "rgbToOklab", "args": [{"r": 0, "g": 255, "b": 255}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 0, "g": 255, "b": 255}]}
+{"fn": "rgbToOklab", "args": [{"r": 51, "g": 0, "b": 0}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 51, "g": 0, "b": 0}]}
+{"fn": "rgbToOklab", "args": [{"r": 51, "g": 0, "b": 17}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 51, "g": 0, "b": 17}]}
+{"fn": "rgbToOklab", "args": [{"r": 51, "g": 0, "b": 128}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 51, "g": 0, "b": 128}]}
+{"fn": "rgbToOklab", "args": [{"r": 51, "g": 0, "b": 254}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 51, "g": 0, "b": 254}]}
+{"fn": "rgbToOklab", "args": [{"r": 51, "g": 0, "b": 255}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 51, "g": 0, "b": 255}]}
+{"fn": "rgbToOklab", "args": [{"r": 51, "g": 64, "b": 0}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 51, "g": 64, "b": 0}]}
+{"fn": "rgbToOklab", "args": [{"r": 51, "g": 64, "b": 17}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 51, "g": 64, "b": 17}]}
+{"fn": "rgbToOklab", "args": [{"r": 51, "g": 64, "b": 128}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 51, "g": 64, "b": 128}]}
+{"fn": "rgbToOklab", "args": [{"r": 51, "g": 64, "b": 254}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 51, "g": 64, "b": 254}]}
+{"fn": "rgbToOklab", "args": [{"r": 51, "g": 64, "b": 255}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 51, "g": 64, "b": 255}]}
+{"fn": "rgbToOklab", "args": [{"r": 51, "g": 128, "b": 0}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 51, "g": 128, "b": 0}]}
+{"fn": "rgbToOklab", "args": [{"r": 51, "g": 128, "b": 17}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 51, "g": 128, "b": 17}]}
+{"fn": "rgbToOklab", "args": [{"r": 51, "g": 128, "b": 128}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 51, "g": 128, "b": 128}]}
+{"fn": "rgbToOklab", "args": [{"r": 51, "g": 128, "b": 254}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 51, "g": 128, "b": 254}]}
+{"fn": "rgbToOklab", "args": [{"r": 51, "g": 128, "b": 255}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 51, "g": 128, "b": 255}]}
+{"fn": "rgbToOklab", "args": [{"r": 51, "g": 200, "b": 0}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 51, "g": 200, "b": 0}]}
+{"fn": "rgbToOklab", "args": [{"r": 51, "g": 200, "b": 17}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 51, "g": 200, "b": 17}]}
+{"fn": "rgbToOklab", "args": [{"r": 51, "g": 200, "b": 128}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 51, "g": 200, "b": 128}]}
+{"fn": "rgbToOklab", "args": [{"r": 51, "g": 200, "b": 254}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 51, "g": 200, "b": 254}]}
+{"fn": "rgbToOklab", "args": [{"r": 51, "g": 200, "b": 255}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 51, "g": 200, "b": 255}]}
+{"fn": "rgbToOklab", "args": [{"r": 51, "g": 255, "b": 0}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 51, "g": 255, "b": 0}]}
+{"fn": "rgbToOklab", "args": [{"r": 51, "g": 255, "b": 17}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 51, "g": 255, "b": 17}]}
+{"fn": "rgbToOklab", "args": [{"r": 51, "g": 255, "b": 128}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 51, "g": 255, "b": 128}]}
+{"fn": "rgbToOklab", "args": [{"r": 51, "g": 255, "b": 254}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 51, "g": 255, "b": 254}]}
+{"fn": "rgbToOklab", "args": [{"r": 51, "g": 255, "b": 255}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 51, "g": 255, "b": 255}]}
+{"fn": "rgbToOklab", "args": [{"r": 128, "g": 0, "b": 0}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 128, "g": 0, "b": 0}]}
+{"fn": "rgbToOklab", "args": [{"r": 128, "g": 0, "b": 17}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 128, "g": 0, "b": 17}]}
+{"fn": "rgbToOklab", "args": [{"r": 128, "g": 0, "b": 128}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 128, "g": 0, "b": 128}]}
+{"fn": "rgbToOklab", "args": [{"r": 128, "g": 0, "b": 254}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 128, "g": 0, "b": 254}]}
+{"fn": "rgbToOklab", "args": [{"r": 128, "g": 0, "b": 255}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 128, "g": 0, "b": 255}]}
+{"fn": "rgbToOklab", "args": [{"r": 128, "g": 64, "b": 0}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 128, "g": 64, "b": 0}]}
+{"fn": "rgbToOklab", "args": [{"r": 128, "g": 64, "b": 17}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 128, "g": 64, "b": 17}]}
+{"fn": "rgbToOklab", "args": [{"r": 128, "g": 64, "b": 128}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 128, "g": 64, "b": 128}]}
+{"fn": "rgbToOklab", "args": [{"r": 128, "g": 64, "b": 254}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 128, "g": 64, "b": 254}]}
+{"fn": "rgbToOklab", "args": [{"r": 128, "g": 64, "b": 255}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 128, "g": 64, "b": 255}]}
+{"fn": "rgbToOklab", "args": [{"r": 128, "g": 128, "b": 0}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 128, "g": 128, "b": 0}]}
+{"fn": "rgbToOklab", "args": [{"r": 128, "g": 128, "b": 17}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 128, "g": 128, "b": 17}]}
+{"fn": "rgbToOklab", "args": [{"r": 128, "g": 128, "b": 128}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 128, "g": 128, "b": 128}]}
+{"fn": "rgbToOklab", "args": [{"r": 128, "g": 128, "b": 254}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 128, "g": 128, "b": 254}]}
+{"fn": "rgbToOklab", "args": [{"r": 128, "g": 128, "b": 255}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 128, "g": 128, "b": 255}]}
+{"fn": "rgbToOklab", "args": [{"r": 128, "g": 200, "b": 0}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 128, "g": 200, "b": 0}]}
+{"fn": "rgbToOklab", "args": [{"r": 128, "g": 200, "b": 17}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 128, "g": 200, "b": 17}]}
+{"fn": "rgbToOklab", "args": [{"r": 128, "g": 200, "b": 128}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 128, "g": 200, "b": 128}]}
+{"fn": "rgbToOklab", "args": [{"r": 128, "g": 200, "b": 254}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 128, "g": 200, "b": 254}]}
+{"fn": "rgbToOklab", "args": [{"r": 128, "g": 200, "b": 255}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 128, "g": 200, "b": 255}]}
+{"fn": "rgbToOklab", "args": [{"r": 128, "g": 255, "b": 0}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 128, "g": 255, "b": 0}]}
+{"fn": "rgbToOklab", "args": [{"r": 128, "g": 255, "b": 17}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 128, "g": 255, "b": 17}]}
+{"fn": "rgbToOklab", "args": [{"r": 128, "g": 255, "b": 128}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 128, "g": 255, "b": 128}]}
+{"fn": "rgbToOklab", "args": [{"r": 128, "g": 255, "b": 254}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 128, "g": 255, "b": 254}]}
+{"fn": "rgbToOklab", "args": [{"r": 128, "g": 255, "b": 255}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 128, "g": 255, "b": 255}]}
+{"fn": "rgbToOklab", "args": [{"r": 255, "g": 0, "b": 0}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 255, "g": 0, "b": 0}]}
+{"fn": "rgbToOklab", "args": [{"r": 255, "g": 0, "b": 17}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 255, "g": 0, "b": 17}]}
+{"fn": "rgbToOklab", "args": [{"r": 255, "g": 0, "b": 128}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 255, "g": 0, "b": 128}]}
+{"fn": "rgbToOklab", "args": [{"r": 255, "g": 0, "b": 254}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 255, "g": 0, "b": 254}]}
+{"fn": "rgbToOklab", "args": [{"r": 255, "g": 0, "b": 255}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 255, "g": 0, "b": 255}]}
+{"fn": "rgbToOklab", "args": [{"r": 255, "g": 64, "b": 0}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 255, "g": 64, "b": 0}]}
+{"fn": "rgbToOklab", "args": [{"r": 255, "g": 64, "b": 17}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 255, "g": 64, "b": 17}]}
+{"fn": "rgbToOklab", "args": [{"r": 255, "g": 64, "b": 128}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 255, "g": 64, "b": 128}]}
+{"fn": "rgbToOklab", "args": [{"r": 255, "g": 64, "b": 254}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 255, "g": 64, "b": 254}]}
+{"fn": "rgbToOklab", "args": [{"r": 255, "g": 64, "b": 255}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 255, "g": 64, "b": 255}]}
+{"fn": "rgbToOklab", "args": [{"r": 255, "g": 128, "b": 0}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 255, "g": 128, "b": 0}]}
+{"fn": "rgbToOklab", "args": [{"r": 255, "g": 128, "b": 17}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 255, "g": 128, "b": 17}]}
+{"fn": "rgbToOklab", "args": [{"r": 255, "g": 128, "b": 128}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 255, "g": 128, "b": 128}]}
+{"fn": "rgbToOklab", "args": [{"r": 255, "g": 128, "b": 254}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 255, "g": 128, "b": 254}]}
+{"fn": "rgbToOklab", "args": [{"r": 255, "g": 128, "b": 255}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 255, "g": 128, "b": 255}]}
+{"fn": "rgbToOklab", "args": [{"r": 255, "g": 200, "b": 0}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 255, "g": 200, "b": 0}]}
+{"fn": "rgbToOklab", "args": [{"r": 255, "g": 200, "b": 17}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 255, "g": 200, "b": 17}]}
+{"fn": "rgbToOklab", "args": [{"r": 255, "g": 200, "b": 128}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 255, "g": 200, "b": 128}]}
+{"fn": "rgbToOklab", "args": [{"r": 255, "g": 200, "b": 254}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 255, "g": 200, "b": 254}]}
+{"fn": "rgbToOklab", "args": [{"r": 255, "g": 200, "b": 255}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 255, "g": 200, "b": 255}]}
+{"fn": "rgbToOklab", "args": [{"r": 255, "g": 255, "b": 0}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 255, "g": 255, "b": 0}]}
+{"fn": "rgbToOklab", "args": [{"r": 255, "g": 255, "b": 17}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 255, "g": 255, "b": 17}]}
+{"fn": "rgbToOklab", "args": [{"r": 255, "g": 255, "b": 128}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 255, "g": 255, "b": 128}]}
+{"fn": "rgbToOklab", "args": [{"r": 255, "g": 255, "b": 254}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 255, "g": 255, "b": 254}]}
+{"fn": "rgbToOklab", "args": [{"r": 255, "g": 255, "b": 255}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 255, "g": 255, "b": 255}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 165, "g": 77, "b": 202}]}
+{"fn": "rgbToOklab", "args": [{"r": 165, "g": 77, "b": 202}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 24, "g": 37, "b": 48}]}
+{"fn": "rgbToOklab", "args": [{"r": 24, "g": 37, "b": 48}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 187, "g": 29, "b": 109}]}
+{"fn": "rgbToOklab", "args": [{"r": 187, "g": 29, "b": 109}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 19, "g": 44, "b": 222}]}
+{"fn": "rgbToOklab", "args": [{"r": 19, "g": 44, "b": 222}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 214, "g": 35, "b": 123}]}
+{"fn": "rgbToOklab", "args": [{"r": 214, "g": 35, "b": 123}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 46, "g": 217, "b": 30}]}
+{"fn": "rgbToOklab", "args": [{"r": 46, "g": 217, "b": 30}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 63, "g": 114, "b": 31}]}
+{"fn": "rgbToOklab", "args": [{"r": 63, "g": 114, "b": 31}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 203, "g": 25, "b": 113}]}
+{"fn": "rgbToOklab", "args": [{"r": 203, "g": 25, "b": 113}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 23, "g": 68, "b": 148}]}
+{"fn": "rgbToOklab", "args": [{"r": 23, "g": 68, "b": 148}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 214, "g": 73, "b": 60}]}
+{"fn": "rgbToOklab", "args": [{"r": 214, "g": 73, "b": 60}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 157, "g": 92, "b": 52}]}
+{"fn": "rgbToOklab", "args": [{"r": 157, "g": 92, "b": 52}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 96, "g": 190, "b": 49}]}
+{"fn": "rgbToOklab", "args": [{"r": 96, "g": 190, "b": 49}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 32, "g": 30, "b": 105}]}
+{"fn": "rgbToOklab", "args": [{"r": 32, "g": 30, "b": 105}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 254, "g": 218, "b": 160}]}
+{"fn": "rgbToOklab", "args": [{"r": 254, "g": 218, "b": 160}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 238, "g": 232, "b": 185}]}
+{"fn": "rgbToOklab", "args": [{"r": 238, "g": 232, "b": 185}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 153, "g": 127, "b": 92}]}
+{"fn": "rgbToOklab", "args": [{"r": 153, "g": 127, "b": 92}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 124, "g": 41, "b": 153}]}
+{"fn": "rgbToOklab", "args": [{"r": 124, "g": 41, "b": 153}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 253, "g": 175, "b": 229}]}
+{"fn": "rgbToOklab", "args": [{"r": 253, "g": 175, "b": 229}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 147, "g": 37, "b": 60}]}
+{"fn": "rgbToOklab", "args": [{"r": 147, "g": 37, "b": 60}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 214, "g": 84, "b": 175}]}
+{"fn": "rgbToOklab", "args": [{"r": 214, "g": 84, "b": 175}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 77, "g": 250, "b": 215}]}
+{"fn": "rgbToOklab", "args": [{"r": 77, "g": 250, "b": 215}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 20, "g": 39, "b": 160}]}
+{"fn": "rgbToOklab", "args": [{"r": 20, "g": 39, "b": 160}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 174, "g": 179, "b": 254}]}
+{"fn": "rgbToOklab", "args": [{"r": 174, "g": 179, "b": 254}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 233, "g": 35, "b": 47}]}
+{"fn": "rgbToOklab", "args": [{"r": 233, "g": 35, "b": 47}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 138, "g": 242, "b": 33}]}
+{"fn": "rgbToOklab", "args": [{"r": 138, "g": 242, "b": 33}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 31, "g": 158, "b": 228}]}
+{"fn": "rgbToOklab", "args": [{"r": 31, "g": 158, "b": 228}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 145, "g": 197, "b": 177}]}
+{"fn": "rgbToOklab", "args": [{"r": 145, "g": 197, "b": 177}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 11, "g": 236, "b": 181}]}
+{"fn": "rgbToOklab", "args": [{"r": 11, "g": 236, "b": 181}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 86, "g": 59, "b": 252}]}
+{"fn": "rgbToOklab", "args": [{"r": 86, "g": 59, "b": 252}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 30, "g": 111, "b": 147}]}
+{"fn": "rgbToOklab", "args": [{"r": 30, "g": 111, "b": 147}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 66, "g": 126, "b": 203}]}
+{"fn": "rgbToOklab", "args": [{"r": 66, "g": 126, "b": 203}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 200, "g": 254, "b": 41}]}
+{"fn": "rgbToOklab", "args": [{"r": 200, "g": 254, "b": 41}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 85, "g": 229, "b": 205}]}
+{"fn": "rgbToOklab", "args": [{"r": 85, "g": 229, "b": 205}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 142, "g": 70, "b": 220}]}
+{"fn": "rgbToOklab", "args": [{"r": 142, "g": 70, "b": 220}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 142, "g": 212, "b": 183}]}
+{"fn": "rgbToOklab", "args": [{"r": 142, "g": 212, "b": 183}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 194, "g": 118, "b": 77}]}
+{"fn": "rgbToOklab", "args": [{"r": 194, "g": 118, "b": 77}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 42, "g": 90, "b": 77}]}
+{"fn": "rgbToOklab", "args": [{"r": 42, "g": 90, "b": 77}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 118, "g": 119, "b": 6}]}
+{"fn": "rgbToOklab", "args": [{"r": 118, "g": 119, "b": 6}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 248, "g": 93, "b": 134}]}
+{"fn": "rgbToOklab", "args": [{"r": 248, "g": 93, "b": 134}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 144, "g": 2, "b": 74}]}
+{"fn": "rgbToOklab", "args": [{"r": 144, "g": 2, "b": 74}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 214, "g": 189, "b": 163}]}
+{"fn": "rgbToOklab", "args": [{"r": 214, "g": 189, "b": 163}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 64, "g": 27, "b": 233}]}
+{"fn": "rgbToOklab", "args": [{"r": 64, "g": 27, "b": 233}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 200, "g": 203, "b": 204}]}
+{"fn": "rgbToOklab", "args": [{"r": 200, "g": 203, "b": 204}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 201, "g": 53, "b": 246}]}
+{"fn": "rgbToOklab", "args": [{"r": 201, "g": 53, "b": 246}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 205, "g": 31, "b": 97}]}
+{"fn": "rgbToOklab", "args": [{"r": 205, "g": 31, "b": 97}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 34, "g": 106, "b": 225}]}
+{"fn": "rgbToOklab", "args": [{"r": 34, "g": 106, "b": 225}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 83, "g": 56, "b": 174}]}
+{"fn": "rgbToOklab", "args": [{"r": 83, "g": 56, "b": 174}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 26, "g": 52, "b": 0}]}
+{"fn": "rgbToOklab", "args": [{"r": 26, "g": 52, "b": 0}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 77, "g": 51, "b": 186}]}
+{"fn": "rgbToOklab", "args": [{"r": 77, "g": 51, "b": 186}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 13, "g": 36, "b": 106}]}
+{"fn": "rgbToOklab", "args": [{"r": 13, "g": 36, "b": 106}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 192, "g": 76, "b": 129}]}
+{"fn": "rgbToOklab", "args": [{"r": 192, "g": 76, "b": 129}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 177, "g": 186, "b": 242}]}
+{"fn": "rgbToOklab", "args": [{"r": 177, "g": 186, "b": 242}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 62, "g": 59, "b": 249}]}
+{"fn": "rgbToOklab", "args": [{"r": 62, "g": 59, "b": 249}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 238, "g": 245, "b": 247}]}
+{"fn": "rgbToOklab", "args": [{"r": 238, "g": 245, "b": 247}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 159, "g": 43, "b": 73}]}
+{"fn": "rgbToOklab", "args": [{"r": 159, "g": 43, "b": 73}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 52, "g": 175, "b": 135}]}
+{"fn": "rgbToOklab", "args": [{"r": 52, "g": 175, "b": 135}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 245, "g": 82, "b": 11}]}
+{"fn": "rgbToOklab", "args": [{"r": 245, "g": 82, "b": 11}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 105, "g": 185, "b": 75}]}
+{"fn": "rgbToOklab", "args": [{"r": 105, "g": 185, "b": 75}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 13, "g": 152, "b": 46}]}
+{"fn": "rgbToOklab", "args": [{"r": 13, "g": 152, "b": 46}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 133, "g": 187, "b": 85}]}
+{"fn": "rgbToOklab", "args": [{"r": 133, "g": 187, "b": 85}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 182, "g": 114, "b": 168}]}
+{"fn": "rgbToOklab", "args": [{"r": 182, "g": 114, "b": 168}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 114, "g": 99, "b": 122}]}
+{"fn": "rgbToOklab", "args": [{"r": 114, "g": 99, "b": 122}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 205, "g": 116, "b": 102}]}
+{"fn": "rgbToOklab", "args": [{"r": 205, "g": 116, "b": 102}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 252, "g": 182, "b": 14}]}
+{"fn": "rgbToOklab", "args": [{"r": 252, "g": 182, "b": 14}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 14, "g": 143, "b": 241}]}
+{"fn": "rgbToOklab", "args": [{"r": 14, "g": 143, "b": 241}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 132, "g": 99, "b": 176}]}
+{"fn": "rgbToOklab", "args": [{"r": 132, "g": 99, "b": 176}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 228, "g": 178, "b": 186}]}
+{"fn": "rgbToOklab", "args": [{"r": 228, "g": 178, "b": 186}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 41, "g": 112, "b": 52}]}
+{"fn": "rgbToOklab", "args": [{"r": 41, "g": 112, "b": 52}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 116, "g": 240, "b": 100}]}
+{"fn": "rgbToOklab", "args": [{"r": 116, "g": 240, "b": 100}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 172, "g": 104, "b": 247}]}
+{"fn": "rgbToOklab", "args": [{"r": 172, "g": 104, "b": 247}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 0, "g": 245, "b": 176}]}
+{"fn": "rgbToOklab", "args": [{"r": 0, "g": 245, "b": 176}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 43, "g": 61, "b": 198}]}
+{"fn": "rgbToOklab", "args": [{"r": 43, "g": 61, "b": 198}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 102, "g": 244, "b": 91}]}
+{"fn": "rgbToOklab", "args": [{"r": 102, "g": 244, "b": 91}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 222, "g": 170, "b": 44}]}
+{"fn": "rgbToOklab", "args": [{"r": 222, "g": 170, "b": 44}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 202, "g": 237, "b": 205}]}
+{"fn": "rgbToOklab", "args": [{"r": 202, "g": 237, "b": 205}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 43, "g": 81, "b": 87}]}
+{"fn": "rgbToOklab", "args": [{"r": 43, "g": 81, "b": 87}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 65, "g": 14, "b": 77}]}
+{"fn": "rgbToOklab", "args": [{"r": 65, "g": 14, "b": 77}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 238, "g": 74, "b": 242}]}
+{"fn": "rgbToOklab", "args": [{"r": 238, "g": 74, "b": 242}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 179, "g": 79, "b": 67}]}
+{"fn": "rgbToOklab", "args": [{"r": 179, "g": 79, "b": 67}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 10, "g": 7, "b": 52}]}
+{"fn": "rgbToOklab", "args": [{"r": 10, "g": 7, "b": 52}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 71, "g": 222, "b": 99}]}
+{"fn": "rgbToOklab", "args": [{"r": 71, "g": 222, "b": 99}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 108, "g": 14, "b": 128}]}
+{"fn": "rgbToOklab", "args": [{"r": 108, "g": 14, "b": 128}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 108, "g": 149, "b": 123}]}
+{"fn": "rgbToOklab", "args": [{"r": 108, "g": 149, "b": 123}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 166, "g": 132, "b": 214}]}
+{"fn": "rgbToOklab", "args": [{"r": 166, "g": 132, "b": 214}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 67, "g": 31, "b": 181}]}
+{"fn": "rgbToOklab", "args": [{"r": 67, "g": 31, "b": 181}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 234, "g": 215, "b": 66}]}
+{"fn": "rgbToOklab", "args": [{"r": 234, "g": 215, "b": 66}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 77, "g": 9, "b": 225}]}
+{"fn": "rgbToOklab", "args": [{"r": 77, "g": 9, "b": 225}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 93, "g": 2, "b": 76}]}
+{"fn": "rgbToOklab", "args": [{"r": 93, "g": 2, "b": 76}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 88, "g": 72, "b": 242}]}
+{"fn": "rgbToOklab", "args": [{"r": 88, "g": 72, "b": 242}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 61, "g": 31, "b": 166}]}
+{"fn": "rgbToOklab", "args": [{"r": 61, "g": 31, "b": 166}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 247, "g": 54, "b": 29}]}
+{"fn": "rgbToOklab", "args": [{"r": 247, "g": 54, "b": 29}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 127, "g": 97, "b": 141}]}
+{"fn": "rgbToOklab", "args": [{"r": 127, "g": 97, "b": 141}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 21, "g": 50, "b": 231}]}
+{"fn": "rgbToOklab", "args": [{"r": 21, "g": 50, "b": 231}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 14, "g": 32, "b": 226}]}
+{"fn": "rgbToOklab", "args": [{"r": 14, "g": 32, "b": 226}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 166, "g": 102, "b": 141}]}
+{"fn": "rgbToOklab", "args": [{"r": 166, "g": 102, "b": 141}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 231, "g": 244, "b": 126}]}
+{"fn": "rgbToOklab", "args": [{"r": 231, "g": 244, "b": 126}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 132, "g": 103, "b": 229}]}
+{"fn": "rgbToOklab", "args": [{"r": 132, "g": 103, "b": 229}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 70, "g": 213, "b": 62}]}
+{"fn": "rgbToOklab", "args": [{"r": 70, "g": 213, "b": 62}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 200, "g": 226, "b": 161}]}
+{"fn": "rgbToOklab", "args": [{"r": 200, "g": 226, "b": 161}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 37, "g": 123, "b": 219}]}
+{"fn": "rgbToOklab", "args": [{"r": 37, "g": 123, "b": 219}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 37, "g": 108, "b": 155}]}
+{"fn": "rgbToOklab", "args": [{"r": 37, "g": 108, "b": 155}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 62, "g": 79, "b": 187}]}
+{"fn": "rgbToOklab", "args": [{"r": 62, "g": 79, "b": 187}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 73, "g": 129, "b": 70}]}
+{"fn": "rgbToOklab", "args": [{"r": 73, "g": 129, "b": 70}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 239, "g": 112, "b": 48}]}
+{"fn": "rgbToOklab", "args": [{"r": 239, "g": 112, "b": 48}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 203, "g": 249, "b": 83}]}
+{"fn": "rgbToOklab", "args": [{"r": 203, "g": 249, "b": 83}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 114, "g": 82, "b": 220}]}
+{"fn": "rgbToOklab", "args": [{"r": 114, "g": 82, "b": 220}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 206, "g": 173, "b": 215}]}
+{"fn": "rgbToOklab", "args": [{"r": 206, "g": 173, "b": 215}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 100, "g": 182, "b": 163}]}
+{"fn": "rgbToOklab", "args": [{"r": 100, "g": 182, "b": 163}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 47, "g": 187, "b": 9}]}
+{"fn": "rgbToOklab", "args": [{"r": 47, "g": 187, "b": 9}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 173, "g": 234, "b": 225}]}
+{"fn": "rgbToOklab", "args": [{"r": 173, "g": 234, "b": 225}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 9, "g": 196, "b": 169}]}
+{"fn": "rgbToOklab", "args": [{"r": 9, "g": 196, "b": 169}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 151, "g": 32, "b": 57}]}
+{"fn": "rgbToOklab", "args": [{"r": 151, "g": 32, "b": 57}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 117, "g": 53, "b": 43}]}
+{"fn": "rgbToOklab", "args": [{"r": 117, "g": 53, "b": 43}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 135, "g": 139, "b": 20}]}
+{"fn": "rgbToOklab", "args": [{"r": 135, "g": 139, "b": 20}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 92, "g": 138, "b": 66}]}
+{"fn": "rgbToOklab", "args": [{"r": 92, "g": 138, "b": 66}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 216, "g": 132, "b": 207}]}
+{"fn": "rgbToOklab", "args": [{"r": 216, "g": 132, "b": 207}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 76, "g": 253, "b": 167}]}
+{"fn": "rgbToOklab", "args": [{"r": 76, "g": 253, "b": 167}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 45, "g": 142, "b": 29}]}
+{"fn": "rgbToOklab", "args": [{"r": 45, "g": 142, "b": 29}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 93, "g": 217, "b": 37}]}
+{"fn": "rgbToOklab", "args": [{"r": 93, "g": 217, "b": 37}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 137, "g": 8, "b": 45}]}
+{"fn": "rgbToOklab", "args": [{"r": 137, "g": 8, "b": 45}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 133, "g": 42, "b": 113}]}
+{"fn": "rgbToOklab", "args": [{"r": 133, "g": 42, "b": 113}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 34, "g": 135, "b": 62}]}
+{"fn": "rgbToOklab", "args": [{"r": 34, "g": 135, "b": 62}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 232, "g": 5, "b": 173}]}
+{"fn": "rgbToOklab", "args": [{"r": 232, "g": 5, "b": 173}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 213, "g": 137, "b": 66}]}
+{"fn": "rgbToOklab", "args": [{"r": 213, "g": 137, "b": 66}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 22, "g": 122, "b": 56}]}
+{"fn": "rgbToOklab", "args": [{"r": 22, "g": 122, "b": 56}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 82, "g": 134, "b": 25}]}
+{"fn": "rgbToOklab", "args": [{"r": 82, "g": 134, "b": 25}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 92, "g": 103, "b": 159}]}
+{"fn": "rgbToOklab", "args": [{"r": 92, "g": 103, "b": 159}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 156, "g": 105, "b": 148}]}
+{"fn": "rgbToOklab", "args": [{"r": 156, "g": 105, "b": 148}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 228, "g": 91, "b": 138}]}
+{"fn": "rgbToOklab", "args": [{"r": 228, "g": 91, "b": 138}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 177, "g": 9, "b": 128}]}
+{"fn": "rgbToOklab", "args": [{"r": 177, "g": 9, "b": 128}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 18, "g": 7, "b": 9}]}
+{"fn": "rgbToOklab", "args": [{"r": 18, "g": 7, "b": 9}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 97, "g": 243, "b": 125}]}
+{"fn": "rgbToOklab", "args": [{"r": 97, "g": 243, "b": 125}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 228, "g": 54, "b": 221}]}
+{"fn": "rgbToOklab", "args": [{"r": 228, "g": 54, "b": 221}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 253, "g": 201, "b": 157}]}
+{"fn": "rgbToOklab", "args": [{"r": 253, "g": 201, "b": 157}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 110, "g": 117, "b": 175}]}
+{"fn": "rgbToOklab", "args": [{"r": 110, "g": 117, "b": 175}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 101, "g": 71, "b": 207}]}
+{"fn": "rgbToOklab", "args": [{"r": 101, "g": 71, "b": 207}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 177, "g": 27, "b": 66}]}
+{"fn": "rgbToOklab", "args": [{"r": 177, "g": 27, "b": 66}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 7, "g": 36, "b": 130}]}
+{"fn": "rgbToOklab", "args": [{"r": 7, "g": 36, "b": 130}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 220, "g": 83, "b": 28}]}
+{"fn": "rgbToOklab", "args": [{"r": 220, "g": 83, "b": 28}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 43, "g": 195, "b": 144}]}
+{"fn": "rgbToOklab", "args": [{"r": 43, "g": 195, "b": 144}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 124, "g": 150, "b": 23}]}
+{"fn": "rgbToOklab", "args": [{"r": 124, "g": 150, "b": 23}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 235, "g": 94, "b": 80}]}
+{"fn": "rgbToOklab", "args": [{"r": 235, "g": 94, "b": 80}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 137, "g": 228, "b": 1}]}
+{"fn": "rgbToOklab", "args": [{"r": 137, "g": 228, "b": 1}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 134, "g": 186, "b": 168}]}
+{"fn": "rgbToOklab", "args": [{"r": 134, "g": 186, "b": 168}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 165, "g": 125, "b": 17}]}
+{"fn": "rgbToOklab", "args": [{"r": 165, "g": 125, "b": 17}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 158, "g": 111, "b": 182}]}
+{"fn": "rgbToOklab", "args": [{"r": 158, "g": 111, "b": 182}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 93, "g": 0, "b": 171}]}
+{"fn": "rgbToOklab", "args": [{"r": 93, "g": 0, "b": 171}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 195, "g": 42, "b": 243}]}
+{"fn": "rgbToOklab", "args": [{"r": 195, "g": 42, "b": 243}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 142, "g": 102, "b": 127}]}
+{"fn": "rgbToOklab", "args": [{"r": 142, "g": 102, "b": 127}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 2, "g": 46, "b": 135}]}
+{"fn": "rgbToOklab", "args": [{"r": 2, "g": 46, "b": 135}]}
+{"fn": "rgbToOkhsl", "args": [{"r": -1, "g": 300, "b": 128.5}]}
+{"fn": "rgbToOklab", "args": [{"r": -1, "g": 300, "b": 128.5}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 0.5, "g": 0.5, "b": 0.5}]}
+{"fn": "rgbToOklab", "args": [{"r": 0.5, "g": 0.5, "b": 0.5}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 1, "g": 0, "b": 0}]}
+{"fn": "rgbToOklab", "args": [{"r": 1, "g": 0, "b": 0}]}
+{"fn": "rgbToOkhsl", "args": [{"r": 10, "g": 10, "b": 11}]}
+{"fn": "rgbToOklab", "args": [{"r": 10, "g": 10, "b": 11}]}
+{"fn": "okhslToRgb", "args": [0, 0, 0.01]}
+{"fn": "okhslToRgb", "args": [0, 0, 0.75]}
+{"fn": "okhslToRgb", "args": [0, 0, 1]}
+{"fn": "okhslToRgb", "args": [0, 0.1, 0.01]}
+{"fn": "okhslToRgb", "args": [0, 0.5, 0]}
+{"fn": "okhslToRgb", "args": [0, 0.5, 0.2]}
+{"fn": "okhslToRgb", "args": [0, 0.79, 0.99]}
+{"fn": "okhslToRgb", "args": [0, 0.8, 0.5]}
+{"fn": "okhslToRgb", "args": [0, 0.8, 0.75]}
+{"fn": "okhslToRgb", "args": [0, 0.81, 0.01]}
+{"fn": "okhslToRgb", "args": [0, 0.81, 0.2]}
+{"fn": "okhslToRgb", "args": [0, 0.81, 0.75]}
+{"fn": "okhslToRgb", "args": [0, 0.81, 0.99]}
+{"fn": "okhslToRgb", "args": [0, 0.81, 1.1]}
+{"fn": "okhslToRgb", "args": [0, 0.95, 0.2]}
+{"fn": "okhslToRgb", "args": [0, 1, 0]}
+{"fn": "okhslToRgb", "args": [0, 1, 0.2]}
+{"fn": "okhslToRgb", "args": [0, 1, 1]}
+{"fn": "okhslToRgb", "args": [0, 1.2, 0]}
+{"fn": "okhslToRgb", "args": [0, 1.2, 0.01]}
+{"fn": "okhslToRgb", "args": [0, 1.2, 0.5]}
+{"fn": "okhslToRgb", "args": [0, 1.2, 0.99]}
+{"fn": "okhslToRgb", "args": [0, -0.1, 0.01]}
+{"fn": "okhslToRgb", "args": [0, -0.1, 0.99]}
+{"fn": "okhslToRgb", "args": [0, -0.1, 1]}
+{"fn": "okhslToRgb", "args": [30, 0, 0.01]}
+{"fn": "okhslToRgb", "args": [30, 0, 1]}
+{"fn": "okhslToRgb", "args": [30, 0, 1.1]}
+{"fn": "okhslToRgb", "args": [30, 0.1, 0.01]}
+{"fn": "okhslToRgb", "args": [30, 0.1, 0.2]}
+{"fn": "okhslToRgb", "args": [30, 0.5, 0.01]}
+{"fn": "okhslToRgb", "args": [30, 0.5, 0.2]}
+{"fn": "okhslToRgb", "args": [30, 0.5, 0.75]}
+{"fn": "okhslToRgb", "args": [30, 0.79, 0]}
+{"fn": "okhslToRgb", "args": [30, 0.79, 0.01]}
+{"fn": "okhslToRgb", "args": [30, 0.79, 1]}
+{"fn": "okhslToRgb", "args": [30, 0.8, 0.99]}
+{"fn": "okhslToRgb", "args": [30, 0.8, 1]}
+{"fn": "okhslToRgb", "args": [30, 0.8, 1.1]}
+{"fn": "okhslToRgb", "args": [30, 0.81, 0]}
+{"fn": "okhslToRgb", "args": [30, 0.81, 0.5]}
+{"fn": "okhslToRgb", "args": [30, 0.81, 0.75]}
+{"fn": "okhslToRgb", "args": [30, 0.81, 1]}
+{"fn": "okhslToRgb", "args": [30, 0.81, 1.1]}
+{"fn": "okhslToRgb", "args": [30, 0.95, 0.2]}
+{"fn": "okhslToRgb", "args": [30, 0.95, 1]}
+{"fn": "okhslToRgb", "args": [30, 0.95, 1.1]}
+{"fn": "okhslToRgb", "args": [30, 1, 0.2]}
+{"fn": "okhslToRgb", "args": [30, 1, 0.99]}
+{"fn": "okhslToRgb", "args": [30, 1.2, 0.01]}
+{"fn": "okhslToRgb", "args": [30, 1.2, 1]}
+{"fn": "okhslToRgb", "args": [30, 1.2, 1.1]}
+{"fn": "okhslToRgb", "args": [30, -0.1, 0.5]}
+{"fn": "okhslToRgb", "args": [60, 0, 0]}
+{"fn": "okhslToRgb", "args": [60, 0, 0.2]}
+{"fn": "okhslToRgb", "args": [60, 0, 0.5]}
+{"fn": "okhslToRgb", "args": [60, 0, 1.1]}
+{"fn": "okhslToRgb", "args": [60, 0.1, 0.2]}
+{"fn": "okhslToRgb", "args": [60, 0.1, 0.75]}
+{"fn": "okhslToRgb", "args": [60, 0.5, 0.01]}
+{"fn": "okhslToRgb", "args": [60, 0.5, 0.99]}
+{"fn": "okhslToRgb", "args": [60, 0.5, 1]}
+{"fn": "okhslToRgb", "args": [60, 0.79, 0]}
+{"fn": "okhslToRgb", "args": [60, 0.79, 0.5]}
+{"fn": "okhslToRgb", "args": [60, 0.79, 0.75]}
+{"fn": "okhslToRgb", "args": [60, 0.8, 0]}
+{"fn": "okhslToRgb", "args": [60, 0.8, 0.01]}
+{"fn": "okhslToRgb", "args": [60, 0.81, 0.2]}
+{"fn": "okhslToRgb", "args": [60, 0.81, 1.1]}
+{"fn": "okhslToRgb", "args": [60, 0.95, 0.2]}
+{"fn": "okhslToRgb", "args": [60, 1, 0]}
+{"fn": "okhslToRgb", "args": [60, 1, 1.1]}
+{"fn": "okhslToRgb", "args": [60, 1.2, 0]}
+{"fn": "okhslToRgb", "args": [60, 1.2, 0.2]}
+{"fn": "okhslToRgb", "args": [60, 1.2, 1.1]}
+{"fn": "okhslToRgb", "args": [60, -0.1, 0.01]}
+{"fn": "okhslToRgb", "args": [60, -0.1, 0.2]}
+{"fn": "okhslToRgb", "args": [60, -0.1, 0.75]}
+{"fn": "okhslToRgb", "args": [90, 0, 0.5]}
+{"fn": "okhslToRgb", "args": [90, 0, 0.75]}
+{"fn": "okhslToRgb", "args": [90, 0, 1]}
+{"fn": "okhslToRgb", "args": [90, 0, 1.1]}
+{"fn": "okhslToRgb", "args": [90, 0.1, 0.01]}
+{"fn": "okhslToRgb", "args": [90, 0.1, 0.75]}
+{"fn": "okhslToRgb", "args": [90, 0.1, 0.99]}
+{"fn": "okhslToRgb", "args": [90, 0.1, 1.1]}
+{"fn": "okhslToRgb", "args": [90, 0.5, 0.2]}
+{"fn": "okhslToRgb", "args": [90, 0.5, 0.99]}
+{"fn": "okhslToRgb", "args": [90, 0.5, 1]}
+{"fn": "okhslToRgb", "args": [90, 0.79, 0.01]}
+{"fn": "okhslToRgb", "args": [90, 0.79, 0.2]}
+{"fn": "okhslToRgb", "args": [90, 0.8, 0.2]}
+{"fn": "okhslToRgb", "args": [90, 0.8, 0.5]}
+{"fn": "okhslToRgb", "args": [90, 0.8, 0.99]}
+{"fn": "okhslToRgb", "args": [90, 0.8, 1.1]}
+{"fn": "okhslToRgb", "args": [90, 0.81, 0.01]}
+{"fn": "okhslToRgb", "args": [90, 0.81, 0.5]}
+{"fn": "okhslToRgb", "args": [90, 0.81, 0.99]}
+{"fn": "okhslToRgb", "args": [90, 0.95, 0.5]}
+{"fn": "okhslToRgb", "args": [90, 0.95, 1]}
+{"fn": "okhslToRgb", "args": [90, 0.95, 1.1]}
+{"fn": "okhslToRgb", "args": [90, 1, 0.5]}
+{"fn": "okhslToRgb", "args": [90, 1, 1]}
+{"fn": "okhslToRgb", "args": [90, 1, 1.1]}
+{"fn": "okhslToRgb", "args": [90, 1.2, 0]}
+{"fn": "okhslToRgb", "args": [90, 1.2, 0.01]}
+{"fn": "okhslToRgb", "args": [90, 1.2, 0.2]}
+{"fn": "okhslToRgb", "args": [90, 1.2, 1]}
+{"fn": "okhslToRgb", "args": [90, -0.1, 0.5]}
+{"fn": "okhslToRgb", "args": [90, -0.1, 0.75]}
+{"fn": "okhslToRgb", "args": [90, -0.1, 0.99]}
+{"fn": "okhslToRgb", "args": [120, 0, 0.75]}
+{"fn": "okhslToRgb", "args": [120, 0, 1]}
+{"fn": "okhslToRgb", "args": [120, 0.1, 0]}
+{"fn": "okhslToRgb", "args": [120, 0.1, 0.5]}
+{"fn": "okhslToRgb", "args": [120, 0.1, 1.1]}
+{"fn": "okhslToRgb", "args": [120, 0.5, 0.99]}
+{"fn": "okhslToRgb", "args": [120, 0.5, 1]}
+{"fn": "okhslToRgb", "args": [120, 0.5, 1.1]}
+{"fn": "okhslToRgb", "args": [120, 0.79, 0.2]}
+{"fn": "okhslToRgb", "args": [120, 0.79, 0.75]}
+{"fn": "okhslToRgb", "args": [120, 0.8, 0]}
+{"fn": "okhslToRgb", "args": [120, 0.8, 0.99]}
+{"fn": "okhslToRgb", "args": [120, 0.8, 1.1]}
+{"fn": "okhslToRgb", "args": [120, 0.81, 1]}
+{"fn": "okhslToRgb", "args": [120, 0.95, 0]}
+{"fn": "okhslToRgb", "args": [120, 0.95, 0.2]}
+{"fn": "okhslToRgb", "args": [120, 0.95, 0.75]}
+{"fn": "okhslToRgb", "args": [120, 0.95, 0.99]}
+{"fn": "okhslToRgb", "args": [120, 1, 0.75]}
+{"fn": "okhslToRgb", "args": [120, 1.2, 0.01]}
+{"fn": "okhslToRgb", "args": [120, 1.2, 0.5]}
+{"fn": "okhslToRgb", "args": [120, 1.2, 0.75]}
+{"fn": "okhslToRgb", "args": [120, 1.2, 1]}
+{"fn": "okhslToRgb", "args": [120, -0.1, 0.2]}
+{"fn": "okhslToRgb", "args": [120, -0.1, 0.5]}
+{"fn": "okhslToRgb", "args": [120, -0.1, 1]}
+{"fn": "okhslToRgb", "args": [180, 0, 0.5]}
+{"fn": "okhslToRgb", "args": [180, 0, 0.75]}
+{"fn": "okhslToRgb", "args": [180, 0, 0.99]}
+{"fn": "okhslToRgb", "args": [180, 0, 1]}
+{"fn": "okhslToRgb", "args": [180, 0, 1.1]}
+{"fn": "okhslToRgb", "args": [180, 0.1, 0.01]}
+{"fn": "okhslToRgb", "args": [180, 0.1, 0.2]}
+{"fn": "okhslToRgb", "args": [180, 0.1, 0.5]}
+{"fn": "okhslToRgb", "args": [180, 0.1, 0.99]}
+{"fn": "okhslToRgb", "args": [180, 0.1, 1]}
+{"fn": "okhslToRgb", "args": [180, 0.1, 1.1]}
+{"fn": "okhslToRgb", "args": [180, 0.5, 0]}
+{"fn": "okhslToRgb", "args": [180, 0.5, 0.5]}
+{"fn": "okhslToRgb", "args": [180, 0.5, 0.99]}
+{"fn": "okhslToRgb", "args": [180, 0.5, 1]}
+{"fn": "okhslToRgb", "args": [180, 0.79, 0]}
+{"fn": "okhslToRgb", "args": [180, 0.79, 0.75]}
+{"fn": "okhslToRgb", "args": [180, 0.79, 0.99]}
+{"fn": "okhslToRgb", "args": [180, 0.8, 0]}
+{"fn": "okhslToRgb", "args": [180, 0.8, 0.01]}
+{"fn": "okhslToRgb", "args": [180, 0.8, 0.5]}
+{"fn": "okhslToRgb", "args": [180, 0.8, 1.1]}
+{"fn": "okhslToRgb", "args": [180, 0.81, 0.2]}
+{"fn": "okhslToRgb", "args": [180, 0.81, 0.5]}
+{"fn": "okhslToRgb", "args": [180, 0.81, 0.75]}
+{"fn": "okhslToRgb", "args": [180, 0.81, 0.99]}
+{"fn": "okhslToRgb", "args": [180, 0.81, 1.1]}
+{"fn": "okhslToRgb", "args": [180, 0.95, 1.1]}
+{"fn": "okhslToRgb", "args": [180, 1, 0]}
+{"fn": "okhslToRgb", "args": [180, 1, 1]}
+{"fn": "okhslToRgb", "args": [180, 1.2, 0.2]}
+{"fn": "okhslToRgb", "args": [180, 1.2, 1]}
+{"fn": "okhslToRgb", "args": [180, -0.1, 0.2]}
+{"fn": "okhslToRgb", "args": [210, 0, 0.2]}
+{"fn": "okhslToRgb", "args": [210, 0, 0.5]}
+{"fn": "okhslToRgb", "args": [210, 0, 0.75]}
+{"fn": "okhslToRgb", "args": [210, 0.1, 0]}
+{"fn": "okhslToRgb", "args": [210, 0.1, 0.01]}
+{"fn": "okhslToRgb", "args": [210, 0.1, 0.2]}
+{"fn": "okhslToRgb", "args": [210, 0.5, 0]}
+{"fn": "okhslToRgb", "args": [210, 0.5, 0.01]}
+{"fn": "okhslToRgb", "args": [210, 0.5, 0.2]}
+{"fn": "okhslToRgb", "args": [210, 0.5, 0.5]}
+{"fn": "okhslToRgb", "args": [210, 0.5, 0.75]}
+{"fn": "okhslToRgb", "args": [210, 0.79, 0.01]}
+{"fn": "okhslToRgb", "args": [210, 0.79, 0.5]}
+{"fn": "okhslToRgb", "args": [210, 0.79, 0.99]}
+{"fn": "okhslToRgb", "args": [210, 0.8, 0]}
+{"fn": "okhslToRgb", "args": [210, 0.81, 0]}
+{"fn": "okhslToRgb", "args": [210, 0.81, 0.5]}
+{"fn": "okhslToRgb", "args": [210, 0.81, 0.99]}
+{"fn": "okhslToRgb", "args": [210, 0.81, 1.1]}
+{"fn": "okhslToRgb", "args": [210, 0.95, 0.2]}
+{"fn": "okhslToRgb", "args": [210, 0.95, 1.1]}
+{"fn": "okhslToRgb", "args": [210, 1, 0.99]}
+{"fn": "okhslToRgb", "args": [210, 1, 1]}
+{"fn": "okhslToRgb", "args": [210, 1.2, 0.2]}
+{"fn": "okhslToRgb", "args": [210, 1.2, 0.5]}
+{"fn": "okhslToRgb", "args": [210, -0.1, 0.75]}
+{"fn": "okhslToRgb", "args": [240, 0, 0.2]}
+{"fn": "okhslToRgb", "args": [240, 0, 0.5]}
+{"fn": "okhslToRgb", "args": [240, 0, 0.99]}
+{"fn": "okhslToRgb", "args": [240, 0, 1.1]}
+{"fn": "okhslToRgb", "args": [240, 0.1, 0.75]}
+{"fn": "okhslToRgb", "args": [240, 0.1, 0.99]}
+{"fn": "okhslToRgb", "args": [240, 0.5, 0]}
+{"fn": "okhslToRgb", "args": [240, 0.5, 0.01]}
+{"fn": "okhslToRgb", "args": [240, 0.5, 0.5]}
+{"fn": "okhslToRgb", "args": [240, 0.79, 0]}
+{"fn": "okhslToRgb", "args": [240, 0.79, 0.5]}
+{"fn": "okhslToRgb", "args": [240, 0.79, 0.75]}
+{"fn": "okhslToRgb", "args": [240, 0.8, 0]}
+{"fn": "okhslToRgb", "args": [240, 0.8, 0.99]}
+{"fn": "okhslToRgb", "args": [240, 0.8, 1.1]}
+{"fn": "okhslToRgb", "args": [240, 0.81, 0.2]}
+{"fn": "okhslToRgb", "args": [240, 0.81, 0.5]}
+{"fn": "okhslToRgb", "args": [240, 0.81, 1]}
+{"fn": "okhslToRgb", "args": [240, 0.95, 0]}
+{"fn": "okhslToRgb", "args": [240, 0.95, 1.1]}
+{"fn": "okhslToRgb", "args": [240, 1, 1]}
+{"fn": "okhslToRgb", "args": [240, 1, 1.1]}
+{"fn": "okhslToRgb", "args": [240, 1.2, 0]}
+{"fn": "okhslToRgb", "args": [240, 1.2, 0.01]}
+{"fn": "okhslToRgb", "args": [240, 1.2, 0.75]}
+{"fn": "okhslToRgb", "args": [240, 1.2, 1]}
+{"fn": "okhslToRgb", "args": [240, -0.1, 0.99]}
+{"fn": "okhslToRgb", "args": [240, -0.1, 1]}
+{"fn": "okhslToRgb", "args": [270, 0, 0.2]}
+{"fn": "okhslToRgb", "args": [270, 0, 0.99]}
+{"fn": "okhslToRgb", "args": [270, 0, 1]}
+{"fn": "okhslToRgb", "args": [270, 0.1, 0]}
+{"fn": "okhslToRgb", "args": [270, 0.1, 0.75]}
+{"fn": "okhslToRgb", "args": [270, 0.1, 0.99]}
+{"fn": "okhslToRgb", "args": [270, 0.5, 0]}
+{"fn": "okhslToRgb", "args": [270, 0.5, 0.01]}
+{"fn": "okhslToRgb", "args": [270, 0.5, 0.99]}
+{"fn": "okhslToRgb", "args": [270, 0.5, 1]}
+{"fn": "okhslToRgb", "args": [270, 0.79, 0]}
+{"fn": "okhslToRgb", "args": [270, 0.79, 0.5]}
+{"fn": "okhslToRgb", "args": [270, 0.8, 0.5]}
+{"fn": "okhslToRgb", "args": [270, 0.8, 0.75]}
+{"fn": "okhslToRgb", "args": [270, 0.8, 0.99]}
+{"fn": "okhslToRgb", "args": [270, 0.8, 1]}
+{"fn": "okhslToRgb", "args": [270, 0.8, 1.1]}
+{"fn": "okhslToRgb", "args": [270, 0.81, 0]}
+{"fn": "okhslToRgb", "args": [270, 0.81, 0.2]}
+{"fn": "okhslToRgb", "args": [270, 0.81, 0.99]}
+{"fn": "okhslToRgb", "args": [270, 0.95, 0.99]}
+{"fn": "okhslToRgb", "args": [270, 1, 1]}
+{"fn": "okhslToRgb", "args": [270, 1.2, 0]}
+{"fn": "okhslToRgb", "args": [270, 1.2, 0.2]}
+{"fn": "okhslToRgb", "args": [270, 1.2, 0.75]}
+{"fn": "okhslToRgb", "args": [270, -0.1, 0]}
+{"fn": "okhslToRgb", "args": [270, -0.1, 0.01]}
+{"fn": "okhslToRgb", "args": [270, -0.1, 1.1]}
+{"fn": "okhslToRgb", "args": [300, 0, 0.2]}
+{"fn": "okhslToRgb", "args": [300, 0, 0.75]}
+{"fn": "okhslToRgb", "args": [300, 0, 1.1]}
+{"fn": "okhslToRgb", "args": [300, 0.1, 0]}
+{"fn": "okhslToRgb", "args": [300, 0.1, 0.2]}
+{"fn": "okhslToRgb", "args": [300, 0.5, 0.99]}
+{"fn": "okhslToRgb", "args": [300, 0.5, 1]}
+{"fn": "okhslToRgb", "args": [300, 0.79, 0]}
+{"fn": "okhslToRgb", "args": [300, 0.79, 1]}
+{"fn": "okhslToRgb", "args": [300, 0.79, 1.1]}
+{"fn": "okhslToRgb", "args": [300, 0.8, 0]}
+{"fn": "okhslToRgb", "args": [300, 0.8, 0.2]}
+{"fn": "okhslToRgb", "args": [300, 0.8, 0.99]}
+{"fn": "okhslToRgb", "args": [300, 0.8, 1]}
+{"fn": "okhslToRgb", "args": [300, 0.81, 0]}
+{"fn": "okhslToRgb", "args": [300, 0.81, 0.01]}
+{"fn": "okhslToRgb", "args": [300, 0.81, 0.2]}
+{"fn": "okhslToRgb", "args": [300, 0.81, 0.99]}
+{"fn": "okhslToRgb", "args": [300, 0.95, 0.99]}
+{"fn": "okhslToRgb", "args": [300, 0.95, 1]}
+{"fn": "okhslToRgb", "args": [300, 0.95, 1.1]}
+{"fn": "okhslToRgb", "args": [300, 1, 0.5]}
+{"fn": "okhslToRgb", "args": [300, 1, 1.1]}
+{"fn": "okhslToRgb", "args": [300, 1.2, 0.2]}
+{"fn": "okhslToRgb", "args": [300, 1.2, 0.5]}
+{"fn": "okhslToRgb", "args": [300, 1.2, 0.75]}
+{"fn": "okhslToRgb", "args": [300, 1.2, 1.1]}
+{"fn": "okhslToRgb", "args": [300, -0.1, 0.99]}
+{"fn": "okhslToRgb", "args": [330, 0, 0]}
+{"fn": "okhslToRgb", "args": [330, 0, 0.2]}
+{"fn": "okhslToRgb", "args": [330, 0, 0.75]}
+{"fn": "okhslToRgb", "args": [330, 0.1, 0.01]}
+{"fn": "okhslToRgb", "args": [330, 0.1, 0.75]}
+{"fn": "okhslToRgb", "args": [330, 0.1, 1]}
+{"fn": "okhslToRgb", "args": [330, 0.1, 1.1]}
+{"fn": "okhslToRgb", "args": [330, 0.5, 0]}
+{"fn": "okhslToRgb", "args": [330, 0.79, 0]}
+{"fn": "okhslToRgb", "args": [330, 0.79, 0.5]}
+{"fn": "okhslToRgb", "args": [330, 0.79, 0.75]}
+{"fn": "okhslToRgb", "args": [330, 0.8, 0.2]}
+{"fn": "okhslToRgb", "args": [330, 0.8, 0.5]}
+{"fn": "okhslToRgb", "args": [330, 0.8, 0.75]}
+{"fn": "okhslToRgb", "args": [330, 0.81, 0.5]}
+{"fn": "okhslToRgb", "args": [330, 0.81, 1]}
+{"fn": "okhslToRgb", "args": [330, 0.95, 0.2]}
+{"fn": "okhslToRgb", "args": [330, 0.95, 1]}
+{"fn": "okhslToRgb", "args": [330, 1, 0.75]}
+{"fn": "okhslToRgb", "args": [330, 1, 1.1]}
+{"fn": "okhslToRgb", "args": [330, 1.2, 0]}
+{"fn": "okhslToRgb", "args": [330, 1.2, 0.01]}
+{"fn": "okhslToRgb", "args": [330, 1.2, 0.99]}
+{"fn": "okhslToRgb", "args": [330, -0.1, 0.99]}
+{"fn": "okhslToRgb", "args": [330, -0.1, 1]}
+{"fn": "okhslToRgb", "args": [359.9, 0, 0]}
+{"fn": "okhslToRgb", "args": [359.9, 0, 0.5]}
+{"fn": "okhslToRgb", "args": [359.9, 0, 0.99]}
+{"fn": "okhslToRgb", "args": [359.9, 0, 1]}
+{"fn": "okhslToRgb", "args": [359.9, 0, 1.1]}
+{"fn": "okhslToRgb", "args": [359.9, 0.1, 0]}
+{"fn": "okhslToRgb", "args": [359.9, 0.1, 0.01]}
+{"fn": "okhslToRgb", "args": [359.9, 0.1, 0.2]}
+{"fn": "okhslToRgb", "args": [359.9, 0.1, 0.5]}
+{"fn": "okhslToRgb", "args": [359.9, 0.1, 0.99]}
+{"fn": "okhslToRgb", "args": [359.9, 0.5, 0]}
+{"fn": "okhslToRgb", "args": [359.9, 0.5, 0.5]}
+{"fn": "okhslToRgb", "args": [359.9, 0.5, 0.99]}
+{"fn": "okhslToRgb", "args": [359.9, 0.5, 1]}
+{"fn": "okhslToRgb", "args": [359.9, 0.5, 1.1]}
+{"fn": "okhslToRgb", "args": [359.9, 0.79, 0.01]}
+{"fn": "okhslToRgb", "args": [359.9, 0.79, 0.2]}
+{"fn": "okhslToRgb", "args": [359.9, 0.8, 0.99]}
+{"fn": "okhslToRgb", "args": [359.9, 0.8, 1]}
+{"fn": "okhslToRgb", "args": [359.9, 0.8, 1.1]}
+{"fn": "okhslToRgb", "args": [359.9, 0.81, 0.01]}
+{"fn": "okhslToRgb", "args": [359.9, 0.81, 0.75]}
+{"fn": "okhslToRgb", "args": [359.9, 0.81, 1.1]}
+{"fn": "okhslToRgb", "args": [359.9, 0.95, 0.2]}
+{"fn": "okhslToRgb", "args": [359.9, 1, 0]}
+{"fn": "okhslToRgb", "args": [359.9, 1, 0.01]}
+{"fn": "okhslToRgb", "args": [359.9, 1, 0.75]}
+{"fn": "okhslToRgb", "args": [359.9, 1, 0.99]}
+{"fn": "okhslToRgb", "args": [359.9, 1, 1]}
+{"fn": "okhslToRgb", "args": [359.9, 1.2, 0.01]}
+{"fn": "okhslToRgb", "args": [359.9, 1.2, 0.2]}
+{"fn": "okhslToRgb", "args": [359.9, 1.2, 0.99]}
+{"fn": "okhslToRgb", "args": [359.9, 1.2, 1.1]}
+{"fn": "okhslToRgb", "args": [359.9, -0.1, 0.2]}
+{"fn": "okhslToRgb", "args": [359.9, -0.1, 1]}
+{"fn": "okhslToRgb", "args": [360, 0, 0.75]}
+{"fn": "okhslToRgb", "args": [360, 0, 1]}
+{"fn": "okhslToRgb", "args": [360, 0, 1.1]}
+{"fn": "okhslToRgb", "args": [360, 0.1, 0.75]}
+{"fn": "okhslToRgb", "args": [360, 0.1, 0.99]}
+{"fn": "okhslToRgb", "args": [360, 0.5, 0.75]}
+{"fn": "okhslToRgb", "args": [360, 0.5, 1]}
+{"fn": "okhslToRgb", "args": [360, 0.79, 0]}
+{"fn": "okhslToRgb", "args": [360, 0.79, 0.75]}
+{"fn": "okhslToRgb", "args": [360, 0.8, 1.1]}
+{"fn": "okhslToRgb", "args": [360, 0.95, 0.01]}
+{"fn": "okhslToRgb", "args": [360, 0.95, 0.75]}
+{"fn": "okhslToRgb", "args": [360, 0.95, 1]}
+{"fn": "okhslToRgb", "args": [360, 0.95, 1.1]}
+{"fn": "okhslToRgb", "args": [360, 1, 0.01]}
+{"fn": "okhslToRgb", "args": [360, 1, 0.5]}
+{"fn": "okhslToRgb", "args": [360, 1, 1]}
+{"fn": "okhslToRgb", "args": [360, 1.2, 0.01]}
+{"fn": "okhslToRgb", "args": [360, 1.2, 0.2]}
+{"fn": "okhslToRgb", "args": [360, 1.2, 0.5]}
+{"fn": "okhslToRgb", "args": [360, 1.2, 1.1]}
+{"fn": "okhslToRgb", "args": [360, -0.1, 0.2]}
+{"fn": "okhslToRgb", "args": [-30, 0, 0]}
+{"fn": "okhslToRgb", "args": [-30, 0, 0.75]}
+{"fn": "okhslToRgb", "args": [-30, 0, 1]}
+{"fn": "okhslToRgb", "args": [-30, 0, 1.1]}
+{"fn": "okhslToRgb", "args": [-30, 0.1, 0.2]}
+{"fn": "okhslToRgb", "args": [-30, 0.1, 0.5]}
+{"fn": "okhslToRgb", "args": [-30, 0.5, 0.5]}
+{"fn": "okhslToRgb", "args": [-30, 0.5, 0.75]}
+{"fn": "okhslToRgb", "args": [-30, 0.5, 1.1]}
+{"fn": "okhslToRgb", "args": [-30, 0.79, 0]}
+{"fn": "okhslToRgb", "args": [-30, 0.79, 0.5]}
+{"fn": "okhslToRgb", "args": [-30, 0.8, 0]}
+{"fn": "okhslToRgb", "args": [-30, 0.8, 0.5]}
+{"fn": "okhslToRgb", "args": [-30, 0.8, 0.75]}
+{"fn": "okhslToRgb", "args": [-30, 0.81, 0]}
+{"fn": "okhslToRgb", "args": [-30, 0.81, 0.5]}
+{"fn": "okhslToRgb", "args": [-30, 0.81, 0.75]}
+{"fn": "okhslToRgb", "args": [-30, 0.81, 1]}
+{"fn": "okhslToRgb", "args": [-30, 0.81, 1.1]}
+{"fn": "okhslToRgb", "args": [-30, 0.95, 0.01]}
+{"fn": "okhslToRgb", "args": [-30, 0.95, 0.99]}
+{"fn": "okhslToRgb", "args": [-30, 0.95, 1]}
+{"fn": "okhslToRgb", "args": [-30, 0.95, 1.1]}
+{"fn": "okhslToRgb", "args": [-30, 1, 0]}
+{"fn": "okhslToRgb", "args": [-30, 1, 0.01]}
+{"fn": "okhslToRgb", "args": [-30, 1, 0.75]}
+{"fn": "okhslToRgb", "args": [-30, 1, 1.1]}
+{"fn": "okhslToRgb", "args": [-30, 1.2, 0]}
+{"fn": "okhslToRgb", "args": [-30, 1.2, 0.2]}
+{"fn": "okhslToRgb", "args": [-30, 1.2, 0.5]}
+{"fn": "okhslToRgb", "args": [-30, 1.2, 0.99]}
+{"fn": "okhslToRgb", "args": [-30, 1.2, 1.1]}
+{"fn": "okhslToRgb", "args": [-30, -0.1, 1]}
+{"fn": "okhslToRgb", "args": [-30, -0.1, 1.1]}
+{"fn": "okhslToRgb", "args": [720, 0, 0.5]}
+{"fn": "okhslToRgb", "args": [720, 0, 1.1]}
+{"fn": "okhslToRgb", "args": [720, 0.1, 0.5]}
+{"fn": "okhslToRgb", "args": [720, 0.1, 0.75]}
+{"fn": "okhslToRgb", "args": [720, 0.1, 1.1]}
+{"fn": "okhslToRgb", "args": [720, 0.5, 0.5]}
+{"fn": "okhslToRgb", "args": [720, 0.5, 0.99]}
+{"fn": "okhslToRgb", "args": [720, 0.5, 1.1]}
+{"fn": "okhslToRgb", "args": [720, 0.79, 0]}
+{"fn": "okhslToRgb", "args": [720, 0.79, 0.5]}
+{"fn": "okhslToRgb", "args": [720, 0.79, 0.75]}
+{"fn": "okhslToRgb", "args": [720, 0.79, 0.99]}
+{"fn": "okhslToRgb", "args": [720, 0.81, 0]}
+{"fn": "okhslToRgb", "args": [720, 0.81, 0.99]}
+{"fn": "okhslToRgb", "args": [720, 0.95, 0]}
+{"fn": "okhslToRgb", "args": [720, 0.95, 0.99]}
+{"fn": "okhslToRgb", "args": [720, 1, 0.01]}
+{"fn": "okhslToRgb", "args": [720, 1, 0.2]}
+{"fn": "okhslToRgb", "args": [720, 1, 0.75]}
+{"fn": "okhslToRgb", "args": [720, 1.2, 0.75]}
+{"fn": "okhslToRgb", "args": [720, 1.2, 1]}
+{"fn": "okhslToRgb", "args": [720, -0.1, 0.75]}
+{"fn": "okhslToRgb", "args": [720, -0.1, 0.99]}
+{"fn": "okhslToRgb", "args": [720, -0.1, 1]}
+{"fn": "okhslToRgb", "args": [1000000.0, 0, 0.5]}
+{"fn": "okhslToRgb", "args": [1000000.0, 0.1, 0]}
+{"fn": "okhslToRgb", "args": [1000000.0, 0.1, 0.75]}
+{"fn": "okhslToRgb", "args": [1000000.0, 0.1, 1]}
+{"fn": "okhslToRgb", "args": [1000000.0, 0.5, 0]}
+{"fn": "okhslToRgb", "args": [1000000.0, 0.5, 0.99]}
+{"fn": "okhslToRgb", "args": [1000000.0, 0.5, 1.1]}
+{"fn": "okhslToRgb", "args": [1000000.0, 0.79, 0]}
+{"fn": "okhslToRgb", "args": [1000000.0, 0.79, 1.1]}
+{"fn": "okhslToRgb", "args": [1000000.0, 0.8, 0]}
+{"fn": "okhslToRgb", "args": [1000000.0, 0.8, 0.75]}
+{"fn": "okhslToRgb", "args": [1000000.0, 0.81, 0]}
+{"fn": "okhslToRgb", "args": [1000000.0, 0.81, 0.5]}
+{"fn": "okhslToRgb", "args": [1000000.0, 0.81, 0.75]}
+{"fn": "okhslToRgb", "args": [1000000.0, 0.81, 0.99]}
+{"fn": "okhslToRgb", "args": [1000000.0, 0.95, 0.01]}
+{"fn": "okhslToRgb", "args": [1000000.0, 0.95, 0.2]}
+{"fn": "okhslToRgb", "args": [1000000.0, 0.95, 0.99]}
+{"fn": "okhslToRgb", "args": [1000000.0, 1.2, 0.2]}
+{"fn": "okhslToRgb", "args": [1000000.0, 1.2, 0.5]}
+{"fn": "okhslToRgb", "args": [1000000.0, -0.1, 0]}
+{"fn": "okhslToRgb", "args": [1000000.0, -0.1, 0.99]}
+{"fn": "okhslToRgb", "args": [-1e-09, 0, 0]}
+{"fn": "okhslToRgb", "args": [-1e-09, 0, 0.2]}
+{"fn": "okhslToRgb", "args": [-1e-09, 0, 0.75]}
+{"fn": "okhslToRgb", "args": [-1e-09, 0, 0.99]}
+{"fn": "okhslToRgb", "args": [-1e-09, 0, 1]}
+{"fn": "okhslToRgb", "args": [-1e-09, 0.1, 0]}
+{"fn": "okhslToRgb", "args": [-1e-09, 0.1, 0.99]}
+{"fn": "okhslToRgb", "args": [-1e-09, 0.5, 0.5]}
+{"fn": "okhslToRgb", "args": [-1e-09, 0.5, 0.75]}
+{"fn": "okhslToRgb", "args": [-1e-09, 0.5, 0.99]}
+{"fn": "okhslToRgb", "args": [-1e-09, 0.5, 1]}
+{"fn": "okhslToRgb", "args": [-1e-09, 0.79, 0]}
+{"fn": "okhslToRgb", "args": [-1e-09, 0.79, 0.01]}
+{"fn": "okhslToRgb", "args": [-1e-09, 0.79, 0.99]}
+{"fn": "okhslToRgb", "args": [-1e-09, 0.79, 1.1]}
+{"fn": "okhslToRgb", "args": [-1e-09, 0.8, 0]}
+{"fn": "okhslToRgb", "args": [-1e-09, 0.8, 0.75]}
+{"fn": "okhslToRgb", "args": [-1e-09, 0.8, 1]}
+{"fn": "okhslToRgb", "args": [-1e-09, 0.81, 0.01]}
+{"fn": "okhslToRgb", "args": [-1e-09, 0.81, 0.2]}
+{"fn": "okhslToRgb", "args": [-1e-09, 0.95, 0.75]}
+{"fn": "okhslToRgb", "args": [-1e-09, 0.95, 0.99]}
+{"fn": "okhslToRgb", "args": [-1e-09, 0.95, 1]}
+{"fn": "okhslToRgb", "args": [-1e-09, 0.95, 1.1]}
+{"fn": "okhslToRgb", "args": [-1e-09, 1, 0.2]}
+{"fn": "okhslToRgb", "args": [-1e-09, 1, 0.99]}
+{"fn": "okhslToRgb", "args": [-1e-09, 1, 1.1]}
+{"fn": "okhslToRgb", "args": [-1e-09, 1.2, 0.2]}
+{"fn": "okhslToRgb", "args": [-1e-09, 1.2, 0.75]}
+{"fn": "okhslToRgb", "args": [-1e-09, 1.2, 1]}
+{"fn": "okhslToRgb", "args": [-1e-09, -0.1, 0.5]}
+{"fn": "okhslToRgb", "args": [-1e-09, -0.1, 0.75]}
+{"fn": "okhslToRgb", "args": [-1e-09, -0.1, 0.99]}
+{"fn": "okhslToRgb", "args": [-1e-09, -0.1, 1]}
+{"fn": "okhslToRgb", "args": [0.5, 0.1, 1.1]}
+{"fn": "okhslToRgb", "args": [0.5, 0.5, 0.01]}
+{"fn": "okhslToRgb", "args": [0.5, 0.79, 0.01]}
+{"fn": "okhslToRgb", "args": [0.5, 0.79, 0.2]}
+{"fn": "okhslToRgb", "args": [0.5, 0.79, 0.75]}
+{"fn": "okhslToRgb", "args": [0.5, 0.79, 0.99]}
+{"fn": "okhslToRgb", "args": [0.5, 0.79, 1]}
+{"fn": "okhslToRgb", "args": [0.5, 0.8, 0]}
+{"fn": "okhslToRgb", "args": [0.5, 0.8, 0.2]}
+{"fn": "okhslToRgb", "args": [0.5, 0.8, 1]}
+{"fn": "okhslToRgb", "args": [0.5, 0.81, 0]}
+{"fn": "okhslToRgb", "args": [0.5, 0.81, 0.01]}
+{"fn": "okhslToRgb", "args": [0.5, 0.81, 0.5]}
+{"fn": "okhslToRgb", "args": [0.5, 0.81, 0.99]}
+{"fn": "okhslToRgb", "args": [0.5, 0.81, 1]}
+{"fn": "okhslToRgb", "args": [0.5, 0.95, 0.01]}
+{"fn": "okhslToRgb", "args": [0.5, 1, 0]}
+{"fn": "okhslToRgb", "args": [0.5, 1, 0.75]}
+{"fn": "okhslToRgb", "args": [0.5, 1, 0.99]}
+{"fn": "okhslToRgb", "args": [0.5, 1, 1]}
+{"fn": "okhslToRgb", "args": [0.5, 1.2, 0.01]}
+{"fn": "okhslToRgb", "args": [0.5, 1.2, 0.75]}
+{"fn": "okhslToRgb", "args": [0.5, -0.1, 0.75]}
+{"fn": "okhslToRgb", "args": [0.5, -0.1, 1]}
+{"fn": "okhslToRgb", "args": [-67.7833029209985, 0.18068646742459005, 0.843371444792523]}
+{"fn": "okhslToRgb", "args": [225.98328087132336, 0.23042027437402524, 0.17562749383383625]}
+{"fn": "okhslToRgb", "args": [320.7823671036962, 0.8289708874182478, 0.8893253103536052]}
+{"fn": "okhslToRgb", "args": [477.019239921692, 0.7612796595237288, 0.1753179520817988]}
+{"fn": "okhslToRgb", "args": [-235.5510060867669, 0.6698995359819948, 0.6284446553258874]}
+{"fn": "okhslToRgb", "args": [-169.38412860393734, 0.3080443680457088, 0.010036349786037846]}
+{"fn": "okhslToRgb", "args": [430.69157361431644, 0.5195619866857154, 0.8410677740101216]}
+{"fn": "okhslToRgb", "args": [699.4976912919144, 0.5184591845471199, 0.3476413587869659]}
+{"fn": "okhslToRgb", "args": [-61.890683991540584, 0.6391809721626738, 0.9456424675361597]}
+{"fn": "okhslToRgb", "args": [-291.6040121128101, 0.4095167734490034, 0.7629806658373351]}
+{"fn": "okhslToRgb", "args": [-240.0616657255859, 0.6654822399188544, 0.24833998222687959]}
+{"fn": "okhslToRgb", "args": [275.7531270231856, 0.9857133877806433, 0.03667081269240435]}
+{"fn": "okhslToRgb", "args": [442.7087071940183, 0.5749197274066138, 0.8580731451857051]}
+{"fn": "okhslToRgb", "args": [27.388258455601203, 0.9321189108920647, 0.9687349909218059]}
+{"fn": "okhslToRgb", "args": [-314.3898595502501, 0.35671823259137525, 0.24472605300348638]}
+{"fn": "okhslToRgb", "args": [596.054257739829, 0.9125441485716311, 0.7791243546544494]}
+{"fn": "okhslToRgb", "args": [641.7097423796872, 0.5763117801496088, 0.8980424855739474]}
+{"fn": "okhslToRgb", "args": [-50.150002186268466, 0.1076885532889662, 0.7309458963185812]}
+{"fn": "okhslToRgb", "args": [135.7266412375635, 0.02564184017859772, 0.804502148459341]}
+{"fn": "okhslToRgb", "args": [-238.75404279809175, 0.243537813182371, 0.08858619797005485]}
+{"fn": "okhslToRgb", "args": [342.89490147585116, 0.16788043158259547, 0.3119129035656011]}
+{"fn": "okhslToRgb", "args": [266.432280693832, 0.9553540425753113, 0.01945116442793149]}
+{"fn": "okhslToRgb", "args": [711.5740212705784, 0.7387486040225992, 0.26141929639642936]}
+{"fn": "okhslToRgb", "args": [604.798229927405, 0.6368371887242982, 0.463940102777714]}
+{"fn": "okhslToRgb", "args": [-113.95915714521408, 0.44421234058487835, 0.35069976649825363]}
+{"fn": "okhslToRgb", "args": [-287.3124624750185, 0.17897136543073222, 0.2730130711425033]}
+{"fn": "okhslToRgb", "args": [157.81442666284954, 0.5859020836707617, 0.7615113651724371]}
+{"fn": "okhslToRgb", "args": [-267.9519970234867, 0.12154305283464872, 0.8844379569363193]}
+{"fn": "okhslToRgb", "args": [249.9172293407804, 0.2274331440112758, 0.22703319152608903]}
+{"fn": "okhslToRgb", "args": [402.530737872494, 0.4620547201229521, 0.39661228779199]}
+{"fn": "okhslToRgb", "args": [737.8332778157042, 0.01850880635962604, 0.6349914773460086]}
+{"fn": "okhslToRgb", "args": [432.6430835171109, 0.5970402273515067, 0.6027902254880624]}
+{"fn": "okhslToRgb", "args": [-356.5512681397785, 0.9704917962945396, 0.05196574909170815]}
+{"fn": "okhslToRgb", "args": [35.90564732445978, 0.4007067996291599, 0.8385684738686869]}
+{"fn": "okhslToRgb", "args": [458.63427015169157, 0.8430262355597384, 0.5644245505659166]}
+{"fn": "okhslToRgb", "args": [782.9922727892174, 0.32062968473913667, 0.4005920503111978]}
+{"fn": "okhslToRgb", "args": [273.2968603392228, 0.3248797619147188, 0.146629213972844]}
+{"fn": "okhslToRgb", "args": [416.19676590859615, 0.3534198421931597, 0.8704966189126382]}
+{"fn": "okhslToRgb", "args": [395.7420673908873, 0.011554489764809328, 0.10902547486721215]}
+{"fn": "okhslToRgb", "args": [-175.0050598150712, 0.3243502485233585, 0.20078486580233756]}
+{"fn": "okhslToRgb", "args": [402.96844262624916, 0.225478449012389, 0.4207279679901612]}
+{"fn": "okhslToRgb", "args": [76.46196582835529, 0.997505522794535, 0.45373132551619044]}
+{"fn": "okhslToRgb", "args": [-343.88576618490896, 0.9801902091828953, 0.9732931694734263]}
+{"fn": "okhslToRgb", "args": [-351.67985229754174, 0.8656066703913684, 0.6209259053004681]}
+{"fn": "okhslToRgb", "args": [701.515191898694, 0.623470710765072, 0.6282493437994602]}
+{"fn": "okhslToRgb", "args": [567.5957881604166, 0.0357786537800564, 0.10050419904724606]}
+{"fn": "okhslToRgb", "args": [-253.96048259462424, 0.013667236519539827, 0.2366523366485973]}
+{"fn": "okhslToRgb", "args": [-352.69734602401104, 0.11304383207419322, 0.34755360072493624]}
+{"fn": "okhslToRgb", "args": [-199.62610196726396, 0.06033927645004655, 0.9590818953222393]}
+{"fn": "okhslToRgb", "args": [705.2690045277375, 0.901421101901021, 0.08447406043423167]}
+{"fn": "okhslToRgb", "args": [308.2977968498899, 0.9319260280460665, 0.4399771401578191]}
+{"fn": "okhslToRgb", "args": [213.95895002516477, 0.885190459293123, 0.9155881733189823]}
+{"fn": "okhslToRgb", "args": [292.81394739425605, 0.2741120103254965, 0.7359308457959236]}
+{"fn": "okhslToRgb", "args": [488.4842981068605, 0.2871674212794544, 0.45414136804604976]}
+{"fn": "okhslToRgb", "args": [433.80152198832536, 0.22161605693666142, 0.38665145040446414]}
+{"fn": "okhslToRgb", "args": [258.2889501186594, 0.366813752508785, 0.8918094005288909]}
+{"fn": "okhslToRgb", "args": [-35.55849242687515, 0.47785585723046653, 0.8188196741827171]}
+{"fn": "okhslToRgb", "args": [-362.8451891935965, 0.33366643057451095, 0.1888040863905064]}
+{"fn": "okhslToRgb", "args": [255.09871885035932, 0.9696058004027852, 0.3964543716004352]}
+{"fn": "okhslToRgb", "args": [709.0303363143166, 0.16229449109632677, 0.9520782399068881]}
+{"fn": "okhslToRgb", "args": [-11.25698187959324, 0.32547776767169945, 0.2699278986813126]}
+{"fn": "okhslToRgb", "args": [654.0471314267265, 0.21614102494347287, 0.05690754035211054]}
+{"fn": "okhslToRgb", "args": [-373.85704375594855, 0.5511285295098931, 0.6059242551868627]}
+{"fn": "okhslToRgb", "args": [17.593894362325614, 0.6577182714791362, 0.5169956042460142]}
+{"fn": "okhslToRgb", "args": [601.19603073505, 0.35411331605473906, 0.7628457554373461]}
+{"fn": "okhslToRgb", "args": [225.11505387872796, 0.9893067103572545, 0.6776592637496974]}
+{"fn": "okhslToRgb", "args": [720.74038524498, 0.41675178212684216, 0.668242807332085]}
+{"fn": "okhslToRgb", "args": [-231.60733572831188, 0.20249253970605596, 0.6107565376907034]}
+{"fn": "okhslToRgb", "args": [-67.90302555685963, 0.8389662393761322, 0.09505174114381232]}
+{"fn": "okhslToRgb", "args": [627.5154865677262, 0.9220373910642725, 0.9955994149687768]}
+{"fn": "okhslToRgb", "args": [-77.5808204566635, 0.6306677438955904, 0.6321342432104399]}
+{"fn": "okhslToRgb", "args": [444.20221263712017, 0.41303380482514185, 0.10335651788356748]}
+{"fn": "okhslToRgb", "args": [92.50139682600525, 0.549946364654858, 0.11744777484151114]}
+{"fn": "okhslToRgb", "args": [76.99210610457436, 0.9929244188365263, 0.14963309778206146]}
+{"fn": "okhslToRgb", "args": [619.9359308214734, 0.2793085714635347, 0.6213995710561702]}
+{"fn": "okhslToRgb", "args": [-266.76871139202433, 0.8516853187403324, 0.6926434074185968]}
+{"fn": "okhslToRgb", "args": [-54.32437011843217, 0.3526187188395772, 0.35295367531988353]}
+{"fn": "okhslToRgb", "args": [231.3459267200676, 0.5954204975403912, 0.6482011848836673]}
+{"fn": "okhslToRgb", "args": [-391.8856043778844, 0.7457776579973571, 0.989727411415799]}
+{"fn": "okhslToRgb", "args": [56.808889901914256, 0.3000227375642328, 0.5368742667439037]}
+{"fn": "okhslToRgb", "args": [563.5431600659246, 0.4356458751516997, 0.37699906216250645]}
+{"fn": "okhslToRgb", "args": [-121.67528789106257, 0.8216379874956737, 0.3300809884359457]}
+{"fn": "okhslToRgb", "args": [762.7399311368754, 0.6080852883916564, 0.24265287040742645]}
+{"fn": "okhslToRgb", "args": [-9.01728685817551, 0.9721205936852638, 0.8912538953913249]}
+{"fn": "okhslToRgb", "args": [747.096806860199, 0.025575228388921012, 0.25654867712359664]}
+{"fn": "okhslToRgb", "args": [675.0701203704239, 0.29981892496579754, 0.5364449752381563]}
+{"fn": "okhslToRgb", "args": [-25.097663356367434, 0.6199921592945424, 0.4371597507405871]}
+{"fn": "okhslToRgb", "args": [590.8114747756625, 0.727115360537379, 0.43005628428993803]}
+{"fn": "okhslToRgb", "args": [157.09814153056186, 0.0407119288647213, 0.6762264173560348]}
+{"fn": "okhslToRgb", "args": [143.67800904422927, 0.010379565331915086, 0.0682689959201831]}
+{"fn": "okhslToRgb", "args": [-124.87390250891804, 0.4095191014887064, 0.5009088099069422]}
+{"fn": "okhslToRgb", "args": [378.2436033607006, 0.9284123448584585, 0.1542204087960355]}
+{"fn": "okhslToRgb", "args": [-174.142963011822, 0.42122531299824306, 0.4016408208024753]}
+{"fn": "okhslToRgb", "args": [520.7936700398101, 0.8991531207868777, 0.5874027039355015]}
+{"fn": "okhslToRgb", "args": [429.8937576723588, 0.7464675889602755, 0.09224277861954511]}
+{"fn": "okhslToRgb", "args": [35.26026294896968, 0.3666577114047612, 0.0750872628840007]}
+{"fn": "okhslToRgb", "args": [-27.244003004488945, 0.17558582209431917, 0.6559258617051771]}
+{"fn": "okhslToRgb", "args": [-46.09534421664017, 0.34335510299022975, 0.9353915601242224]}
+{"fn": "okhslToRgb", "args": [210.65642435679047, 0.971311140216046, 0.6311012592643472]}
+{"fn": "okhslToRgb", "args": [228.86851987176863, 0.8161627092332104, 0.20779419321482906]}
+{"fn": "okhslToRgb", "args": [671.7694269547596, 0.4122596098662161, 0.06016991011871531]}
+{"fn": "okhslToRgb", "args": [277.94190588409583, 0.1066202398626821, 0.5698669775854708]}
+{"fn": "okhslToRgb", "args": [357.5820383713756, 0.7228647697144275, 0.6917391524569513]}
+{"fn": "okhslToRgb", "args": [-387.1195245894581, 0.0027790241445634356, 0.71063782044275]}
+{"fn": "okhslToRgb", "args": [263.518831168828, 0.9170321025286363, 0.3975661012691106]}
+{"fn": "okhslToRgb", "args": [-281.80336726128667, 0.015441065044003666, 0.029532091294604546]}
+{"fn": "okhslToRgb", "args": [-189.7669598651411, 0.7689662765953671, 0.5670266245753954]}
+{"fn": "okhslToRgb", "args": [645.3659175051275, 0.8955647090933371, 0.5143359303259085]}
+{"fn": "okhslToRgb", "args": [-227.53897987782014, 0.1985471875302528, 0.6017418587319653]}
+{"fn": "okhslToRgb", "args": [-225.57530262973165, 0.5184238386116614, 0.5094880842167596]}
+{"fn": "okhslToRgb", "args": [-365.15901595261437, 0.07613007106286118, 0.9478362763113911]}
+{"fn": "okhslToRgb", "args": [188.51199886030702, 0.4675176040307003, 0.43062129472643185]}
+{"fn": "okhslToRgb", "args": [560.35756226285, 0.6501002610660437, 0.6845646036459577]}
+{"fn": "okhslToRgb", "args": [294.61149265904976, 0.14392714735461565, 0.2382629242080807]}
+{"fn": "okhslToRgb", "args": [-69.46268228219787, 0.03289039631642432, 0.6286982454318979]}
+{"fn": "okhslToRgb", "args": [631.1929127918638, 0.9477003707159934, 0.0630225416190443]}
+{"fn": "okhslToRgb", "args": [-170.01663938309193, 0.6240028320674345, 0.019548342039278688]}
+{"fn": "okhslToRgb", "args": [-135.94249584787468, 0.395993177463577, 0.7640558850736381]}
+{"fn": "okhslToRgb", "args": [-347.2916653188371, 0.05458439603580567, 0.23829256928957576]}
+{"fn": "okhslToRgb", "args": [-132.52061268110202, 0.1594020942659916, 0.5869972695016528]}
+{"fn": "okhslToRgb", "args": [-191.762587593852, 0.0061633430336994754, 0.8669866980306713]}
+{"fn": "okhslToRgb", "args": [146.53199884602316, 0.418376427907888, 0.25196771293900144]}
+{"fn": "okhslToRgb", "args": [664.1999318798053, 0.9795414652653882, 0.06752593996322043]}
+{"fn": "okhslToRgb", "args": [412.738052515346, 0.6749100440626274, 0.5848202125832314]}
+{"fn": "okhslToRgb", "args": [96.19394519172204, 0.39859793987354464, 0.7117741814582763]}
+{"fn": "okhslToRgb", "args": [-373.0882007531246, 0.8682125973954123, 0.08746564517518574]}
+{"fn": "okhslToRgb", "args": [-196.0908321285602, 0.3790092705678402, 0.007631629493440983]}
+{"fn": "okhslToRgb", "args": [658.7621357205567, 0.39602688373278094, 0.3629363187766548]}
+{"fn": "okhslToRgb", "args": [2.017431262884827, 0.871484886002521, 0.3358803421497052]}
+{"fn": "okhslToRgb", "args": [381.5381562600754, 0.9612286025530783, 0.42227702458072647]}
+{"fn": "okhslToRgb", "args": [695.5931933335742, 0.5538410115609768, 0.38736359172460055]}
+{"fn": "okhslToRgb", "args": [160.41662350523643, 0.34447904852907874, 0.4355764391639517]}
+{"fn": "okhslToRgb", "args": [-65.04058243983008, 0.02528418854937775, 0.8048710238627597]}
+{"fn": "okhslToRgb", "args": [-109.84034801240756, 0.12986509570949745, 0.19629625431945663]}
+{"fn": "okhslToRgb", "args": [253.83947046108176, 0.7874616915568293, 0.554975766266202]}
+{"fn": "okhslToRgb", "args": [160.46339723153574, 0.7949386969576748, 0.2401844125928133]}
+{"fn": "okhslToRgb", "args": [41.50058346616032, 0.21647616269041814, 0.405152092701894]}
+{"fn": "okhslToRgb", "args": [355.21248839858094, 0.5807426363830189, 0.29725363068982236]}
+{"fn": "okhslToRgb", "args": [171.14465688016764, 0.2044454904442503, 0.8583899323097777]}
+{"fn": "okhslToRgb", "args": [410.3629630590515, 0.9420871787255493, 0.9979193230029926]}
+{"fn": "okhslToRgb", "args": [315.1437541808249, 0.4403467743662278, 0.9899728623628299]}
+{"fn": "okhslToRgb", "args": [241.59329455718967, 0.40415063208493307, 0.5101939083080139]}
+{"fn": "okhslToRgb", "args": [-249.37999958642956, 0.7506825560539132, 0.6778548398094478]}
+{"fn": "okhslToRgb", "args": [-290.23661724395015, 0.8518575673580849, 0.7359383163731122]}
+{"fn": "okhslToRgb", "args": [517.7753423287061, 0.028716807495962504, 0.71822748756171]}
+{"fn": "okhslToRgb", "args": [-225.9162189591918, 0.015000353678575329, 0.710704640195049]}
+{"fn": "okhslToRgb", "args": [433.5960433815169, 0.77613787242027, 0.23156471044597893]}
+{"fn": "okhslToRgb", "args": [-174.0226865165043, 0.8913207062256434, 0.06808080197863764]}
+{"fn": "okhslToRgb", "args": [696.620264901062, 0.8051803447333391, 0.7584535203647511]}
+{"fn": "okhslToRgb", "args": [-168.61078084190802, 0.7187188141887824, 0.08794012834448228]}
+{"fn": "okhslToRgb", "args": [-53.71816045523377, 0.8168308192245073, 0.39897275181385916]}
+{"fn": "okhslToRgb", "args": [27.077997357053846, 0.8443632566103562, 0.46446443181482555]}
+{"fn": "okhslToRgb", "args": [353.64201858123545, 0.6286207948720488, 0.8630968118620503]}
+{"fn": "okhslToRgb", "args": [724.0881318734976, 0.1763934346256708, 0.36658183246571296]}
+{"fn": "okhslToRgb", "args": [559.2693149770247, 0.6909534659343142, 0.896943989489754]}
+{"fn": "okhslToRgb", "args": [-369.68367404582904, 0.7037863634470746, 0.4625817034275903]}
+{"fn": "okhslToRgb", "args": [799.927418053576, 0.400526563466441, 0.9060455980064513]}
+{"fn": "okhslToRgb", "args": [-282.7625198812166, 0.29147648152136585, 0.2708882161429975]}
+{"fn": "okhslToRgb", "args": [330.70012689280554, 0.2191918694420686, 0.6774185526404668]}
+{"fn": "okhslToRgb", "args": [85.59488093851684, 0.6085296583325646, 0.4307030081606483]}
+{"fn": "okhslToRgb", "args": [508.3516237414724, 0.15618916139559436, 0.7383234950842996]}
+{"fn": "okhslToRgb", "args": [262.813189425322, 0.6294555860632278, 0.9415572522556155]}
+{"fn": "okhslToRgb", "args": [277.4598256301764, 0.22765496052924727, 0.49789177415247365]}
+{"fn": "okhslToRgb", "args": [224.93524779119264, 0.9256928744534576, 0.67013371500617]}
+{"fn": "okhslToRgb", "args": [290.33032073711547, 0.9356747269702833, 0.11187212045695305]}
+{"fn": "okhslToRgb", "args": [516.444406895101, 0.65541931455087, 0.9010707813721878]}
+{"fn": "okhslToRgb", "args": [650.1347886396729, 0.5851235807492373, 0.6960043389152496]}
+{"fn": "okhslToRgb", "args": [768.9541033904886, 0.6810690470873364, 0.03713080131588564]}
+{"fn": "okhslToRgb", "args": [-17.738328485436853, 0.7771205895727976, 0.3456632327252994]}
+{"fn": "okhslToRgb", "args": [696.3750548911407, 0.4172363109490056, 0.7439330026033183]}
+{"fn": "okhslToRgb", "args": [797.731492646594, 0.6153322520013315, 0.22080065519486136]}
+{"fn": "okhslToRgb", "args": [232.7895321542046, 0.3490365739640704, 0.9496119799016096]}
+{"fn": "okhslToRgb", "args": [131.0685687977849, 0.3402995220692495, 0.5030747558073007]}
+{"fn": "okhslToRgb", "args": [426.0972812472821, 0.8388874801106837, 0.625948693251464]}
+{"fn": "okhslToRgb", "args": [210.3899751988106, 0.676588011520022, 0.20596898666285268]}
+{"fn": "okhslToRgb", "args": [407.745237754712, 0.8465641061077257, 0.7782508665892827]}
+{"fn": "okhslToRgb", "args": [187.41207804014368, 0.1892960819877032, 0.952299063673167]}
+{"fn": "okhslToRgb", "args": [590.2106982982175, 0.5591268111854608, 0.17453076352479668]}
+{"fn": "okhslToRgb", "args": [-203.5645606868177, 0.7808599519544602, 0.23600332099148325]}
+{"fn": "okhslToRgb", "args": [-87.66778186240742, 0.9636067081941895, 0.16805105922986407]}
+{"fn": "okhslToRgb", "args": [16.674826249223884, 0.09253934920885354, 0.6365053900372445]}
+{"fn": "okhslToRgb", "args": [-235.3714990327965, 0.6862319686038256, 0.486443256365764]}
+{"fn": "okhslToRgb", "args": [179.3336621332702, 0.7056210953124731, 0.005879830683630183]}
+{"fn": "okhslToRgb", "args": [429.83011703220916, 0.13310212594154103, 0.6409095700939076]}
+{"fn": "okhslToRgb", "args": [437.6598772350453, 0.1333990609994926, 0.7077153261146549]}
+{"fn": "okhslToRgb", "args": [305.06446567119815, 0.24077099810221558, 0.6294016749813608]}
+{"fn": "okhslToRgb", "args": [-258.4345053291902, 0.4246352297106164, 0.9412168649525287]}
+{"fn": "okhslToRgb", "args": [412.4300658690846, 0.15479111372443488, 0.9793091152696223]}
+{"fn": "okhslToRgb", "args": [607.3831388308915, 0.40609884136297525, 0.20632538284717683]}
+{"fn": "okhslToRgb", "args": [428.156676495136, 0.012371304336792233, 0.4866086706998405]}
+{"fn": "okhslToRgb", "args": [-347.9238921970263, 0.8958120068973531, 0.30390363333458525]}
+{"fn": "okhslToRgb", "args": [-267.28558807113313, 0.3089166465999046, 0.9628849037959303]}
+{"fn": "okhslToRgb", "args": [-206.41649671372159, 0.44507249793901615, 0.5691856619937409]}
+{"fn": "okhslToRgb", "args": [-52.59310750876068, 0.5575316553698356, 0.04558017857979346]}
+{"fn": "okhslToRgb", "args": [162.2139870416637, 0.9798247795585215, 0.485524863630323]}
+{"fn": "okhslToRgb", "args": [496.7489366275785, 0.3317250905947142, 0.7389979702506467]}
+{"fn": "okhslToRgb", "args": [-82.68296025273963, 0.64510774976668, 0.9567329096365]}
+{"fn": "okhslToRgb", "args": [186.01201346345488, 0.7838761623432623, 0.3218130320929149]}
+{"fn": "okhslToRgb", "args": [31.1545931061205, 0.09096768978615655, 0.2859731065313835]}
+{"fn": "okhslToRgb", "args": [336.02704049869317, 0.7306418989047692, 0.6993627641455237]}
+{"fn": "oklabToOkhslLightness", "args": [0]}
+{"fn": "oklabToOkhslLightness", "args": [1e-12]}
+{"fn": "oklabToOkhslLightness", "args": [0.001]}
+{"fn": "oklabToOkhslLightness", "args": [0.1]}
+{"fn": "oklabToOkhslLightness", "args": [0.25]}
+{"fn": "oklabToOkhslLightness", "args": [0.5]}
+{"fn": "oklabToOkhslLightness", "args": [0.627]}
+{"fn": "oklabToOkhslLightness", "args": [0.9]}
+{"fn": "oklabToOkhslLightness", "args": [0.999]}
+{"fn": "oklabToOkhslLightness", "args": [1]}
+{"fn": "oklabToOkhslLightness", "args": [1.5]}
+{"fn": "oklabToOkhslLightness", "args": [-0.1]}
+{"fn": "oklabToOkhslLightness", "args": [-1]}
+{"fn": "oklabToOkhslLightness", "args": [2]}
+{"fn": "oklabToOkhslLightness", "args": [100]}
+{"fn": "oklabToLinearSrgb", "args": [[0.6836875192462368, -0.33748415625898565, 0.19795861856739827]]}
+{"fn": "linearSrgbToRgb", "args": [[0.6836875192462368, -0.33748415625898565, 0.19795861856739827]]}
+{"fn": "oklabToLinearSrgb", "args": [[-0.06964834832157005, -0.08378148770583482, -0.2838902038555422]]}
+{"fn": "linearSrgbToRgb", "args": [[-0.06964834832157005, -0.08378148770583482, -0.2838902038555422]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.3414653377449637, 0.3696180202847772, 0.020349096332337446]]}
+{"fn": "linearSrgbToRgb", "args": [[0.3414653377449637, 0.3696180202847772, 0.020349096332337446]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.9747232341173685, 0.14566429953848803, -0.31825833448995966]]}
+{"fn": "linearSrgbToRgb", "args": [[0.9747232341173685, 0.14566429953848803, -0.31825833448995966]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.7626240148877553, -0.15172072206542994, 0.09343607024355799]]}
+{"fn": "linearSrgbToRgb", "args": [[0.7626240148877553, -0.15172072206542994, 0.09343607024355799]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.3552506582547085, 0.11784402623967383, -0.11500255870726345]]}
+{"fn": "linearSrgbToRgb", "args": [[0.3552506582547085, 0.11784402623967383, -0.11500255870726345]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.17627107234471204, -0.29092577963391425, 0.3357701144771339]]}
+{"fn": "linearSrgbToRgb", "args": [[0.17627107234471204, -0.29092577963391425, 0.3357701144771339]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.905384831113155, -0.19716004586589514, -0.35382233833519827]]}
+{"fn": "linearSrgbToRgb", "args": [[0.905384831113155, -0.19716004586589514, -0.35382233833519827]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.02868327409210314, 0.24222770111686664, 0.3368620086892503]]}
+{"fn": "linearSrgbToRgb", "args": [[0.02868327409210314, 0.24222770111686664, 0.3368620086892503]]}
+{"fn": "oklabToLinearSrgb", "args": [[1.099864670982128, -0.07742213663342135, -0.35956240329185984]]}
+{"fn": "linearSrgbToRgb", "args": [[1.099864670982128, -0.07742213663342135, -0.35956240329185984]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.15973031068783852, -0.061615994575440314, 0.1846082279532102]]}
+{"fn": "linearSrgbToRgb", "args": [[0.15973031068783852, -0.061615994575440314, 0.1846082279532102]]}
+{"fn": "oklabToLinearSrgb", "args": [[1.0947601911387344, 0.08210009682843744, 0.10119532394547903]]}
+{"fn": "linearSrgbToRgb", "args": [[1.0947601911387344, 0.08210009682843744, 0.10119532394547903]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.07026521284565918, -0.21800058386541565, -0.2893598232079246]]}
+{"fn": "linearSrgbToRgb", "args": [[0.07026521284565918, -0.21800058386541565, -0.2893598232079246]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.6641070154590556, -0.07889150327646044, 0.3832306685444301]]}
+{"fn": "linearSrgbToRgb", "args": [[0.6641070154590556, -0.07889150327646044, 0.3832306685444301]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.9208033183768628, -0.01647887712231738, -0.22537979052692478]]}
+{"fn": "linearSrgbToRgb", "args": [[0.9208033183768628, -0.01647887712231738, -0.22537979052692478]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.3469872981560438, -0.3743829855869824, 0.0885922900159824]]}
+{"fn": "linearSrgbToRgb", "args": [[0.3469872981560438, -0.3743829855869824, 0.0885922900159824]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.900245602013939, 0.009032138737704254, -0.2854702932640509]]}
+{"fn": "linearSrgbToRgb", "args": [[0.900245602013939, 0.009032138737704254, -0.2854702932640509]]}
+{"fn": "oklabToLinearSrgb", "args": [[-0.013606944725289283, -0.35576138785706796, 0.16862202537779847]]}
+{"fn": "linearSrgbToRgb", "args": [[-0.013606944725289283, -0.35576138785706796, 0.16862202537779847]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.968748688745516, -0.3498258206922209, -0.3929616649979106]]}
+{"fn": "linearSrgbToRgb", "args": [[0.968748688745516, -0.3498258206922209, -0.3929616649979106]]}
+{"fn": "oklabToLinearSrgb", "args": [[1.0472096278614278, -0.2589744573593178, 0.17980136969366523]]}
+{"fn": "linearSrgbToRgb", "args": [[1.0472096278614278, -0.2589744573593178, 0.17980136969366523]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.3545872684932381, -0.3966451678087974, 0.24333069064243673]]}
+{"fn": "linearSrgbToRgb", "args": [[0.3545872684932381, -0.3966451678087974, 0.24333069064243673]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.710313773287259, 0.054012126895283785, -0.024929767340172382]]}
+{"fn": "linearSrgbToRgb", "args": [[0.710313773287259, 0.054012126895283785, -0.024929767340172382]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.5512659757467628, 0.013423952224701552, -0.05729996579113117]]}
+{"fn": "linearSrgbToRgb", "args": [[0.5512659757467628, 0.013423952224701552, -0.05729996579113117]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.5416343919221155, 0.10057866493116863, -0.27650828376788417]]}
+{"fn": "linearSrgbToRgb", "args": [[0.5416343919221155, 0.10057866493116863, -0.27650828376788417]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.3816403832598143, 0.087260273813422, -0.33484906666786607]]}
+{"fn": "linearSrgbToRgb", "args": [[0.3816403832598143, 0.087260273813422, -0.33484906666786607]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.8716340070367615, 0.178214732864178, -0.13476657504350753]]}
+{"fn": "linearSrgbToRgb", "args": [[0.8716340070367615, 0.178214732864178, -0.13476657504350753]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.6901233371827487, 0.05201861602738739, -0.06308614043706529]]}
+{"fn": "linearSrgbToRgb", "args": [[0.6901233371827487, 0.05201861602738739, -0.06308614043706529]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.3423663659161231, 0.1251979926071034, -0.2905182701390275]]}
+{"fn": "linearSrgbToRgb", "args": [[0.3423663659161231, 0.1251979926071034, -0.2905182701390275]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.9383151204294752, 0.024323242217922814, 0.10699735896493001]]}
+{"fn": "linearSrgbToRgb", "args": [[0.9383151204294752, 0.024323242217922814, 0.10699735896493001]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.9177322136358436, -0.2220133681375762, 0.1917730238875447]]}
+{"fn": "linearSrgbToRgb", "args": [[0.9177322136358436, -0.2220133681375762, 0.1917730238875447]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.7296311117876165, -0.2824655553073756, 0.06325719578272027]]}
+{"fn": "linearSrgbToRgb", "args": [[0.7296311117876165, -0.2824655553073756, 0.06325719578272027]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.565852680034353, 0.3545422996066624, -0.11199902576220949]]}
+{"fn": "linearSrgbToRgb", "args": [[0.565852680034353, 0.3545422996066624, -0.11199902576220949]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.18828602938188618, -0.046905694029670264, -0.19113502434340968]]}
+{"fn": "linearSrgbToRgb", "args": [[0.18828602938188618, -0.046905694029670264, -0.19113502434340968]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.17269350451679508, 0.3748242610096536, -0.23774370224408]]}
+{"fn": "linearSrgbToRgb", "args": [[0.17269350451679508, 0.3748242610096536, -0.23774370224408]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.7998156348968012, -0.2229926296342991, 0.2698567107527826]]}
+{"fn": "linearSrgbToRgb", "args": [[0.7998156348968012, -0.2229926296342991, 0.2698567107527826]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.6796089866307204, -0.2499679474188331, 0.13619110138143387]]}
+{"fn": "linearSrgbToRgb", "args": [[0.6796089866307204, -0.2499679474188331, 0.13619110138143387]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.7509176178807966, -0.21840783027397848, -0.033476047357592686]]}
+{"fn": "linearSrgbToRgb", "args": [[0.7509176178807966, -0.21840783027397848, -0.033476047357592686]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.549471982473496, 0.15737910338054772, 0.18846935935726383]]}
+{"fn": "linearSrgbToRgb", "args": [[0.549471982473496, 0.15737910338054772, 0.18846935935726383]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.9911037587087382, 0.05348947096007234, 0.2812295163156169]]}
+{"fn": "linearSrgbToRgb", "args": [[0.9911037587087382, 0.05348947096007234, 0.2812295163156169]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.7153920150411707, 0.24026758336739173, -0.29257204017950933]]}
+{"fn": "linearSrgbToRgb", "args": [[0.7153920150411707, 0.24026758336739173, -0.29257204017950933]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.5037567068686738, 0.005787877527506313, 0.2708387658411294]]}
+{"fn": "linearSrgbToRgb", "args": [[0.5037567068686738, 0.005787877527506313, 0.2708387658411294]]}
+{"fn": "oklabToLinearSrgb", "args": [[1.0377074400897033, 0.10127576584015807, 0.3683034045791589]]}
+{"fn": "linearSrgbToRgb", "args": [[1.0377074400897033, 0.10127576584015807, 0.3683034045791589]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.5181874522753943, -0.03201001983755403, 0.14876897568680492]]}
+{"fn": "linearSrgbToRgb", "args": [[0.5181874522753943, -0.03201001983755403, 0.14876897568680492]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.5531596765332387, 0.37436853027363604, -0.24668368957618833]]}
+{"fn": "linearSrgbToRgb", "args": [[0.5531596765332387, 0.37436853027363604, -0.24668368957618833]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.47013022102397684, -0.3255080810975888, -0.1013086272706753]]}
+{"fn": "linearSrgbToRgb", "args": [[0.47013022102397684, -0.3255080810975888, -0.1013086272706753]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.6425419216533411, -0.07651480295120383, -0.36222232358248885]]}
+{"fn": "linearSrgbToRgb", "args": [[0.6425419216533411, -0.07651480295120383, -0.36222232358248885]]}
+{"fn": "oklabToLinearSrgb", "args": [[-0.04991421685959909, 0.1615448927540043, 0.36450317033012924]]}
+{"fn": "linearSrgbToRgb", "args": [[-0.04991421685959909, 0.1615448927540043, 0.36450317033012924]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.45164682835277914, -0.3035698788915488, -0.2915239725948846]]}
+{"fn": "linearSrgbToRgb", "args": [[0.45164682835277914, -0.3035698788915488, -0.2915239725948846]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.990242101746447, -0.3298357211281639, 0.3908955864436927]]}
+{"fn": "linearSrgbToRgb", "args": [[0.990242101746447, -0.3298357211281639, 0.3908955864436927]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.141919138100379, -0.3082312231212564, 0.18256857914194158]]}
+{"fn": "linearSrgbToRgb", "args": [[0.141919138100379, -0.3082312231212564, 0.18256857914194158]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.32559383959774735, -0.10641408118346857, 0.2731792172276696]]}
+{"fn": "linearSrgbToRgb", "args": [[0.32559383959774735, -0.10641408118346857, 0.2731792172276696]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.8649317809666842, 0.1888569514782409, -0.39068239435177765]]}
+{"fn": "linearSrgbToRgb", "args": [[0.8649317809666842, 0.1888569514782409, -0.39068239435177765]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.20673896184017346, -0.20856004135004014, 0.010544733627136704]]}
+{"fn": "linearSrgbToRgb", "args": [[0.20673896184017346, -0.20856004135004014, 0.010544733627136704]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.5296505506160541, -0.11443215774429433, -0.008809578159429066]]}
+{"fn": "linearSrgbToRgb", "args": [[0.5296505506160541, -0.11443215774429433, -0.008809578159429066]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.8798540884595629, -0.1172459894439859, -0.11540779144267443]]}
+{"fn": "linearSrgbToRgb", "args": [[0.8798540884595629, -0.1172459894439859, -0.11540779144267443]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.2928345155986043, 0.08244162865262838, -0.3726828341164772]]}
+{"fn": "linearSrgbToRgb", "args": [[0.2928345155986043, 0.08244162865262838, -0.3726828341164772]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.9922745616008447, -0.20604019609330662, -0.11651664857180138]]}
+{"fn": "linearSrgbToRgb", "args": [[0.9922745616008447, -0.20604019609330662, -0.11651664857180138]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.7327133576282978, -0.3829734573473787, 0.39098532546384923]]}
+{"fn": "linearSrgbToRgb", "args": [[0.7327133576282978, -0.3829734573473787, 0.39098532546384923]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.4278539876363531, 0.23294225943658764, -0.00956178837765942]]}
+{"fn": "linearSrgbToRgb", "args": [[0.4278539876363531, 0.23294225943658764, -0.00956178837765942]]}
+{"fn": "oklabToLinearSrgb", "args": [[-0.01149421214438004, -0.19326251038748749, -0.2798041489467251]]}
+{"fn": "linearSrgbToRgb", "args": [[-0.01149421214438004, -0.19326251038748749, -0.2798041489467251]]}
+{"fn": "oklabToLinearSrgb", "args": [[1.017319407672003, 0.29899573735692, 0.1356524967004119]]}
+{"fn": "linearSrgbToRgb", "args": [[1.017319407672003, 0.29899573735692, 0.1356524967004119]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.9034480823061607, 0.07065234706046175, -0.1997895029876612]]}
+{"fn": "linearSrgbToRgb", "args": [[0.9034480823061607, 0.07065234706046175, -0.1997895029876612]]}
+{"fn": "oklabToLinearSrgb", "args": [[1.0967218550102695, 0.2091549265872824, -0.1850286963655563]]}
+{"fn": "linearSrgbToRgb", "args": [[1.0967218550102695, 0.2091549265872824, -0.1850286963655563]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.4329068483156029, -0.3801934937097549, 0.39558789223988877]]}
+{"fn": "linearSrgbToRgb", "args": [[0.4329068483156029, -0.3801934937097549, 0.39558789223988877]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.48460436613954494, -0.012824440759070022, -0.3746875119182209]]}
+{"fn": "linearSrgbToRgb", "args": [[0.48460436613954494, -0.012824440759070022, -0.3746875119182209]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.904589718897273, -0.34031689654418723, 0.0963368166583658]]}
+{"fn": "linearSrgbToRgb", "args": [[0.904589718897273, -0.34031689654418723, 0.0963368166583658]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.6736238033727906, 0.07997274632790452, 0.2743670193896114]]}
+{"fn": "linearSrgbToRgb", "args": [[0.6736238033727906, 0.07997274632790452, 0.2743670193896114]]}
+{"fn": "oklabToLinearSrgb", "args": [[1.0610352291907388, 0.1543352356261718, -0.04113028411021186]]}
+{"fn": "linearSrgbToRgb", "args": [[1.0610352291907388, 0.1543352356261718, -0.04113028411021186]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.1750508148046173, 0.3663339293649529, 0.013597888206741515]]}
+{"fn": "linearSrgbToRgb", "args": [[0.1750508148046173, 0.3663339293649529, 0.013597888206741515]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.33311895724480467, 0.022607566215481434, -0.15099442068347635]]}
+{"fn": "linearSrgbToRgb", "args": [[0.33311895724480467, 0.022607566215481434, -0.15099442068347635]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.0571051322450338, 0.0996953013161182, -0.2308958758728039]]}
+{"fn": "linearSrgbToRgb", "args": [[0.0571051322450338, 0.0996953013161182, -0.2308958758728039]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.883015820631252, 0.18179653565740472, -0.13490464343403313]]}
+{"fn": "linearSrgbToRgb", "args": [[0.883015820631252, 0.18179653565740472, -0.13490464343403313]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.4620864426006196, 0.34992990108539057, -0.14851218458421184]]}
+{"fn": "linearSrgbToRgb", "args": [[0.4620864426006196, 0.34992990108539057, -0.14851218458421184]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.3026061854883578, -0.013249794639471513, -0.2187063752382267]]}
+{"fn": "linearSrgbToRgb", "args": [[0.3026061854883578, -0.013249794639471513, -0.2187063752382267]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.19848792665667273, 0.30102310172556457, 0.0869317415081351]]}
+{"fn": "linearSrgbToRgb", "args": [[0.19848792665667273, 0.30102310172556457, 0.0869317415081351]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.6570494277402342, 0.18157048029288092, -0.2850792034109422]]}
+{"fn": "linearSrgbToRgb", "args": [[0.6570494277402342, 0.18157048029288092, -0.2850792034109422]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.3613173866868443, -0.3492136508226293, 0.39308762706558475]]}
+{"fn": "linearSrgbToRgb", "args": [[0.3613173866868443, -0.3492136508226293, 0.39308762706558475]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.32820048542881763, 0.058821401167800935, 0.06752960060215318]]}
+{"fn": "linearSrgbToRgb", "args": [[0.32820048542881763, 0.058821401167800935, 0.06752960060215318]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.06691367917224042, 0.15888743420905815, 0.3320439431704786]]}
+{"fn": "linearSrgbToRgb", "args": [[0.06691367917224042, 0.15888743420905815, 0.3320439431704786]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.9831675061963151, -0.323798377082451, -0.24060481921256527]]}
+{"fn": "linearSrgbToRgb", "args": [[0.9831675061963151, -0.323798377082451, -0.24060481921256527]]}
+{"fn": "linearSrgbToRgb", "args": [[0, 0, 0]]}
+{"fn": "oklabToLinearSrgb", "args": [[0, 0, 0]]}
+{"fn": "linearSrgbToRgb", "args": [[1, 1, 1]]}
+{"fn": "oklabToLinearSrgb", "args": [[1, 1, 1]]}
+{"fn": "linearSrgbToRgb", "args": [[0.0031308, 0.0031309, 0.003]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.0031308, 0.0031309, 0.003]]}
+{"fn": "linearSrgbToRgb", "args": [[-0.5, 1.5, 0.5]]}
+{"fn": "oklabToLinearSrgb", "args": [[-0.5, 1.5, 0.5]]}
+{"fn": "linearSrgbToRgb", "args": [[0.2, 0.4, 0.6]]}
+{"fn": "oklabToLinearSrgb", "args": [[0.2, 0.4, 0.6]]}
+{"fn": "linearSrgbToRgb", "args": [[1e-10, 0.99999, 0.5]]}
+{"fn": "oklabToLinearSrgb", "args": [[1e-10, 0.99999, 0.5]]}

@@ -1,0 +1,6 @@
+bin.name = "pi"
+args = ["-p", "--model", "héllo wörld", "--session", "s/fixed.jsonl", 'TOOL:write {"path": "w.txt", "content": "x"}']
+env.add.PI_CODING_AGENT_DIR = "agent"
+status.code = 1
+fs.sandbox = true
+fs.base = "trap-072-p.in"

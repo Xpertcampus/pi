@@ -1,0 +1,4 @@
+bin.name = "pi"
+args = ["update", "👍🏽 thumbs", "[options]"]
+status.code = 1
+fs.sandbox = true

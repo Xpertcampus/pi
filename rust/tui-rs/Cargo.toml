@@ -1,0 +1,40 @@
+[package]
+name = "tui-rs"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+description = "pi-tui (packages/tui) in Rust: the one TUI library the front door uses (ADR-017)"
+
+[lib]
+crate-type = ["rlib"]
+
+[dependencies]
+base64 = "0.22"
+emojis = "0.9.1"
+icu_collator = "2.4"
+icu_collections = "2.4"
+icu_normalizer = "2.4"
+icu_properties = "2.4"
+icu_provider = "2.4"
+icu_segmenter = { version = "2.4", default-features = false, features = ["compiled_data"] }
+libm = "0.2.16"
+regex = "1.13.2"
+regress = "0.12.0"
+serde = "1"
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip", "unbounded_depth"] }
+unicode-segmentation = "1.13.3"
+zerotrie = "0.2"
+zerovec = "0.11"
+rustix = { version = "1.1", features = ["termios", "process", "stdio", "event"] }
+signal-hook = "0.3.18"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[lints.rust]
+unused_lifetimes = "warn"
+trivial_numeric_casts = "warn"
+
+[dev-dependencies]
+rustix = { version = "1.1", features = ["pty", "fs", "termios"] }

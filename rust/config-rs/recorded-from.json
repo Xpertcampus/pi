@@ -1,0 +1,19 @@
+{
+  "unit": "packages/mcp/src/config.ts",
+  "files": 1,
+  "fingerprint": "cb6df79877d7c093",
+  "cases": 229,
+  "cases_hash": "af62dd6da4ef8de2",
+  "coverage": {
+    "lines": 225,
+    "reached": 114,
+    "files": [
+      {
+        "file": "packages/mcp/src/config.ts",
+        "lines": 225,
+        "reached": 114,
+        "missed": "114-139, 141-143, 145-153, 155-163, 165-173, 175-177, 181-227, 230-234"
+      }
+    ]
+  }
+}

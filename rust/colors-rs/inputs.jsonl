@@ -1,0 +1,571 @@
+{"fn": "indexedColor", "args": [0]}
+{"fn": "parseColor", "args": [0]}
+{"fn": "indexedColor", "args": [1]}
+{"fn": "parseColor", "args": [1]}
+{"fn": "indexedColor", "args": [7]}
+{"fn": "parseColor", "args": [7]}
+{"fn": "indexedColor", "args": [8]}
+{"fn": "parseColor", "args": [8]}
+{"fn": "indexedColor", "args": [15]}
+{"fn": "parseColor", "args": [15]}
+{"fn": "indexedColor", "args": [16]}
+{"fn": "parseColor", "args": [16]}
+{"fn": "indexedColor", "args": [17]}
+{"fn": "parseColor", "args": [17]}
+{"fn": "indexedColor", "args": [51]}
+{"fn": "parseColor", "args": [51]}
+{"fn": "indexedColor", "args": [100]}
+{"fn": "parseColor", "args": [100]}
+{"fn": "indexedColor", "args": [196]}
+{"fn": "parseColor", "args": [196]}
+{"fn": "indexedColor", "args": [231]}
+{"fn": "parseColor", "args": [231]}
+{"fn": "indexedColor", "args": [232]}
+{"fn": "parseColor", "args": [232]}
+{"fn": "indexedColor", "args": [240]}
+{"fn": "parseColor", "args": [240]}
+{"fn": "indexedColor", "args": [255]}
+{"fn": "parseColor", "args": [255]}
+{"fn": "indexedColor", "args": [256]}
+{"fn": "parseColor", "args": [256]}
+{"fn": "indexedColor", "args": [-1]}
+{"fn": "parseColor", "args": [-1]}
+{"fn": "indexedColor", "args": [1.5]}
+{"fn": "parseColor", "args": [1.5]}
+{"fn": "indexedColor", "args": [{"$num": "NaN"}]}
+{"fn": "parseColor", "args": [{"$num": "NaN"}]}
+{"fn": "indexedColor", "args": [{"$num": "Infinity"}]}
+{"fn": "parseColor", "args": [{"$num": "Infinity"}]}
+{"fn": "rgbColor", "args": [0, 0, 0]}
+{"fn": "rgbColor", "args": [255, 255, 255]}
+{"fn": "rgbColor", "args": [18, 52, 86]}
+{"fn": "rgbColor", "args": [12.5, 200.25, 99.5]}
+{"fn": "rgbColor", "args": [256, 0, 0]}
+{"fn": "rgbColor", "args": [-1, 0, 0]}
+{"fn": "rgbColor", "args": [0, 0, -0.1]}
+{"fn": "rgbColor", "args": [{"$num": "NaN"}, 0, 0]}
+{"fn": "rgbColor", "args": [0, {"$num": "Infinity"}, 0]}
+{"fn": "rgbColor", "args": [0, 0, 255.0001]}
+{"fn": "oklchColor", "args": [0.5, 0.1, 20]}
+{"fn": "oklchColor", "args": [0, 0, 0]}
+{"fn": "oklchColor", "args": [1, 0.4, -30]}
+{"fn": "oklchColor", "args": [0.62, 0.1, 720]}
+{"fn": "oklchColor", "args": [0.62, 0.1, -720.5]}
+{"fn": "oklchColor", "args": [0.3, 0.2, 359.9999]}
+{"fn": "oklchColor", "args": [1.01, 0.1, 0]}
+{"fn": "oklchColor", "args": [-0.01, 0, 0]}
+{"fn": "oklchColor", "args": [0.5, -0.1, 0]}
+{"fn": "oklchColor", "args": [0.5, 0.1, {"$num": "NaN"}]}
+{"fn": "oklchColor", "args": [{"$num": "NaN"}, 0, 0]}
+{"fn": "oklchColor", "args": [0.5, {"$num": "Infinity"}, 0]}
+{"fn": "oklchColor", "args": [0.5, 0, 1e+21]}
+{"fn": "oklchColor", "args": [0.5, 0.05, {"$num": "-0"}]}
+{"fn": "okhslColor", "args": [29.23, 1, 0.568]}
+{"fn": "okhslColor", "args": [250, 0.6, 0.55]}
+{"fn": "okhslColor", "args": [0, 0, 0]}
+{"fn": "okhslColor", "args": [0, 0, 1]}
+{"fn": "okhslColor", "args": [120, 1, 0.5]}
+{"fn": "okhslColor", "args": [-90, 0.5, 0.5]}
+{"fn": "okhslColor", "args": [400, 0.79, 0.3]}
+{"fn": "okhslColor", "args": [10, 0.8, 0.7]}
+{"fn": "okhslColor", "args": [200, 0.99, 0.9]}
+{"fn": "okhslColor", "args": [0, 1.1, 0.5]}
+{"fn": "okhslColor", "args": [0, -0.1, 0.5]}
+{"fn": "okhslColor", "args": [0, 0.5, 1.5]}
+{"fn": "okhslColor", "args": [{"$num": "NaN"}, 0.5, 0.5]}
+{"fn": "okhslColor", "args": [0, 0.5, {"$num": "Infinity"}]}
+{"fn": "parseColor", "args": ["#abc"]}
+{"fn": "parseColor", "args": ["#ABC"]}
+{"fn": "parseColor", "args": ["#AbCdEf"]}
+{"fn": "parseColor", "args": ["#4f8eb3"]}
+{"fn": "parseColor", "args": ["#20242a"]}
+{"fn": "parseColor", "args": ["#f8f9fa"]}
+{"fn": "parseColor", "args": ["#000"]}
+{"fn": "parseColor", "args": ["#fff"]}
+{"fn": "parseColor", "args": ["#ffffff"]}
+{"fn": "parseColor", "args": ["#abcd"]}
+{"fn": "parseColor", "args": ["#ab"]}
+{"fn": "parseColor", "args": ["#abcdeg"]}
+{"fn": "parseColor", "args": ["abc"]}
+{"fn": "parseColor", "args": [" #abc"]}
+{"fn": "parseColor", "args": ["#abc "]}
+{"fn": "parseColor", "args": ["#abc\n"]}
+{"fn": "parseColor", "args": [""]}
+{"fn": "parseColor", "args": ["red"]}
+{"fn": "parseColor", "args": ["oklch(62% 0.1 200)"]}
+{"fn": "parseColor", "args": ["oklch(0.62 0.1 200)"]}
+{"fn": "parseColor", "args": ["OKLCH(62% 0.1 200deg)"]}
+{"fn": "parseColor", "args": ["oklch( 62%  0.1   200DEG )"]}
+{"fn": "parseColor", "args": ["oklch(62%0.1 200)"]}
+{"fn": "parseColor", "args": ["oklch(62 % 0.1 200)"]}
+{"fn": "parseColor", "args": ["oklch(+.5 .1 -20)"]}
+{"fn": "parseColor", "args": ["oklch(5. 1e-1 2E2)"]}
+{"fn": "parseColor", "args": ["oklch(1e1% 0.1 20)"]}
+{"fn": "parseColor", "args": ["oklch(150% 0.1 20)"]}
+{"fn": "parseColor", "args": ["oklch(50% -0.1 20)"]}
+{"fn": "parseColor", "args": ["oklch(50% 0.1 1e400)"]}
+{"fn": "parseColor", "args": ["oklch(1e-400 0 0)"]}
+{"fn": "parseColor", "args": ["oklch(100% 0.3 150)"]}
+{"fn": "parseColor", "args": ["oklch(0% 0.3 150)"]}
+{"fn": "parseColor", "args": ["oklch(50% 0.37 145)"]}
+{"fn": "parseColor", "args": ["oklch(70% 0.5 300)"]}
+{"fn": "parseColor", "args": ["oklch(\u00a050% 0.1 20)"]}
+{"fn": "parseColor", "args": ["oklch(50%\u30000.1 20)"]}
+{"fn": "parseColor", "args": ["oklch(50%\ufeff0.1 20)"]}
+{"fn": "parseColor", "args": ["oklch(50%\u00850.1 20)"]}
+{"fn": "parseColor", "args": ["oklch(50% 0.1 20)\n"]}
+{"fn": "parseColor", "args": ["oklch(50% 0.1 20"]}
+{"fn": "parseColor", "args": ["oklch(\u0665 0 0)"]}
+{"fn": "parseColor", "args": ["oklch(50% 0.1 20 )"]}
+{"fn": "parseColor", "args": ["oklch(50% 0.1 20deg deg)"]}
+{"fn": "parseColor", "args": ["oklch(50% 0.1 20rad)"]}
+{"fn": "parseColor", "args": ["okhsl(29.23 100% 56.8%)"]}
+{"fn": "parseColor", "args": ["OKHSL(250deg 60% 55%)"]}
+{"fn": "parseColor", "args": ["okhsl(250 160% 55%)"]}
+{"fn": "parseColor", "args": ["okhsl(250 0.6 0.55)"]}
+{"fn": "parseColor", "args": ["okhsl(250 60% 55)"]}
+{"fn": "parseColor", "args": ["okhsl(-30deg 50% 50%)"]}
+{"fn": "parseColor", "args": ["okhsl(30 50% 50% )"]}
+{"fn": "parseColor", "args": ["okhsl(30 50 % 50%)"]}
+{"fn": "parseColor", "args": ["oKhSl(30DeG 50% 50%)"]}
+{"fn": "parseColor", "args": ["o\u212alch(50% 0.1 20)"]}
+{"fn": "parseColor", "args": ["ok\u017fl(30 50% 50%)"]}
+{"fn": "parseColor", "args": ["\u212aokhsl"]}
+{"fn": "parseColor", "args": ["#\u0661\u0662\u0663"]}
+{"fn": "parseColor", "args": ["okhsl(1e400 50% 50%)"]}
+{"fn": "parseColor", "args": ["okhsl(30 0% 0%)"]}
+{"fn": "parseColor", "args": ["okhsl(30 100% 100%)"]}
+{"fn": "parseColor", "args": ["\ud83c\udfa8"]}
+{"fn": "parseColor", "args": ["\u00e9"]}
+{"fn": "parseColor", "args": [true]}
+{"fn": "parseColor", "args": [null]}
+{"fn": "parseColor", "args": [["#abc"]]}
+{"fn": "parseColor", "args": [{"kind": "rgb"}]}
+{"fn": "colorToRgb", "args": [{"kind": "indexed", "index": 0}]}
+{"fn": "colorToHex", "args": [{"kind": "indexed", "index": 0}]}
+{"fn": "colorToOklch", "args": [{"kind": "indexed", "index": 0}]}
+{"fn": "colorToOkhsl", "args": [{"kind": "indexed", "index": 0}]}
+{"fn": "foregroundAnsi", "args": [{"kind": "indexed", "index": 0}, "truecolor"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "indexed", "index": 0}, "truecolor"]}
+{"fn": "foregroundAnsi", "args": [{"kind": "indexed", "index": 0}, "256color"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "indexed", "index": 0}, "256color"]}
+{"fn": "colorToRgb", "args": [{"kind": "indexed", "index": 9}]}
+{"fn": "colorToHex", "args": [{"kind": "indexed", "index": 9}]}
+{"fn": "colorToOklch", "args": [{"kind": "indexed", "index": 9}]}
+{"fn": "colorToOkhsl", "args": [{"kind": "indexed", "index": 9}]}
+{"fn": "foregroundAnsi", "args": [{"kind": "indexed", "index": 9}, "truecolor"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "indexed", "index": 9}, "truecolor"]}
+{"fn": "foregroundAnsi", "args": [{"kind": "indexed", "index": 9}, "256color"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "indexed", "index": 9}, "256color"]}
+{"fn": "colorToRgb", "args": [{"kind": "indexed", "index": 15}]}
+{"fn": "colorToHex", "args": [{"kind": "indexed", "index": 15}]}
+{"fn": "colorToOklch", "args": [{"kind": "indexed", "index": 15}]}
+{"fn": "colorToOkhsl", "args": [{"kind": "indexed", "index": 15}]}
+{"fn": "foregroundAnsi", "args": [{"kind": "indexed", "index": 15}, "truecolor"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "indexed", "index": 15}, "truecolor"]}
+{"fn": "foregroundAnsi", "args": [{"kind": "indexed", "index": 15}, "256color"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "indexed", "index": 15}, "256color"]}
+{"fn": "colorToRgb", "args": [{"kind": "indexed", "index": 16}]}
+{"fn": "colorToHex", "args": [{"kind": "indexed", "index": 16}]}
+{"fn": "colorToOklch", "args": [{"kind": "indexed", "index": 16}]}
+{"fn": "colorToOkhsl", "args": [{"kind": "indexed", "index": 16}]}
+{"fn": "foregroundAnsi", "args": [{"kind": "indexed", "index": 16}, "truecolor"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "indexed", "index": 16}, "truecolor"]}
+{"fn": "foregroundAnsi", "args": [{"kind": "indexed", "index": 16}, "256color"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "indexed", "index": 16}, "256color"]}
+{"fn": "colorToRgb", "args": [{"kind": "indexed", "index": 21}]}
+{"fn": "colorToHex", "args": [{"kind": "indexed", "index": 21}]}
+{"fn": "colorToOklch", "args": [{"kind": "indexed", "index": 21}]}
+{"fn": "colorToOkhsl", "args": [{"kind": "indexed", "index": 21}]}
+{"fn": "foregroundAnsi", "args": [{"kind": "indexed", "index": 21}, "truecolor"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "indexed", "index": 21}, "truecolor"]}
+{"fn": "foregroundAnsi", "args": [{"kind": "indexed", "index": 21}, "256color"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "indexed", "index": 21}, "256color"]}
+{"fn": "colorToRgb", "args": [{"kind": "indexed", "index": 100}]}
+{"fn": "colorToHex", "args": [{"kind": "indexed", "index": 100}]}
+{"fn": "colorToOklch", "args": [{"kind": "indexed", "index": 100}]}
+{"fn": "colorToOkhsl", "args": [{"kind": "indexed", "index": 100}]}
+{"fn": "foregroundAnsi", "args": [{"kind": "indexed", "index": 100}, "truecolor"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "indexed", "index": 100}, "truecolor"]}
+{"fn": "foregroundAnsi", "args": [{"kind": "indexed", "index": 100}, "256color"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "indexed", "index": 100}, "256color"]}
+{"fn": "colorToRgb", "args": [{"kind": "indexed", "index": 196}]}
+{"fn": "colorToHex", "args": [{"kind": "indexed", "index": 196}]}
+{"fn": "colorToOklch", "args": [{"kind": "indexed", "index": 196}]}
+{"fn": "colorToOkhsl", "args": [{"kind": "indexed", "index": 196}]}
+{"fn": "foregroundAnsi", "args": [{"kind": "indexed", "index": 196}, "truecolor"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "indexed", "index": 196}, "truecolor"]}
+{"fn": "foregroundAnsi", "args": [{"kind": "indexed", "index": 196}, "256color"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "indexed", "index": 196}, "256color"]}
+{"fn": "colorToRgb", "args": [{"kind": "indexed", "index": 231}]}
+{"fn": "colorToHex", "args": [{"kind": "indexed", "index": 231}]}
+{"fn": "colorToOklch", "args": [{"kind": "indexed", "index": 231}]}
+{"fn": "colorToOkhsl", "args": [{"kind": "indexed", "index": 231}]}
+{"fn": "foregroundAnsi", "args": [{"kind": "indexed", "index": 231}, "truecolor"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "indexed", "index": 231}, "truecolor"]}
+{"fn": "foregroundAnsi", "args": [{"kind": "indexed", "index": 231}, "256color"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "indexed", "index": 231}, "256color"]}
+{"fn": "colorToRgb", "args": [{"kind": "indexed", "index": 232}]}
+{"fn": "colorToHex", "args": [{"kind": "indexed", "index": 232}]}
+{"fn": "colorToOklch", "args": [{"kind": "indexed", "index": 232}]}
+{"fn": "colorToOkhsl", "args": [{"kind": "indexed", "index": 232}]}
+{"fn": "foregroundAnsi", "args": [{"kind": "indexed", "index": 232}, "truecolor"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "indexed", "index": 232}, "truecolor"]}
+{"fn": "foregroundAnsi", "args": [{"kind": "indexed", "index": 232}, "256color"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "indexed", "index": 232}, "256color"]}
+{"fn": "colorToRgb", "args": [{"kind": "indexed", "index": 244}]}
+{"fn": "colorToHex", "args": [{"kind": "indexed", "index": 244}]}
+{"fn": "colorToOklch", "args": [{"kind": "indexed", "index": 244}]}
+{"fn": "colorToOkhsl", "args": [{"kind": "indexed", "index": 244}]}
+{"fn": "foregroundAnsi", "args": [{"kind": "indexed", "index": 244}, "truecolor"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "indexed", "index": 244}, "truecolor"]}
+{"fn": "foregroundAnsi", "args": [{"kind": "indexed", "index": 244}, "256color"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "indexed", "index": 244}, "256color"]}
+{"fn": "colorToRgb", "args": [{"kind": "indexed", "index": 255}]}
+{"fn": "colorToHex", "args": [{"kind": "indexed", "index": 255}]}
+{"fn": "colorToOklch", "args": [{"kind": "indexed", "index": 255}]}
+{"fn": "colorToOkhsl", "args": [{"kind": "indexed", "index": 255}]}
+{"fn": "foregroundAnsi", "args": [{"kind": "indexed", "index": 255}, "truecolor"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "indexed", "index": 255}, "truecolor"]}
+{"fn": "foregroundAnsi", "args": [{"kind": "indexed", "index": 255}, "256color"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "indexed", "index": 255}, "256color"]}
+{"fn": "colorToRgb", "args": [{"kind": "rgb", "r": 0, "g": 0, "b": 0}]}
+{"fn": "colorToHex", "args": [{"kind": "rgb", "r": 0, "g": 0, "b": 0}]}
+{"fn": "colorToOklch", "args": [{"kind": "rgb", "r": 0, "g": 0, "b": 0}]}
+{"fn": "colorToOkhsl", "args": [{"kind": "rgb", "r": 0, "g": 0, "b": 0}]}
+{"fn": "foregroundAnsi", "args": [{"kind": "rgb", "r": 0, "g": 0, "b": 0}, "truecolor"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "rgb", "r": 0, "g": 0, "b": 0}, "truecolor"]}
+{"fn": "foregroundAnsi", "args": [{"kind": "rgb", "r": 0, "g": 0, "b": 0}, "256color"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "rgb", "r": 0, "g": 0, "b": 0}, "256color"]}
+{"fn": "colorToRgb", "args": [{"kind": "rgb", "r": 255, "g": 255, "b": 255}]}
+{"fn": "colorToHex", "args": [{"kind": "rgb", "r": 255, "g": 255, "b": 255}]}
+{"fn": "colorToOklch", "args": [{"kind": "rgb", "r": 255, "g": 255, "b": 255}]}
+{"fn": "colorToOkhsl", "args": [{"kind": "rgb", "r": 255, "g": 255, "b": 255}]}
+{"fn": "foregroundAnsi", "args": [{"kind": "rgb", "r": 255, "g": 255, "b": 255}, "truecolor"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "rgb", "r": 255, "g": 255, "b": 255}, "truecolor"]}
+{"fn": "foregroundAnsi", "args": [{"kind": "rgb", "r": 255, "g": 255, "b": 255}, "256color"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "rgb", "r": 255, "g": 255, "b": 255}, "256color"]}
+{"fn": "colorToRgb", "args": [{"kind": "rgb", "r": 18, "g": 52, "b": 86}]}
+{"fn": "colorToHex", "args": [{"kind": "rgb", "r": 18, "g": 52, "b": 86}]}
+{"fn": "colorToOklch", "args": [{"kind": "rgb", "r": 18, "g": 52, "b": 86}]}
+{"fn": "colorToOkhsl", "args": [{"kind": "rgb", "r": 18, "g": 52, "b": 86}]}
+{"fn": "foregroundAnsi", "args": [{"kind": "rgb", "r": 18, "g": 52, "b": 86}, "truecolor"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "rgb", "r": 18, "g": 52, "b": 86}, "truecolor"]}
+{"fn": "foregroundAnsi", "args": [{"kind": "rgb", "r": 18, "g": 52, "b": 86}, "256color"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "rgb", "r": 18, "g": 52, "b": 86}, "256color"]}
+{"fn": "colorToRgb", "args": [{"kind": "rgb", "r": 128, "g": 128, "b": 128}]}
+{"fn": "colorToHex", "args": [{"kind": "rgb", "r": 128, "g": 128, "b": 128}]}
+{"fn": "colorToOklch", "args": [{"kind": "rgb", "r": 128, "g": 128, "b": 128}]}
+{"fn": "colorToOkhsl", "args": [{"kind": "rgb", "r": 128, "g": 128, "b": 128}]}
+{"fn": "foregroundAnsi", "args": [{"kind": "rgb", "r": 128, "g": 128, "b": 128}, "truecolor"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "rgb", "r": 128, "g": 128, "b": 128}, "truecolor"]}
+{"fn": "foregroundAnsi", "args": [{"kind": "rgb", "r": 128, "g": 128, "b": 128}, "256color"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "rgb", "r": 128, "g": 128, "b": 128}, "256color"]}
+{"fn": "colorToRgb", "args": [{"kind": "rgb", "r": 127.5, "g": 127.5, "b": 127.5}]}
+{"fn": "colorToHex", "args": [{"kind": "rgb", "r": 127.5, "g": 127.5, "b": 127.5}]}
+{"fn": "colorToOklch", "args": [{"kind": "rgb", "r": 127.5, "g": 127.5, "b": 127.5}]}
+{"fn": "colorToOkhsl", "args": [{"kind": "rgb", "r": 127.5, "g": 127.5, "b": 127.5}]}
+{"fn": "foregroundAnsi", "args": [{"kind": "rgb", "r": 127.5, "g": 127.5, "b": 127.5}, "truecolor"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "rgb", "r": 127.5, "g": 127.5, "b": 127.5}, "truecolor"]}
+{"fn": "foregroundAnsi", "args": [{"kind": "rgb", "r": 127.5, "g": 127.5, "b": 127.5}, "256color"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "rgb", "r": 127.5, "g": 127.5, "b": 127.5}, "256color"]}
+{"fn": "colorToRgb", "args": [{"kind": "rgb", "r": 250, "g": 251, "b": 252}]}
+{"fn": "colorToHex", "args": [{"kind": "rgb", "r": 250, "g": 251, "b": 252}]}
+{"fn": "colorToOklch", "args": [{"kind": "rgb", "r": 250, "g": 251, "b": 252}]}
+{"fn": "colorToOkhsl", "args": [{"kind": "rgb", "r": 250, "g": 251, "b": 252}]}
+{"fn": "foregroundAnsi", "args": [{"kind": "rgb", "r": 250, "g": 251, "b": 252}, "truecolor"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "rgb", "r": 250, "g": 251, "b": 252}, "truecolor"]}
+{"fn": "foregroundAnsi", "args": [{"kind": "rgb", "r": 250, "g": 251, "b": 252}, "256color"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "rgb", "r": 250, "g": 251, "b": 252}, "256color"]}
+{"fn": "colorToRgb", "args": [{"kind": "rgb", "r": 12.4, "g": 200.6, "b": 99.5}]}
+{"fn": "colorToHex", "args": [{"kind": "rgb", "r": 12.4, "g": 200.6, "b": 99.5}]}
+{"fn": "colorToOklch", "args": [{"kind": "rgb", "r": 12.4, "g": 200.6, "b": 99.5}]}
+{"fn": "colorToOkhsl", "args": [{"kind": "rgb", "r": 12.4, "g": 200.6, "b": 99.5}]}
+{"fn": "foregroundAnsi", "args": [{"kind": "rgb", "r": 12.4, "g": 200.6, "b": 99.5}, "truecolor"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "rgb", "r": 12.4, "g": 200.6, "b": 99.5}, "truecolor"]}
+{"fn": "foregroundAnsi", "args": [{"kind": "rgb", "r": 12.4, "g": 200.6, "b": 99.5}, "256color"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "rgb", "r": 12.4, "g": 200.6, "b": 99.5}, "256color"]}
+{"fn": "colorToRgb", "args": [{"kind": "rgb", "r": 1, "g": 2, "b": 3}]}
+{"fn": "colorToHex", "args": [{"kind": "rgb", "r": 1, "g": 2, "b": 3}]}
+{"fn": "colorToOklch", "args": [{"kind": "rgb", "r": 1, "g": 2, "b": 3}]}
+{"fn": "colorToOkhsl", "args": [{"kind": "rgb", "r": 1, "g": 2, "b": 3}]}
+{"fn": "foregroundAnsi", "args": [{"kind": "rgb", "r": 1, "g": 2, "b": 3}, "truecolor"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "rgb", "r": 1, "g": 2, "b": 3}, "truecolor"]}
+{"fn": "foregroundAnsi", "args": [{"kind": "rgb", "r": 1, "g": 2, "b": 3}, "256color"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "rgb", "r": 1, "g": 2, "b": 3}, "256color"]}
+{"fn": "colorToRgb", "args": [{"kind": "rgb", "r": 95, "g": 135, "b": 175}]}
+{"fn": "colorToHex", "args": [{"kind": "rgb", "r": 95, "g": 135, "b": 175}]}
+{"fn": "colorToOklch", "args": [{"kind": "rgb", "r": 95, "g": 135, "b": 175}]}
+{"fn": "colorToOkhsl", "args": [{"kind": "rgb", "r": 95, "g": 135, "b": 175}]}
+{"fn": "foregroundAnsi", "args": [{"kind": "rgb", "r": 95, "g": 135, "b": 175}, "truecolor"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "rgb", "r": 95, "g": 135, "b": 175}, "truecolor"]}
+{"fn": "foregroundAnsi", "args": [{"kind": "rgb", "r": 95, "g": 135, "b": 175}, "256color"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "rgb", "r": 95, "g": 135, "b": 175}, "256color"]}
+{"fn": "colorToRgb", "args": [{"kind": "rgb", "r": 118, "g": 118, "b": 118}]}
+{"fn": "colorToHex", "args": [{"kind": "rgb", "r": 118, "g": 118, "b": 118}]}
+{"fn": "colorToOklch", "args": [{"kind": "rgb", "r": 118, "g": 118, "b": 118}]}
+{"fn": "colorToOkhsl", "args": [{"kind": "rgb", "r": 118, "g": 118, "b": 118}]}
+{"fn": "foregroundAnsi", "args": [{"kind": "rgb", "r": 118, "g": 118, "b": 118}, "truecolor"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "rgb", "r": 118, "g": 118, "b": 118}, "truecolor"]}
+{"fn": "foregroundAnsi", "args": [{"kind": "rgb", "r": 118, "g": 118, "b": 118}, "256color"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "rgb", "r": 118, "g": 118, "b": 118}, "256color"]}
+{"fn": "colorToRgb", "args": [{"kind": "rgb", "r": 200, "g": 64, "b": 17}]}
+{"fn": "colorToHex", "args": [{"kind": "rgb", "r": 200, "g": 64, "b": 17}]}
+{"fn": "colorToOklch", "args": [{"kind": "rgb", "r": 200, "g": 64, "b": 17}]}
+{"fn": "colorToOkhsl", "args": [{"kind": "rgb", "r": 200, "g": 64, "b": 17}]}
+{"fn": "foregroundAnsi", "args": [{"kind": "rgb", "r": 200, "g": 64, "b": 17}, "truecolor"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "rgb", "r": 200, "g": 64, "b": 17}, "truecolor"]}
+{"fn": "foregroundAnsi", "args": [{"kind": "rgb", "r": 200, "g": 64, "b": 17}, "256color"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "rgb", "r": 200, "g": 64, "b": 17}, "256color"]}
+{"fn": "colorToRgb", "args": [{"kind": "rgb", "r": 5, "g": 5, "b": 9}]}
+{"fn": "colorToHex", "args": [{"kind": "rgb", "r": 5, "g": 5, "b": 9}]}
+{"fn": "colorToOklch", "args": [{"kind": "rgb", "r": 5, "g": 5, "b": 9}]}
+{"fn": "colorToOkhsl", "args": [{"kind": "rgb", "r": 5, "g": 5, "b": 9}]}
+{"fn": "foregroundAnsi", "args": [{"kind": "rgb", "r": 5, "g": 5, "b": 9}, "truecolor"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "rgb", "r": 5, "g": 5, "b": 9}, "truecolor"]}
+{"fn": "foregroundAnsi", "args": [{"kind": "rgb", "r": 5, "g": 5, "b": 9}, "256color"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "rgb", "r": 5, "g": 5, "b": 9}, "256color"]}
+{"fn": "colorToRgb", "args": [{"kind": "rgb", "r": 240, "g": 128, "b": 128}]}
+{"fn": "colorToHex", "args": [{"kind": "rgb", "r": 240, "g": 128, "b": 128}]}
+{"fn": "colorToOklch", "args": [{"kind": "rgb", "r": 240, "g": 128, "b": 128}]}
+{"fn": "colorToOkhsl", "args": [{"kind": "rgb", "r": 240, "g": 128, "b": 128}]}
+{"fn": "foregroundAnsi", "args": [{"kind": "rgb", "r": 240, "g": 128, "b": 128}, "truecolor"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "rgb", "r": 240, "g": 128, "b": 128}, "truecolor"]}
+{"fn": "foregroundAnsi", "args": [{"kind": "rgb", "r": 240, "g": 128, "b": 128}, "256color"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "rgb", "r": 240, "g": 128, "b": 128}, "256color"]}
+{"fn": "colorToRgb", "args": [{"kind": "oklch", "l": 0.627955, "c": 0.257683, "h": 29.2339}]}
+{"fn": "colorToHex", "args": [{"kind": "oklch", "l": 0.627955, "c": 0.257683, "h": 29.2339}]}
+{"fn": "colorToOklch", "args": [{"kind": "oklch", "l": 0.627955, "c": 0.257683, "h": 29.2339}]}
+{"fn": "colorToOkhsl", "args": [{"kind": "oklch", "l": 0.627955, "c": 0.257683, "h": 29.2339}]}
+{"fn": "foregroundAnsi", "args": [{"kind": "oklch", "l": 0.627955, "c": 0.257683, "h": 29.2339}, "truecolor"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "oklch", "l": 0.627955, "c": 0.257683, "h": 29.2339}, "truecolor"]}
+{"fn": "foregroundAnsi", "args": [{"kind": "oklch", "l": 0.627955, "c": 0.257683, "h": 29.2339}, "256color"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "oklch", "l": 0.627955, "c": 0.257683, "h": 29.2339}, "256color"]}
+{"fn": "colorToRgb", "args": [{"kind": "oklch", "l": 1, "c": 0.3, "h": 150}]}
+{"fn": "colorToHex", "args": [{"kind": "oklch", "l": 1, "c": 0.3, "h": 150}]}
+{"fn": "colorToOklch", "args": [{"kind": "oklch", "l": 1, "c": 0.3, "h": 150}]}
+{"fn": "colorToOkhsl", "args": [{"kind": "oklch", "l": 1, "c": 0.3, "h": 150}]}
+{"fn": "foregroundAnsi", "args": [{"kind": "oklch", "l": 1, "c": 0.3, "h": 150}, "truecolor"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "oklch", "l": 1, "c": 0.3, "h": 150}, "truecolor"]}
+{"fn": "foregroundAnsi", "args": [{"kind": "oklch", "l": 1, "c": 0.3, "h": 150}, "256color"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "oklch", "l": 1, "c": 0.3, "h": 150}, "256color"]}
+{"fn": "colorToRgb", "args": [{"kind": "oklch", "l": 0, "c": 0.3, "h": 150}]}
+{"fn": "colorToHex", "args": [{"kind": "oklch", "l": 0, "c": 0.3, "h": 150}]}
+{"fn": "colorToOklch", "args": [{"kind": "oklch", "l": 0, "c": 0.3, "h": 150}]}
+{"fn": "colorToOkhsl", "args": [{"kind": "oklch", "l": 0, "c": 0.3, "h": 150}]}
+{"fn": "foregroundAnsi", "args": [{"kind": "oklch", "l": 0, "c": 0.3, "h": 150}, "truecolor"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "oklch", "l": 0, "c": 0.3, "h": 150}, "truecolor"]}
+{"fn": "foregroundAnsi", "args": [{"kind": "oklch", "l": 0, "c": 0.3, "h": 150}, "256color"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "oklch", "l": 0, "c": 0.3, "h": 150}, "256color"]}
+{"fn": "colorToRgb", "args": [{"kind": "oklch", "l": 0.5, "c": 0.1, "h": 20}]}
+{"fn": "colorToHex", "args": [{"kind": "oklch", "l": 0.5, "c": 0.1, "h": 20}]}
+{"fn": "colorToOklch", "args": [{"kind": "oklch", "l": 0.5, "c": 0.1, "h": 20}]}
+{"fn": "colorToOkhsl", "args": [{"kind": "oklch", "l": 0.5, "c": 0.1, "h": 20}]}
+{"fn": "foregroundAnsi", "args": [{"kind": "oklch", "l": 0.5, "c": 0.1, "h": 20}, "truecolor"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "oklch", "l": 0.5, "c": 0.1, "h": 20}, "truecolor"]}
+{"fn": "foregroundAnsi", "args": [{"kind": "oklch", "l": 0.5, "c": 0.1, "h": 20}, "256color"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "oklch", "l": 0.5, "c": 0.1, "h": 20}, "256color"]}
+{"fn": "colorToRgb", "args": [{"kind": "oklch", "l": 0.7, "c": 0.37, "h": 145}]}
+{"fn": "colorToHex", "args": [{"kind": "oklch", "l": 0.7, "c": 0.37, "h": 145}]}
+{"fn": "colorToOklch", "args": [{"kind": "oklch", "l": 0.7, "c": 0.37, "h": 145}]}
+{"fn": "colorToOkhsl", "args": [{"kind": "oklch", "l": 0.7, "c": 0.37, "h": 145}]}
+{"fn": "foregroundAnsi", "args": [{"kind": "oklch", "l": 0.7, "c": 0.37, "h": 145}, "truecolor"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "oklch", "l": 0.7, "c": 0.37, "h": 145}, "truecolor"]}
+{"fn": "foregroundAnsi", "args": [{"kind": "oklch", "l": 0.7, "c": 0.37, "h": 145}, "256color"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "oklch", "l": 0.7, "c": 0.37, "h": 145}, "256color"]}
+{"fn": "colorToRgb", "args": [{"kind": "oklch", "l": 0.5, "c": 0, "h": 0}]}
+{"fn": "colorToHex", "args": [{"kind": "oklch", "l": 0.5, "c": 0, "h": 0}]}
+{"fn": "colorToOklch", "args": [{"kind": "oklch", "l": 0.5, "c": 0, "h": 0}]}
+{"fn": "colorToOkhsl", "args": [{"kind": "oklch", "l": 0.5, "c": 0, "h": 0}]}
+{"fn": "foregroundAnsi", "args": [{"kind": "oklch", "l": 0.5, "c": 0, "h": 0}, "truecolor"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "oklch", "l": 0.5, "c": 0, "h": 0}, "truecolor"]}
+{"fn": "foregroundAnsi", "args": [{"kind": "oklch", "l": 0.5, "c": 0, "h": 0}, "256color"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "oklch", "l": 0.5, "c": 0, "h": 0}, "256color"]}
+{"fn": "colorToRgb", "args": [{"kind": "oklch", "l": 0.9, "c": 0.2, "h": 90}]}
+{"fn": "colorToHex", "args": [{"kind": "oklch", "l": 0.9, "c": 0.2, "h": 90}]}
+{"fn": "colorToOklch", "args": [{"kind": "oklch", "l": 0.9, "c": 0.2, "h": 90}]}
+{"fn": "colorToOkhsl", "args": [{"kind": "oklch", "l": 0.9, "c": 0.2, "h": 90}]}
+{"fn": "foregroundAnsi", "args": [{"kind": "oklch", "l": 0.9, "c": 0.2, "h": 90}, "truecolor"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "oklch", "l": 0.9, "c": 0.2, "h": 90}, "truecolor"]}
+{"fn": "foregroundAnsi", "args": [{"kind": "oklch", "l": 0.9, "c": 0.2, "h": 90}, "256color"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "oklch", "l": 0.9, "c": 0.2, "h": 90}, "256color"]}
+{"fn": "colorToRgb", "args": [{"kind": "oklch", "l": 0.2, "c": 0.3, "h": 270}]}
+{"fn": "colorToHex", "args": [{"kind": "oklch", "l": 0.2, "c": 0.3, "h": 270}]}
+{"fn": "colorToOklch", "args": [{"kind": "oklch", "l": 0.2, "c": 0.3, "h": 270}]}
+{"fn": "colorToOkhsl", "args": [{"kind": "oklch", "l": 0.2, "c": 0.3, "h": 270}]}
+{"fn": "foregroundAnsi", "args": [{"kind": "oklch", "l": 0.2, "c": 0.3, "h": 270}, "truecolor"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "oklch", "l": 0.2, "c": 0.3, "h": 270}, "truecolor"]}
+{"fn": "foregroundAnsi", "args": [{"kind": "oklch", "l": 0.2, "c": 0.3, "h": 270}, "256color"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "oklch", "l": 0.2, "c": 0.3, "h": 270}, "256color"]}
+{"fn": "colorToRgb", "args": [{"kind": "oklch", "l": 0.62, "c": 0.1, "h": 200}]}
+{"fn": "colorToHex", "args": [{"kind": "oklch", "l": 0.62, "c": 0.1, "h": 200}]}
+{"fn": "colorToOklch", "args": [{"kind": "oklch", "l": 0.62, "c": 0.1, "h": 200}]}
+{"fn": "colorToOkhsl", "args": [{"kind": "oklch", "l": 0.62, "c": 0.1, "h": 200}]}
+{"fn": "foregroundAnsi", "args": [{"kind": "oklch", "l": 0.62, "c": 0.1, "h": 200}, "truecolor"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "oklch", "l": 0.62, "c": 0.1, "h": 200}, "truecolor"]}
+{"fn": "foregroundAnsi", "args": [{"kind": "oklch", "l": 0.62, "c": 0.1, "h": 200}, "256color"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "oklch", "l": 0.62, "c": 0.1, "h": 200}, "256color"]}
+{"fn": "colorToRgb", "args": [{"kind": "oklch", "l": 0.45, "c": 0.25, "h": 330}]}
+{"fn": "colorToHex", "args": [{"kind": "oklch", "l": 0.45, "c": 0.25, "h": 330}]}
+{"fn": "colorToOklch", "args": [{"kind": "oklch", "l": 0.45, "c": 0.25, "h": 330}]}
+{"fn": "colorToOkhsl", "args": [{"kind": "oklch", "l": 0.45, "c": 0.25, "h": 330}]}
+{"fn": "foregroundAnsi", "args": [{"kind": "oklch", "l": 0.45, "c": 0.25, "h": 330}, "truecolor"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "oklch", "l": 0.45, "c": 0.25, "h": 330}, "truecolor"]}
+{"fn": "foregroundAnsi", "args": [{"kind": "oklch", "l": 0.45, "c": 0.25, "h": 330}, "256color"]}
+{"fn": "backgroundAnsi", "args": [{"kind": "oklch", "l": 0.45, "c": 0.25, "h": 330}, "256color"]}
+{"fn": "colorToRgb", "args": [{"kind": "bogus"}]}
+{"fn": "colorToHex", "args": [{"kind": "bogus"}]}
+{"fn": "colorToOklch", "args": [{"kind": "bogus"}]}
+{"fn": "colorToOkhsl", "args": [{"kind": "bogus"}]}
+{"fn": "colorToRgb", "args": [{"kind": "indexed", "index": 1.5}]}
+{"fn": "colorToHex", "args": [{"kind": "indexed", "index": 1.5}]}
+{"fn": "colorToOklch", "args": [{"kind": "indexed", "index": 1.5}]}
+{"fn": "colorToOkhsl", "args": [{"kind": "indexed", "index": 1.5}]}
+{"fn": "colorToRgb", "args": [{"kind": "indexed", "index": 300}]}
+{"fn": "colorToHex", "args": [{"kind": "indexed", "index": 300}]}
+{"fn": "colorToOklch", "args": [{"kind": "indexed", "index": 300}]}
+{"fn": "colorToOkhsl", "args": [{"kind": "indexed", "index": 300}]}
+{"fn": "colorToRgb", "args": [{"kind": "rgb", "r": 1}]}
+{"fn": "colorToHex", "args": [{"kind": "rgb", "r": 1}]}
+{"fn": "colorToOklch", "args": [{"kind": "rgb", "r": 1}]}
+{"fn": "colorToOkhsl", "args": [{"kind": "rgb", "r": 1}]}
+{"fn": "colorToHex", "args": [{}]}
+{"fn": "colorToOklch", "args": [{}]}
+{"fn": "colorToOkhsl", "args": [{}]}
+{"fn": "mixColors", "args": [{"kind": "indexed", "index": 0}, {"kind": "indexed", "index": 100}, 0]}
+{"fn": "mixColors", "args": [{"kind": "indexed", "index": 0}, {"kind": "indexed", "index": 100}, 0, "srgb"]}
+{"fn": "mixColors", "args": [{"kind": "indexed", "index": 0}, {"kind": "indexed", "index": 100}, 0, "oklch"]}
+{"fn": "mixColors", "args": [{"kind": "indexed", "index": 0}, {"kind": "indexed", "index": 100}, 0.25]}
+{"fn": "mixColors", "args": [{"kind": "indexed", "index": 0}, {"kind": "indexed", "index": 100}, 0.25, "srgb"]}
+{"fn": "mixColors", "args": [{"kind": "indexed", "index": 0}, {"kind": "indexed", "index": 100}, 0.25, "oklch"]}
+{"fn": "mixColors", "args": [{"kind": "indexed", "index": 0}, {"kind": "indexed", "index": 100}, 0.5]}
+{"fn": "mixColors", "args": [{"kind": "indexed", "index": 0}, {"kind": "indexed", "index": 100}, 0.5, "srgb"]}
+{"fn": "mixColors", "args": [{"kind": "indexed", "index": 0}, {"kind": "indexed", "index": 100}, 0.5, "oklch"]}
+{"fn": "mixColors", "args": [{"kind": "indexed", "index": 0}, {"kind": "indexed", "index": 100}, 1]}
+{"fn": "mixColors", "args": [{"kind": "indexed", "index": 0}, {"kind": "indexed", "index": 100}, 1, "srgb"]}
+{"fn": "mixColors", "args": [{"kind": "indexed", "index": 0}, {"kind": "indexed", "index": 100}, 1, "oklch"]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 255, "g": 255, "b": 255}, {"kind": "rgb", "r": 18, "g": 52, "b": 86}, 0]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 255, "g": 255, "b": 255}, {"kind": "rgb", "r": 18, "g": 52, "b": 86}, 0, "srgb"]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 255, "g": 255, "b": 255}, {"kind": "rgb", "r": 18, "g": 52, "b": 86}, 0, "oklch"]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 255, "g": 255, "b": 255}, {"kind": "rgb", "r": 18, "g": 52, "b": 86}, 0.25]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 255, "g": 255, "b": 255}, {"kind": "rgb", "r": 18, "g": 52, "b": 86}, 0.25, "srgb"]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 255, "g": 255, "b": 255}, {"kind": "rgb", "r": 18, "g": 52, "b": 86}, 0.25, "oklch"]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 255, "g": 255, "b": 255}, {"kind": "rgb", "r": 18, "g": 52, "b": 86}, 0.5]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 255, "g": 255, "b": 255}, {"kind": "rgb", "r": 18, "g": 52, "b": 86}, 0.5, "srgb"]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 255, "g": 255, "b": 255}, {"kind": "rgb", "r": 18, "g": 52, "b": 86}, 0.5, "oklch"]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 255, "g": 255, "b": 255}, {"kind": "rgb", "r": 18, "g": 52, "b": 86}, 1]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 255, "g": 255, "b": 255}, {"kind": "rgb", "r": 18, "g": 52, "b": 86}, 1, "srgb"]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 255, "g": 255, "b": 255}, {"kind": "rgb", "r": 18, "g": 52, "b": 86}, 1, "oklch"]}
+{"fn": "mixColors", "args": [{"kind": "oklch", "l": 0.627955, "c": 0.257683, "h": 29.2339}, {"kind": "oklch", "l": 0.5, "c": 0.1, "h": 20}, 0]}
+{"fn": "mixColors", "args": [{"kind": "oklch", "l": 0.627955, "c": 0.257683, "h": 29.2339}, {"kind": "oklch", "l": 0.5, "c": 0.1, "h": 20}, 0, "srgb"]}
+{"fn": "mixColors", "args": [{"kind": "oklch", "l": 0.627955, "c": 0.257683, "h": 29.2339}, {"kind": "oklch", "l": 0.5, "c": 0.1, "h": 20}, 0, "oklch"]}
+{"fn": "mixColors", "args": [{"kind": "oklch", "l": 0.627955, "c": 0.257683, "h": 29.2339}, {"kind": "oklch", "l": 0.5, "c": 0.1, "h": 20}, 0.25]}
+{"fn": "mixColors", "args": [{"kind": "oklch", "l": 0.627955, "c": 0.257683, "h": 29.2339}, {"kind": "oklch", "l": 0.5, "c": 0.1, "h": 20}, 0.25, "srgb"]}
+{"fn": "mixColors", "args": [{"kind": "oklch", "l": 0.627955, "c": 0.257683, "h": 29.2339}, {"kind": "oklch", "l": 0.5, "c": 0.1, "h": 20}, 0.25, "oklch"]}
+{"fn": "mixColors", "args": [{"kind": "oklch", "l": 0.627955, "c": 0.257683, "h": 29.2339}, {"kind": "oklch", "l": 0.5, "c": 0.1, "h": 20}, 0.5]}
+{"fn": "mixColors", "args": [{"kind": "oklch", "l": 0.627955, "c": 0.257683, "h": 29.2339}, {"kind": "oklch", "l": 0.5, "c": 0.1, "h": 20}, 0.5, "srgb"]}
+{"fn": "mixColors", "args": [{"kind": "oklch", "l": 0.627955, "c": 0.257683, "h": 29.2339}, {"kind": "oklch", "l": 0.5, "c": 0.1, "h": 20}, 0.5, "oklch"]}
+{"fn": "mixColors", "args": [{"kind": "oklch", "l": 0.627955, "c": 0.257683, "h": 29.2339}, {"kind": "oklch", "l": 0.5, "c": 0.1, "h": 20}, 1]}
+{"fn": "mixColors", "args": [{"kind": "oklch", "l": 0.627955, "c": 0.257683, "h": 29.2339}, {"kind": "oklch", "l": 0.5, "c": 0.1, "h": 20}, 1, "srgb"]}
+{"fn": "mixColors", "args": [{"kind": "oklch", "l": 0.627955, "c": 0.257683, "h": 29.2339}, {"kind": "oklch", "l": 0.5, "c": 0.1, "h": 20}, 1, "oklch"]}
+{"fn": "mixColors", "args": [{"kind": "oklch", "l": 0.5, "c": 0, "h": 0}, {"kind": "oklch", "l": 0.9, "c": 0.2, "h": 90}, 0]}
+{"fn": "mixColors", "args": [{"kind": "oklch", "l": 0.5, "c": 0, "h": 0}, {"kind": "oklch", "l": 0.9, "c": 0.2, "h": 90}, 0, "srgb"]}
+{"fn": "mixColors", "args": [{"kind": "oklch", "l": 0.5, "c": 0, "h": 0}, {"kind": "oklch", "l": 0.9, "c": 0.2, "h": 90}, 0, "oklch"]}
+{"fn": "mixColors", "args": [{"kind": "oklch", "l": 0.5, "c": 0, "h": 0}, {"kind": "oklch", "l": 0.9, "c": 0.2, "h": 90}, 0.25]}
+{"fn": "mixColors", "args": [{"kind": "oklch", "l": 0.5, "c": 0, "h": 0}, {"kind": "oklch", "l": 0.9, "c": 0.2, "h": 90}, 0.25, "srgb"]}
+{"fn": "mixColors", "args": [{"kind": "oklch", "l": 0.5, "c": 0, "h": 0}, {"kind": "oklch", "l": 0.9, "c": 0.2, "h": 90}, 0.25, "oklch"]}
+{"fn": "mixColors", "args": [{"kind": "oklch", "l": 0.5, "c": 0, "h": 0}, {"kind": "oklch", "l": 0.9, "c": 0.2, "h": 90}, 0.5]}
+{"fn": "mixColors", "args": [{"kind": "oklch", "l": 0.5, "c": 0, "h": 0}, {"kind": "oklch", "l": 0.9, "c": 0.2, "h": 90}, 0.5, "srgb"]}
+{"fn": "mixColors", "args": [{"kind": "oklch", "l": 0.5, "c": 0, "h": 0}, {"kind": "oklch", "l": 0.9, "c": 0.2, "h": 90}, 0.5, "oklch"]}
+{"fn": "mixColors", "args": [{"kind": "oklch", "l": 0.5, "c": 0, "h": 0}, {"kind": "oklch", "l": 0.9, "c": 0.2, "h": 90}, 1]}
+{"fn": "mixColors", "args": [{"kind": "oklch", "l": 0.5, "c": 0, "h": 0}, {"kind": "oklch", "l": 0.9, "c": 0.2, "h": 90}, 1, "srgb"]}
+{"fn": "mixColors", "args": [{"kind": "oklch", "l": 0.5, "c": 0, "h": 0}, {"kind": "oklch", "l": 0.9, "c": 0.2, "h": 90}, 1, "oklch"]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 250, "g": 251, "b": 252}, {"kind": "oklch", "l": 0, "c": 0.3, "h": 150}, 0]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 250, "g": 251, "b": 252}, {"kind": "oklch", "l": 0, "c": 0.3, "h": 150}, 0, "srgb"]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 250, "g": 251, "b": 252}, {"kind": "oklch", "l": 0, "c": 0.3, "h": 150}, 0, "oklch"]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 250, "g": 251, "b": 252}, {"kind": "oklch", "l": 0, "c": 0.3, "h": 150}, 0.25]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 250, "g": 251, "b": 252}, {"kind": "oklch", "l": 0, "c": 0.3, "h": 150}, 0.25, "srgb"]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 250, "g": 251, "b": 252}, {"kind": "oklch", "l": 0, "c": 0.3, "h": 150}, 0.25, "oklch"]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 250, "g": 251, "b": 252}, {"kind": "oklch", "l": 0, "c": 0.3, "h": 150}, 0.5]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 250, "g": 251, "b": 252}, {"kind": "oklch", "l": 0, "c": 0.3, "h": 150}, 0.5, "srgb"]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 250, "g": 251, "b": 252}, {"kind": "oklch", "l": 0, "c": 0.3, "h": 150}, 0.5, "oklch"]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 250, "g": 251, "b": 252}, {"kind": "oklch", "l": 0, "c": 0.3, "h": 150}, 1]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 250, "g": 251, "b": 252}, {"kind": "oklch", "l": 0, "c": 0.3, "h": 150}, 1, "srgb"]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 250, "g": 251, "b": 252}, {"kind": "oklch", "l": 0, "c": 0.3, "h": 150}, 1, "oklch"]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 0, "g": 0, "b": 0}, {"kind": "rgb", "r": 0, "g": 0, "b": 0}, 0]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 0, "g": 0, "b": 0}, {"kind": "rgb", "r": 0, "g": 0, "b": 0}, 0, "srgb"]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 0, "g": 0, "b": 0}, {"kind": "rgb", "r": 0, "g": 0, "b": 0}, 0, "oklch"]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 0, "g": 0, "b": 0}, {"kind": "rgb", "r": 0, "g": 0, "b": 0}, 0.25]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 0, "g": 0, "b": 0}, {"kind": "rgb", "r": 0, "g": 0, "b": 0}, 0.25, "srgb"]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 0, "g": 0, "b": 0}, {"kind": "rgb", "r": 0, "g": 0, "b": 0}, 0.25, "oklch"]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 0, "g": 0, "b": 0}, {"kind": "rgb", "r": 0, "g": 0, "b": 0}, 0.5]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 0, "g": 0, "b": 0}, {"kind": "rgb", "r": 0, "g": 0, "b": 0}, 0.5, "srgb"]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 0, "g": 0, "b": 0}, {"kind": "rgb", "r": 0, "g": 0, "b": 0}, 0.5, "oklch"]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 0, "g": 0, "b": 0}, {"kind": "rgb", "r": 0, "g": 0, "b": 0}, 1]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 0, "g": 0, "b": 0}, {"kind": "rgb", "r": 0, "g": 0, "b": 0}, 1, "srgb"]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 0, "g": 0, "b": 0}, {"kind": "rgb", "r": 0, "g": 0, "b": 0}, 1, "oklch"]}
+{"fn": "mixColors", "args": [{"kind": "oklch", "l": 0, "c": 0.3, "h": 150}, {"kind": "oklch", "l": 0.7, "c": 0.37, "h": 145}, 0]}
+{"fn": "mixColors", "args": [{"kind": "oklch", "l": 0, "c": 0.3, "h": 150}, {"kind": "oklch", "l": 0.7, "c": 0.37, "h": 145}, 0, "srgb"]}
+{"fn": "mixColors", "args": [{"kind": "oklch", "l": 0, "c": 0.3, "h": 150}, {"kind": "oklch", "l": 0.7, "c": 0.37, "h": 145}, 0, "oklch"]}
+{"fn": "mixColors", "args": [{"kind": "oklch", "l": 0, "c": 0.3, "h": 150}, {"kind": "oklch", "l": 0.7, "c": 0.37, "h": 145}, 0.25]}
+{"fn": "mixColors", "args": [{"kind": "oklch", "l": 0, "c": 0.3, "h": 150}, {"kind": "oklch", "l": 0.7, "c": 0.37, "h": 145}, 0.25, "srgb"]}
+{"fn": "mixColors", "args": [{"kind": "oklch", "l": 0, "c": 0.3, "h": 150}, {"kind": "oklch", "l": 0.7, "c": 0.37, "h": 145}, 0.25, "oklch"]}
+{"fn": "mixColors", "args": [{"kind": "oklch", "l": 0, "c": 0.3, "h": 150}, {"kind": "oklch", "l": 0.7, "c": 0.37, "h": 145}, 0.5]}
+{"fn": "mixColors", "args": [{"kind": "oklch", "l": 0, "c": 0.3, "h": 150}, {"kind": "oklch", "l": 0.7, "c": 0.37, "h": 145}, 0.5, "srgb"]}
+{"fn": "mixColors", "args": [{"kind": "oklch", "l": 0, "c": 0.3, "h": 150}, {"kind": "oklch", "l": 0.7, "c": 0.37, "h": 145}, 0.5, "oklch"]}
+{"fn": "mixColors", "args": [{"kind": "oklch", "l": 0, "c": 0.3, "h": 150}, {"kind": "oklch", "l": 0.7, "c": 0.37, "h": 145}, 1]}
+{"fn": "mixColors", "args": [{"kind": "oklch", "l": 0, "c": 0.3, "h": 150}, {"kind": "oklch", "l": 0.7, "c": 0.37, "h": 145}, 1, "srgb"]}
+{"fn": "mixColors", "args": [{"kind": "oklch", "l": 0, "c": 0.3, "h": 150}, {"kind": "oklch", "l": 0.7, "c": 0.37, "h": 145}, 1, "oklch"]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 5, "g": 5, "b": 9}, {"kind": "oklch", "l": 1, "c": 0.3, "h": 150}, 0]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 5, "g": 5, "b": 9}, {"kind": "oklch", "l": 1, "c": 0.3, "h": 150}, 0, "srgb"]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 5, "g": 5, "b": 9}, {"kind": "oklch", "l": 1, "c": 0.3, "h": 150}, 0, "oklch"]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 5, "g": 5, "b": 9}, {"kind": "oklch", "l": 1, "c": 0.3, "h": 150}, 0.25]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 5, "g": 5, "b": 9}, {"kind": "oklch", "l": 1, "c": 0.3, "h": 150}, 0.25, "srgb"]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 5, "g": 5, "b": 9}, {"kind": "oklch", "l": 1, "c": 0.3, "h": 150}, 0.25, "oklch"]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 5, "g": 5, "b": 9}, {"kind": "oklch", "l": 1, "c": 0.3, "h": 150}, 0.5]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 5, "g": 5, "b": 9}, {"kind": "oklch", "l": 1, "c": 0.3, "h": 150}, 0.5, "srgb"]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 5, "g": 5, "b": 9}, {"kind": "oklch", "l": 1, "c": 0.3, "h": 150}, 0.5, "oklch"]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 5, "g": 5, "b": 9}, {"kind": "oklch", "l": 1, "c": 0.3, "h": 150}, 1]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 5, "g": 5, "b": 9}, {"kind": "oklch", "l": 1, "c": 0.3, "h": 150}, 1, "srgb"]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 5, "g": 5, "b": 9}, {"kind": "oklch", "l": 1, "c": 0.3, "h": 150}, 1, "oklch"]}
+{"fn": "mixColors", "args": [{"kind": "indexed", "index": 0}, {"kind": "indexed", "index": 9}, -0.1]}
+{"fn": "mixColors", "args": [{"kind": "indexed", "index": 0}, {"kind": "indexed", "index": 9}, 1.1]}
+{"fn": "mixColors", "args": [{"kind": "indexed", "index": 0}, {"kind": "indexed", "index": 9}, {"$num": "NaN"}]}
+{"fn": "mixColors", "args": [{"kind": "indexed", "index": 0}, {"kind": "indexed", "index": 9}, {"$num": "Infinity"}]}
+{"fn": "mixColors", "args": [{"kind": "indexed", "index": 0}, {"kind": "indexed", "index": 9}, 0.5, "hsl"]}
+{"fn": "mixColors", "args": [{"kind": "rgb", "r": 1}, {"kind": "indexed", "index": 9}, 0.5, "srgb"]}
+{"fn": "styleText", "args": ["Ready", {}, "truecolor"]}
+{"fn": "styleText", "args": ["Ready", {}, "256color"]}
+{"fn": "styleText", "args": ["Ready", {"fg": {"kind": "rgb", "r": 18, "g": 52, "b": 86}}, "truecolor"]}
+{"fn": "styleText", "args": ["Ready", {"fg": {"kind": "rgb", "r": 18, "g": 52, "b": 86}}, "256color"]}
+{"fn": "styleText", "args": ["Ready", {"bg": {"kind": "indexed", "index": 9}}, "truecolor"]}
+{"fn": "styleText", "args": ["Ready", {"bg": {"kind": "indexed", "index": 9}}, "256color"]}
+{"fn": "styleText", "args": ["Ready", {"fg": {"kind": "rgb", "r": 18, "g": 52, "b": 86}, "bg": {"kind": "indexed", "index": 9}, "bold": true, "italic": true}, "truecolor"]}
+{"fn": "styleText", "args": ["Ready", {"fg": {"kind": "rgb", "r": 18, "g": 52, "b": 86}, "bg": {"kind": "indexed", "index": 9}, "bold": true, "italic": true}, "256color"]}
+{"fn": "styleText", "args": ["Ready", {"bold": true, "dim": true}, "truecolor"]}
+{"fn": "styleText", "args": ["Ready", {"bold": true, "dim": true}, "256color"]}
+{"fn": "styleText", "args": ["Ready", {"dim": true}, "truecolor"]}
+{"fn": "styleText", "args": ["Ready", {"dim": true}, "256color"]}
+{"fn": "styleText", "args": ["Ready", {"underline": true, "inverse": true, "strikethrough": true}, "truecolor"]}
+{"fn": "styleText", "args": ["Ready", {"underline": true, "inverse": true, "strikethrough": true}, "256color"]}
+{"fn": "styleText", "args": ["Ready", {"fg": {"kind": "oklch", "l": 0.627955, "c": 0.257683, "h": 29.2339}, "bg": {"kind": "oklch", "l": 0.5, "c": 0.1, "h": 20}, "bold": true, "dim": true, "italic": true, "underline": true, "inverse": true, "strikethrough": true}, "truecolor"]}
+{"fn": "styleText", "args": ["Ready", {"fg": {"kind": "oklch", "l": 0.627955, "c": 0.257683, "h": 29.2339}, "bg": {"kind": "oklch", "l": 0.5, "c": 0.1, "h": 20}, "bold": true, "dim": true, "italic": true, "underline": true, "inverse": true, "strikethrough": true}, "256color"]}
+{"fn": "styleText", "args": ["Ready", {"bold": false, "italic": 0, "underline": "yes"}, "truecolor"]}
+{"fn": "styleText", "args": ["Ready", {"bold": false, "italic": 0, "underline": "yes"}, "256color"]}
+{"fn": "styleText", "args": ["", {"bold": true}, "truecolor"]}
+{"fn": "styleText", "args": ["h\u00e9llo \ud83c\udfa8", {"fg": {"kind": "indexed", "index": 16}}, "256color"]}
+{"fn": "styleTextWithAnsi", "args": ["x", null, null, {}]}
+{"fn": "styleTextWithAnsi", "args": ["x", null, null, {"bold": true, "strikethrough": true}]}
+{"fn": "styleTextWithAnsi", "args": ["x", null, null, {"fg": {"kind": "indexed", "index": 0}, "dim": true}]}
+{"fn": "styleTextWithAnsi", "args": ["x", "\u001b[31m", null, {}]}
+{"fn": "styleTextWithAnsi", "args": ["x", "\u001b[31m", null, {"bold": true, "strikethrough": true}]}
+{"fn": "styleTextWithAnsi", "args": ["x", "\u001b[31m", null, {"fg": {"kind": "indexed", "index": 0}, "dim": true}]}
+{"fn": "styleTextWithAnsi", "args": ["x", null, "\u001b[41m", {}]}
+{"fn": "styleTextWithAnsi", "args": ["x", null, "\u001b[41m", {"bold": true, "strikethrough": true}]}
+{"fn": "styleTextWithAnsi", "args": ["x", null, "\u001b[41m", {"fg": {"kind": "indexed", "index": 0}, "dim": true}]}
+{"fn": "styleTextWithAnsi", "args": ["x", "\u001b[31m", "\u001b[41m", {}]}
+{"fn": "styleTextWithAnsi", "args": ["x", "\u001b[31m", "\u001b[41m", {"bold": true, "strikethrough": true}]}
+{"fn": "styleTextWithAnsi", "args": ["x", "\u001b[31m", "\u001b[41m", {"fg": {"kind": "indexed", "index": 0}, "dim": true}]}
+{"fn": "styleTextWithAnsi", "args": ["x", "", "", {}]}
+{"fn": "styleTextWithAnsi", "args": ["x", "", "", {"bold": true, "strikethrough": true}]}
+{"fn": "styleTextWithAnsi", "args": ["x", "", "", {"fg": {"kind": "indexed", "index": 0}, "dim": true}]}

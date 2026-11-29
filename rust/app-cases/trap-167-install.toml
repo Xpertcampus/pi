@@ -1,0 +1,4 @@
+bin.name = "pi"
+args = ["install", "İstanbul"]
+status.code = 1
+fs.sandbox = true

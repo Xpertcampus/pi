@@ -1,0 +1,2225 @@
+//! Interactive mode, slice 1 (ADR-017): `modes/interactive/interactive-mode.ts` from `init()` to the idle editor,
+//! with `tui-renderer.ts`, `chat-viewport.ts` and `theme/theme-controller.ts`: the startup header, the managed-tool
+//! warnings, the editor, the footer, the title, the double Ctrl+C exit (500 ms), SIGTERM/SIGHUP shutdown, resize,
+//! and the fullscreen transcript printed on exit. Both renderers (`--tui-mode regular|fullscreen`).
+//!
+//! [`prepare`] decides, before the terminal is touched, whether a run is within the slice; anything else goes back
+//! to the original. [`run`] then owns the process until it exits.
+//!
+//! Slice 2: a submitted prompt runs on the agent session (`agent`, print mode's agent loop on a worker thread), and
+//! its events show as in `handleEvent`: the user message, the streamed assistant reply as Markdown, the working
+//! indicator in the editor's top border, the retry countdown, and the footer's token, cost and context numbers.
+//!
+//! Slice 3: the tool call rows (`tools`, `ToolExecutionComponent` with the read, bash and ls renderers), the slash
+//! command autocomplete (the editor's `CombinedAutocompleteProvider` with the built-in commands and `/llama`,
+//! `/mcp`), and Escape aborting a running prompt (the worker's `http::Abort`).
+//!
+//! shortcut: slash commands themselves (all of them show the warning and keep the text), `!` bash commands,
+//! prompts while the agent works (steering and follow-ups), the rows of edit, write, grep, find and extension tools
+//! (a warning stands in for each call), expanding rows, Escape during a retry delay (`abortRetry`), the app actions
+//! other than Ctrl+C/Ctrl+D/Escape, suspend (Ctrl+Z, SIGTSTP), extensions and sessions are later slices. Their keys
+//! are consumed as the original consumes them; a prompt the slice cannot send shows a warning and stays in the
+//! editor.
+
+mod agent;
+pub mod components;
+mod git;
+pub mod messages;
+pub mod theme;
+pub mod tools;
+
+use std::cell::{Cell, RefCell};
+use std::collections::HashMap;
+use std::path::{Path, PathBuf};
+use std::rc::{Rc, Weak};
+use std::time::Instant;
+
+use tui_rs::capabilities;
+use tui_rs::components::Spacer;
+use tui_rs::layout::{Basis, ScrollView, ScrollViewOptions, Scrollbar, StackEntry, VStack};
+use tui_rs::markdown::Markdown;
+use tui_rs::runtime::{self, Deferred};
+use tui_rs::terminal::{Env, ProcessTerminal};
+use tui_rs::tui::{
+    Component, ComponentRef, Container, StopOptions, TerminalColors, Tui, TuiMode, TuiRef,
+};
+
+use self::components::{
+    CustomEditor, DynamicBorder, ExpandableText, Footer, FooterData, ThemedText, key_hint,
+    key_text, pi_logo_lines, raw_key_hint,
+};
+use self::messages::{AssistantMessage, StatusIndicator, StatusKind, UserMessage};
+use self::theme::ColorMode;
+use self::tools::{Paths, ToolExecution, ToolResult};
+use super::config::{self, AppMode, Context, Prepared};
+use super::session::Unsupported;
+
+/// `APP_TITLE` and `APP_NAME` of the unbranded package.
+const APP_TITLE: &str = "π";
+const APP_NAME: &str = "pi";
+/// `TERMINAL_QUERY_TIMEOUT_MS` (theme-controller.ts:25).
+const TERMINAL_QUERY_TIMEOUT_MS: f64 = 100.0;
+
+fn unsupported<T>(why: &str) -> Result<T, Unsupported> {
+    Err(Unsupported(format!("interactive: {why}")))
+}
+
+/// `BUILTIN_SLASH_COMMANDS` (`core/slash-commands.ts`): name, description, argument hint.
+const BUILTIN_SLASH_COMMANDS: [(&str, &str, Option<&str>); 24] = [
+    ("settings", "Open settings menu", None),
+    (
+        "model",
+        "Select model (opens selector UI)",
+        Some("<provider/model>"),
+    ),
+    ("tree", "Navigate session tree (switch branches)", None),
+    ("thinking", "Set thinking level", Some("<level>")),
+    (
+        "scoped-models",
+        "Enable/disable models for Ctrl+P cycling",
+        None,
+    ),
+    (
+        "export",
+        "Export session (HTML default, or specify path: .html/.jsonl)",
+        None,
+    ),
+    (
+        "import",
+        "Import a JSONL session, preserving its ID and working directory",
+        None,
+    ),
+    (
+        "share",
+        "Share session via a Radius artifact or a GitHub gist",
+        None,
+    ),
+    (
+        "bug",
+        "Report a bug to the Pi developers",
+        Some("<description>"),
+    ),
+    ("copy", "Copy last agent message to clipboard", None),
+    ("name", "Set session display name", None),
+    ("session", "Show session info and stats", None),
+    ("changelog", "Show changelog entries", None),
+    ("hotkeys", "Show all keyboard shortcuts", None),
+    (
+        "fork",
+        "Create a new fork from a previous user message",
+        None,
+    ),
+    (
+        "clone",
+        "Duplicate the current session at the current position",
+        None,
+    ),
+    (
+        "trust",
+        "Save project trust decision for future sessions",
+        None,
+    ),
+    (
+        "login",
+        "Configure provider authentication",
+        Some("<provider>"),
+    ),
+    ("logout", "Remove provider authentication", None),
+    ("new", "Start a new session", None),
+    ("compact", "Manually compact the session context", None),
+    ("resume", "Resume another session", None),
+    (
+        "reload",
+        "Reload keybindings, extensions, skills, prompts, themes, and context files",
+        None,
+    ),
+    ("quit", "Quit pi", None),
+];
+
+/// Everything the slice needs, decided before the terminal is touched.
+pub struct Plan {
+    tui_mode: TuiMode,
+    version: String,
+    cwd: String,
+    agent_dir: PathBuf,
+    env: HashMap<String, String>,
+    footer: FooterData,
+    /// The managed-tool statuses `ensureTool` reports, in order (`fd`, then `rg`).
+    tool_warnings: Vec<String>,
+    /// `ensureTool("fd")`'s path, for the autocomplete provider.
+    fd_path: Option<String>,
+    /// `setLastChangelogVersion(VERSION)` on a fresh install: the settings file and what it then holds.
+    changelog_write: Option<(PathBuf, String)>,
+    /// `getCapabilities().hyperlinks`, for Markdown links.
+    hyperlinks: bool,
+    /// `getTerminalColorMode()`.
+    color_mode: ColorMode,
+    /// `getPackageDir()`, for the read rows of pi's own docs.
+    package_dir: String,
+    /// The session as checked: the first request's auth, its header and file, and what a resumed one shows.
+    session: agent::Checked,
+    /// `formatResumeCommand()`'s session, printed on exit once its file exists; `/new` moves it to the new one.
+    resume: RefCell<Option<Resume>>,
+    /// Whether `/session`'s cache warming status is ported for the model: a model with a prompt cache lifetime is
+    /// declined in `prepare`, and on anthropic-messages a reasoning request gives another reason.
+    warming_inactive: bool,
+    /// `FooterDataProvider`'s git paths, found once at startup.
+    git: Option<git::GitPaths>,
+}
+
+/// Whether `name` runs from `PATH` (`spawnSync(name, ["--version"])` without ENOENT).
+fn command_exists(name: &str, path: Option<&str>) -> bool {
+    use std::os::unix::fs::PermissionsExt;
+    path.unwrap_or_default().split(':').any(|dir| {
+        let dir = if dir.is_empty() { "." } else { dir };
+        std::fs::metadata(Path::new(dir).join(name))
+            .is_ok_and(|m| m.is_file() && m.permissions().mode() & 0o111 != 0)
+    })
+}
+
+/// `getToolPath(tool)`: the agent dir's `bin`, then the first system name on `PATH` (as a bare command name).
+fn tool_path(
+    agent_dir: &Path,
+    binary: &str,
+    system_names: &[&str],
+    path: Option<&str>,
+) -> Option<String> {
+    let local = agent_dir.join("bin").join(binary);
+    if local.exists() {
+        return Some(local.to_string_lossy().into_owned());
+    }
+    system_names
+        .iter()
+        .find(|n| command_exists(n, path))
+        .map(|n| n.to_string())
+}
+
+fn tool_path_exists(
+    agent_dir: &Path,
+    binary: &str,
+    system_names: &[&str],
+    path: Option<&str>,
+) -> bool {
+    tool_path(agent_dir, binary, system_names, path).is_some()
+}
+
+/// `isOfflineModeEnabled()`.
+fn offline(env: &HashMap<String, String>) -> bool {
+    env.get("PI_OFFLINE").is_some_and(|v| {
+        v == "1" || v.eq_ignore_ascii_case("true") || v.eq_ignore_ascii_case("yes")
+    })
+}
+
+/// Decides whether an interactive run is within slice 1, and gathers what it shows. Declines (with a reason)
+/// for everything the slice does not port.
+pub fn prepare(prepared: &Prepared, ctx: &Context) -> Result<Plan, Unsupported> {
+    if prepared.app_mode != AppMode::Interactive {
+        return unsupported("not interactive");
+    }
+    if !cfg!(unix) {
+        return unsupported("not unix");
+    }
+    if !(ctx.stdin_is_tty && ctx.stdout_is_tty) {
+        return unsupported("no tty");
+    }
+    let p = &prepared.parsed;
+    let flags_in_scope = p.api_key.is_none()
+        && p.system_prompt.is_none()
+        && p.append_system_prompt.is_none()
+        && p.models.is_none()
+        && p.tools.is_none()
+        && p.exclude_tools.is_none()
+        && !p.no_tools
+        && !p.no_builtin_tools
+        && p.extensions.is_none()
+        && !p.no_extensions
+        && !p.no_mcp
+        && !p.no_skills
+        && p.skills.is_none()
+        && p.prompt_templates.is_none()
+        && !p.no_prompt_templates
+        && p.themes.is_none()
+        && p.use_theme.is_none()
+        && !p.no_themes
+        && !p.no_context_files
+        && !p.offline
+        && !p.verbose
+        && p.project_trust_override.is_none()
+        && p.file_args.is_empty()
+        && p.unknown_flags.is_empty()
+        && p.diagnostics.is_empty();
+    if !flags_in_scope {
+        return unsupported("flags outside the slice");
+    }
+    if prepared.initial_message.is_some() || !prepared.messages.is_empty() {
+        return unsupported("initial prompt");
+    }
+    if prepared.config.runtime_error().is_some() {
+        return unsupported("startup diagnostics");
+    }
+    let env = &ctx.env;
+    let get = |k: &str| env.get(k).cloned();
+    // Online startup checks (catalog refresh, version check, package updates, tool downloads) are not ported.
+    if !offline(env) || get("PI_SKIP_VERSION_CHECK").is_none_or(|v| v.is_empty()) {
+        return unsupported("online startup checks");
+    }
+    let caps = capabilities::detect(&get);
+    if caps.images.is_some() {
+        return unsupported("terminal with images");
+    }
+    // Bold, italic and the other modifiers go through chalk, which draws nothing at level 0.
+    if !theme::chalk_enabled(env) {
+        return unsupported("chalk colour level");
+    }
+    // tmux needs the hyperlink probe and the keyboard check; Apple Terminal the wordmark and the Shift+Enter fix.
+    for name in ["TMUX", "STY", "ZELLIJ", "OSC7577_TOKEN"] {
+        if env.contains_key(name) {
+            return unsupported("multiplexer or resume token");
+        }
+    }
+    if get("TERM_PROGRAM").as_deref() == Some("Apple_Terminal") {
+        return unsupported("Apple Terminal");
+    }
+    let model = &prepared.model;
+    if model.provider == "anthropic" {
+        // The subscription warning needs the auth type; only plain API keys are in scope.
+        let auth = prepared
+            .config
+            .registry
+            .request_auth("anthropic", env)
+            .map_err(Unsupported)?;
+        let plain_key = auth.as_ref().is_some_and(|a| {
+            a.headers.is_empty()
+                && a.api_key
+                    .as_deref()
+                    .is_some_and(|k| !k.starts_with("sk-ant-oat"))
+        });
+        if !plain_key {
+            return unsupported("anthropic subscription auth");
+        }
+    }
+    // Cache warming (`core/cache-warmer.ts`) is not ported: with a prompt cache lifetime the original sends refresh
+    // requests while idle, which a Rust session would silently skip.
+    if model.raw.get("promptCache").is_some() {
+        return unsupported("cache warming (model with a prompt cache lifetime)");
+    }
+    if model.provider == "kimi-coding" {
+        return unsupported("subscription provider");
+    }
+
+    let cwd = config::resolve_path(&ctx.cwd, Path::new("."));
+    // The user's skills become `/skill:<name>` commands in the autocomplete; none are loaded here.
+    if get("HOME").is_some_and(|h| Path::new(&h).join(".agents/skills").exists()) {
+        return unsupported("user skills (skill commands)");
+    }
+    let context_files = super::session::load_context_files(&cwd, &prepared.config.agent_dir)?;
+    if !context_files.is_empty() {
+        return unsupported("context files (loaded resources listing)");
+    }
+
+    // Settings the interactive startup reads that print mode does not: the theme and the changelog version.
+    let version = config::help::package_info(&ctx.docs_dir).map_err(|d| Unsupported(d.0.into()))?;
+    let settings_path = prepared.config.agent_dir.join("settings.json");
+    let mut changelog_write = None;
+    let settings: serde_json::Map<String, serde_json::Value> =
+        match std::fs::read_to_string(&settings_path) {
+            Ok(text) => serde_json::from_str(config::json::strip_bom(&text))
+                .map_err(|_| Unsupported("interactive: settings.json".into()))?,
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => serde_json::Map::new(),
+            Err(_) => return unsupported("settings.json unreadable"),
+        };
+    if settings.contains_key("theme") {
+        return unsupported("theme setting");
+    }
+    // Settings the chat components read; only their defaults are ported.
+    for key in [
+        "hideThinkingBlock",
+        "outputPad",
+        "markdown",
+        "showTerminalProgress",
+    ] {
+        if settings.contains_key(key) {
+            return unsupported("chat display settings");
+        }
+    }
+    match settings.get("lastChangelogVersion") {
+        None => {
+            // A fresh install records the version and shows no changelog.
+            let mut next = settings.clone();
+            next.insert(
+                "lastChangelogVersion".into(),
+                serde_json::Value::String(version.clone()),
+            );
+            let text = serde_json::to_string_pretty(&serde_json::Value::Object(next))
+                .map_err(|e| Unsupported(e.to_string()))?;
+            changelog_write = Some((settings_path, text));
+        }
+        Some(serde_json::Value::String(v)) if *v == version => {}
+        Some(_) => return unsupported("changelog to show"),
+    }
+
+    let tui_mode = match p.tui_mode.as_deref() {
+        Some("regular") => TuiMode::Regular,
+        _ => TuiMode::Fullscreen,
+    };
+    let path = get("PATH");
+    let mut tool_warnings = Vec::new();
+    let fd_path = tool_path(
+        &prepared.config.agent_dir,
+        "fd",
+        &["fd", "fdfind"],
+        path.as_deref(),
+    );
+    for (name, binary, system) in [
+        ("fd", "fd", &["fd", "fdfind"][..]),
+        ("ripgrep", "rg", &["rg"][..]),
+    ] {
+        if !tool_path_exists(&prepared.config.agent_dir, binary, system, path.as_deref()) {
+            tool_warnings.push(format!(
+                "{name} not found. Offline mode enabled, skipping download."
+            ));
+        }
+    }
+    let thinking = prepared.config.settings.thinking_level(
+        prepared.thinking_level.as_deref(),
+        &model.provider,
+        &model.id,
+    );
+    let thinking = super::ai::clamp_thinking_level(model, &thinking);
+    let mut providers: Vec<&str> = prepared
+        .config
+        .registry
+        .available()
+        .iter()
+        .map(|m| m.provider.as_str())
+        .collect();
+    providers.sort_unstable();
+    providers.dedup();
+    let cwd_text = cwd
+        .to_str()
+        .ok_or(Unsupported("interactive: path".into()))?
+        .to_string();
+    // The worker builds the same session; anything it would decline is declined here, before the terminal.
+    let session = agent::check(prepared, ctx)?;
+    for message in &session.transcript {
+        let content = message["content"].as_array().into_iter().flatten();
+        match message["role"].as_str() {
+            Some("user") if user_text(message).starts_with("<skill name=\"") => {
+                return unsupported("resumed skill invocation");
+            }
+            Some("assistant") => {
+                for c in content.filter(|c| c["type"] == "toolCall") {
+                    if !tools::has_renderer(c["name"].as_str().unwrap_or("")) {
+                        return unsupported("resumed tool row");
+                    }
+                }
+            }
+            _ => {}
+        }
+    }
+    Ok(Plan {
+        tui_mode,
+        version,
+        cwd: cwd_text.clone(),
+        agent_dir: prepared.config.agent_dir.clone(),
+        env: env.clone(),
+        footer: FooterData {
+            cwd: cwd_text,
+            home: get("HOME")
+                .or_else(|| get("USERPROFILE"))
+                .filter(|h| !h.is_empty()),
+            model_id: model.id.clone(),
+            provider: model.provider.clone(),
+            reasoning: model.reasoning,
+            thinking_level: thinking,
+            context_window: model.context_window,
+            auto_compact: true,
+            available_provider_count: Cell::new(providers.len()),
+            branch: RefCell::new(None),
+            session_name: RefCell::new(session.session_name.clone()),
+        },
+        tool_warnings,
+        fd_path,
+        changelog_write,
+        hyperlinks: caps.hyperlinks,
+        color_mode: if caps.true_color {
+            ColorMode::TrueColor
+        } else {
+            ColorMode::Color256
+        },
+        package_dir: ctx
+            .docs_dir
+            .parent()
+            .map(|d| d.to_string_lossy().into_owned())
+            .unwrap_or_default(),
+        resume: RefCell::new(resume_command(prepared, &session, &cwd, get("HOME"))),
+        warming_inactive: model.api != "anthropic-messages",
+        session,
+        git: git::find_git_paths(&cwd),
+    })
+}
+
+/// `InteractiveMode` with its `InteractiveThemeController`.
+struct Mode {
+    this: Weak<Mode>,
+    plan: Plan,
+    env: Rc<Env>,
+    terminal: Rc<ProcessTerminal>,
+    /// `this.ui`: follows `this.renderer` across `switchTuiMode`.
+    ui: TuiRef,
+    header_container: Rc<Container>,
+    loaded_resources_container: Rc<Container>,
+    chat_container: Rc<Container>,
+    document_container: Rc<Container>,
+    pending_messages_container: Rc<Container>,
+    status_container: Rc<Container>,
+    widget_container_above: Rc<Container>,
+    widget_container_below: Rc<Container>,
+    editor_container: Rc<Container>,
+    footer_container: Rc<Container>,
+    editor: Rc<CustomEditor>,
+    footer: Rc<Footer>,
+    fullscreen_layout_root: RefCell<Option<ComponentRef>>,
+    is_initialized: Cell<bool>,
+    is_shutting_down: Cell<bool>,
+    last_sigint: Cell<Option<Instant>>,
+    managed_tool_status_started: Cell<bool>,
+    is_bash_mode: Cell<bool>,
+    last_status: RefCell<Option<(ComponentRef, ComponentRef)>>,
+    last_status_message: Rc<RefCell<String>>,
+    signal_ids: RefCell<Vec<u64>>,
+    theme_change_callback: Cell<bool>,
+    // InteractiveThemeController
+    auto_sync: Cell<bool>,
+    terminal_colors: RefCell<Option<TerminalColors>>,
+    color_query: RefCell<Deferred<()>>,
+    scheme_listener: Cell<Option<u64>>,
+    // The agent session (slice 2)
+    /// The worker's prompt channel: `session.prompt(text)`.
+    agent: RefCell<Option<std::sync::mpsc::Sender<agent::Request>>>,
+    /// The worker session's abort signal (`session.abort()`).
+    agent_abort: RefCell<Option<std::sync::Arc<super::http::Abort>>>,
+    /// A prompt runs on the worker (`session.isStreaming`, as the submit handler reads it).
+    is_streaming: Cell<bool>,
+    active_status_indicator: RefCell<Option<Rc<StatusIndicator>>>,
+    streaming_component: RefCell<Option<Rc<AssistantMessage>>>,
+    /// `pendingTools`: the rows of calls without a final result, in insertion order.
+    pending_tools: RefCell<Vec<(String, Rc<ToolExecution>)>>,
+    tool_paths: Rc<Paths>,
+}
+
+fn as_component<T: Component + 'static>(c: &Rc<T>) -> ComponentRef {
+    c.clone()
+}
+
+impl Mode {
+    fn new(plan: Plan) -> Rc<Mode> {
+        let env_map = plan.env.clone();
+        let env: Rc<Env> = Rc::new(move |k| env_map.get(k).cloned());
+        let term_env = env.clone();
+        let terminal = ProcessTerminal::new(move |k| term_env(k));
+        let renderer = create_interactive_tui(plan.tui_mode, &terminal, &plan.agent_dir, &env);
+        let ui = TuiRef::new(renderer);
+        ui.get().set_clear_on_shrink(false);
+        let editor = CustomEditor::new(ui.clone(), 0.0, 5.0);
+        let footer = Rc::new(Footer {
+            stats: RefCell::new(plan.session.stats.clone()),
+            data: FooterData {
+                cwd: plan.footer.cwd.clone(),
+                home: plan.footer.home.clone(),
+                model_id: plan.footer.model_id.clone(),
+                provider: plan.footer.provider.clone(),
+                reasoning: plan.footer.reasoning,
+                thinking_level: plan.footer.thinking_level.clone(),
+                context_window: plan.footer.context_window,
+                auto_compact: plan.footer.auto_compact,
+                available_provider_count: Cell::new(plan.footer.available_provider_count.get()),
+                // getGitBranch() on the first render.
+                branch: RefCell::new(git::resolve_branch(plan.git.as_ref())),
+                session_name: plan.footer.session_name.clone(),
+            },
+        });
+        let tool_paths = Rc::new(Paths {
+            cwd: plan.cwd.clone(),
+            home: plan.env.get("HOME").cloned().unwrap_or_default(),
+            package_dir: plan.package_dir.clone(),
+            hyperlinks: plan.hyperlinks,
+        });
+        let mode = Rc::new_cyclic(|this| Mode {
+            this: this.clone(),
+            plan,
+            env,
+            terminal,
+            ui,
+            header_container: Container::new(),
+            loaded_resources_container: Container::new(),
+            chat_container: Container::new(),
+            document_container: Container::new(),
+            pending_messages_container: Container::new(),
+            status_container: Container::new(),
+            widget_container_above: Container::new(),
+            widget_container_below: Container::new(),
+            editor_container: Container::new(),
+            footer_container: Container::new(),
+            editor,
+            footer,
+            fullscreen_layout_root: RefCell::new(None),
+            is_initialized: Cell::new(false),
+            is_shutting_down: Cell::new(false),
+            last_sigint: Cell::new(None),
+            managed_tool_status_started: Cell::new(false),
+            is_bash_mode: Cell::new(false),
+            last_status: RefCell::new(None),
+            last_status_message: Rc::new(RefCell::new(String::new())),
+            signal_ids: RefCell::new(Vec::new()),
+            theme_change_callback: Cell::new(false),
+            auto_sync: Cell::new(false),
+            terminal_colors: RefCell::new(None),
+            color_query: RefCell::new(Deferred::resolved(())),
+            scheme_listener: Cell::new(None),
+            agent: RefCell::new(None),
+            agent_abort: RefCell::new(None),
+            is_streaming: Cell::new(false),
+            active_status_indicator: RefCell::new(None),
+            streaming_component: RefCell::new(None),
+            pending_tools: RefCell::new(Vec::new()),
+            tool_paths,
+        });
+        mode.document_container
+            .add_child(as_component(&mode.header_container));
+        mode.document_container
+            .add_child(as_component(&mode.loaded_resources_container));
+        mode.document_container
+            .add_child(as_component(&mode.chat_container));
+        mode.editor_container.add_child(as_component(&mode.editor));
+        mode.footer_container.add_child(as_component(&mode.footer));
+        let weak = mode.this.clone();
+        *mode.editor.on_error.borrow_mut() = Some(Rc::new(move |e: String| {
+            if let Some(m) = weak.upgrade() {
+                m.uncaught_crash(&e);
+            }
+        }));
+        // InteractiveThemeController's constructor: the system theme starts in grayscale.
+        theme::mark_terminal_colors_pending();
+        mode.set_theme();
+        mode.bind_terminal_color_scheme_listener();
+        mode
+    }
+
+    fn ui(&self) -> Rc<Tui> {
+        self.ui.get()
+    }
+
+    fn weak(&self) -> Weak<Mode> {
+        self.this.clone()
+    }
+
+    // ---- the theme controller ----
+
+    /// `setTheme("system")`; a theme that cannot be built ends the run as an uncaught error would.
+    fn set_theme(&self) {
+        if let Err(e) = theme::set_system_theme() {
+            self.uncaught_crash(&e);
+        }
+    }
+
+    fn bind_terminal_color_scheme_listener(&self) {
+        let weak = self.weak();
+        let id = self.ui().on_terminal_color_scheme_change(move |scheme| {
+            if let Some(m) = weak.upgrade() {
+                m.apply_terminal_color_scheme_change(scheme);
+            }
+        });
+        self.scheme_listener.set(Some(id));
+    }
+
+    fn set_auto_sync(&self, enabled: bool) {
+        if self.auto_sync.get() == enabled {
+            return;
+        }
+        self.auto_sync.set(enabled);
+        self.ui().set_terminal_color_scheme_notifications(enabled);
+    }
+
+    fn disable_auto_sync(&self) {
+        self.set_auto_sync(false);
+    }
+
+    /// `applyThemeName("system")`: the theme, then `notifyChanged()`.
+    fn apply_theme_name(&self) {
+        self.set_theme();
+        if self.theme_change_callback.get() {
+            // `onThemeChange` callback of init().
+            self.ui().invalidate();
+            self.update_editor_border_color();
+            self.ui().request_render(false);
+        }
+        self.notify_changed();
+    }
+
+    fn notify_changed(&self) {
+        self.ui().invalidate();
+        self.update_editor_border_color();
+    }
+
+    /// `applyFromSettings()`: no theme setting, so the system theme, following the terminal.
+    fn apply_from_settings(&self) {
+        self.set_auto_sync(true);
+        self.apply_theme_name();
+        self.query_terminal_colors();
+    }
+
+    /// `queryTerminalColors()` with `requestTerminalColors`: apply on completion or timeout, and late replies.
+    fn query_terminal_colors(&self) {
+        let weak = self.weak();
+        let late: Rc<dyn Fn(TerminalColors)> = Rc::new(move |colors| {
+            if let Some(m) = weak.upgrade() {
+                m.apply_terminal_colors(colors);
+            }
+        });
+        let query = self
+            .ui()
+            .query_terminal_colors(TERMINAL_QUERY_TIMEOUT_MS, Some(late));
+        let settled = Deferred::default();
+        *self.color_query.borrow_mut() = settled.clone();
+        let weak = self.weak();
+        runtime::spawn(async move {
+            let colors = query.await;
+            if let Some(m) = weak.upgrade() {
+                m.apply_terminal_colors(colors);
+            }
+            settled.resolve(());
+        });
+    }
+
+    /// `applyTerminalColors(reported)`: re-renders only when they changed.
+    fn apply_terminal_colors(&self, reported: TerminalColors) {
+        let previous = self.terminal_colors.borrow().clone();
+        let next = TerminalColors {
+            foreground: reported
+                .foreground
+                .or(previous.as_ref().and_then(|p| p.foreground)),
+            background: reported
+                .background
+                .or(previous.as_ref().and_then(|p| p.background)),
+            palette: reported
+                .palette
+                .or(previous.as_ref().and_then(|p| p.palette.clone())),
+        };
+        if previous.as_ref() == Some(&next) {
+            return;
+        }
+        *self.terminal_colors.borrow_mut() = Some(next.clone());
+        theme::set_terminal_colors(next);
+        // reapplyForTerminal: the system theme is regenerated.
+        self.apply_theme_name();
+        self.ui().invalidate();
+        self.ui().request_render(false);
+    }
+
+    /// `applyTerminalColorSchemeChange(scheme)`.
+    fn apply_terminal_color_scheme_change(&self, scheme: &str) {
+        if !self.auto_sync.get() {
+            return;
+        }
+        let previous = theme::get_terminal_theme().ok();
+        theme::set_terminal_color_scheme(Some(scheme.to_string()));
+        if theme::get_terminal_theme().ok() != previous {
+            self.apply_theme_name();
+        }
+        self.query_terminal_colors();
+    }
+
+    fn rebind_tui(&self) {
+        if let Some(id) = self.scheme_listener.take() {
+            self.ui().off_terminal_color_scheme_change(id);
+        }
+        self.bind_terminal_color_scheme_listener();
+        self.ui()
+            .set_terminal_color_scheme_notifications(self.auto_sync.get());
+    }
+
+    // ---- interactive-mode.ts ----
+
+    fn update_editor_border_color(&self) {
+        if self.is_bash_mode.get() {
+            self.editor.set_border_token("bashMode");
+        } else {
+            let level = self.plan.footer.thinking_level.as_str();
+            self.editor
+                .set_border_token(theme::Theme::thinking_border_token(level));
+        }
+        self.ui().request_render(false);
+    }
+
+    /// `updateTerminalTitle()`.
+    fn update_terminal_title(&self) {
+        let base = Path::new(&self.plan.cwd)
+            .file_name()
+            .map(|n| n.to_string_lossy().into_owned())
+            .unwrap_or_default();
+        let title = match self.footer.data.session_name.borrow().as_deref() {
+            Some(name) if !name.is_empty() => format!("{APP_TITLE} - {name} - {base}"),
+            _ => format!("{APP_TITLE} - {base}"),
+        };
+        self.ui().terminal.set_title(&title);
+    }
+
+    /// `renderWidgets()`: no extension widgets, so a spacer above the editor.
+    fn render_widgets(&self) {
+        self.widget_container_above.clear();
+        self.widget_container_above
+            .add_child(Rc::new(Spacer::new(1.0)));
+        self.widget_container_below.clear();
+        self.ui().request_render(false);
+    }
+
+    fn roots(&self) -> Vec<ComponentRef> {
+        vec![
+            as_component(&self.document_container),
+            as_component(&self.pending_messages_container),
+            as_component(&self.status_container),
+            as_component(&self.widget_container_above),
+            as_component(&self.editor_container),
+            as_component(&self.widget_container_below),
+            as_component(&self.footer_container),
+        ]
+    }
+
+    /// `mountInteractiveTui(tui, components)`.
+    fn mount(&self, tui: &Tui, components: Vec<ComponentRef>) {
+        for c in components {
+            tui.add_child(c);
+        }
+        if tui.mode() == TuiMode::Fullscreen {
+            tui.set_layout_root(self.fullscreen_layout_root.borrow().clone());
+        }
+    }
+
+    /// `createChatViewport(...)`: the transcript scroll view over the document, and the input dock.
+    fn create_chat_viewport(&self) -> ComponentRef {
+        let style = |token: &'static str| -> Rc<dyn Fn(&str) -> String> {
+            Rc::new(move |text| theme::theme().fg(token, text))
+        };
+        let transcript = ScrollView::new(
+            as_component(&self.document_container),
+            ScrollViewOptions {
+                follow_end: true,
+                primary: true,
+                scrollbar: Scrollbar::Auto,
+                track_style: Some(style("scrollbarTrack")),
+                thumb_style: Some(style("scrollbarThumb")),
+            },
+        );
+        let shrinkable = |c: ComponentRef, min_size: f64| StackEntry {
+            shrink: Some(1.0),
+            min_size: Some(min_size),
+            ..StackEntry::plain(c)
+        };
+        let dock = VStack::new(
+            vec![
+                shrinkable(as_component(&self.pending_messages_container), 0.0),
+                shrinkable(as_component(&self.status_container), 0.0),
+                shrinkable(as_component(&self.widget_container_above), 0.0),
+                shrinkable(as_component(&self.editor_container), 3.0),
+                shrinkable(as_component(&self.widget_container_below), 0.0),
+                shrinkable(as_component(&self.footer_container), 0.0),
+            ],
+            None,
+        );
+        VStack::new(
+            vec![
+                StackEntry {
+                    basis: Some(Basis::Size(0.0)),
+                    grow: Some(1.0),
+                    shrink: Some(1.0),
+                    min_size: Some(1.0),
+                    ..StackEntry::plain(transcript)
+                },
+                StackEntry {
+                    basis: Some(Basis::Auto),
+                    grow: Some(0.0),
+                    shrink: Some(1.0),
+                    min_size: Some(1.0),
+                    ..StackEntry::plain(dock)
+                },
+            ],
+            None,
+        )
+    }
+
+    fn register_signal_handlers(&self) {
+        self.unregister_signal_handlers();
+        for sig in [runtime::SIGTERM, runtime::SIGHUP] {
+            let weak = self.weak();
+            let id = runtime::on_signal(sig, true, move || {
+                if let Some(m) = weak.upgrade() {
+                    let m = m.clone();
+                    runtime::spawn(async move { m.shutdown(true).await });
+                }
+            });
+            self.signal_ids.borrow_mut().push(id);
+        }
+    }
+
+    fn unregister_signal_handlers(&self) {
+        for id in self.signal_ids.borrow_mut().drain(..) {
+            runtime::off_signal(id);
+        }
+    }
+
+    /// `getChangelogForDisplay()` on a fresh install: the version is recorded, nothing is shown.
+    fn record_changelog_version(&self) {
+        if let Some((path, text)) = &self.plan.changelog_write
+            && std::fs::write(path, text).is_err()
+        {
+            // shortcut: the original records the write error in the settings manager and shows it later.
+        }
+    }
+
+    /// `init()`.
+    async fn init(self: Rc<Self>) {
+        if self.is_initialized.get() {
+            return;
+        }
+        self.register_signal_handlers();
+        self.record_changelog_version();
+        self.render_widgets();
+        *self.fullscreen_layout_root.borrow_mut() = Some(self.create_chat_viewport());
+        self.mount(&self.ui(), self.roots());
+        let weak = self.weak();
+        self.editor.on_action("app.clear", move || {
+            if let Some(m) = weak.upgrade() {
+                m.handle_ctrl_c();
+            }
+        });
+        let weak = self.weak();
+        *self.editor.on_ctrl_d.borrow_mut() = Some(Rc::new(move || {
+            if let Some(m) = weak.upgrade() {
+                m.handle_ctrl_d();
+            }
+        }));
+        let weak = self.weak();
+        *self.editor.on_submit.borrow_mut() = Some(Rc::new(move |text: String| {
+            if let Some(m) = weak.upgrade() {
+                m.handle_startup_submit(&text);
+            }
+        }));
+        let weak = self.weak();
+        runtime::on_message(move |message| {
+            if let Some(m) = weak.upgrade() {
+                m.handle_agent_message(message);
+            }
+        });
+        self.ui().set_focus(Some(as_component(&self.editor)));
+        self.ui().start();
+        self.is_initialized.set(true);
+        // programStatus.report(): idle, sent only to terminals that answered the OSC 7501 query.
+        self.ui()
+            .terminal
+            .set_program_status(serde_json::json!({ "state": "idle", "app": APP_NAME }));
+        self.apply_from_settings();
+        // The header bakes theme colours into its text: wait for the terminal's colours (DA1, or 100 ms).
+        let colors = self.color_query.borrow().clone();
+        colors.await;
+
+        let version = self.plan.version.clone();
+        let collapsed = move || {
+            let t = theme::theme();
+            let compact = [
+                key_hint("app.interrupt", "interrupt"),
+                raw_key_hint(
+                    &format!("{}/{}", key_text("app.clear"), key_text("app.exit")),
+                    "clear/exit",
+                ),
+                raw_key_hint("/", "commands"),
+                raw_key_hint("!", "bash"),
+                key_hint("app.tools.expand", "more"),
+            ]
+            .join(&t.fg("muted", " · "));
+            let (top, bottom) = pi_logo_lines();
+            let with_logo = format!(
+                "{top} {}\n{bottom} {compact}",
+                t.fg("dim", &format!("v{version}"))
+            );
+            let onboarding_compact = t.fg(
+                "dim",
+                &format!(
+                    "Press {} to show full startup help and loaded resources.",
+                    key_text("app.tools.expand")
+                ),
+            );
+            let onboarding = t.fg(
+                "dim",
+                "Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.",
+            );
+            format!("{with_logo}\n{onboarding_compact}\n\n{onboarding}")
+        };
+        // shortcut: the expanded header (Ctrl+O) is not wired; it shows the compact one.
+        let collapsed = Rc::new(collapsed);
+        let expanded = collapsed.clone();
+        let header = ExpandableText::new(move || collapsed(), move || expanded(), false, 1.0, 0.0);
+        self.header_container.add_child(Rc::new(Spacer::new(1.0)));
+        self.header_container.add_child(Rc::new(header));
+        self.header_container.add_child(Rc::new(Spacer::new(1.0)));
+        self.ui().request_render(false);
+
+        // ensureTool("fd") and ensureTool("rg"): offline, so a missing tool is a warning.
+        for warning in self.plan.tool_warnings.clone() {
+            self.show_managed_tool_warning(&warning);
+        }
+        runtime::yield_now().await;
+
+        self.setup_key_handlers();
+        self.ui().request_render(false);
+        self.rebind_current_session().await;
+        self.render_initial_messages();
+        // onThemeChange(...): theme file changes re-render (no watched theme here, but late colour replies do).
+        self.theme_change_callback.set(true);
+        self.watch_git_branch();
+        runtime::yield_now().await;
+        self.ui().render_now(false);
+        // loadAllHighlightLanguages() resolves later, then the UI is invalidated and rendered once more.
+        let weak = self.weak();
+        runtime::set_timeout(1.0, move || {
+            // A grammar that fails to load leaves the eager ones, as the original's rejected import resolves too.
+            let _ = super::highlight::load_all_highlight_languages();
+            if let Some(m) = weak.upgrade()
+                && m.is_initialized.get()
+            {
+                m.ui().invalidate();
+                m.ui().request_render(false);
+            }
+        });
+    }
+
+    /// `footerDataProvider.onBranchChange(() => ui.requestRender())`, with the provider's HEAD watcher.
+    fn watch_git_branch(&self) {
+        let Some(paths) = &self.plan.git else {
+            return;
+        };
+        let stamp = Cell::new(git::head_stamp(paths));
+        let weak = self.weak();
+        runtime::set_interval(500.0, move || {
+            let Some(m) = weak.upgrade() else { return };
+            let Some(paths) = &m.plan.git else { return };
+            let now = git::head_stamp(paths);
+            if stamp.replace(now) == now {
+                return;
+            }
+            let next = git::resolve_branch(Some(paths));
+            if *m.footer.data.branch.borrow() != next {
+                *m.footer.data.branch.borrow_mut() = next;
+                m.ui().request_render(false);
+            }
+        });
+    }
+
+    /// `rebindCurrentSession()` with no extensions: runtime settings, the footer's provider count and the title.
+    async fn rebind_current_session(&self) {
+        // applyRuntimeSettings(): the defaults; the status container is cleared with clearOnShrink off.
+        self.status_container.clear();
+        // bindCurrentSessionExtensions(): only the built-in extensions load, and nothing to list.
+        runtime::yield_now().await;
+        self.setup_autocomplete_provider();
+        self.loaded_resources_container.clear();
+        runtime::yield_now().await;
+        self.update_editor_border_color();
+        self.update_terminal_title();
+    }
+
+    /// `setupAutocompleteProvider()` with `createBaseAutocompleteProvider()`: the built-in commands, then the
+    /// built-in extensions' (`/llama`, `/mcp`); no prompt templates, extensions or skills are loaded.
+    /// shortcut: argument completions (`/model`, `/thinking`, `/login`, `/mcp` arguments) are not ported; those
+    /// prefixes show no list.
+    fn setup_autocomplete_provider(&self) {
+        use tui_rs::autocomplete::{CombinedAutocompleteProvider, SlashCommand};
+        let command = |name: &str, description: &str, hint: Option<&str>| SlashCommand {
+            name: Some(name.into()),
+            value: None,
+            description: Some(description.into()),
+            argument_hint: hint.map(String::from),
+            get_argument_completions: None,
+        };
+        let mut commands: Vec<SlashCommand<'static>> = BUILTIN_SLASH_COMMANDS
+            .iter()
+            .map(|(name, description, hint)| command(name, description, *hint))
+            .collect();
+        commands.push(command("llama", "Manage llama.cpp router models", None));
+        commands.push(command(
+            "mcp",
+            "Manage MCP servers: sign in, reconnect, enable or disable, and change exposure",
+            None,
+        ));
+        let home = self.plan.env.get("HOME").cloned().unwrap_or_default();
+        self.editor
+            .set_autocomplete_provider(Box::new(CombinedAutocompleteProvider {
+                commands,
+                base_path: self.plan.cwd.clone(),
+                fd_path: self.plan.fd_path.clone(),
+                home,
+            }));
+    }
+
+    fn setup_key_handlers(&self) {
+        let weak = self.weak();
+        *self.editor.on_escape.borrow_mut() = Some(Rc::new(move || {
+            let Some(m) = weak.upgrade() else { return };
+            if m.is_streaming.get() {
+                m.restore_queued_messages_to_editor_and_abort();
+            } else if m.is_bash_mode.get() {
+                m.editor.set_text("");
+                m.is_bash_mode.set(false);
+                m.update_editor_border_color();
+            }
+            // shortcut: double Escape on an empty editor opens the session tree in the original; not ported.
+        }));
+        let weak = self.weak();
+        self.editor.on_action("app.clear", move || {
+            if let Some(m) = weak.upgrade() {
+                m.handle_ctrl_c();
+            }
+        });
+        // shortcut: the other app actions are consumed with no effect until their slices port them.
+        for action in [
+            "app.suspend",
+            "app.thinking.cycle",
+            "app.model.cycleForward",
+            "app.model.cycleBackward",
+            "app.model.select",
+            "app.tools.expand",
+            "app.thinking.toggle",
+            "app.editor.external",
+            "app.message.copy",
+            "app.message.followUp",
+            "app.message.dequeue",
+        ] {
+            self.editor.on_action(action, || {});
+        }
+        *self.editor.on_paste_image.borrow_mut() = Some(Rc::new(|| {}));
+        let weak = self.weak();
+        *self.editor.on_change.borrow_mut() = Some(Rc::new(move |text: String| {
+            let Some(m) = weak.upgrade() else { return };
+            let was = m.is_bash_mode.get();
+            m.is_bash_mode.set(
+                text.trim_start_matches(tui_rs::utils::is_js_space)
+                    .starts_with('!'),
+            );
+            if was != m.is_bash_mode.get() {
+                m.update_editor_border_color();
+            }
+        }));
+        self.setup_editor_submit_handler();
+    }
+
+    /// `setupEditorSubmitHandler()`: plain prompts go to the session; the rest is not ported yet.
+    fn setup_editor_submit_handler(&self) {
+        let weak = self.weak();
+        *self.editor.on_submit.borrow_mut() = Some(Rc::new(move |text: String| {
+            let Some(m) = weak.upgrade() else { return };
+            let text = text.trim_matches(tui_rs::utils::is_js_space).to_string();
+            if text.is_empty() {
+                return;
+            }
+            let bash = ["!!", "!"].into_iter().find_map(|p| text.strip_prefix(p));
+            let is_bash =
+                bash.is_some_and(|c| !c.trim_matches(tui_rs::utils::is_js_space).is_empty());
+            // The built-in commands that are ported; the original also takes them while the agent works.
+            if !m.is_streaming.get() {
+                if text == "/quit" {
+                    m.editor.set_text("");
+                    runtime::spawn(m.clone().shutdown(false));
+                    return;
+                }
+                if text == "/hotkeys" {
+                    m.handle_hotkeys_command();
+                    m.editor.set_text("");
+                    return;
+                }
+                if text == "/session" {
+                    m.send_agent(agent::Request::Stats);
+                    m.editor.set_text("");
+                    return;
+                }
+                if text == "/new" {
+                    m.editor.set_text("");
+                    m.clear_status_indicator(None);
+                    m.send_agent(agent::Request::New);
+                    return;
+                }
+                if text == "/name" || text.starts_with("/name ") {
+                    m.handle_name_command(&text);
+                    m.editor.set_text("");
+                    return;
+                }
+            }
+            // shortcut: the other commands (built-in, extension, templates, skills), `!` bash, commands while the
+            // agent works and prompts then (steering) are later slices; keep the text and say so.
+            if text.starts_with('/') || is_bash || m.is_streaming.get() {
+                m.not_ported(&text);
+                return;
+            }
+            // flushPendingBashComponents(): none without bash; then onInputCallback(text) -> session.prompt(text).
+            // A new run gets a new AbortController, before an Escape can reach it.
+            if let Some(abort) = m.agent_abort.borrow().as_ref() {
+                abort.reset();
+            }
+            let sent = m
+                .agent
+                .borrow()
+                .as_ref()
+                .is_some_and(|a| a.send(agent::Request::Prompt(text.clone())).is_ok());
+            if !sent {
+                m.not_ported(&text);
+                return;
+            }
+            m.is_streaming.set(true);
+            m.editor.add_to_history(&text);
+        }));
+    }
+
+    /// A request to the session's worker; a worker that is gone has already reported why.
+    fn send_agent(&self, request: agent::Request) {
+        if let Some(agent) = self.agent.borrow().as_ref() {
+            let _ = agent.send(request);
+        }
+    }
+
+    /// `handleSessionCommand()` from the worker's `session_stats`.
+    /// shortcut: the cached and uncached input split, the Cost section and cache misses (sessions that report cache
+    /// use or cost), a cache warming run, and grouping digits for locales other than en-US are not ported; those
+    /// put `/session` back in the editor with the warning.
+    fn handle_session_stats(&self, s: &serde_json::Value) {
+        let n = |v: &serde_json::Value| v.as_f64().unwrap_or(0.0);
+        let tokens = &s["tokens"];
+        let (input, output, total) = (
+            n(&tokens["input"]),
+            n(&tokens["output"]),
+            n(&tokens["total"]),
+        );
+        let (cache_read, cache_write) = (n(&tokens["cacheRead"]), n(&tokens["cacheWrite"]));
+        let prompt_tokens = input + cache_read + cache_write;
+        let numbers = [prompt_tokens, output, total];
+        let grouped = en_us_locale(&self.plan.env) || numbers.iter().all(|x| x.abs() < 1000.0);
+        let whole = numbers.iter().all(|x| x.fract() == 0.0);
+        if cache_read > 0.0
+            || cache_write > 0.0
+            || n(&s["cost"]) > 0.0
+            || !self.plan.warming_inactive
+            || !grouped
+            || !whole
+        {
+            self.not_ported("/session");
+            return;
+        }
+        let count = |k: &str| s[k].as_u64().unwrap_or(0);
+        let name = self.footer.data.session_name.borrow().clone();
+        let file = s["file"].as_str().unwrap_or("In-memory").to_string();
+        let id = s["id"].as_str().unwrap_or("").to_string();
+        let messages = [
+            count("totalMessages"),
+            count("userMessages"),
+            count("assistantMessages"),
+        ];
+        let tools = (count("toolCalls"), count("toolResults"));
+        let status = if s["requested"] == true {
+            "Inactive (cache lifetime unavailable)"
+        } else {
+            "Inactive (waiting for first request)"
+        };
+        let render_info = move || {
+            let t = theme::theme();
+            let dim = |x: &str| t.fg("dim", x);
+            let mut info = format!("{}\n\n", t.bold("Session Info"));
+            if let Some(name) = &name {
+                info += &format!("{} {name}\n", dim("Name:"));
+            }
+            info += &format!("{} {file}\n", dim("File:"));
+            info += &format!("{} {id}\n\n", dim("ID:"));
+            info += &format!("{}\n", t.bold("Messages"));
+            info += &format!("{} {}\n", dim("Total:"), messages[0]);
+            info += &format!("{} {}\n", dim("User:"), messages[1]);
+            info += &format!("{} {}\n", dim("Assistant:"), messages[2]);
+            info += &format!(
+                "{} {} calls, {} results\n\n",
+                dim("Tools:"),
+                tools.0,
+                tools.1
+            );
+            info += &format!("{}\n", t.bold("Tokens"));
+            info += &format!("{} {}\n", dim("Input:"), group_digits(prompt_tokens));
+            info += &format!("{} {}\n", dim("Output:"), group_digits(output));
+            info += &format!("{} {}\n", dim("Total:"), group_digits(total));
+            info += &format!("\n{}\n", t.bold("Cache Warming"));
+            // getCacheWarmingMode(): a `cacheWarming` setting is declined at startup, so the default.
+            info += &format!("{} idle\n", dim("Mode:"));
+            info += &format!("{} {status}\n", dim("Status:"));
+            info
+        };
+        self.chat_container.add_child(Rc::new(Spacer::new(1.0)));
+        self.chat_container
+            .add_child(Rc::new(ThemedText::new(render_info, 1.0, 0.0)));
+        self.ui().request_render(false);
+    }
+
+    /// `handleClearCommand()` once the worker has the new session: the old runtime's `resetExtensionUI()`, then
+    /// `rebindCurrentSession({ renderBeforeBind })` with `renderCurrentSessionState()` on the empty session, the
+    /// theme from settings (a new colour query), and the notice.
+    fn handle_new_session(&self, message: &serde_json::Value) {
+        let Some(m) = self.this.upgrade() else { return };
+        let (id, file) = (
+            message["id"].as_str().unwrap_or("").to_string(),
+            message["file"].as_str().map(PathBuf::from),
+        );
+        runtime::spawn(async move {
+            m.dispose_runtime();
+            if let Some(resume) = m.plan.resume.borrow_mut().as_mut() {
+                resume.id = id;
+                resume.file = file.unwrap_or_default();
+            }
+            m.loaded_resources_container.clear();
+            m.chat_container.clear();
+            m.pending_messages_container.clear();
+            *m.streaming_component.borrow_mut() = None;
+            m.pending_tools.borrow_mut().clear();
+            *m.footer.stats.borrow_mut() = Default::default();
+            *m.footer.data.session_name.borrow_mut() = None;
+            m.footer.invalidate();
+            m.update_editor_border_color();
+            m.ui().request_render(false);
+            m.rebind_current_session().await;
+            m.apply_from_settings();
+            m.chat_container.add_child(Rc::new(Spacer::new(1.0)));
+            m.chat_container.add_child(Rc::new(ThemedText::new(
+                || theme::theme().fg("accent", "✓ New session started"),
+                1.0,
+                1.0,
+            )));
+            m.ui().request_render(false);
+        });
+    }
+
+    /// `handleNameCommand(text)`: shows the name, or sets it (an entry the worker appends) and refreshes the
+    /// footer and title as `session_info_changed` does.
+    fn handle_name_command(&self, text: &str) {
+        let is_space = tui_rs::utils::is_js_space;
+        let name = text["/name".len()..].trim_matches(is_space).to_string();
+        if name.is_empty() {
+            match self.footer.data.session_name.borrow().clone() {
+                Some(current) => {
+                    self.chat_container.add_child(Rc::new(Spacer::new(1.0)));
+                    let text = format!("Session name: {current}");
+                    self.chat_container.add_child(Rc::new(ThemedText::new(
+                        move || theme::theme().fg("dim", &text),
+                        1.0,
+                        0.0,
+                    )));
+                }
+                None => self.show_warning("Usage: /name <name>"),
+            }
+            self.ui().request_render(false);
+            return;
+        }
+        // A trimmed name with text in it stays non-empty, so getSessionName() returns it.
+        let session_name = super::session::sanitize_session_name(&name);
+        self.send_agent(agent::Request::Name(name.clone()));
+        *self.footer.data.session_name.borrow_mut() = Some(session_name.clone());
+        self.update_terminal_title();
+        self.footer.invalidate();
+        self.ui().request_render(false);
+        if session_name != name {
+            let json = |s: &str| serde_json::to_string(s).unwrap_or_default();
+            self.show_warning(&format!(
+                "Session name was normalized from {} to {}",
+                json(&name),
+                json(&session_name)
+            ));
+        }
+        self.chat_container.add_child(Rc::new(Spacer::new(1.0)));
+        let text = format!("Session name set: {session_name}");
+        self.chat_container.add_child(Rc::new(ThemedText::new(
+            move || theme::theme().fg("dim", &text),
+            1.0,
+            0.0,
+        )));
+        self.ui().request_render(false);
+    }
+
+    /// `handleHotkeysCommand()` with no extension shortcuts.
+    fn handle_hotkeys_command(&self) {
+        let k = components::key_display_text;
+        let new_line_note = if cfg!(windows) {
+            " (Ctrl+Enter on Windows Terminal)"
+        } else {
+            ""
+        };
+        let hotkeys = format!(
+            "**Navigation**
+| Key | Action |
+|-----|--------|
+| `{}` / `{}` / `{}` / `{}` | Move cursor / browse history |
+| `{}` / `{}` | Move by word |
+| `{}` | Start of line |
+| `{}` | End of line |
+| `{}` | Jump forward to character |
+| `{}` | Jump backward to character |
+| `{}` / `{}` | Scroll by page |
+
+**Editing**
+| Key | Action |
+|-----|--------|
+| `{}` | Send message |
+| `{}` | New line{new_line_note} |
+| `{}` | Delete word backwards |
+| `{}` | Delete word forwards |
+| `{}` | Delete to start of line |
+| `{}` | Delete to end of line |
+| `{}` | Paste the most-recently-deleted text |
+| `{}` | Cycle through the deleted text after pasting |
+| `{}` | Undo |
+
+**Other**
+| Key | Action |
+|-----|--------|
+| `{}` | Path completion / accept autocomplete |
+| `{}` | Cancel autocomplete |
+| `{}` | Abort streaming or running bash command |
+| `{}` | Clear editor (first) / exit (second) |
+| `{}` | Exit (when editor is empty) |
+| `{}` | Suspend to background |
+| `{}` | Cycle thinking level |
+| `{}` / `{}` | Cycle models |
+| `{}` | Open model selector |
+| `{}` | Toggle tool output expansion |
+| `{}` | Toggle thinking block visibility |
+| `{}` | Edit message in external editor |
+| `{}` | Copy selection or last assistant message |
+| `{}` | Queue follow-up message |
+| `{}` | Restore queued messages |
+| `{}` | Paste files on macOS, images, or text from clipboard |
+| `/` | Slash commands |
+| `!` | Run bash command |
+| `!!` | Run bash command (excluded from context) |",
+            k("tui.editor.cursorUp"),
+            k("tui.editor.cursorDown"),
+            k("tui.editor.cursorLeft"),
+            k("tui.editor.cursorRight"),
+            k("tui.editor.cursorWordLeft"),
+            k("tui.editor.cursorWordRight"),
+            k("tui.editor.cursorLineStart"),
+            k("tui.editor.cursorLineEnd"),
+            k("tui.editor.jumpForward"),
+            k("tui.editor.jumpBackward"),
+            k("tui.editor.pageUp"),
+            k("tui.editor.pageDown"),
+            k("tui.input.submit"),
+            k("tui.input.newLine"),
+            k("tui.editor.deleteWordBackward"),
+            k("tui.editor.deleteWordForward"),
+            k("tui.editor.deleteToLineStart"),
+            k("tui.editor.deleteToLineEnd"),
+            k("tui.editor.yank"),
+            k("tui.editor.yankPop"),
+            k("tui.editor.undo"),
+            k("tui.input.tab"),
+            k("tui.select.cancel"),
+            k("app.interrupt"),
+            k("app.clear"),
+            k("app.exit"),
+            k("app.suspend"),
+            k("app.thinking.cycle"),
+            k("app.model.cycleForward"),
+            k("app.model.cycleBackward"),
+            k("app.model.select"),
+            k("app.tools.expand"),
+            k("app.thinking.toggle"),
+            k("app.editor.external"),
+            k("app.message.copy"),
+            k("app.message.followUp"),
+            k("app.message.dequeue"),
+            k("app.clipboard.pasteImage"),
+        );
+        self.chat_container.add_child(Rc::new(Spacer::new(1.0)));
+        self.chat_container.add_child(Rc::new(DynamicBorder));
+        self.chat_container.add_child(Rc::new(ThemedText::new(
+            || {
+                let t = theme::theme();
+                t.bold(&t.fg("accent", "Keyboard Shortcuts"))
+            },
+            1.0,
+            0.0,
+        )));
+        self.chat_container.add_child(Rc::new(Spacer::new(1.0)));
+        self.chat_container.add_child(Rc::new(Markdown::new(
+            &hotkeys,
+            1.0,
+            1.0,
+            messages::markdown_theme(),
+            None,
+            messages::markdown_options(false, self.plan.hyperlinks),
+        )));
+        self.chat_container.add_child(Rc::new(DynamicBorder));
+        self.ui().request_render(false);
+    }
+
+    /// `restoreQueuedMessagesToEditor({ abort: true })`: nothing is queued (prompts while the agent works are not
+    /// ported), so the pending display is cleared and the run aborted.
+    fn restore_queued_messages_to_editor_and_abort(&self) {
+        // shortcut: during a retry delay the original's Escape is `abortRetry()`, which is not ported; it does nothing.
+        let retrying = self
+            .active_status_indicator
+            .borrow()
+            .as_ref()
+            .is_some_and(|i| i.kind == StatusKind::Retry);
+        if retrying {
+            return;
+        }
+        // updatePendingMessagesDisplay()
+        self.pending_messages_container.clear();
+        // `void this.session.abort()`: the worker sees the signal at its next wait and ends the run as aborted.
+        if let Some(abort) = self.agent_abort.borrow().as_ref() {
+            abort.abort();
+        }
+    }
+
+    /// What slice 1 does with every prompt: the text goes back into the editor, with a warning.
+    fn not_ported(&self, text: &str) {
+        self.editor.set_text(text);
+        self.show_warning(
+            "Sending prompts is not ported to the Rust TUI yet (unset PI_RUST_TUI to use pi).",
+        );
+    }
+
+    // ---- the agent session's events ----
+
+    /// A message from the worker (`agent`).
+    fn handle_agent_message(&self, message: &serde_json::Value) {
+        match message["type"].as_str() {
+            Some("batch") => {
+                *self.footer.stats.borrow_mut() = agent::stats_from_json(&message["stats"]);
+                for item in message["events"].as_array().into_iter().flatten() {
+                    let partial = item.get("partial").filter(|p| !p.is_null());
+                    self.handle_event(&item["event"], partial);
+                }
+            }
+            Some("session_stats") => self.handle_session_stats(message),
+            Some("new_session") => self.handle_new_session(message),
+            Some("declined") => {
+                self.is_streaming.set(false);
+                self.not_ported(message["text"].as_str().unwrap_or(""));
+            }
+            Some("stopped") => {
+                let why = message["why"].as_str().unwrap_or("");
+                self.show_error(
+                    super::session::stopped(why)
+                        .trim_start_matches("Error: ")
+                        .trim_end(),
+                );
+            }
+            Some("done") => self.is_streaming.set(false),
+            _ => {}
+        }
+    }
+
+    /// `handleEvent(event)` for the events a plain prompt brings.
+    fn handle_event(&self, event: &serde_json::Value, partial: Option<&serde_json::Value>) {
+        let message = &event["message"];
+        let role = message["role"].as_str();
+        match event["type"].as_str() {
+            Some("turn_start") => {
+                let working = self
+                    .active_status_indicator
+                    .borrow()
+                    .as_ref()
+                    .is_some_and(|i| i.kind == StatusKind::Working);
+                if !working {
+                    self.show_working_status_indicator();
+                }
+                self.ui().request_render(false);
+            }
+            Some("message_start") if role == Some("user") => {
+                self.add_user_message_to_chat(message);
+                // updatePendingMessagesDisplay(): nothing is queued.
+                self.pending_messages_container.clear();
+                self.ui().request_render(false);
+            }
+            Some("message_start") if role == Some("assistant") => {
+                let component = Rc::new(AssistantMessage::new(self.plan.hyperlinks));
+                self.chat_container.add_child(component.clone());
+                component.update_content(message, Some(true));
+                *self.streaming_component.borrow_mut() = Some(component);
+                self.ui().request_render(false);
+            }
+            Some("message_update") => {
+                let streaming = self.streaming_component.borrow().clone();
+                if let (Some(component), Some(partial)) = (streaming, partial)
+                    && partial["role"] == "assistant"
+                {
+                    component.update_content(partial, Some(true));
+                    for content in partial["content"].as_array().into_iter().flatten() {
+                        if content["type"] != "toolCall" {
+                            continue;
+                        }
+                        let id = content["id"].as_str().unwrap_or("");
+                        match self.pending_tool(id) {
+                            Some(row) => row.update_args(&content["arguments"]),
+                            None => self.add_tool_row(
+                                id,
+                                content["name"].as_str().unwrap_or(""),
+                                &content["arguments"],
+                            ),
+                        }
+                    }
+                    self.ui().request_render(false);
+                }
+            }
+            Some("message_end") if role != Some("user") => {
+                let streaming = self.streaming_component.borrow().clone();
+                if let Some(component) = streaming
+                    && role == Some("assistant")
+                {
+                    let mut message = message.clone();
+                    let stop = message["stopReason"].clone();
+                    let mut error_message = None;
+                    if stop == "aborted" {
+                        // Escape during a retry delay is not ported (see auto_retry_start), so retryAttempt is 0.
+                        error_message = Some("Operation aborted".to_string());
+                        message["errorMessage"] = "Operation aborted".into();
+                    }
+                    component.update_content(&message, Some(false));
+                    let pending = std::mem::take(&mut *self.pending_tools.borrow_mut());
+                    if stop == "aborted" || stop == "error" {
+                        let error = error_message.unwrap_or_else(|| {
+                            message["errorMessage"]
+                                .as_str()
+                                .filter(|e| !e.is_empty())
+                                .unwrap_or("Error")
+                                .to_string()
+                        });
+                        for (_, row) in pending {
+                            row.update_result(ToolResult::error(&error), false);
+                        }
+                    } else {
+                        // Args are now complete - trigger diff computation for edit tools
+                        for (_, row) in &pending {
+                            row.set_args_complete();
+                        }
+                        *self.pending_tools.borrow_mut() = pending;
+                    }
+                    // shortcut: maybeSuggestBugReport, maybeShowThinkingDropNotice and maybeShowCacheMissNotice
+                    // (transcript notices after errors, dropped reasoning and cache misses) are not ported.
+                    *self.streaming_component.borrow_mut() = None;
+                }
+                self.ui().request_render(false);
+            }
+            Some("tool_execution_start") => {
+                // Nested calls (from codemode scripts) are shown inside their parent's row.
+                if event.get("parentToolCallId").is_some_and(|p| !p.is_null()) {
+                    return;
+                }
+                let id = event["toolCallId"].as_str().unwrap_or("");
+                let name = event["toolName"].as_str().unwrap_or("");
+                if self.pending_tool(id).is_none() {
+                    self.add_tool_row(id, name, &event["args"]);
+                }
+                match self.pending_tool(id) {
+                    Some(row) => row.mark_execution_started(),
+                    None => self.show_warning(&format!(
+                        "The {name} tool call is not shown by the Rust TUI yet (unset PI_RUST_TUI to use pi)."
+                    )),
+                }
+                self.ui().request_render(false);
+            }
+            Some("tool_execution_update") => {
+                if let Some(row) = self.pending_tool(event["toolCallId"].as_str().unwrap_or("")) {
+                    let partial = &event["partialResult"];
+                    row.update_result(ToolResult::from_event(partial, false, None), true);
+                    self.ui().request_render(false);
+                }
+            }
+            Some("tool_execution_end") => {
+                // shortcut: maybeShowInstallChangeWarning (a changed install after a failed call) is not ported.
+                let id = event["toolCallId"].as_str().unwrap_or("");
+                if let Some(row) = self.pending_tool(id) {
+                    let is_error = event["isError"] == true;
+                    let duration = event["durationMs"].as_f64();
+                    row.update_result(
+                        ToolResult::from_event(&event["result"], is_error, duration),
+                        false,
+                    );
+                    self.pending_tools.borrow_mut().retain(|(i, _)| i != id);
+                    self.ui().request_render(false);
+                }
+            }
+            Some("agent_end") => {
+                self.clear_status_indicator(Some(StatusKind::Working));
+                if let Some(component) = self.streaming_component.borrow_mut().take() {
+                    let component: ComponentRef = component;
+                    self.chat_container.remove_child(&component);
+                }
+                self.pending_tools.borrow_mut().clear();
+                self.ui().request_render(false);
+            }
+            Some("agent_settled") => self.ui().request_render(false),
+            Some("auto_retry_start") => {
+                // shortcut: Escape to cancel the retry (abortRetry) is not ported.
+                let n = |k: &str| event[k].as_f64().unwrap_or(0.0);
+                self.show_status_indicator(StatusIndicator::retry(
+                    self.ui.clone(),
+                    n("attempt"),
+                    n("maxAttempts"),
+                    n("delayMs"),
+                ));
+                self.ui().request_render(false);
+            }
+            Some("auto_retry_end") => {
+                self.clear_status_indicator(Some(StatusKind::Retry));
+                if event["success"] != true {
+                    let error = event["finalError"]
+                        .as_str()
+                        .filter(|e| !e.is_empty())
+                        .unwrap_or("Unknown error");
+                    let attempt =
+                        tui_rs::js::number_to_string(event["attempt"].as_f64().unwrap_or(0.0));
+                    self.show_error(&format!("Retry failed after {attempt} attempts: {error}"));
+                }
+                self.ui().request_render(false);
+            }
+            _ => {}
+        }
+    }
+
+    fn pending_tool(&self, id: &str) -> Option<Rc<ToolExecution>> {
+        self.pending_tools
+            .borrow()
+            .iter()
+            .find(|(i, _)| i == id)
+            .map(|(_, row)| row.clone())
+    }
+
+    /// A new `ToolExecutionComponent` in the chat, collapsed (`toolOutputExpanded` is false), for the tools whose
+    /// rows are ported.
+    fn add_tool_row(&self, id: &str, name: &str, args: &serde_json::Value) {
+        if let Some(row) = ToolExecution::new(name, args, self.ui.clone(), self.tool_paths.clone())
+        {
+            self.chat_container.add_child(row.clone());
+            self.pending_tools.borrow_mut().push((id.to_string(), row));
+        }
+    }
+
+    /// `renderInitialMessages()`: a resumed session's branch as `renderSessionItems` adds it, with the footer
+    /// updated and user messages in the editor's history. `prepare` declines what it would draw that is not
+    /// ported; a session file holds no custom, usage or compaction entries (`SessionLog::open`).
+    fn render_initial_messages(&self) {
+        self.pending_tools.borrow_mut().clear();
+        self.footer.invalidate();
+        self.update_editor_border_color();
+        let mut rendered: Vec<(String, Rc<ToolExecution>)> = Vec::new();
+        for message in &self.plan.session.transcript {
+            match message["role"].as_str() {
+                Some("assistant") => {
+                    let component = Rc::new(AssistantMessage::new(self.plan.hyperlinks));
+                    component.update_content(message, None);
+                    self.chat_container.add_child(component);
+                    let stop = &message["stopReason"];
+                    let calls = message["content"].as_array().into_iter().flatten();
+                    for content in calls.filter(|c| c["type"] == "toolCall") {
+                        let name = content["name"].as_str().unwrap_or("");
+                        let tool_paths = self.tool_paths.clone();
+                        let Some(row) = ToolExecution::new(
+                            name,
+                            &content["arguments"],
+                            self.ui.clone(),
+                            tool_paths,
+                        ) else {
+                            continue;
+                        };
+                        self.chat_container.add_child(row.clone());
+                        if stop == "aborted" || stop == "error" {
+                            // retryAttempt is 0 on a fresh session.
+                            let error = if stop == "aborted" {
+                                "Operation aborted"
+                            } else {
+                                message["errorMessage"]
+                                    .as_str()
+                                    .filter(|e| !e.is_empty())
+                                    .unwrap_or("Error")
+                            };
+                            row.update_result(ToolResult::error(error), false);
+                        } else {
+                            rendered.push((content["id"].as_str().unwrap_or("").to_string(), row));
+                        }
+                    }
+                }
+                Some("toolResult") => {
+                    let id = message["toolCallId"].as_str().unwrap_or("");
+                    if let Some(at) = rendered.iter().position(|(i, _)| i == id) {
+                        let (_, row) = rendered.remove(at);
+                        let is_error = message["isError"] == true;
+                        row.update_result(
+                            ToolResult::from_event(
+                                message,
+                                is_error,
+                                message["durationMs"].as_f64(),
+                            ),
+                            false,
+                        );
+                    }
+                }
+                Some("user") => {
+                    if let Some(text) = self.add_user_message_to_chat(message) {
+                        self.editor.add_to_history(&text);
+                    }
+                }
+                _ => {}
+            }
+        }
+        *self.pending_tools.borrow_mut() = rendered;
+        self.ui().request_render(false);
+    }
+
+    /// `addMessageToChat(message)` for a user message; returns the text it shows.
+    /// shortcut: skill invocation blocks (`parseSkillBlock`) are shown as plain user text.
+    fn add_user_message_to_chat(&self, message: &serde_json::Value) -> Option<String> {
+        let text = user_text(message);
+        if text.is_empty() {
+            return None;
+        }
+        if !self.chat_container.is_empty() {
+            self.chat_container.add_child(Rc::new(Spacer::new(1.0)));
+        }
+        self.chat_container
+            .add_child(Rc::new(UserMessage::new(&text, self.plan.hyperlinks)));
+        Some(text)
+    }
+
+    /// `showStatusIndicator(indicator)`: the default editor embeds it in its border.
+    fn show_status_indicator(&self, indicator: Rc<StatusIndicator>) {
+        if let Some(previous) = self.active_status_indicator.borrow_mut().take() {
+            previous.dispose();
+        }
+        *self.active_status_indicator.borrow_mut() = Some(indicator.clone());
+        self.status_container.clear();
+        self.editor.set_working_status_indicator(None);
+        self.editor.set_working_status_indicator(Some(indicator));
+    }
+
+    /// `clearStatusIndicator(kind)`; an embedded indicator leaves no idle status behind.
+    fn clear_status_indicator(&self, kind: Option<StatusKind>) {
+        let active = self.active_status_indicator.borrow().clone();
+        if kind.is_some() && active.as_ref().map(|i| i.kind) != kind {
+            return;
+        }
+        if let Some(cleared) = active {
+            cleared.dispose();
+        }
+        *self.active_status_indicator.borrow_mut() = None;
+        self.status_container.clear();
+        self.editor.set_working_status_indicator(None);
+    }
+
+    /// `showWorkingStatusIndicator()`: in the editor border's colour.
+    fn show_working_status_indicator(&self) {
+        let editor = Rc::downgrade(&self.editor);
+        let color: Rc<dyn Fn(&str) -> String> = Rc::new(move |text| {
+            editor
+                .upgrade()
+                .map_or_else(|| text.to_string(), |e| e.border_color(text))
+        });
+        self.show_status_indicator(StatusIndicator::working(self.ui.clone(), "Working", color));
+    }
+
+    /// `showError(message)`.
+    fn show_error(&self, message: &str) {
+        self.chat_container.add_child(Rc::new(Spacer::new(1.0)));
+        let message = format!("Error: {message}");
+        self.chat_container.add_child(Rc::new(ThemedText::new(
+            move || theme::theme().fg("error", &message),
+            messages::OUTPUT_PAD,
+            0.0,
+        )));
+        self.ui().request_render(false);
+    }
+
+    /// `showManagedToolStatus({ type: "warning", message })`.
+    fn show_managed_tool_warning(&self, message: &str) {
+        if !self.managed_tool_status_started.replace(true) {
+            self.chat_container.add_child(Rc::new(Spacer::new(1.0)));
+        }
+        let message = format!("Warning: {message}");
+        self.chat_container.add_child(Rc::new(ThemedText::new(
+            move || theme::theme().fg("warning", &message),
+            1.0,
+            0.0,
+        )));
+        *self.last_status.borrow_mut() = None;
+        self.ui().request_render(false);
+    }
+
+    /// `showWarning(message)`.
+    fn show_warning(&self, message: &str) {
+        self.chat_container.add_child(Rc::new(Spacer::new(1.0)));
+        let message = format!("Warning: {message}");
+        self.chat_container.add_child(Rc::new(ThemedText::new(
+            move || theme::theme().fg("warning", &message),
+            1.0,
+            0.0,
+        )));
+        self.ui().request_render(false);
+    }
+
+    /// `showStatus(message)`: consecutive statuses update one line.
+    fn show_status(&self, message: &str) {
+        let children = self.chat_container.child_list();
+        let last_two = (children.len() >= 2)
+            .then(|| (&children[children.len() - 2], &children[children.len() - 1]));
+        if let (Some((second_last, last)), Some((spacer, text))) =
+            (last_two, &*self.last_status.borrow())
+            && tui_rs::tui::same(last, text)
+            && tui_rs::tui::same(second_last, spacer)
+        {
+            *self.last_status_message.borrow_mut() = message.to_string();
+            text.invalidate();
+            self.ui().request_render(false);
+            return;
+        }
+        let spacer: ComponentRef = Rc::new(Spacer::new(1.0));
+        *self.last_status_message.borrow_mut() = message.to_string();
+        let shown = self.last_status_message.clone();
+        let text: ComponentRef = Rc::new(ThemedText::new(
+            move || theme::theme().fg("dim", &shown.borrow()),
+            1.0,
+            0.0,
+        ));
+        self.chat_container.add_child(spacer.clone());
+        self.chat_container.add_child(text.clone());
+        *self.last_status.borrow_mut() = Some((spacer, text));
+        self.ui().request_render(false);
+    }
+
+    /// `handleStartupSubmit(text)`.
+    fn handle_startup_submit(&self, text: &str) {
+        self.editor.set_text(text);
+        self.show_status("Startup is still in progress");
+    }
+
+    /// `clearEditor()`.
+    fn clear_editor(&self) {
+        self.editor.set_text("");
+        self.ui().request_render(false);
+    }
+
+    /// `handleCtrlC()`: a second Ctrl+C within 500 ms quits.
+    fn handle_ctrl_c(&self) {
+        let now = Instant::now();
+        if self
+            .last_sigint
+            .get()
+            .is_some_and(|last| now.duration_since(last).as_secs_f64() * 1000.0 < 500.0)
+        {
+            let m = self.this.upgrade();
+            if let Some(m) = m {
+                runtime::spawn(async move { m.shutdown(false).await });
+            }
+        } else {
+            self.clear_editor();
+            self.last_sigint.set(Some(now));
+        }
+    }
+
+    fn handle_ctrl_d(&self) {
+        if let Some(m) = self.this.upgrade() {
+            runtime::spawn(async move { m.shutdown(false).await });
+        }
+    }
+
+    /// `runtimeHost.dispose()`: `resetExtensionUI()` before the session goes.
+    fn dispose_runtime(&self) {
+        self.render_widgets();
+        self.footer.invalidate();
+        self.update_terminal_title();
+    }
+
+    /// `shutdown({ fromSignal })`.
+    async fn shutdown(self: Rc<Self>, from_signal: bool) {
+        if self.is_shutting_down.replace(true) {
+            return;
+        }
+        let terminal = self.ui().terminal.clone();
+        if from_signal {
+            // Extension cleanup (session_shutdown) runs before the terminal is touched.
+            self.dispose_runtime();
+            runtime::yield_now().await;
+            self.disable_auto_sync();
+            terminal.drain_input(1000.0, 50.0).await;
+            self.stop();
+            runtime::exit(0);
+        }
+        self.disable_auto_sync();
+        terminal.drain_input(1000.0, 50.0).await;
+        self.stop();
+        self.dispose_runtime();
+        runtime::yield_now().await;
+        if let Some(resume) = &*self.plan.resume.borrow()
+            && resume.file.exists()
+        {
+            // Own line so the command can be selected with a triple-click.
+            let hint = theme::chalk("\x1b[2m", "\x1b[22m", "To resume this session:");
+            runtime::write_stdout(&format!("{hint}\n{}\n", resume.command()));
+        }
+        runtime::exit(0);
+    }
+
+    /// `uncaughtCrash(error)`: restore the terminal, report, exit 1.
+    fn uncaught_crash(&self, error: &str) {
+        if self.is_shutting_down.replace(true) {
+            runtime::exit(1);
+        }
+        self.unregister_signal_handlers();
+        self.ui().stop(StopOptions::default());
+        eprintln!("{APP_NAME} exiting due to uncaughtException:");
+        eprintln!("{error}");
+        runtime::exit(1);
+    }
+
+    /// `switchTuiMode(mode, restoreProgress, startRenderer)`.
+    fn switch_tui_mode(&self, mode: TuiMode, start_renderer: bool) {
+        let previous = self.ui();
+        if previous.mode() == mode {
+            return;
+        }
+        let components = previous.child_list();
+        let focus = previous.get_focused_component();
+        let show_hardware_cursor = previous.get_show_hardware_cursor();
+        let clear_on_shrink = previous.get_clear_on_shrink();
+        previous.stop(StopOptions {
+            preserve_screen: true,
+        });
+        previous.set_focus(None);
+        previous.clear();
+        previous.set_layout_root(None);
+        let next = create_interactive_tui(mode, &self.terminal, &self.plan.agent_dir, &self.env);
+        next.set_show_hardware_cursor(show_hardware_cursor);
+        next.set_clear_on_shrink(clear_on_shrink);
+        self.ui.set(next.clone());
+        self.mount(&next, components);
+        next.invalidate();
+        next.set_focus(focus);
+        if !start_renderer {
+            return;
+        }
+        next.start();
+        self.rebind_tui();
+    }
+
+    /// `stopInteractiveTui(fullscreenExitOutput)` with the default `transcript`.
+    fn stop_interactive_tui(&self) {
+        if self.ui().mode() == TuiMode::Fullscreen {
+            self.switch_tui_mode(TuiMode::Regular, false);
+            self.ui().render_now(false);
+        }
+        let preserve_screen = self.ui().mode() == TuiMode::Fullscreen;
+        self.ui().stop(StopOptions { preserve_screen });
+    }
+
+    /// `stop()`.
+    fn stop(&self) {
+        self.disable_auto_sync();
+        if self.is_initialized.replace(false) {
+            self.stop_interactive_tui();
+        }
+        self.unregister_signal_handlers();
+    }
+}
+
+/// `quoteIfNeeded(value)`: single quotes unless the value is all safe characters.
+fn quote_if_needed(value: &str) -> String {
+    let safe = |c: char| c.is_ascii_alphanumeric() || "_-./~:@".contains(c);
+    if !value.is_empty() && value.chars().all(safe) {
+        return value.to_string();
+    }
+    format!("'{}'", value.replace('\'', "'\\''"))
+}
+
+/// `getResumeArgs(sessionManager)` as `formatResumeCommand` joins them: None for a session without a file.
+fn resume_command(
+    prepared: &Prepared,
+    session: &agent::Checked,
+    cwd: &Path,
+    home: Option<String>,
+) -> Option<Resume> {
+    let file = session.file.clone()?;
+    let agent_dir = &prepared.config.agent_dir;
+    let session_dir = prepared.session.session_dir()?;
+    let mut args = vec![APP_NAME.to_string()];
+    let home_agent_dir = home.map(|h| Path::new(&h).join(".pi/agent"));
+    if home_agent_dir.as_deref() != Some(agent_dir.as_path()) {
+        args.extend([
+            "--agent-dir".into(),
+            agent_dir.to_string_lossy().into_owned(),
+        ]);
+    }
+    if config::default_session_dir(agent_dir, cwd).as_deref() != Some(session_dir.as_path()) {
+        args.extend([
+            "--session-dir".into(),
+            session_dir.to_string_lossy().into_owned(),
+        ]);
+    }
+    args.push("--session".into());
+    Some(Resume {
+        file,
+        args,
+        id: session.header["id"].as_str()?.to_string(),
+    })
+}
+
+/// A session file and the arguments that open it again.
+struct Resume {
+    file: PathBuf,
+    /// Up to `--session`.
+    args: Vec<String>,
+    id: String,
+}
+
+impl Resume {
+    fn command(&self) -> String {
+        let args = self.args.iter().chain([&self.id]);
+        args.map(|a| quote_if_needed(a))
+            .collect::<Vec<_>>()
+            .join(" ")
+    }
+}
+
+/// Whether `toLocaleString()` groups digits as en-US does: ICU's default locale is the first of `LC_ALL`,
+/// `LC_MESSAGES` and `LANG` that is set; empty, `C` and `POSIX` mean en-US.
+fn en_us_locale(env: &HashMap<String, String>) -> bool {
+    let value = ["LC_ALL", "LC_MESSAGES", "LANG"]
+        .iter()
+        .find_map(|k| env.get(*k));
+    let name = value.map_or("", |v| v.split(['.', '@']).next().unwrap_or(""));
+    matches!(name, "" | "C" | "POSIX" | "en" | "en_US")
+}
+
+/// `n.toLocaleString()` for a whole number in en-US: commas between groups of three.
+fn group_digits(n: f64) -> String {
+    let digits = tui_rs::js::number_to_string(n.abs());
+    let mut out = String::new();
+    for (i, c) in digits.chars().enumerate() {
+        if i > 0 && (digits.len() - i).is_multiple_of(3) {
+            out.push(',');
+        }
+        out.push(c);
+    }
+    if n < 0.0 { format!("-{out}") } else { out }
+}
+
+/// `getUserMessageText(message)`: a string, or the text blocks joined.
+fn user_text(message: &serde_json::Value) -> String {
+    match &message["content"] {
+        serde_json::Value::String(s) => s.clone(),
+        content => content
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter(|c| c["type"] == "text")
+            .map(|c| c["text"].as_str().unwrap_or(""))
+            .collect(),
+    }
+}
+
+/// `createInteractiveTui(options)`.
+fn create_interactive_tui(
+    mode: TuiMode,
+    terminal: &Rc<ProcessTerminal>,
+    agent_dir: &Path,
+    env: &Rc<Env>,
+) -> Rc<Tui> {
+    let log = Some(agent_dir.to_path_buf());
+    match mode {
+        TuiMode::Fullscreen => Tui::alt_screen(terminal.clone(), Some(false), log, env.clone()),
+        TuiMode::Regular => Tui::main_screen(terminal.clone(), Some(false), log, env.clone()),
+    }
+}
+
+/// Runs interactive mode until it exits. The terminal is the process's; the agent session runs on a worker thread
+/// that owns `prepared` and `ctx`.
+pub fn run(plan: Plan, prepared: Prepared, ctx: Context) -> ! {
+    theme::init_state(plan.color_mode, plan.env.get("COLORFGBG").cloned());
+    // The `uncaughtException` handler's job for a Rust panic: restore the terminal, report, exit 1.
+    let report = std::panic::take_hook();
+    std::panic::set_hook(Box::new(move |info| {
+        runtime::run_exit_hooks();
+        eprintln!("{APP_NAME} exiting due to uncaughtException:");
+        report(info);
+        std::process::exit(1);
+    }));
+    if let Err(e) = runtime::start_signals() {
+        eprintln!("{APP_NAME}: cannot listen for signals: {e}");
+        runtime::exit(1);
+    }
+    let checked = &plan.session;
+    let (auth, header, file) = (
+        checked.auth.clone(),
+        checked.header.clone(),
+        checked.file.clone(),
+    );
+    // Held here for the life of the process: the handlers only keep weak references, as nothing else owns it.
+    let mode = Mode::new(plan);
+    let (prompts, abort) = agent::spawn(prepared, ctx, auth, header, file);
+    *mode.agent.borrow_mut() = Some(prompts);
+    *mode.agent_abort.borrow_mut() = Some(abort);
+    let crashed = mode.weak();
+    runtime::set_uncaught_handler(move |e| {
+        if let Some(m) = crashed.upgrade() {
+            m.uncaught_crash(e);
+        }
+    });
+    // `interactiveMode.run()`: init, then wait for input. The startup checks are offline no-ops here.
+    let started = mode.clone();
+    runtime::spawn(async move { started.init().await });
+    runtime::run()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn session_numbers_follow_the_locale() {
+        assert_eq!(group_digits(0.0), "0");
+        assert_eq!(group_digits(999.0), "999");
+        assert_eq!(group_digits(1234567.0), "1,234,567");
+        assert_eq!(group_digits(-1000.0), "-1,000");
+        let env = |pairs: &[(&str, &str)]| -> HashMap<String, String> {
+            pairs
+                .iter()
+                .map(|(k, v)| (k.to_string(), v.to_string()))
+                .collect()
+        };
+        assert!(en_us_locale(&env(&[])));
+        assert!(en_us_locale(&env(&[("LANG", "C.UTF-8")])));
+        assert!(!en_us_locale(&env(&[("LANG", "de_DE.UTF-8")])));
+        // The first variable that is set wins, even when empty.
+        assert!(en_us_locale(&env(&[
+            ("LC_ALL", ""),
+            ("LANG", "de_DE.UTF-8")
+        ])));
+        assert!(!en_us_locale(&env(&[
+            ("LC_MESSAGES", "fr_FR.UTF-8"),
+            ("LANG", "en_US.UTF-8")
+        ])));
+    }
+
+    #[test]
+    fn tool_lookup_on_path() {
+        let dir = std::env::temp_dir().join(format!("pi-tools-{}", std::process::id()));
+        let _ = std::fs::create_dir_all(dir.join("bin"));
+        let path = dir.to_str().map(String::from);
+        assert!(!command_exists("fd", path.as_deref()));
+        let _ = std::fs::write(dir.join("bin/fd"), "");
+        assert!(tool_path_exists(&dir, "fd", &["fd"], None));
+        let _ = std::fs::remove_dir_all(&dir);
+        let env: HashMap<String, String> = [("PI_OFFLINE".to_string(), "TRUE".to_string())].into();
+        assert!(offline(&env));
+    }
+}

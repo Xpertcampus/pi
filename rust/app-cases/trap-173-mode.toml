@@ -1,0 +1,6 @@
+bin.name = "pi"
+args = ["--mode", "xml", "-p", "héllo wörld"]
+env.add.PI_CODING_AGENT_DIR = "agent"
+status.code = 1
+fs.sandbox = true
+fs.base = "trap-173-mode.in"

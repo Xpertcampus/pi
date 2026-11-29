@@ -1,0 +1,4 @@
+bin.name = "pi"
+args = ["--resume"]
+status.code = 0
+fs.sandbox = true

@@ -1,0 +1,265 @@
+# snapshot usage
+size 100x30
+active normal
+cursor 15 1 hidden
+modes bracketed-paste
+title π - proj
+text
+  1|
+  2| ▀▀█  v<VERSION>                                                                                        
+  3| █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more               
+  4| Press ctrl+o to show full startup help and loaded resources.                                       
+  5|                                                                                                    
+  6| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+  7|
+  8|
+  9| Warning: fd not found. Offline mode enabled, skipping download.                                    
+ 10| Warning: ripgrep not found. Offline mode enabled, skipping download.                               
+ 11|
+ 12| Warning: Usage: /name <name>                                                                       
+ 13|
+ 14|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 15|                                                                                                    
+ 16|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 17|~/proj
+ 18|0.0%/128k (auto)                                                                              fake-1
+ 19|
+ 20|
+ 21|
+ 22|
+ 23|
+ 24|
+ 25|
+ 26|
+ 27|
+ 28|
+ 29|
+ 30|
+attrs
+2: 1-1 fg=p174 bg=p67; 2-3 fg=p174; 6-11 fg=p244
+3: 1-2 fg=p67; 4-4 fg=p179; 6-11 fg=p244; 12-24 fg=p247; 25-37 fg=p244; 38-51 fg=p247; 52-52 fg=p244; 53-64 fg=p247; 65-65 fg=p244; 66-73 fg=p247; 74-79 fg=p244; 80-84 fg=p247
+4: 1-60 fg=p244
+6: 1-85 fg=p244
+9: 1-63 fg=p142
+10: 1-68 fg=p142
+12: 1-28 fg=p142
+14: 0-99 fg=p242
+15: 0-0 inverse
+16: 0-99 fg=p242
+17: 0-5 fg=p244
+18: 0-99 fg=p244
+scrollback 0
+# snapshot set
+size 100x30
+active normal
+cursor 17 1 hidden
+modes bracketed-paste
+title π - my work - proj
+text
+  1|
+  2| ▀▀█  v<VERSION>                                                                                        
+  3| █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more               
+  4| Press ctrl+o to show full startup help and loaded resources.                                       
+  5|                                                                                                    
+  6| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+  7|
+  8|
+  9| Warning: fd not found. Offline mode enabled, skipping download.                                    
+ 10| Warning: ripgrep not found. Offline mode enabled, skipping download.                               
+ 11|
+ 12| Warning: Usage: /name <name>                                                                       
+ 13|
+ 14| Session name set: my work                                                                          
+ 15|
+ 16|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 17|                                                                                                    
+ 18|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 19|~/proj • my work
+ 20|0.0%/128k (auto)                                                                              fake-1
+ 21|
+ 22|
+ 23|
+ 24|
+ 25|
+ 26|
+ 27|
+ 28|
+ 29|
+ 30|
+attrs
+2: 1-1 fg=p174 bg=p67; 2-3 fg=p174; 6-11 fg=p244
+3: 1-2 fg=p67; 4-4 fg=p179; 6-11 fg=p244; 12-24 fg=p247; 25-37 fg=p244; 38-51 fg=p247; 52-52 fg=p244; 53-64 fg=p247; 65-65 fg=p244; 66-73 fg=p247; 74-79 fg=p244; 80-84 fg=p247
+4: 1-60 fg=p244
+6: 1-85 fg=p244
+9: 1-63 fg=p142
+10: 1-68 fg=p142
+12: 1-28 fg=p142
+14: 1-25 fg=p244
+16: 0-99 fg=p242
+17: 0-0 inverse
+18: 0-99 fg=p242
+19: 0-15 fg=p244
+20: 0-99 fg=p244
+scrollback 0
+# snapshot shown
+size 100x30
+active normal
+cursor 19 1 hidden
+modes bracketed-paste
+title π - my work - proj
+text
+  1|
+  2| ▀▀█  v<VERSION>                                                                                        
+  3| █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more               
+  4| Press ctrl+o to show full startup help and loaded resources.                                       
+  5|                                                                                                    
+  6| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+  7|
+  8|
+  9| Warning: fd not found. Offline mode enabled, skipping download.                                    
+ 10| Warning: ripgrep not found. Offline mode enabled, skipping download.                               
+ 11|
+ 12| Warning: Usage: /name <name>                                                                       
+ 13|
+ 14| Session name set: my work                                                                          
+ 15|
+ 16| Session name: my work                                                                              
+ 17|
+ 18|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 19|                                                                                                    
+ 20|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 21|~/proj • my work
+ 22|0.0%/128k (auto)                                                                              fake-1
+ 23|
+ 24|
+ 25|
+ 26|
+ 27|
+ 28|
+ 29|
+ 30|
+attrs
+2: 1-1 fg=p174 bg=p67; 2-3 fg=p174; 6-11 fg=p244
+3: 1-2 fg=p67; 4-4 fg=p179; 6-11 fg=p244; 12-24 fg=p247; 25-37 fg=p244; 38-51 fg=p247; 52-52 fg=p244; 53-64 fg=p247; 65-65 fg=p244; 66-73 fg=p247; 74-79 fg=p244; 80-84 fg=p247
+4: 1-60 fg=p244
+6: 1-85 fg=p244
+9: 1-63 fg=p142
+10: 1-68 fg=p142
+12: 1-28 fg=p142
+14: 1-25 fg=p244
+16: 1-21 fg=p244
+18: 0-99 fg=p242
+19: 0-0 inverse
+20: 0-99 fg=p242
+21: 0-15 fg=p244
+22: 0-99 fg=p244
+scrollback 0
+# snapshot normalized
+size 100x30
+active normal
+cursor 23 1 hidden
+modes bracketed-paste
+title π - first second - proj
+text
+  1|
+  2| ▀▀█  v<VERSION>                                                                                        
+  3| █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more               
+  4| Press ctrl+o to show full startup help and loaded resources.                                       
+  5|                                                                                                    
+  6| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+  7|
+  8|
+  9| Warning: fd not found. Offline mode enabled, skipping download.                                    
+ 10| Warning: ripgrep not found. Offline mode enabled, skipping download.                               
+ 11|
+ 12| Warning: Usage: /name <name>                                                                       
+ 13|
+ 14| Session name set: my work                                                                          
+ 15|
+ 16| Session name: my work                                                                              
+ 17|
+ 18| Warning: Session name was normalized from "first\\nsecond" to "first second"                        
+ 19|
+ 20| Session name set: first second                                                                     
+ 21|
+ 22|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 23|                                                                                                    
+ 24|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 25|~/proj • first second
+ 26|0.0%/128k (auto)                                                                              fake-1
+ 27|
+ 28|
+ 29|
+ 30|
+attrs
+2: 1-1 fg=p174 bg=p67; 2-3 fg=p174; 6-11 fg=p244
+3: 1-2 fg=p67; 4-4 fg=p179; 6-11 fg=p244; 12-24 fg=p247; 25-37 fg=p244; 38-51 fg=p247; 52-52 fg=p244; 53-64 fg=p247; 65-65 fg=p244; 66-73 fg=p247; 74-79 fg=p244; 80-84 fg=p247
+4: 1-60 fg=p244
+6: 1-85 fg=p244
+9: 1-63 fg=p142
+10: 1-68 fg=p142
+12: 1-28 fg=p142
+14: 1-25 fg=p244
+16: 1-21 fg=p244
+18: 1-75 fg=p142
+20: 1-30 fg=p244
+22: 0-99 fg=p242
+23: 0-0 inverse
+24: 0-99 fg=p242
+25: 0-20 fg=p244
+26: 0-99 fg=p244
+scrollback 0
+# snapshot exit
+size 100x30
+active normal
+cursor 28 1 visible
+modes 
+title π - first second - proj
+text
+  1|
+  2| ▀▀█  v<VERSION>                                                                                        
+  3| █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more               
+  4| Press ctrl+o to show full startup help and loaded resources.                                       
+  5|                                                                                                    
+  6| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+  7|
+  8|
+  9| Warning: fd not found. Offline mode enabled, skipping download.                                    
+ 10| Warning: ripgrep not found. Offline mode enabled, skipping download.                               
+ 11|
+ 12| Warning: Usage: /name <name>                                                                       
+ 13|
+ 14| Session name set: my work                                                                          
+ 15|
+ 16| Session name: my work                                                                              
+ 17|
+ 18| Warning: Session name was normalized from "first\\nsecond" to "first second"                        
+ 19|
+ 20| Session name set: first second                                                                     
+ 21|
+ 22|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 23|                                                                                                    
+ 24|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 25|~/proj • first second
+ 26|0.0%/128k (auto)                                                                              fake-1
+ 27|
+ 28|
+ 29|
+ 30|
+attrs
+2: 1-1 fg=p174 bg=p67; 2-3 fg=p174; 6-11 fg=p244
+3: 1-2 fg=p67; 4-4 fg=p179; 6-11 fg=p244; 12-24 fg=p247; 25-37 fg=p244; 38-51 fg=p247; 52-52 fg=p244; 53-64 fg=p247; 65-65 fg=p244; 66-73 fg=p247; 74-79 fg=p244; 80-84 fg=p247
+4: 1-60 fg=p244
+6: 1-85 fg=p244
+9: 1-63 fg=p142
+10: 1-68 fg=p142
+12: 1-28 fg=p142
+14: 1-25 fg=p244
+16: 1-21 fg=p244
+18: 1-75 fg=p142
+20: 1-30 fg=p244
+22: 0-99 fg=p242
+24: 0-99 fg=p242
+25: 0-20 fg=p244
+26: 0-99 fg=p244
+scrollback 0

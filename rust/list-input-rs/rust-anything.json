@@ -1,0 +1,120 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/ramakrishna/Developer/pi",
+  "unit": "rust/list-input-wrap/wrap.ts",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "list-input-rs",
+  "exports": [
+    {
+      "name": "selectList",
+      "file": "rust/list-input-wrap/wrap.ts",
+      "line": 103,
+      "params": [
+        {
+          "name": "items",
+          "ts_type": "SelectItem[]",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "maxVisible",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "theme",
+          "ts_type": "SelectTheme | undefined",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "layout",
+          "ts_type": "SelectLayout | undefined",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "ops",
+          "ts_type": "Op[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown[][]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "settingsList",
+      "file": "rust/list-input-wrap/wrap.ts",
+      "line": 177,
+      "params": [
+        {
+          "name": "items",
+          "ts_type": "Setting[]",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "maxVisible",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "theme",
+          "ts_type": "SettingsTheme | undefined",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "options",
+          "ts_type": "{ enableSearch?: boolean } | undefined",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "ops",
+          "ts_type": "Op[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown[][]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "input",
+      "file": "rust/list-input-wrap/wrap.ts",
+      "line": 235,
+      "params": [
+        {
+          "name": "options",
+          "ts_type": "InputSpec | undefined",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "ops",
+          "ts_type": "Op[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown[][]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

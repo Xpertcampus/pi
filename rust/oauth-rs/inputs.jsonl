@@ -1,0 +1,914 @@
+{"fn": "serverSpecificPath", "args": ["/callback", "https://mcp.example.com/mcp"]}
+{"fn": "serverSpecificPath", "args": ["/callback", "https://mcp.example.com/mcp/"]}
+{"fn": "serverSpecificPath", "args": ["/callback", "https://mcp.example.com"]}
+{"fn": "serverSpecificPath", "args": ["/callback", "https://mcp.example.com/"]}
+{"fn": "serverSpecificPath", "args": ["/callback", "https://mcp.example.com:443/mcp"]}
+{"fn": "serverSpecificPath", "args": ["/callback", "http://mcp.example.com:80/x"]}
+{"fn": "serverSpecificPath", "args": ["/callback", "http://localhost:3000/mcp"]}
+{"fn": "serverSpecificPath", "args": ["/callback", "http://127.0.0.1:8080/sse"]}
+{"fn": "serverSpecificPath", "args": ["/callback", "http://[::1]:9000/mcp"]}
+{"fn": "serverSpecificPath", "args": ["/callback", "https://MCP.Example.COM/Path/To/../Mcp?x=1#frag"]}
+{"fn": "serverSpecificPath", "args": ["/callback", "https://user:pass@mcp.example.com/a"]}
+{"fn": "serverSpecificPath", "args": ["/callback", "https://bücher.example/mcp"]}
+{"fn": "serverSpecificPath", "args": ["/callback", "https://mcp.example.com/mcp#a"]}
+{"fn": "serverSpecificPath", "args": ["/callback", "https://mcp.example.com/mcp#b"]}
+{"fn": "serverSpecificPath", "args": ["/callback", "not a url"]}
+{"fn": "serverSpecificPath", "args": ["/callback", ""]}
+{"fn": "serverSpecificPath", "args": ["/callback/", "https://mcp.example.com/mcp"]}
+{"fn": "serverSpecificPath", "args": ["/callback/", "https://mcp.example.com/mcp/"]}
+{"fn": "serverSpecificPath", "args": ["/callback/", "https://mcp.example.com"]}
+{"fn": "serverSpecificPath", "args": ["/callback/", "https://mcp.example.com/"]}
+{"fn": "serverSpecificPath", "args": ["/callback/", "https://mcp.example.com:443/mcp"]}
+{"fn": "serverSpecificPath", "args": ["/callback/", "http://mcp.example.com:80/x"]}
+{"fn": "serverSpecificPath", "args": ["/callback/", "http://localhost:3000/mcp"]}
+{"fn": "serverSpecificPath", "args": ["/callback/", "http://127.0.0.1:8080/sse"]}
+{"fn": "serverSpecificPath", "args": ["/callback/", "http://[::1]:9000/mcp"]}
+{"fn": "serverSpecificPath", "args": ["/callback/", "https://MCP.Example.COM/Path/To/../Mcp?x=1#frag"]}
+{"fn": "serverSpecificPath", "args": ["/callback/", "https://user:pass@mcp.example.com/a"]}
+{"fn": "serverSpecificPath", "args": ["/callback/", "https://bücher.example/mcp"]}
+{"fn": "serverSpecificPath", "args": ["/callback/", "https://mcp.example.com/mcp#a"]}
+{"fn": "serverSpecificPath", "args": ["/callback/", "https://mcp.example.com/mcp#b"]}
+{"fn": "serverSpecificPath", "args": ["/callback/", "not a url"]}
+{"fn": "serverSpecificPath", "args": ["/callback/", ""]}
+{"fn": "serverSpecificPath", "args": ["/", "https://mcp.example.com/mcp"]}
+{"fn": "serverSpecificPath", "args": ["/", "https://mcp.example.com/mcp/"]}
+{"fn": "serverSpecificPath", "args": ["/", "https://mcp.example.com"]}
+{"fn": "serverSpecificPath", "args": ["/", "https://mcp.example.com/"]}
+{"fn": "serverSpecificPath", "args": ["/", "https://mcp.example.com:443/mcp"]}
+{"fn": "serverSpecificPath", "args": ["/", "http://mcp.example.com:80/x"]}
+{"fn": "serverSpecificPath", "args": ["/", "http://localhost:3000/mcp"]}
+{"fn": "serverSpecificPath", "args": ["/", "http://127.0.0.1:8080/sse"]}
+{"fn": "serverSpecificPath", "args": ["/", "http://[::1]:9000/mcp"]}
+{"fn": "serverSpecificPath", "args": ["/", "https://MCP.Example.COM/Path/To/../Mcp?x=1#frag"]}
+{"fn": "serverSpecificPath", "args": ["/", "https://user:pass@mcp.example.com/a"]}
+{"fn": "serverSpecificPath", "args": ["/", "https://bücher.example/mcp"]}
+{"fn": "serverSpecificPath", "args": ["/", "https://mcp.example.com/mcp#a"]}
+{"fn": "serverSpecificPath", "args": ["/", "https://mcp.example.com/mcp#b"]}
+{"fn": "serverSpecificPath", "args": ["/", "not a url"]}
+{"fn": "serverSpecificPath", "args": ["/", ""]}
+{"fn": "serverSpecificPath", "args": ["", "https://mcp.example.com/mcp"]}
+{"fn": "serverSpecificPath", "args": ["", "https://mcp.example.com/mcp/"]}
+{"fn": "serverSpecificPath", "args": ["", "https://mcp.example.com"]}
+{"fn": "serverSpecificPath", "args": ["", "https://mcp.example.com/"]}
+{"fn": "serverSpecificPath", "args": ["", "https://mcp.example.com:443/mcp"]}
+{"fn": "serverSpecificPath", "args": ["", "http://mcp.example.com:80/x"]}
+{"fn": "serverSpecificPath", "args": ["", "http://localhost:3000/mcp"]}
+{"fn": "serverSpecificPath", "args": ["", "http://127.0.0.1:8080/sse"]}
+{"fn": "serverSpecificPath", "args": ["", "http://[::1]:9000/mcp"]}
+{"fn": "serverSpecificPath", "args": ["", "https://MCP.Example.COM/Path/To/../Mcp?x=1#frag"]}
+{"fn": "serverSpecificPath", "args": ["", "https://user:pass@mcp.example.com/a"]}
+{"fn": "serverSpecificPath", "args": ["", "https://bücher.example/mcp"]}
+{"fn": "serverSpecificPath", "args": ["", "https://mcp.example.com/mcp#a"]}
+{"fn": "serverSpecificPath", "args": ["", "https://mcp.example.com/mcp#b"]}
+{"fn": "serverSpecificPath", "args": ["", "not a url"]}
+{"fn": "serverSpecificPath", "args": ["", ""]}
+{"fn": "serverSpecificPath", "args": ["/oauth/callback", "https://mcp.example.com/mcp"]}
+{"fn": "serverSpecificPath", "args": ["/oauth/callback", "https://mcp.example.com/mcp/"]}
+{"fn": "serverSpecificPath", "args": ["/oauth/callback", "https://mcp.example.com"]}
+{"fn": "serverSpecificPath", "args": ["/oauth/callback", "https://mcp.example.com/"]}
+{"fn": "serverSpecificPath", "args": ["/oauth/callback", "https://mcp.example.com:443/mcp"]}
+{"fn": "serverSpecificPath", "args": ["/oauth/callback", "http://mcp.example.com:80/x"]}
+{"fn": "serverSpecificPath", "args": ["/oauth/callback", "http://localhost:3000/mcp"]}
+{"fn": "serverSpecificPath", "args": ["/oauth/callback", "http://127.0.0.1:8080/sse"]}
+{"fn": "serverSpecificPath", "args": ["/oauth/callback", "http://[::1]:9000/mcp"]}
+{"fn": "serverSpecificPath", "args": ["/oauth/callback", "https://MCP.Example.COM/Path/To/../Mcp?x=1#frag"]}
+{"fn": "serverSpecificPath", "args": ["/oauth/callback", "https://user:pass@mcp.example.com/a"]}
+{"fn": "serverSpecificPath", "args": ["/oauth/callback", "https://bücher.example/mcp"]}
+{"fn": "serverSpecificPath", "args": ["/oauth/callback", "https://mcp.example.com/mcp#a"]}
+{"fn": "serverSpecificPath", "args": ["/oauth/callback", "https://mcp.example.com/mcp#b"]}
+{"fn": "serverSpecificPath", "args": ["/oauth/callback", "not a url"]}
+{"fn": "serverSpecificPath", "args": ["/oauth/callback", ""]}
+{"fn": "serverSpecificPath", "args": ["//", "https://mcp.example.com/mcp"]}
+{"fn": "serverSpecificPath", "args": ["//", "https://mcp.example.com/mcp/"]}
+{"fn": "serverSpecificPath", "args": ["//", "https://mcp.example.com"]}
+{"fn": "serverSpecificPath", "args": ["//", "https://mcp.example.com/"]}
+{"fn": "serverSpecificPath", "args": ["//", "https://mcp.example.com:443/mcp"]}
+{"fn": "serverSpecificPath", "args": ["//", "http://mcp.example.com:80/x"]}
+{"fn": "serverSpecificPath", "args": ["//", "http://localhost:3000/mcp"]}
+{"fn": "serverSpecificPath", "args": ["//", "http://127.0.0.1:8080/sse"]}
+{"fn": "serverSpecificPath", "args": ["//", "http://[::1]:9000/mcp"]}
+{"fn": "serverSpecificPath", "args": ["//", "https://MCP.Example.COM/Path/To/../Mcp?x=1#frag"]}
+{"fn": "serverSpecificPath", "args": ["//", "https://user:pass@mcp.example.com/a"]}
+{"fn": "serverSpecificPath", "args": ["//", "https://bücher.example/mcp"]}
+{"fn": "serverSpecificPath", "args": ["//", "https://mcp.example.com/mcp#a"]}
+{"fn": "serverSpecificPath", "args": ["//", "https://mcp.example.com/mcp#b"]}
+{"fn": "serverSpecificPath", "args": ["//", "not a url"]}
+{"fn": "serverSpecificPath", "args": ["//", ""]}
+{"fn": "serverSpecificPath", "args": ["/a/b/", "https://mcp.example.com/mcp"]}
+{"fn": "serverSpecificPath", "args": ["/a/b/", "https://mcp.example.com/mcp/"]}
+{"fn": "serverSpecificPath", "args": ["/a/b/", "https://mcp.example.com"]}
+{"fn": "serverSpecificPath", "args": ["/a/b/", "https://mcp.example.com/"]}
+{"fn": "serverSpecificPath", "args": ["/a/b/", "https://mcp.example.com:443/mcp"]}
+{"fn": "serverSpecificPath", "args": ["/a/b/", "http://mcp.example.com:80/x"]}
+{"fn": "serverSpecificPath", "args": ["/a/b/", "http://localhost:3000/mcp"]}
+{"fn": "serverSpecificPath", "args": ["/a/b/", "http://127.0.0.1:8080/sse"]}
+{"fn": "serverSpecificPath", "args": ["/a/b/", "http://[::1]:9000/mcp"]}
+{"fn": "serverSpecificPath", "args": ["/a/b/", "https://MCP.Example.COM/Path/To/../Mcp?x=1#frag"]}
+{"fn": "serverSpecificPath", "args": ["/a/b/", "https://user:pass@mcp.example.com/a"]}
+{"fn": "serverSpecificPath", "args": ["/a/b/", "https://bücher.example/mcp"]}
+{"fn": "serverSpecificPath", "args": ["/a/b/", "https://mcp.example.com/mcp#a"]}
+{"fn": "serverSpecificPath", "args": ["/a/b/", "https://mcp.example.com/mcp#b"]}
+{"fn": "serverSpecificPath", "args": ["/a/b/", "not a url"]}
+{"fn": "serverSpecificPath", "args": ["/a/b/", ""]}
+{"fn": "serverSpecificPath", "args": ["/café", "https://mcp.example.com/mcp"]}
+{"fn": "serverSpecificPath", "args": ["/café", "https://mcp.example.com/mcp/"]}
+{"fn": "serverSpecificPath", "args": ["/café", "https://mcp.example.com"]}
+{"fn": "serverSpecificPath", "args": ["/café", "https://mcp.example.com/"]}
+{"fn": "serverSpecificPath", "args": ["/café", "https://mcp.example.com:443/mcp"]}
+{"fn": "serverSpecificPath", "args": ["/café", "http://mcp.example.com:80/x"]}
+{"fn": "serverSpecificPath", "args": ["/café", "http://localhost:3000/mcp"]}
+{"fn": "serverSpecificPath", "args": ["/café", "http://127.0.0.1:8080/sse"]}
+{"fn": "serverSpecificPath", "args": ["/café", "http://[::1]:9000/mcp"]}
+{"fn": "serverSpecificPath", "args": ["/café", "https://MCP.Example.COM/Path/To/../Mcp?x=1#frag"]}
+{"fn": "serverSpecificPath", "args": ["/café", "https://user:pass@mcp.example.com/a"]}
+{"fn": "serverSpecificPath", "args": ["/café", "https://bücher.example/mcp"]}
+{"fn": "serverSpecificPath", "args": ["/café", "https://mcp.example.com/mcp#a"]}
+{"fn": "serverSpecificPath", "args": ["/café", "https://mcp.example.com/mcp#b"]}
+{"fn": "serverSpecificPath", "args": ["/café", "not a url"]}
+{"fn": "serverSpecificPath", "args": ["/café", ""]}
+{"fn": "serverSpecificPath", "args": ["callback", "https://mcp.example.com/mcp"]}
+{"fn": "serverSpecificPath", "args": ["callback", "https://mcp.example.com/mcp/"]}
+{"fn": "serverSpecificPath", "args": ["callback", "https://mcp.example.com"]}
+{"fn": "serverSpecificPath", "args": ["callback", "https://mcp.example.com/"]}
+{"fn": "serverSpecificPath", "args": ["callback", "https://mcp.example.com:443/mcp"]}
+{"fn": "serverSpecificPath", "args": ["callback", "http://mcp.example.com:80/x"]}
+{"fn": "serverSpecificPath", "args": ["callback", "http://localhost:3000/mcp"]}
+{"fn": "serverSpecificPath", "args": ["callback", "http://127.0.0.1:8080/sse"]}
+{"fn": "serverSpecificPath", "args": ["callback", "http://[::1]:9000/mcp"]}
+{"fn": "serverSpecificPath", "args": ["callback", "https://MCP.Example.COM/Path/To/../Mcp?x=1#frag"]}
+{"fn": "serverSpecificPath", "args": ["callback", "https://user:pass@mcp.example.com/a"]}
+{"fn": "serverSpecificPath", "args": ["callback", "https://bücher.example/mcp"]}
+{"fn": "serverSpecificPath", "args": ["callback", "https://mcp.example.com/mcp#a"]}
+{"fn": "serverSpecificPath", "args": ["callback", "https://mcp.example.com/mcp#b"]}
+{"fn": "serverSpecificPath", "args": ["callback", "not a url"]}
+{"fn": "serverSpecificPath", "args": ["callback", ""]}
+{"fn": "registeredRedirectUrls", "args": [{"$undefined": true}]}
+{"fn": "registeredRedirectUrls", "args": [null]}
+{"fn": "registeredRedirectUrls", "args": [{"client_id": "abc"}]}
+{"fn": "registeredRedirectUrls", "args": [{"client_id": "abc", "redirect_uris": ["http://127.0.0.1:1234/callback"]}]}
+{"fn": "registeredRedirectUrls", "args": [{"client_id": "abc", "redirect_uris": []}]}
+{"fn": "registeredRedirectUrls", "args": [{"client_id": "abc", "redirect_uris": ["http://localhost/cb", "https://app.example/cb"], "client_secret": "s"}]}
+{"fn": "registeredRedirectUrls", "args": [{"client_id": "abc", "redirect_uris": {"$undefined": true}}]}
+{"fn": "registeredRedirectUrls", "args": [{"client_id": "abc", "redirect_uris": null}]}
+{"fn": "registeredRedirectUrls", "args": [{"client_id": "abc", "redirect_uris": "http://x"}]}
+{"fn": "registeredRedirectUrls", "args": [{"client_id": "abc", "redirect_uris": [1, null, "x"]}]}
+{"fn": "registeredRedirectUrls", "args": [{"redirect_uris": {"a": 1}}]}
+{"fn": "registeredRedirectUrls", "args": [{}]}
+{"fn": "loopbackSettings", "args": [{}]}
+{"fn": "loopbackSettings", "args": [{"callbackPort": 0}]}
+{"fn": "loopbackSettings", "args": [{"callbackPort": 1234}]}
+{"fn": "loopbackSettings", "args": [{"callbackPort": 65535}]}
+{"fn": "loopbackSettings", "args": [{"callbackPort": 8080.5}]}
+{"fn": "loopbackSettings", "args": [{"callbackPort": -1}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://127.0.0.1/callback"}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://127.0.0.1/callback", "callbackPort": 0}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://127.0.0.1/callback", "callbackPort": 1234}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://127.0.0.1/callback", "callbackPort": 65535}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://127.0.0.1/callback", "callbackPort": 8080.5}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://127.0.0.1/callback", "callbackPort": -1}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://localhost:8080/oauth/callback"}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://localhost:8080/oauth/callback", "callbackPort": 0}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://localhost:8080/oauth/callback", "callbackPort": 1234}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://localhost:8080/oauth/callback", "callbackPort": 65535}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://localhost:8080/oauth/callback", "callbackPort": 8080.5}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://localhost:8080/oauth/callback", "callbackPort": -1}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://localhost/cb"}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://localhost/cb", "callbackPort": 0}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://localhost/cb", "callbackPort": 1234}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://localhost/cb", "callbackPort": 65535}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://localhost/cb", "callbackPort": 8080.5}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://localhost/cb", "callbackPort": -1}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://[::1]:3000/callback"}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://[::1]:3000/callback", "callbackPort": 0}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://[::1]:3000/callback", "callbackPort": 1234}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://[::1]:3000/callback", "callbackPort": 65535}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://[::1]:3000/callback", "callbackPort": 8080.5}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://[::1]:3000/callback", "callbackPort": -1}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://[::1]/callback"}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://[::1]/callback", "callbackPort": 0}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://[::1]/callback", "callbackPort": 1234}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://[::1]/callback", "callbackPort": 65535}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://[::1]/callback", "callbackPort": 8080.5}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://[::1]/callback", "callbackPort": -1}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://127.0.0.1:0/callback"}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://127.0.0.1:0/callback", "callbackPort": 0}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://127.0.0.1:0/callback", "callbackPort": 1234}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://127.0.0.1:0/callback", "callbackPort": 65535}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://127.0.0.1:0/callback", "callbackPort": 8080.5}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://127.0.0.1:0/callback", "callbackPort": -1}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://127.0.0.1:80/callback"}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://127.0.0.1:80/callback", "callbackPort": 0}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://127.0.0.1:80/callback", "callbackPort": 1234}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://127.0.0.1:80/callback", "callbackPort": 65535}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://127.0.0.1:80/callback", "callbackPort": 8080.5}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://127.0.0.1:80/callback", "callbackPort": -1}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "https://127.0.0.1:443/cb"}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "https://127.0.0.1:443/cb", "callbackPort": 0}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "https://127.0.0.1:443/cb", "callbackPort": 1234}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "https://127.0.0.1:443/cb", "callbackPort": 65535}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "https://127.0.0.1:443/cb", "callbackPort": 8080.5}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "https://127.0.0.1:443/cb", "callbackPort": -1}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://LOCALHOST:9/x"}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://LOCALHOST:9/x", "callbackPort": 0}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://LOCALHOST:9/x", "callbackPort": 1234}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://LOCALHOST:9/x", "callbackPort": 65535}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://LOCALHOST:9/x", "callbackPort": 8080.5}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://LOCALHOST:9/x", "callbackPort": -1}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://localhost:08080/x"}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://localhost:08080/x", "callbackPort": 0}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://localhost:08080/x", "callbackPort": 1234}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://localhost:08080/x", "callbackPort": 65535}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://localhost:08080/x", "callbackPort": 8080.5}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://localhost:08080/x", "callbackPort": -1}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://localhost/a b/ü"}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://localhost/a b/ü", "callbackPort": 0}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://localhost/a b/ü", "callbackPort": 1234}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://localhost/a b/ü", "callbackPort": 65535}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://localhost/a b/ü", "callbackPort": 8080.5}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://localhost/a b/ü", "callbackPort": -1}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://localhost"}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://localhost", "callbackPort": 0}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://localhost", "callbackPort": 1234}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://localhost", "callbackPort": 65535}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://localhost", "callbackPort": 8080.5}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://localhost", "callbackPort": -1}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "not a url"}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "not a url", "callbackPort": 0}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "not a url", "callbackPort": 1234}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "not a url", "callbackPort": 65535}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "not a url", "callbackPort": 8080.5}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "not a url", "callbackPort": -1}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://[::ffff:127.0.0.1]/cb"}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://[::ffff:127.0.0.1]/cb", "callbackPort": 0}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://[::ffff:127.0.0.1]/cb", "callbackPort": 1234}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://[::ffff:127.0.0.1]/cb", "callbackPort": 65535}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://[::ffff:127.0.0.1]/cb", "callbackPort": 8080.5}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://[::ffff:127.0.0.1]/cb", "callbackPort": -1}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "custom://host/cb"}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "custom://host/cb", "callbackPort": 0}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "custom://host/cb", "callbackPort": 1234}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "custom://host/cb", "callbackPort": 65535}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "custom://host/cb", "callbackPort": 8080.5}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "custom://host/cb", "callbackPort": -1}]}
+{"fn": "loopbackSettings", "args": [{"clientId": "x", "scope": "a b", "callbackPort": {"$undefined": true}, "callbackUrl": {"$undefined": true}}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": null}]}
+{"fn": "loopbackSettings", "args": [{"callbackUrl": "http://localhost:8080/x", "callbackPort": 9}]}
+{"fn": "selectResource", "args": ["https://mcp.example.com/mcp", {"resource": "https://mcp.example.com/mcp"}]}
+{"fn": "selectResource", "args": ["https://mcp.example.com/mcp", {"resource": "https://mcp.example.com/mcp", "authorization_servers": ["https://auth.example.com"], "scopes_supported": ["a"]}]}
+{"fn": "selectResource", "args": ["https://mcp.example.com/mcp", {"resource": "https://mcp.example.com/"}]}
+{"fn": "selectResource", "args": ["https://mcp.example.com/mcp", {"resource": "https://mcp.example.com/", "authorization_servers": ["https://auth.example.com"], "scopes_supported": ["a"]}]}
+{"fn": "selectResource", "args": ["https://mcp.example.com/mcp", {"resource": "https://mcp.example.com"}]}
+{"fn": "selectResource", "args": ["https://mcp.example.com/mcp", {"resource": "https://mcp.example.com", "authorization_servers": ["https://auth.example.com"], "scopes_supported": ["a"]}]}
+{"fn": "selectResource", "args": ["https://mcp.example.com/mcp/", {"resource": "https://mcp.example.com/mcp"}]}
+{"fn": "selectResource", "args": ["https://mcp.example.com/mcp/", {"resource": "https://mcp.example.com/mcp", "authorization_servers": ["https://auth.example.com"], "scopes_supported": ["a"]}]}
+{"fn": "selectResource", "args": ["https://mcp.example.com/mcp", {"resource": "https://mcp.example.com/mcp/"}]}
+{"fn": "selectResource", "args": ["https://mcp.example.com/mcp", {"resource": "https://mcp.example.com/mcp/", "authorization_servers": ["https://auth.example.com"], "scopes_supported": ["a"]}]}
+{"fn": "selectResource", "args": ["https://mcp.example.com/mcpx", {"resource": "https://mcp.example.com/mcp"}]}
+{"fn": "selectResource", "args": ["https://mcp.example.com/mcpx", {"resource": "https://mcp.example.com/mcp", "authorization_servers": ["https://auth.example.com"], "scopes_supported": ["a"]}]}
+{"fn": "selectResource", "args": ["https://mcp.example.com/mcp/sub", {"resource": "https://mcp.example.com/mcp"}]}
+{"fn": "selectResource", "args": ["https://mcp.example.com/mcp/sub", {"resource": "https://mcp.example.com/mcp", "authorization_servers": ["https://auth.example.com"], "scopes_supported": ["a"]}]}
+{"fn": "selectResource", "args": ["https://mcp.example.com/other", {"resource": "https://mcp.example.com/mcp"}]}
+{"fn": "selectResource", "args": ["https://mcp.example.com/other", {"resource": "https://mcp.example.com/mcp", "authorization_servers": ["https://auth.example.com"], "scopes_supported": ["a"]}]}
+{"fn": "selectResource", "args": ["https://mcp.example.com/mcp", {"resource": "https://evil.example.com/mcp"}]}
+{"fn": "selectResource", "args": ["https://mcp.example.com/mcp", {"resource": "https://evil.example.com/mcp", "authorization_servers": ["https://auth.example.com"], "scopes_supported": ["a"]}]}
+{"fn": "selectResource", "args": ["https://mcp.example.com/mcp", {"resource": "http://mcp.example.com/mcp"}]}
+{"fn": "selectResource", "args": ["https://mcp.example.com/mcp", {"resource": "http://mcp.example.com/mcp", "authorization_servers": ["https://auth.example.com"], "scopes_supported": ["a"]}]}
+{"fn": "selectResource", "args": ["https://mcp.example.com/mcp", {"resource": "https://mcp.example.com:8443/mcp"}]}
+{"fn": "selectResource", "args": ["https://mcp.example.com/mcp", {"resource": "https://mcp.example.com:8443/mcp", "authorization_servers": ["https://auth.example.com"], "scopes_supported": ["a"]}]}
+{"fn": "selectResource", "args": ["https://mcp.example.com:443/mcp", {"resource": "https://mcp.example.com/mcp"}]}
+{"fn": "selectResource", "args": ["https://mcp.example.com:443/mcp", {"resource": "https://mcp.example.com/mcp", "authorization_servers": ["https://auth.example.com"], "scopes_supported": ["a"]}]}
+{"fn": "selectResource", "args": ["https://MCP.example.com/mcp", {"resource": "https://mcp.EXAMPLE.com/mcp"}]}
+{"fn": "selectResource", "args": ["https://MCP.example.com/mcp", {"resource": "https://mcp.EXAMPLE.com/mcp", "authorization_servers": ["https://auth.example.com"], "scopes_supported": ["a"]}]}
+{"fn": "selectResource", "args": ["https://mcp.example.com/mcp#frag", {"resource": "https://mcp.example.com/mcp"}]}
+{"fn": "selectResource", "args": ["https://mcp.example.com/mcp#frag", {"resource": "https://mcp.example.com/mcp", "authorization_servers": ["https://auth.example.com"], "scopes_supported": ["a"]}]}
+{"fn": "selectResource", "args": ["https://mcp.example.com/mcp?x=1", {"resource": "https://mcp.example.com/mcp?y=2"}]}
+{"fn": "selectResource", "args": ["https://mcp.example.com/mcp?x=1", {"resource": "https://mcp.example.com/mcp?y=2", "authorization_servers": ["https://auth.example.com"], "scopes_supported": ["a"]}]}
+{"fn": "selectResource", "args": ["https://mcp.example.com/MCP", {"resource": "https://mcp.example.com/mcp"}]}
+{"fn": "selectResource", "args": ["https://mcp.example.com/MCP", {"resource": "https://mcp.example.com/mcp", "authorization_servers": ["https://auth.example.com"], "scopes_supported": ["a"]}]}
+{"fn": "selectResource", "args": ["https://bücher.example/mcp", {"resource": "https://xn--bcher-kva.example/mcp"}]}
+{"fn": "selectResource", "args": ["https://bücher.example/mcp", {"resource": "https://xn--bcher-kva.example/mcp", "authorization_servers": ["https://auth.example.com"], "scopes_supported": ["a"]}]}
+{"fn": "selectResource", "args": ["https://mcp.example.com/a b", {"resource": "https://mcp.example.com/a%20b"}]}
+{"fn": "selectResource", "args": ["https://mcp.example.com/a b", {"resource": "https://mcp.example.com/a%20b", "authorization_servers": ["https://auth.example.com"], "scopes_supported": ["a"]}]}
+{"fn": "selectResource", "args": ["https://mcp.example.com/a/../mcp", {"resource": "https://mcp.example.com/mcp"}]}
+{"fn": "selectResource", "args": ["https://mcp.example.com/a/../mcp", {"resource": "https://mcp.example.com/mcp", "authorization_servers": ["https://auth.example.com"], "scopes_supported": ["a"]}]}
+{"fn": "selectResource", "args": ["http://localhost:3000/mcp", {"resource": "http://localhost:3000"}]}
+{"fn": "selectResource", "args": ["http://localhost:3000/mcp", {"resource": "http://localhost:3000", "authorization_servers": ["https://auth.example.com"], "scopes_supported": ["a"]}]}
+{"fn": "selectResource", "args": ["https://user:pw@mcp.example.com/mcp", {"resource": "https://mcp.example.com/mcp"}]}
+{"fn": "selectResource", "args": ["https://user:pw@mcp.example.com/mcp", {"resource": "https://mcp.example.com/mcp", "authorization_servers": ["https://auth.example.com"], "scopes_supported": ["a"]}]}
+{"fn": "selectResource", "args": ["https://mcp.example.com/mcp", {"resource": "not a url"}]}
+{"fn": "selectResource", "args": ["https://mcp.example.com/mcp", {"resource": "not a url", "authorization_servers": ["https://auth.example.com"], "scopes_supported": ["a"]}]}
+{"fn": "selectResource", "args": ["not a url", {"resource": "https://mcp.example.com/mcp"}]}
+{"fn": "selectResource", "args": ["not a url", {"resource": "https://mcp.example.com/mcp", "authorization_servers": ["https://auth.example.com"], "scopes_supported": ["a"]}]}
+{"fn": "selectResource", "args": ["https://mcp.example.com/mcp", {"resource": ""}]}
+{"fn": "selectResource", "args": ["https://mcp.example.com/mcp", {"resource": "", "authorization_servers": ["https://auth.example.com"], "scopes_supported": ["a"]}]}
+{"fn": "selectResource", "args": ["custom://a/b", {"resource": "custom://a/b"}]}
+{"fn": "selectResource", "args": ["custom://a/b", {"resource": "custom://a/b", "authorization_servers": ["https://auth.example.com"], "scopes_supported": ["a"]}]}
+{"fn": "selectResource", "args": ["file:///a/b", {"resource": "file:///a"}]}
+{"fn": "selectResource", "args": ["file:///a/b", {"resource": "file:///a", "authorization_servers": ["https://auth.example.com"], "scopes_supported": ["a"]}]}
+{"fn": "selectResource", "args": ["https://mcp.example.com/mcp"]}
+{"fn": "selectResource", "args": ["https://mcp.example.com/mcp", {"$undefined": true}]}
+{"fn": "selectResource", "args": ["https://mcp.example.com/mcp", null]}
+{"fn": "selectResource", "args": ["not a url", {"$undefined": true}]}
+{"fn": "selectResource", "args": ["https://mcp.example.com/mcp", {}]}
+{"fn": "selectResource", "args": ["https://mcp.example.com/mcp", {"resource": 5}]}
+{"fn": "stepUpScope", "args": [{"$undefined": true}, {"$undefined": true}]}
+{"fn": "stepUpScope", "args": [{"$undefined": true}, null]}
+{"fn": "stepUpScope", "args": [{"$undefined": true}, ""]}
+{"fn": "stepUpScope", "args": [{"$undefined": true}, " "]}
+{"fn": "stepUpScope", "args": [{"$undefined": true}, "read"]}
+{"fn": "stepUpScope", "args": [{"$undefined": true}, "read write"]}
+{"fn": "stepUpScope", "args": [{"$undefined": true}, "write admin"]}
+{"fn": "stepUpScope", "args": [{"$undefined": true}, "  read   write  "]}
+{"fn": "stepUpScope", "args": [{"$undefined": true}, "read\twrite\nadmin"]}
+{"fn": "stepUpScope", "args": [{"$undefined": true}, "read read"]}
+{"fn": "stepUpScope", "args": [{"$undefined": true}, "a b"]}
+{"fn": "stepUpScope", "args": [{"$undefined": true}, "a　b c"]}
+{"fn": "stepUpScope", "args": [{"$undefined": true}, "ünï cödé"]}
+{"fn": "stepUpScope", "args": [{"$undefined": true}, "offline_access openid"]}
+{"fn": "stepUpScope", "args": [{"$undefined": true}, "a b"]}
+{"fn": "stepUpScope", "args": [{"$undefined": true}, "a​b"]}
+{"fn": "stepUpScope", "args": [null, {"$undefined": true}]}
+{"fn": "stepUpScope", "args": [null, null]}
+{"fn": "stepUpScope", "args": [null, ""]}
+{"fn": "stepUpScope", "args": [null, " "]}
+{"fn": "stepUpScope", "args": [null, "read"]}
+{"fn": "stepUpScope", "args": [null, "read write"]}
+{"fn": "stepUpScope", "args": [null, "write admin"]}
+{"fn": "stepUpScope", "args": [null, "  read   write  "]}
+{"fn": "stepUpScope", "args": [null, "read\twrite\nadmin"]}
+{"fn": "stepUpScope", "args": [null, "read read"]}
+{"fn": "stepUpScope", "args": [null, "a b"]}
+{"fn": "stepUpScope", "args": [null, "a　b c"]}
+{"fn": "stepUpScope", "args": [null, "ünï cödé"]}
+{"fn": "stepUpScope", "args": [null, "offline_access openid"]}
+{"fn": "stepUpScope", "args": [null, "a b"]}
+{"fn": "stepUpScope", "args": [null, "a​b"]}
+{"fn": "stepUpScope", "args": ["", {"$undefined": true}]}
+{"fn": "stepUpScope", "args": ["", null]}
+{"fn": "stepUpScope", "args": ["", ""]}
+{"fn": "stepUpScope", "args": ["", " "]}
+{"fn": "stepUpScope", "args": ["", "read"]}
+{"fn": "stepUpScope", "args": ["", "read write"]}
+{"fn": "stepUpScope", "args": ["", "write admin"]}
+{"fn": "stepUpScope", "args": ["", "  read   write  "]}
+{"fn": "stepUpScope", "args": ["", "read\twrite\nadmin"]}
+{"fn": "stepUpScope", "args": ["", "read read"]}
+{"fn": "stepUpScope", "args": ["", "a b"]}
+{"fn": "stepUpScope", "args": ["", "a　b c"]}
+{"fn": "stepUpScope", "args": ["", "ünï cödé"]}
+{"fn": "stepUpScope", "args": ["", "offline_access openid"]}
+{"fn": "stepUpScope", "args": ["", "a b"]}
+{"fn": "stepUpScope", "args": ["", "a​b"]}
+{"fn": "stepUpScope", "args": [" ", {"$undefined": true}]}
+{"fn": "stepUpScope", "args": [" ", null]}
+{"fn": "stepUpScope", "args": [" ", ""]}
+{"fn": "stepUpScope", "args": [" ", " "]}
+{"fn": "stepUpScope", "args": [" ", "read"]}
+{"fn": "stepUpScope", "args": [" ", "read write"]}
+{"fn": "stepUpScope", "args": [" ", "write admin"]}
+{"fn": "stepUpScope", "args": [" ", "  read   write  "]}
+{"fn": "stepUpScope", "args": [" ", "read\twrite\nadmin"]}
+{"fn": "stepUpScope", "args": [" ", "read read"]}
+{"fn": "stepUpScope", "args": [" ", "a b"]}
+{"fn": "stepUpScope", "args": [" ", "a　b c"]}
+{"fn": "stepUpScope", "args": [" ", "ünï cödé"]}
+{"fn": "stepUpScope", "args": [" ", "offline_access openid"]}
+{"fn": "stepUpScope", "args": [" ", "a b"]}
+{"fn": "stepUpScope", "args": [" ", "a​b"]}
+{"fn": "stepUpScope", "args": ["read", {"$undefined": true}]}
+{"fn": "stepUpScope", "args": ["read", null]}
+{"fn": "stepUpScope", "args": ["read", ""]}
+{"fn": "stepUpScope", "args": ["read", " "]}
+{"fn": "stepUpScope", "args": ["read", "read"]}
+{"fn": "stepUpScope", "args": ["read", "read write"]}
+{"fn": "stepUpScope", "args": ["read", "write admin"]}
+{"fn": "stepUpScope", "args": ["read", "  read   write  "]}
+{"fn": "stepUpScope", "args": ["read", "read\twrite\nadmin"]}
+{"fn": "stepUpScope", "args": ["read", "read read"]}
+{"fn": "stepUpScope", "args": ["read", "a b"]}
+{"fn": "stepUpScope", "args": ["read", "a　b c"]}
+{"fn": "stepUpScope", "args": ["read", "ünï cödé"]}
+{"fn": "stepUpScope", "args": ["read", "offline_access openid"]}
+{"fn": "stepUpScope", "args": ["read", "a b"]}
+{"fn": "stepUpScope", "args": ["read", "a​b"]}
+{"fn": "stepUpScope", "args": ["read write", {"$undefined": true}]}
+{"fn": "stepUpScope", "args": ["read write", null]}
+{"fn": "stepUpScope", "args": ["read write", ""]}
+{"fn": "stepUpScope", "args": ["read write", " "]}
+{"fn": "stepUpScope", "args": ["read write", "read"]}
+{"fn": "stepUpScope", "args": ["read write", "read write"]}
+{"fn": "stepUpScope", "args": ["read write", "write admin"]}
+{"fn": "stepUpScope", "args": ["read write", "  read   write  "]}
+{"fn": "stepUpScope", "args": ["read write", "read\twrite\nadmin"]}
+{"fn": "stepUpScope", "args": ["read write", "read read"]}
+{"fn": "stepUpScope", "args": ["read write", "a b"]}
+{"fn": "stepUpScope", "args": ["read write", "a　b c"]}
+{"fn": "stepUpScope", "args": ["read write", "ünï cödé"]}
+{"fn": "stepUpScope", "args": ["read write", "offline_access openid"]}
+{"fn": "stepUpScope", "args": ["read write", "a b"]}
+{"fn": "stepUpScope", "args": ["read write", "a​b"]}
+{"fn": "stepUpScope", "args": ["write admin", {"$undefined": true}]}
+{"fn": "stepUpScope", "args": ["write admin", null]}
+{"fn": "stepUpScope", "args": ["write admin", ""]}
+{"fn": "stepUpScope", "args": ["write admin", " "]}
+{"fn": "stepUpScope", "args": ["write admin", "read"]}
+{"fn": "stepUpScope", "args": ["write admin", "read write"]}
+{"fn": "stepUpScope", "args": ["write admin", "write admin"]}
+{"fn": "stepUpScope", "args": ["write admin", "  read   write  "]}
+{"fn": "stepUpScope", "args": ["write admin", "read\twrite\nadmin"]}
+{"fn": "stepUpScope", "args": ["write admin", "read read"]}
+{"fn": "stepUpScope", "args": ["write admin", "a b"]}
+{"fn": "stepUpScope", "args": ["write admin", "a　b c"]}
+{"fn": "stepUpScope", "args": ["write admin", "ünï cödé"]}
+{"fn": "stepUpScope", "args": ["write admin", "offline_access openid"]}
+{"fn": "stepUpScope", "args": ["write admin", "a b"]}
+{"fn": "stepUpScope", "args": ["write admin", "a​b"]}
+{"fn": "stepUpScope", "args": ["  read   write  ", {"$undefined": true}]}
+{"fn": "stepUpScope", "args": ["  read   write  ", null]}
+{"fn": "stepUpScope", "args": ["  read   write  ", ""]}
+{"fn": "stepUpScope", "args": ["  read   write  ", " "]}
+{"fn": "stepUpScope", "args": ["  read   write  ", "read"]}
+{"fn": "stepUpScope", "args": ["  read   write  ", "read write"]}
+{"fn": "stepUpScope", "args": ["  read   write  ", "write admin"]}
+{"fn": "stepUpScope", "args": ["  read   write  ", "  read   write  "]}
+{"fn": "stepUpScope", "args": ["  read   write  ", "read\twrite\nadmin"]}
+{"fn": "stepUpScope", "args": ["  read   write  ", "read read"]}
+{"fn": "stepUpScope", "args": ["  read   write  ", "a b"]}
+{"fn": "stepUpScope", "args": ["  read   write  ", "a　b c"]}
+{"fn": "stepUpScope", "args": ["  read   write  ", "ünï cödé"]}
+{"fn": "stepUpScope", "args": ["  read   write  ", "offline_access openid"]}
+{"fn": "stepUpScope", "args": ["  read   write  ", "a b"]}
+{"fn": "stepUpScope", "args": ["  read   write  ", "a​b"]}
+{"fn": "stepUpScope", "args": ["read\twrite\nadmin", {"$undefined": true}]}
+{"fn": "stepUpScope", "args": ["read\twrite\nadmin", null]}
+{"fn": "stepUpScope", "args": ["read\twrite\nadmin", ""]}
+{"fn": "stepUpScope", "args": ["read\twrite\nadmin", " "]}
+{"fn": "stepUpScope", "args": ["read\twrite\nadmin", "read"]}
+{"fn": "stepUpScope", "args": ["read\twrite\nadmin", "read write"]}
+{"fn": "stepUpScope", "args": ["read\twrite\nadmin", "write admin"]}
+{"fn": "stepUpScope", "args": ["read\twrite\nadmin", "  read   write  "]}
+{"fn": "stepUpScope", "args": ["read\twrite\nadmin", "read\twrite\nadmin"]}
+{"fn": "stepUpScope", "args": ["read\twrite\nadmin", "read read"]}
+{"fn": "stepUpScope", "args": ["read\twrite\nadmin", "a b"]}
+{"fn": "stepUpScope", "args": ["read\twrite\nadmin", "a　b c"]}
+{"fn": "stepUpScope", "args": ["read\twrite\nadmin", "ünï cödé"]}
+{"fn": "stepUpScope", "args": ["read\twrite\nadmin", "offline_access openid"]}
+{"fn": "stepUpScope", "args": ["read\twrite\nadmin", "a b"]}
+{"fn": "stepUpScope", "args": ["read\twrite\nadmin", "a​b"]}
+{"fn": "stepUpScope", "args": ["read read", {"$undefined": true}]}
+{"fn": "stepUpScope", "args": ["read read", null]}
+{"fn": "stepUpScope", "args": ["read read", ""]}
+{"fn": "stepUpScope", "args": ["read read", " "]}
+{"fn": "stepUpScope", "args": ["read read", "read"]}
+{"fn": "stepUpScope", "args": ["read read", "read write"]}
+{"fn": "stepUpScope", "args": ["read read", "write admin"]}
+{"fn": "stepUpScope", "args": ["read read", "  read   write  "]}
+{"fn": "stepUpScope", "args": ["read read", "read\twrite\nadmin"]}
+{"fn": "stepUpScope", "args": ["read read", "read read"]}
+{"fn": "stepUpScope", "args": ["read read", "a b"]}
+{"fn": "stepUpScope", "args": ["read read", "a　b c"]}
+{"fn": "stepUpScope", "args": ["read read", "ünï cödé"]}
+{"fn": "stepUpScope", "args": ["read read", "offline_access openid"]}
+{"fn": "stepUpScope", "args": ["read read", "a b"]}
+{"fn": "stepUpScope", "args": ["read read", "a​b"]}
+{"fn": "stepUpScope", "args": ["a b", {"$undefined": true}]}
+{"fn": "stepUpScope", "args": ["a b", null]}
+{"fn": "stepUpScope", "args": ["a b", ""]}
+{"fn": "stepUpScope", "args": ["a b", " "]}
+{"fn": "stepUpScope", "args": ["a b", "read"]}
+{"fn": "stepUpScope", "args": ["a b", "read write"]}
+{"fn": "stepUpScope", "args": ["a b", "write admin"]}
+{"fn": "stepUpScope", "args": ["a b", "  read   write  "]}
+{"fn": "stepUpScope", "args": ["a b", "read\twrite\nadmin"]}
+{"fn": "stepUpScope", "args": ["a b", "read read"]}
+{"fn": "stepUpScope", "args": ["a b", "a b"]}
+{"fn": "stepUpScope", "args": ["a b", "a　b c"]}
+{"fn": "stepUpScope", "args": ["a b", "ünï cödé"]}
+{"fn": "stepUpScope", "args": ["a b", "offline_access openid"]}
+{"fn": "stepUpScope", "args": ["a b", "a b"]}
+{"fn": "stepUpScope", "args": ["a b", "a​b"]}
+{"fn": "stepUpScope", "args": ["a　b c", {"$undefined": true}]}
+{"fn": "stepUpScope", "args": ["a　b c", null]}
+{"fn": "stepUpScope", "args": ["a　b c", ""]}
+{"fn": "stepUpScope", "args": ["a　b c", " "]}
+{"fn": "stepUpScope", "args": ["a　b c", "read"]}
+{"fn": "stepUpScope", "args": ["a　b c", "read write"]}
+{"fn": "stepUpScope", "args": ["a　b c", "write admin"]}
+{"fn": "stepUpScope", "args": ["a　b c", "  read   write  "]}
+{"fn": "stepUpScope", "args": ["a　b c", "read\twrite\nadmin"]}
+{"fn": "stepUpScope", "args": ["a　b c", "read read"]}
+{"fn": "stepUpScope", "args": ["a　b c", "a b"]}
+{"fn": "stepUpScope", "args": ["a　b c", "a　b c"]}
+{"fn": "stepUpScope", "args": ["a　b c", "ünï cödé"]}
+{"fn": "stepUpScope", "args": ["a　b c", "offline_access openid"]}
+{"fn": "stepUpScope", "args": ["a　b c", "a b"]}
+{"fn": "stepUpScope", "args": ["a　b c", "a​b"]}
+{"fn": "stepUpScope", "args": ["ünï cödé", {"$undefined": true}]}
+{"fn": "stepUpScope", "args": ["ünï cödé", null]}
+{"fn": "stepUpScope", "args": ["ünï cödé", ""]}
+{"fn": "stepUpScope", "args": ["ünï cödé", " "]}
+{"fn": "stepUpScope", "args": ["ünï cödé", "read"]}
+{"fn": "stepUpScope", "args": ["ünï cödé", "read write"]}
+{"fn": "stepUpScope", "args": ["ünï cödé", "write admin"]}
+{"fn": "stepUpScope", "args": ["ünï cödé", "  read   write  "]}
+{"fn": "stepUpScope", "args": ["ünï cödé", "read\twrite\nadmin"]}
+{"fn": "stepUpScope", "args": ["ünï cödé", "read read"]}
+{"fn": "stepUpScope", "args": ["ünï cödé", "a b"]}
+{"fn": "stepUpScope", "args": ["ünï cödé", "a　b c"]}
+{"fn": "stepUpScope", "args": ["ünï cödé", "ünï cödé"]}
+{"fn": "stepUpScope", "args": ["ünï cödé", "offline_access openid"]}
+{"fn": "stepUpScope", "args": ["ünï cödé", "a b"]}
+{"fn": "stepUpScope", "args": ["ünï cödé", "a​b"]}
+{"fn": "stepUpScope", "args": ["offline_access openid", {"$undefined": true}]}
+{"fn": "stepUpScope", "args": ["offline_access openid", null]}
+{"fn": "stepUpScope", "args": ["offline_access openid", ""]}
+{"fn": "stepUpScope", "args": ["offline_access openid", " "]}
+{"fn": "stepUpScope", "args": ["offline_access openid", "read"]}
+{"fn": "stepUpScope", "args": ["offline_access openid", "read write"]}
+{"fn": "stepUpScope", "args": ["offline_access openid", "write admin"]}
+{"fn": "stepUpScope", "args": ["offline_access openid", "  read   write  "]}
+{"fn": "stepUpScope", "args": ["offline_access openid", "read\twrite\nadmin"]}
+{"fn": "stepUpScope", "args": ["offline_access openid", "read read"]}
+{"fn": "stepUpScope", "args": ["offline_access openid", "a b"]}
+{"fn": "stepUpScope", "args": ["offline_access openid", "a　b c"]}
+{"fn": "stepUpScope", "args": ["offline_access openid", "ünï cödé"]}
+{"fn": "stepUpScope", "args": ["offline_access openid", "offline_access openid"]}
+{"fn": "stepUpScope", "args": ["offline_access openid", "a b"]}
+{"fn": "stepUpScope", "args": ["offline_access openid", "a​b"]}
+{"fn": "stepUpScope", "args": ["a b", {"$undefined": true}]}
+{"fn": "stepUpScope", "args": ["a b", null]}
+{"fn": "stepUpScope", "args": ["a b", ""]}
+{"fn": "stepUpScope", "args": ["a b", " "]}
+{"fn": "stepUpScope", "args": ["a b", "read"]}
+{"fn": "stepUpScope", "args": ["a b", "read write"]}
+{"fn": "stepUpScope", "args": ["a b", "write admin"]}
+{"fn": "stepUpScope", "args": ["a b", "  read   write  "]}
+{"fn": "stepUpScope", "args": ["a b", "read\twrite\nadmin"]}
+{"fn": "stepUpScope", "args": ["a b", "read read"]}
+{"fn": "stepUpScope", "args": ["a b", "a b"]}
+{"fn": "stepUpScope", "args": ["a b", "a　b c"]}
+{"fn": "stepUpScope", "args": ["a b", "ünï cödé"]}
+{"fn": "stepUpScope", "args": ["a b", "offline_access openid"]}
+{"fn": "stepUpScope", "args": ["a b", "a b"]}
+{"fn": "stepUpScope", "args": ["a b", "a​b"]}
+{"fn": "stepUpScope", "args": ["a​b", {"$undefined": true}]}
+{"fn": "stepUpScope", "args": ["a​b", null]}
+{"fn": "stepUpScope", "args": ["a​b", ""]}
+{"fn": "stepUpScope", "args": ["a​b", " "]}
+{"fn": "stepUpScope", "args": ["a​b", "read"]}
+{"fn": "stepUpScope", "args": ["a​b", "read write"]}
+{"fn": "stepUpScope", "args": ["a​b", "write admin"]}
+{"fn": "stepUpScope", "args": ["a​b", "  read   write  "]}
+{"fn": "stepUpScope", "args": ["a​b", "read\twrite\nadmin"]}
+{"fn": "stepUpScope", "args": ["a​b", "read read"]}
+{"fn": "stepUpScope", "args": ["a​b", "a b"]}
+{"fn": "stepUpScope", "args": ["a​b", "a　b c"]}
+{"fn": "stepUpScope", "args": ["a​b", "ünï cödé"]}
+{"fn": "stepUpScope", "args": ["a​b", "offline_access openid"]}
+{"fn": "stepUpScope", "args": ["a​b", "a b"]}
+{"fn": "stepUpScope", "args": ["a​b", "a​b"]}
+{"fn": "responseFromRedirectUrl", "args": [" http://127.0.0.1:53682/callback?code=c&state=state-1&iss=x ", {"state": "state-1", "redirectUrl": "http://127.0.0.1:53682/callback"}]}
+{"fn": "responseFromRedirectUrl", "args": ["http://127.0.0.1:53682/callback?code=c&state=other", {"state": "state-1", "redirectUrl": "http://127.0.0.1:53682/callback"}]}
+{"fn": "responseFromRedirectUrl", "args": ["http://127.0.0.1:1234/callback?code=c&state=state-1", {"state": "state-1", "redirectUrl": "http://127.0.0.1:53682/callback"}]}
+{"fn": "responseFromRedirectUrl", "args": ["http://127.0.0.1:53682/callback?error=access_denied", {"state": "state-1", "redirectUrl": "http://127.0.0.1:53682/callback"}]}
+{"fn": "responseFromRedirectUrl", "args": ["http://127.0.0.1:53682/callback?error=access_denied&error_description=User%20denied", {"state": "state-1", "redirectUrl": "http://127.0.0.1:53682/callback"}]}
+{"fn": "responseFromRedirectUrl", "args": ["http://127.0.0.1:53682/callback?error=&code=c&state=state-1", {"state": "state-1", "redirectUrl": "http://127.0.0.1:53682/callback"}]}
+{"fn": "responseFromRedirectUrl", "args": ["code=c", {"state": "state-1", "redirectUrl": "http://127.0.0.1:53682/callback"}]}
+{"fn": "responseFromRedirectUrl", "args": ["", {"state": "state-1", "redirectUrl": "http://127.0.0.1:53682/callback"}]}
+{"fn": "responseFromRedirectUrl", "args": ["   ", {"state": "state-1", "redirectUrl": "http://127.0.0.1:53682/callback"}]}
+{"fn": "responseFromRedirectUrl", "args": ["http://127.0.0.1:53682/callback?code=c&state=state-1", {"state": "state-1", "redirectUrl": "http://127.0.0.1:53682/callback"}]}
+{"fn": "responseFromRedirectUrl", "args": ["http://127.0.0.1:53682/callback?code=&state=state-1", {"state": "state-1", "redirectUrl": "http://127.0.0.1:53682/callback"}]}
+{"fn": "responseFromRedirectUrl", "args": ["http://127.0.0.1:53682/callback?state=state-1", {"state": "state-1", "redirectUrl": "http://127.0.0.1:53682/callback"}]}
+{"fn": "responseFromRedirectUrl", "args": ["http://127.0.0.1:53682/callback?code=c&state=state-1&iss=", {"state": "state-1", "redirectUrl": "http://127.0.0.1:53682/callback"}]}
+{"fn": "responseFromRedirectUrl", "args": ["http://127.0.0.1:53682/callback?code=c%20d&state=state-1&iss=https%3A%2F%2Fauth.example.com", {"state": "state-1", "redirectUrl": "http://127.0.0.1:53682/callback"}]}
+{"fn": "responseFromRedirectUrl", "args": ["http://127.0.0.1:53682/callback/?code=c&state=state-1", {"state": "state-1", "redirectUrl": "http://127.0.0.1:53682/callback"}]}
+{"fn": "responseFromRedirectUrl", "args": ["http://127.0.0.1:53682/callback?code=c&state=state-1#frag", {"state": "state-1", "redirectUrl": "http://127.0.0.1:53682/callback"}]}
+{"fn": "responseFromRedirectUrl", "args": ["http://127.0.0.1:53682/callback?code=a&code=b&state=state-1", {"state": "state-1", "redirectUrl": "http://127.0.0.1:53682/callback"}]}
+{"fn": "responseFromRedirectUrl", "args": ["http://127.0.0.1:53682/callback?code=c+d&state=state-1", {"state": "state-1", "redirectUrl": "http://127.0.0.1:53682/callback"}]}
+{"fn": "responseFromRedirectUrl", "args": ["http://127.0.0.1:53682/callback?code=%E2%98%83&state=state-1", {"state": "state-1", "redirectUrl": "http://127.0.0.1:53682/callback"}]}
+{"fn": "responseFromRedirectUrl", "args": ["http://127.0.0.1:53682/callback?code=%ZZ&state=state-1", {"state": "state-1", "redirectUrl": "http://127.0.0.1:53682/callback"}]}
+{"fn": "responseFromRedirectUrl", "args": ["http://localhost:53682/callback?code=c&state=state-1", {"state": "state-1", "redirectUrl": "http://127.0.0.1:53682/callback"}]}
+{"fn": "responseFromRedirectUrl", "args": ["https://127.0.0.1:53682/callback?code=c&state=state-1", {"state": "state-1", "redirectUrl": "http://127.0.0.1:53682/callback"}]}
+{"fn": "responseFromRedirectUrl", "args": ["http://127.0.0.1:53682/CALLBACK?code=c&state=state-1", {"state": "state-1", "redirectUrl": "http://127.0.0.1:53682/callback"}]}
+{"fn": "responseFromRedirectUrl", "args": ["http://127.0.0.1:53682/callback/../callback?code=c&state=state-1", {"state": "state-1", "redirectUrl": "http://127.0.0.1:53682/callback"}]}
+{"fn": "responseFromRedirectUrl", "args": ["\thttp://127.0.0.1:53682/callback?code=c&state=state-1\n", {"state": "state-1", "redirectUrl": "http://127.0.0.1:53682/callback"}]}
+{"fn": "responseFromRedirectUrl", "args": [" http://127.0.0.1:53682/callback?code=c&state=state-1", {"state": "state-1", "redirectUrl": "http://127.0.0.1:53682/callback"}]}
+{"fn": "responseFromRedirectUrl", "args": ["http://127.0.0.1:53682/callback?state=state-1&code=c&error_description=only", {"state": "state-1", "redirectUrl": "http://127.0.0.1:53682/callback"}]}
+{"fn": "responseFromRedirectUrl", "args": ["http://127.0.0.1:53682/callback?error=e&error_description=", {"state": "state-1", "redirectUrl": "http://127.0.0.1:53682/callback"}]}
+{"fn": "responseFromRedirectUrl", "args": ["http://127.0.0.1:53682/callback%2F?code=c&state=state-1", {"state": "state-1", "redirectUrl": "http://127.0.0.1:53682/callback"}]}
+{"fn": "responseFromRedirectUrl", "args": ["http://127.0.0.1:53682/callback?code=c", {"redirectUrl": "http://127.0.0.1:53682/callback"}]}
+{"fn": "responseFromRedirectUrl", "args": ["http://127.0.0.1:53682/callback?code=c", {"redirectUrl": "http://127.0.0.1:53682/callback", "state": {"$undefined": true}}]}
+{"fn": "responseFromRedirectUrl", "args": ["http://127.0.0.1:53682/callback?code=c&state=", {"redirectUrl": "http://127.0.0.1:53682/callback", "state": ""}]}
+{"fn": "responseFromRedirectUrl", "args": ["http://127.0.0.1:53682/callback?code=c&state=s", {"redirectUrl": "not a url", "state": "s"}]}
+{"fn": "responseFromRedirectUrl", "args": ["http://127.0.0.1/cb/abcDEF123456?code=c&state=s", {"redirectUrl": "http://127.0.0.1:80/cb/abcDEF123456", "state": "s"}]}
+{"fn": "responseFromRedirectUrl", "args": ["http://[::1]:8080/cb?code=c&state=s", {"redirectUrl": "http://[0:0::1]:8080/cb", "state": "s"}]}
+{"fn": "responseFromRedirectUrl", "args": ["http://localhost:8080/ü?code=c&state=s", {"redirectUrl": "http://localhost:8080/%C3%BC", "state": "s"}]}
+{"fn": "responseFromRedirectUrl", "args": ["http://127.0.0.1:53682/callback?code=c&state=s", {"redirectUrl": "http://127.0.0.1:53682/callback", "state": "s", "extra": 1}]}
+{"fn": "parseProtectedResourceMetadata", "args": [{"resource": "https://mcp.example.com/mcp", "authorization_servers": ["https://auth.example.com"], "scopes_supported": ["files:read", "files:write"], "bearer_methods_supported": ["header"], "resource_documentation": "https://mcp.example.com/docs"}]}
+{"fn": "parseProtectedResourceMetadata", "args": [{"resource": "https://mcp.example.com/mcp"}]}
+{"fn": "parseProtectedResourceMetadata", "args": [{"resource": "https://mcp.example.com", "authorization_servers": []}]}
+{"fn": "parseProtectedResourceMetadata", "args": [{"resource": "https://mcp.example.com", "authorization_servers": null, "scopes_supported": null}]}
+{"fn": "parseProtectedResourceMetadata", "args": [{"resource": "https://mcp.example.com", "authorization_servers": {"$undefined": true}, "scopes_supported": {"$undefined": true}, "x": {"$undefined": true}}]}
+{"fn": "parseProtectedResourceMetadata", "args": [{"resource": "https://mcp.example.com", "authorization_servers": ["https://a.example", "http://localhost:9000/realms/x"]}]}
+{"fn": "parseProtectedResourceMetadata", "args": [{"resource": "https://mcp.example.com", "authorization_servers": ["file:///etc/passwd"]}]}
+{"fn": "parseProtectedResourceMetadata", "args": [{"resource": "https://mcp.example.com", "authorization_servers": ["javascript:alert(1)"]}]}
+{"fn": "parseProtectedResourceMetadata", "args": [{"resource": "https://mcp.example.com", "authorization_servers": [""]}]}
+{"fn": "parseProtectedResourceMetadata", "args": [{"resource": "https://mcp.example.com", "authorization_servers": ["not a url"]}]}
+{"fn": "parseProtectedResourceMetadata", "args": [{"resource": "https://mcp.example.com", "authorization_servers": "https://a.example"}]}
+{"fn": "parseProtectedResourceMetadata", "args": [{"resource": "https://mcp.example.com", "authorization_servers": [1]}]}
+{"fn": "parseProtectedResourceMetadata", "args": [{"resource": "https://mcp.example.com", "authorization_servers": [null]}]}
+{"fn": "parseProtectedResourceMetadata", "args": [{"resource": "https://mcp.example.com", "scopes_supported": "a b"}]}
+{"fn": "parseProtectedResourceMetadata", "args": [{"resource": "https://mcp.example.com", "scopes_supported": ["a", 2]}]}
+{"fn": "parseProtectedResourceMetadata", "args": [{"resource": "https://mcp.example.com", "scopes_supported": []}]}
+{"fn": "parseProtectedResourceMetadata", "args": [{"resource": "https://mcp.example.com", "scopes_supported": ["", "ü"]}]}
+{"fn": "parseProtectedResourceMetadata", "args": [{"resource": "file:///x"}]}
+{"fn": "parseProtectedResourceMetadata", "args": [{"resource": "ftp://x.example"}]}
+{"fn": "parseProtectedResourceMetadata", "args": [{"resource": ""}]}
+{"fn": "parseProtectedResourceMetadata", "args": [{"resource": null}]}
+{"fn": "parseProtectedResourceMetadata", "args": [{"resource": 5}]}
+{"fn": "parseProtectedResourceMetadata", "args": [{"resource": ["https://x.example"]}]}
+{"fn": "parseProtectedResourceMetadata", "args": [{}]}
+{"fn": "parseProtectedResourceMetadata", "args": [{"resource": "HTTPS://X.EXAMPLE"}]}
+{"fn": "parseProtectedResourceMetadata", "args": [{"resource": " https://x.example "}]}
+{"fn": "parseProtectedResourceMetadata", "args": [{"resource": "https://bücher.example/mcp"}]}
+{"fn": "parseProtectedResourceMetadata", "args": [{"resource": "https://"}]}
+{"fn": "parseProtectedResourceMetadata", "args": [{"resource": "http://exa mple.com"}]}
+{"fn": "parseProtectedResourceMetadata", "args": [{"resource": "https://x.example", "nested": {"a": [1, {"b": null}]}, "n": 1.5}]}
+{"fn": "parseProtectedResourceMetadata", "args": [{"authorization_servers": ["https://a.example"], "resource": "https://x.example"}]}
+{"fn": "parseProtectedResourceMetadata", "args": [{"resource": "https://x.example", "2": "two", "1": "one", "z": "zed"}]}
+{"fn": "parseProtectedResourceMetadata", "args": [{"resource": "https://x.example", "constructor": "c", "toString": 1}]}
+{"fn": "parseProtectedResourceMetadata", "args": [{"resource": "https://x.example", "__proto__": {"polluted": true}}]}
+{"fn": "parseProtectedResourceMetadata", "args": [null]}
+{"fn": "parseProtectedResourceMetadata", "args": [{"$undefined": true}]}
+{"fn": "parseProtectedResourceMetadata", "args": ["string"]}
+{"fn": "parseProtectedResourceMetadata", "args": [5]}
+{"fn": "parseProtectedResourceMetadata", "args": [true]}
+{"fn": "parseProtectedResourceMetadata", "args": [[]]}
+{"fn": "parseProtectedResourceMetadata", "args": [["https://x.example"]]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com/", "authorization_endpoint": "https://auth.example.com/oauth2/authorize", "token_endpoint": "https://auth.example.com/oauth2/token", "registration_endpoint": "https://auth.example.com/oauth2/register", "revocation_endpoint": "https://auth.example.com/oauth2/revoke", "jwks_uri": "https://auth.example.com/.well-known/jwks.json", "scopes_supported": ["openid", "profile", "offline_access"], "response_types_supported": ["code", "code id_token"], "response_modes_supported": ["query", "fragment"], "grant_types_supported": ["authorization_code", "refresh_token"], "token_endpoint_auth_methods_supported": ["client_secret_basic", "client_secret_post", "none"], "code_challenge_methods_supported": ["S256"], "client_id_metadata_document_supported": true, "authorization_response_iss_parameter_supported": true, "service_documentation": "https://auth.example.com/docs"}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://accounts.google.com", "authorization_endpoint": "https://accounts.google.com/o/oauth2/v2/auth", "device_authorization_endpoint": "https://oauth2.googleapis.com/device/code", "token_endpoint": "https://oauth2.googleapis.com/token", "userinfo_endpoint": "https://openidconnect.googleapis.com/v1/userinfo", "revocation_endpoint": "https://oauth2.googleapis.com/revoke", "jwks_uri": "https://www.googleapis.com/oauth2/v3/certs", "response_types_supported": ["code", "token", "id_token", "code token", "code id_token", "token id_token", "code token id_token", "none"], "subject_types_supported": ["public"], "id_token_signing_alg_values_supported": ["RS256"], "scopes_supported": ["openid", "email", "profile"], "token_endpoint_auth_methods_supported": ["client_secret_post", "client_secret_basic"], "claims_supported": ["aud", "email", "sub"], "code_challenge_methods_supported": ["plain", "S256"], "grant_types_supported": ["authorization_code", "refresh_token", "urn:ietf:params:oauth:grant-type:device_code", "urn:ietf:params:oauth:grant-type:jwt-bearer"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": null, "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": {"$undefined": true}, "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": 5, "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "file:///x", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "javascript:alert(1)", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "custom-app://x", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "not a url", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "http://localhost:8080/x", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "HTTPS://AUTH.EXAMPLE.COM", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": " https://a.example ", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://bücher.example/", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": ["https://a.example"], "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": null, "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": {"$undefined": true}, "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": 5, "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "file:///x", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "javascript:alert(1)", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "custom-app://x", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "not a url", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "http://localhost:8080/x", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "HTTPS://AUTH.EXAMPLE.COM", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": " https://a.example ", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://bücher.example/", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": ["https://a.example"], "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "", "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": null, "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": {"$undefined": true}, "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": 5, "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "file:///x", "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "javascript:alert(1)", "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "custom-app://x", "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "not a url", "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "http://localhost:8080/x", "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "HTTPS://AUTH.EXAMPLE.COM", "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": " https://a.example ", "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://bücher.example/", "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": ["https://a.example"], "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "registration_endpoint": ""}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "registration_endpoint": null}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "registration_endpoint": {"$undefined": true}}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "registration_endpoint": 5}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "registration_endpoint": "file:///x"}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "registration_endpoint": "not a url"}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "registration_endpoint": "https://auth.example.com/register"}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "registration_endpoint": "http://127.0.0.1/reg"}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "registration_endpoint": false}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "registration_endpoint": []}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "registration_endpoint": {}}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "scopes_supported": null}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "scopes_supported": {"$undefined": true}}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "scopes_supported": []}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "scopes_supported": ["a"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "scopes_supported": ["a", 1]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "scopes_supported": "code"}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "scopes_supported": [null]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "scopes_supported": {"0": "a"}}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "scopes_supported": ["", "ü☃"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token"}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": null}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": {"$undefined": true}}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": []}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["a"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["a", 1]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": "code"}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": [null]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": {"0": "a"}}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["", "ü☃"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "grant_types_supported": null}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "grant_types_supported": {"$undefined": true}}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "grant_types_supported": []}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "grant_types_supported": ["a"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "grant_types_supported": ["a", 1]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "grant_types_supported": "code"}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "grant_types_supported": [null]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "grant_types_supported": {"0": "a"}}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "grant_types_supported": ["", "ü☃"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "token_endpoint_auth_methods_supported": null}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "token_endpoint_auth_methods_supported": {"$undefined": true}}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "token_endpoint_auth_methods_supported": []}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "token_endpoint_auth_methods_supported": ["a"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "token_endpoint_auth_methods_supported": ["a", 1]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "token_endpoint_auth_methods_supported": "code"}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "token_endpoint_auth_methods_supported": [null]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "token_endpoint_auth_methods_supported": {"0": "a"}}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "token_endpoint_auth_methods_supported": ["", "ü☃"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "code_challenge_methods_supported": null}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "code_challenge_methods_supported": {"$undefined": true}}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "code_challenge_methods_supported": []}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "code_challenge_methods_supported": ["a"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "code_challenge_methods_supported": ["a", 1]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "code_challenge_methods_supported": "code"}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "code_challenge_methods_supported": [null]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "code_challenge_methods_supported": {"0": "a"}}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "code_challenge_methods_supported": ["", "ü☃"]}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "client_id_metadata_document_supported": true}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "client_id_metadata_document_supported": false}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "client_id_metadata_document_supported": "true"}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "client_id_metadata_document_supported": 1}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "client_id_metadata_document_supported": null}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "client_id_metadata_document_supported": {"$undefined": true}}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "client_id_metadata_document_supported": 0}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "authorization_response_iss_parameter_supported": true}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "authorization_response_iss_parameter_supported": false}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "authorization_response_iss_parameter_supported": "true"}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "authorization_response_iss_parameter_supported": 1}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "authorization_response_iss_parameter_supported": null}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "authorization_response_iss_parameter_supported": {"$undefined": true}}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "authorization_response_iss_parameter_supported": 0}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "extra": {"$undefined": true}, "other": null, "nested": {"x": [1, 2]}}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"9": "nine", "issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "1": "one"}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"], "__proto__": {"x": 1}}]}
+{"fn": "parseAuthorizationServerMetadata", "args": [null]}
+{"fn": "parseAuthorizationServerMetadata", "args": [{"$undefined": true}]}
+{"fn": "parseAuthorizationServerMetadata", "args": ["s"]}
+{"fn": "parseAuthorizationServerMetadata", "args": [1]}
+{"fn": "parseAuthorizationServerMetadata", "args": [[]]}
+{"fn": "parseAuthorizationServerMetadata", "args": [[{"issuer": "https://auth.example.com", "authorization_endpoint": "https://auth.example.com/authorize", "token_endpoint": "https://auth.example.com/token", "response_types_supported": ["code"]}]]}
+{"fn": "parseAuthorizationServerMetadata", "args": [true]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer"}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "expires_in": 3600, "scope": "read write", "refresh_token": "r1", "id_token": "id"}]}
+{"fn": "parseOAuthTokens", "args": [{"token_type": "bearer", "access_token": "a", "refresh_token": "r", "expires_in": 3599, "extra": "dropped"}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "expires_in": 0}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "expires_in": -1}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "expires_in": 1.5}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "expires_in": "3600"}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "expires_in": " 3600 "}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "expires_in": ""}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "expires_in": null}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "expires_in": {"$undefined": true}}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "expires_in": "abc"}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "expires_in": "0x10"}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "expires_in": "1e3"}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "expires_in": "Infinity"}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "expires_in": {"$num": "Infinity"}}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "expires_in": {"$num": "NaN"}}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "expires_in": {"$num": "-0"}}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "expires_in": true}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "expires_in": false}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "expires_in": []}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "expires_in": [5]}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "expires_in": ["1", "2"]}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "expires_in": {}}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "expires_in": "  "}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "expires_in": "\n42\n"}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "expires_in": " 7"}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "expires_in": "1_000"}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "expires_in": "+5"}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "expires_in": "-5"}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "expires_in": ".5"}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "expires_in": "5."}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "expires_in": "0b11"}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "expires_in": "0o7"}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "expires_in": 1e+308}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "expires_in": 1e-07}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "expires_in": "١٢"}]}
+{"fn": "parseOAuthTokens", "args": [{"token_type": "Bearer"}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "", "token_type": "Bearer"}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": null, "token_type": "Bearer"}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": {"$undefined": true}, "token_type": "Bearer"}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": 5, "token_type": "Bearer"}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": ["a"], "token_type": "Bearer"}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": " ", "token_type": "Bearer"}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig"}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": ""}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": null}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": {"$undefined": true}}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": 5}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": ["a"]}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": " "}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "scope": ""}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "scope": null}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "scope": {"$undefined": true}}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "scope": 5}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "scope": "x"}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "scope": " "}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "scope": false}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "scope": []}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "scope": "ünï"}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "refresh_token": ""}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "refresh_token": null}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "refresh_token": {"$undefined": true}}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "refresh_token": 5}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "refresh_token": "x"}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "refresh_token": " "}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "refresh_token": false}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "refresh_token": []}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "refresh_token": "ünï"}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "id_token": ""}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "id_token": null}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "id_token": {"$undefined": true}}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "id_token": 5}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "id_token": "x"}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "id_token": " "}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "id_token": false}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "id_token": []}]}
+{"fn": "parseOAuthTokens", "args": [{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer", "id_token": "ünï"}]}
+{"fn": "parseOAuthTokens", "args": [null]}
+{"fn": "parseOAuthTokens", "args": [{"$undefined": true}]}
+{"fn": "parseOAuthTokens", "args": ["tok"]}
+{"fn": "parseOAuthTokens", "args": [1]}
+{"fn": "parseOAuthTokens", "args": [[]]}
+{"fn": "parseOAuthTokens", "args": [[{"access_token": "eyJhbGciOiJSUzI1NiJ9.payload.sig", "token_type": "Bearer"}]]}
+{"fn": "parseClientInformation", "args": [{"client_id": "s6BhdRkqt3", "client_secret": "cf136dc3c1fc93f31185e5885805d", "client_id_issued_at": 2893256800, "client_secret_expires_at": 2893276800, "redirect_uris": ["http://127.0.0.1:53682/callback"], "grant_types": ["authorization_code", "refresh_token"], "client_name": "pi", "token_endpoint_auth_method": "client_secret_basic", "application_type": "native"}]}
+{"fn": "parseClientInformation", "args": [{"client_id": "abc"}]}
+{"fn": "parseClientInformation", "args": [{"redirect_uris": ["x"], "client_id": "abc", "client_name": "first"}]}
+{"fn": "parseClientInformation", "args": [{"client_secret": "cf136dc3c1fc93f31185e5885805d", "client_id_issued_at": 2893256800, "client_secret_expires_at": 2893276800, "redirect_uris": ["http://127.0.0.1:53682/callback"], "grant_types": ["authorization_code", "refresh_token"], "client_name": "pi", "token_endpoint_auth_method": "client_secret_basic", "application_type": "native"}]}
+{"fn": "parseClientInformation", "args": [{"client_id": "", "client_secret": "cf136dc3c1fc93f31185e5885805d", "client_id_issued_at": 2893256800, "client_secret_expires_at": 2893276800, "redirect_uris": ["http://127.0.0.1:53682/callback"], "grant_types": ["authorization_code", "refresh_token"], "client_name": "pi", "token_endpoint_auth_method": "client_secret_basic", "application_type": "native"}]}
+{"fn": "parseClientInformation", "args": [{"client_id": null, "client_secret": "cf136dc3c1fc93f31185e5885805d", "client_id_issued_at": 2893256800, "client_secret_expires_at": 2893276800, "redirect_uris": ["http://127.0.0.1:53682/callback"], "grant_types": ["authorization_code", "refresh_token"], "client_name": "pi", "token_endpoint_auth_method": "client_secret_basic", "application_type": "native"}]}
+{"fn": "parseClientInformation", "args": [{"client_id": {"$undefined": true}, "client_secret": "cf136dc3c1fc93f31185e5885805d", "client_id_issued_at": 2893256800, "client_secret_expires_at": 2893276800, "redirect_uris": ["http://127.0.0.1:53682/callback"], "grant_types": ["authorization_code", "refresh_token"], "client_name": "pi", "token_endpoint_auth_method": "client_secret_basic", "application_type": "native"}]}
+{"fn": "parseClientInformation", "args": [{"client_id": 5, "client_secret": "cf136dc3c1fc93f31185e5885805d", "client_id_issued_at": 2893256800, "client_secret_expires_at": 2893276800, "redirect_uris": ["http://127.0.0.1:53682/callback"], "grant_types": ["authorization_code", "refresh_token"], "client_name": "pi", "token_endpoint_auth_method": "client_secret_basic", "application_type": "native"}]}
+{"fn": "parseClientInformation", "args": [{"client_id": ["a"], "client_secret": "cf136dc3c1fc93f31185e5885805d", "client_id_issued_at": 2893256800, "client_secret_expires_at": 2893276800, "redirect_uris": ["http://127.0.0.1:53682/callback"], "grant_types": ["authorization_code", "refresh_token"], "client_name": "pi", "token_endpoint_auth_method": "client_secret_basic", "application_type": "native"}]}
+{"fn": "parseClientInformation", "args": [{"client_id": "a", "client_secret": ""}]}
+{"fn": "parseClientInformation", "args": [{"client_id": "a", "client_secret": null}]}
+{"fn": "parseClientInformation", "args": [{"client_id": "a", "client_secret": {"$undefined": true}}]}
+{"fn": "parseClientInformation", "args": [{"client_id": "a", "client_secret": 5}]}
+{"fn": "parseClientInformation", "args": [{"client_id": "a", "client_secret": "s"}]}
+{"fn": "parseClientInformation", "args": [{"client_id": "a", "client_secret": false}]}
+{"fn": "parseClientInformation", "args": [{"client_id": "a", "client_id_issued_at": 0}]}
+{"fn": "parseClientInformation", "args": [{"client_id": "a", "client_id_issued_at": 1.5}]}
+{"fn": "parseClientInformation", "args": [{"client_id": "a", "client_id_issued_at": -1}]}
+{"fn": "parseClientInformation", "args": [{"client_id": "a", "client_id_issued_at": "123"}]}
+{"fn": "parseClientInformation", "args": [{"client_id": "a", "client_id_issued_at": null}]}
+{"fn": "parseClientInformation", "args": [{"client_id": "a", "client_id_issued_at": {"$undefined": true}}]}
+{"fn": "parseClientInformation", "args": [{"client_id": "a", "client_id_issued_at": {"$num": "NaN"}}]}
+{"fn": "parseClientInformation", "args": [{"client_id": "a", "client_id_issued_at": {"$num": "Infinity"}}]}
+{"fn": "parseClientInformation", "args": [{"client_id": "a", "client_id_issued_at": {"$num": "-0"}}]}
+{"fn": "parseClientInformation", "args": [{"client_id": "a", "client_id_issued_at": true}]}
+{"fn": "parseClientInformation", "args": [{"client_id": "a", "client_secret_expires_at": 0}]}
+{"fn": "parseClientInformation", "args": [{"client_id": "a", "client_secret_expires_at": 1.5}]}
+{"fn": "parseClientInformation", "args": [{"client_id": "a", "client_secret_expires_at": -1}]}
+{"fn": "parseClientInformation", "args": [{"client_id": "a", "client_secret_expires_at": "123"}]}
+{"fn": "parseClientInformation", "args": [{"client_id": "a", "client_secret_expires_at": null}]}
+{"fn": "parseClientInformation", "args": [{"client_id": "a", "client_secret_expires_at": {"$undefined": true}}]}
+{"fn": "parseClientInformation", "args": [{"client_id": "a", "client_secret_expires_at": {"$num": "NaN"}}]}
+{"fn": "parseClientInformation", "args": [{"client_id": "a", "client_secret_expires_at": {"$num": "Infinity"}}]}
+{"fn": "parseClientInformation", "args": [{"client_id": "a", "client_secret_expires_at": {"$num": "-0"}}]}
+{"fn": "parseClientInformation", "args": [{"client_id": "a", "client_secret_expires_at": true}]}
+{"fn": "parseClientInformation", "args": [{"client_id": "a", "redirect_uris": null}]}
+{"fn": "parseClientInformation", "args": [{"client_id": "a", "redirect_uris": {"$undefined": true}}]}
+{"fn": "parseClientInformation", "args": [{"client_id": "a", "redirect_uris": []}]}
+{"fn": "parseClientInformation", "args": [{"client_id": "a", "redirect_uris": ["a", "b"]}]}
+{"fn": "parseClientInformation", "args": [{"client_id": "a", "redirect_uris": "http://x"}]}
+{"fn": "parseClientInformation", "args": [{"client_id": "a", "redirect_uris": [1]}]}
+{"fn": "parseClientInformation", "args": [{"client_id": "a", "redirect_uris": [null]}]}
+{"fn": "parseClientInformation", "args": [{"client_id": "a", "redirect_uris": {}}]}
+{"fn": "parseClientInformation", "args": [{"client_id": "a", "redirect_uris": ["ü"]}]}
+{"fn": "parseClientInformation", "args": [{"client_id": "a", "jwks": {"keys": [{"kty": "RSA"}]}, "contacts": ["a@example.com"], "z": {"$undefined": true}, "n": null}]}
+{"fn": "parseClientInformation", "args": [{"5": 5, "client_id": "a", "0": 0}]}
+{"fn": "parseClientInformation", "args": [null]}
+{"fn": "parseClientInformation", "args": [{"$undefined": true}]}
+{"fn": "parseClientInformation", "args": ["a"]}
+{"fn": "parseClientInformation", "args": [1]}
+{"fn": "parseClientInformation", "args": [[]]}
+{"fn": "parseClientInformation", "args": [[{"client_id": "s6BhdRkqt3", "client_secret": "cf136dc3c1fc93f31185e5885805d", "client_id_issued_at": 2893256800, "client_secret_expires_at": 2893276800, "redirect_uris": ["http://127.0.0.1:53682/callback"], "grant_types": ["authorization_code", "refresh_token"], "client_name": "pi", "token_endpoint_auth_method": "client_secret_basic", "application_type": "native"}]]}

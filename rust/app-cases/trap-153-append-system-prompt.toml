@@ -1,0 +1,4 @@
+bin.name = "pi"
+args = ["--append-system-prompt", "👍🏽 thumbs"]
+status.code = 0
+fs.sandbox = true

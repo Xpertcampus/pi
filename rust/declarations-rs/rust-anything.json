@@ -1,0 +1,97 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/ramakrishna/Developer/pi",
+  "unit": "packages/codemode/src/declarations.ts",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "declarations-rs",
+  "exports": [
+    {
+      "name": "renderToolOutputType",
+      "file": "packages/codemode/src/declarations.ts",
+      "line": 100,
+      "params": [
+        {
+          "name": "schema",
+          "ts_type": "({ [key: string]: unknown } | boolean) | undefined",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "schemaToType",
+      "file": "packages/codemode/src/declarations.ts",
+      "line": 139,
+      "params": [
+        {
+          "name": "schema",
+          "ts_type": "({ [key: string]: unknown } | boolean)",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "options",
+          "ts_type": "{ maxChars?: number }",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "resolveSchemaRef",
+      "file": "packages/codemode/src/declarations.ts",
+      "line": 160,
+      "params": [
+        {
+          "name": "ref",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "root",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "({ [key: string]: unknown } | boolean) | undefined",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "renderDeclarations",
+      "file": "packages/codemode/src/declarations.ts",
+      "line": 45,
+      "reason": "uses `RenderDeclarationsOptions`, which has function members"
+    },
+    {
+      "name": "renderToolSignature",
+      "file": "packages/codemode/src/declarations.ts",
+      "line": 76,
+      "reason": "uses `CodemodeTool`, which has function members"
+    },
+    {
+      "name": "renderToolSample",
+      "file": "packages/codemode/src/declarations.ts",
+      "line": 91,
+      "reason": "uses `CodemodeTool`, which has function members"
+    }
+  ]
+}
