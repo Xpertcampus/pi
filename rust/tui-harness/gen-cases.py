@@ -185,6 +185,13 @@ case("expand-bash", [STARTED, "send ctrl+o", "wait Tool output: expanded",
                      'type TOOL:bash {"command": "' + PRINTF_7 + '"}',
                      "send enter", r"wait tool said \d+ chars", "snapshot reply", *EXIT], size="100x40")
 
+# Shift+Tab (`app.thinking.cycle`): fake-2 reasons, so the level cycles (footer, editor border, status, and the next
+# request's reasoning effort); fake-1 does not.
+case("thinking-cycle", [r"wait fake-2", "snapshot startup", "send shift+tab", "wait Thinking level:", "snapshot first",
+                        "send shift+tab", "quiet 300", "send shift+tab", "quiet 300", "snapshot third",
+                        "type say hi", "send enter", REPLY, "snapshot reply", *EXIT], args=("--model", "fake/fake-2"))
+case("thinking-none", [STARTED, "send shift+tab", "wait does not support thinking", "snapshot status", *EXIT])
+
 
 def toml_value(v):
     if isinstance(v, bool):

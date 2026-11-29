@@ -36,6 +36,9 @@ pub enum Request {
     Stats,
     /// `runtimeHost.newSession()`: answered with a `new_session` message.
     New,
+    /// `session.setThinkingLevel(level)` with a level the model supports: the agent's level and, when it changes,
+    /// a `thinking_level_change` entry.
+    ThinkingLevel(String),
 }
 
 /// The session's subscriber on the worker: events are held until the run waits.
@@ -264,6 +267,17 @@ fn work(
                     let why = format!("session file ({e})");
                     send(json!({"type": "stopped", "why": why}));
                     stopped = Some(why);
+                }
+                continue;
+            }
+            Request::ThinkingLevel(level) => {
+                if session.thinking_level != level {
+                    session.thinking_level = level.clone();
+                    if let Err(e) = session.log.append_thinking_level_change(&level) {
+                        let why = format!("session file ({e})");
+                        send(json!({"type": "stopped", "why": why}));
+                        stopped = Some(why);
+                    }
                 }
                 continue;
             }

@@ -382,7 +382,7 @@ const THINKING_LEVELS: [&str; 7] = ["off", "minimal", "low", "medium", "high", "
 
 /// `getSupportedThinkingLevels`: a `null` in `thinkingLevelMap` hides a level, and `xhigh` /
 /// `max` need a mapping.
-fn supported_thinking_levels(model: &Model) -> Vec<&'static str> {
+pub fn supported_thinking_levels(model: &Model) -> Vec<&'static str> {
     if !model.reasoning {
         return vec!["off"];
     }

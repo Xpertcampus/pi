@@ -156,6 +156,8 @@ pub struct Plan {
     hyperlinks: bool,
     /// `getTerminalColorMode()`.
     color_mode: ColorMode,
+    /// `getAvailableThinkingLevels()` of the model, for Shift+Tab.
+    thinking_levels: Vec<String>,
     /// `getPackageDir()`, for the read rows of pi's own docs.
     package_dir: String,
     /// The session as checked: the first request's auth, its header and file, and what a resumed one shows.
@@ -433,7 +435,7 @@ pub fn prepare(prepared: &Prepared, ctx: &Context) -> Result<Plan, Unsupported> 
             model_id: model.id.clone(),
             provider: model.provider.clone(),
             reasoning: model.reasoning,
-            thinking_level: thinking,
+            thinking_level: RefCell::new(thinking),
             context_window: model.context_window,
             auto_compact: true,
             available_provider_count: Cell::new(providers.len()),
@@ -444,6 +446,10 @@ pub fn prepare(prepared: &Prepared, ctx: &Context) -> Result<Plan, Unsupported> 
         fd_path,
         changelog_write,
         hyperlinks: caps.hyperlinks,
+        thinking_levels: super::ai::supported_thinking_levels(model)
+            .into_iter()
+            .map(String::from)
+            .collect(),
         color_mode: if caps.true_color {
             ColorMode::TrueColor
         } else {
@@ -538,7 +544,7 @@ impl Mode {
                 model_id: plan.footer.model_id.clone(),
                 provider: plan.footer.provider.clone(),
                 reasoning: plan.footer.reasoning,
-                thinking_level: plan.footer.thinking_level.clone(),
+                thinking_level: RefCell::new(plan.footer.thinking_level.borrow().clone()),
                 context_window: plan.footer.context_window,
                 auto_compact: plan.footer.auto_compact,
                 available_provider_count: Cell::new(plan.footer.available_provider_count.get()),
@@ -756,9 +762,9 @@ impl Mode {
         if self.is_bash_mode.get() {
             self.editor.set_border_token("bashMode");
         } else {
-            let level = self.plan.footer.thinking_level.as_str();
+            let level = self.footer.data.thinking_level.borrow().clone();
             self.editor
-                .set_border_token(theme::Theme::thinking_border_token(level));
+                .set_border_token(theme::Theme::thinking_border_token(&level));
         }
         self.ui().request_render(false);
     }
@@ -1138,6 +1144,12 @@ impl Mode {
             }
         });
         let weak = self.weak();
+        self.editor.on_action("app.thinking.cycle", move || {
+            if let Some(m) = weak.upgrade() {
+                m.cycle_thinking_level();
+            }
+        });
+        let weak = self.weak();
         self.editor.on_action("app.tools.expand", move || {
             if let Some(m) = weak.upgrade() {
                 m.set_tools_expanded(!m.tool_output_expanded.get());
@@ -1146,7 +1158,6 @@ impl Mode {
         // shortcut: the other app actions are consumed with no effect until their slices port them.
         for action in [
             "app.suspend",
-            "app.thinking.cycle",
             "app.model.cycleForward",
             "app.model.cycleBackward",
             "app.model.select",
@@ -1352,6 +1363,9 @@ impl Mode {
             m.pending_tools.borrow_mut().clear();
             *m.footer.stats.borrow_mut() = Default::default();
             *m.footer.data.session_name.borrow_mut() = None;
+            // The new runtime takes the CLI's (or the settings') thinking level again.
+            let initial = m.plan.footer.thinking_level.borrow().clone();
+            *m.footer.data.thinking_level.borrow_mut() = initial;
             m.footer.invalidate();
             m.update_editor_border_color();
             m.ui().request_render(false);
@@ -1818,6 +1832,30 @@ impl Mode {
         row.set_expanded(self.tool_output_expanded.get());
         self.tool_rows.borrow_mut().push(row.clone());
         Some(row)
+    }
+
+    /// `cycleThinkingLevel()`: the model's next supported level, for the agent (on the worker), the footer and the
+    /// editor border.
+    fn cycle_thinking_level(&self) {
+        if !self.footer.data.reasoning {
+            self.show_status("Current model does not support thinking");
+            return;
+        }
+        let levels = &self.plan.thinking_levels;
+        let current = self.footer.data.thinking_level.borrow().clone();
+        // indexOf: -1 for a level the list lacks, so the cycle starts at the first.
+        let next = levels
+            .iter()
+            .position(|l| *l == current)
+            .map_or(0, |i| (i + 1) % levels.len());
+        let Some(level) = levels.get(next).cloned() else {
+            return;
+        };
+        self.send_agent(agent::Request::ThinkingLevel(level.clone()));
+        *self.footer.data.thinking_level.borrow_mut() = level.clone();
+        self.footer.invalidate();
+        self.update_editor_border_color();
+        self.show_status(&format!("Thinking level: {level}"));
     }
 
     /// `setToolsExpanded(expanded)`: the header and every expandable chat row (only tool rows are ported).

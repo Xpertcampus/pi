@@ -245,7 +245,8 @@ pub struct FooterData {
     pub model_id: String,
     pub provider: String,
     pub reasoning: bool,
-    pub thinking_level: String,
+    /// The agent's thinking level; Shift+Tab changes it.
+    pub thinking_level: RefCell<String>,
     pub context_window: f64,
     pub auto_compact: bool,
     pub available_provider_count: Cell<usize>,
@@ -356,10 +357,11 @@ impl Component for Footer {
         let min_padding = 2.0;
         let mut right_without_provider = d.model_id.clone();
         if d.reasoning {
-            right_without_provider = if d.thinking_level == "off" {
+            let level = d.thinking_level.borrow();
+            right_without_provider = if *level == "off" {
                 format!("{} • thinking off", d.model_id)
             } else {
-                format!("{} • {}", d.model_id, d.thinking_level)
+                format!("{} • {level}", d.model_id)
             };
         }
         let mut right = right_without_provider.clone();
@@ -844,7 +846,7 @@ mod tests {
                 model_id: "fake-1".into(),
                 provider: "fake".into(),
                 reasoning: false,
-                thinking_level: "off".into(),
+                thinking_level: RefCell::new("off".into()),
                 context_window: 128000.0,
                 auto_compact: true,
                 available_provider_count: Cell::new(1),
