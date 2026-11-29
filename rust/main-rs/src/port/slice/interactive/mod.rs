@@ -507,6 +507,12 @@ struct Mode {
     streaming_component: RefCell<Option<Rc<AssistantMessage>>>,
     /// `pendingTools`: the rows of calls without a final result, in insertion order.
     pending_tools: RefCell<Vec<(String, Rc<ToolExecution>)>>,
+    /// Every tool row in the chat, for `setToolsExpanded`.
+    tool_rows: RefCell<Vec<Rc<ToolExecution>>>,
+    /// `toolOutputExpanded`.
+    tool_output_expanded: Cell<bool>,
+    /// `builtInHeader`, which Ctrl+O expands.
+    header: RefCell<Option<Rc<ExpandableText>>>,
     tool_paths: Rc<Paths>,
 }
 
@@ -585,6 +591,9 @@ impl Mode {
             active_status_indicator: RefCell::new(None),
             streaming_component: RefCell::new(None),
             pending_tools: RefCell::new(Vec::new()),
+            tool_rows: RefCell::new(Vec::new()),
+            tool_output_expanded: Cell::new(false),
+            header: RefCell::new(None),
             tool_paths,
         });
         mode.document_container
@@ -957,12 +966,58 @@ impl Mode {
             );
             format!("{with_logo}\n{onboarding_compact}\n\n{onboarding}")
         };
-        // shortcut: the expanded header (Ctrl+O) is not wired; it shows the compact one.
-        let collapsed = Rc::new(collapsed);
-        let expanded = collapsed.clone();
-        let header = ExpandableText::new(move || collapsed(), move || expanded(), false, 1.0, 0.0);
+        let version = self.plan.version.clone();
+        let expanded = move || {
+            let t = theme::theme();
+            let cycle_models = format!(
+                "{}/{}",
+                key_text("app.model.cycleForward"),
+                key_text("app.model.cycleBackward")
+            );
+            let instructions = [
+                key_hint("app.interrupt", "to interrupt"),
+                key_hint("app.clear", "to clear"),
+                raw_key_hint(&format!("{} twice", key_text("app.clear")), "to exit"),
+                key_hint("app.exit", "to exit (empty)"),
+                key_hint("app.suspend", "to suspend"),
+                key_hint("tui.editor.deleteToLineEnd", "to delete to end"),
+                key_hint("app.thinking.cycle", "to cycle thinking level"),
+                raw_key_hint(&cycle_models, "to cycle models"),
+                key_hint("app.model.select", "to select model"),
+                key_hint("app.tools.expand", "to expand tools"),
+                key_hint("app.thinking.toggle", "to expand thinking"),
+                key_hint("app.editor.external", "for external editor"),
+                raw_key_hint("/", "for commands"),
+                raw_key_hint("!", "to run bash"),
+                raw_key_hint("!!", "to run bash (no context)"),
+                key_hint("app.message.followUp", "to queue follow-up"),
+                key_hint("app.message.dequeue", "to edit all queued messages"),
+                key_hint(
+                    "app.clipboard.pasteImage",
+                    "to paste files on macOS, images, or text",
+                ),
+                raw_key_hint("drop files", "to attach"),
+            ]
+            .join("\n");
+            let (top, bottom) = pi_logo_lines();
+            let onboarding = t.fg(
+                "dim",
+                "Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.",
+            );
+            let version = t.fg("dim", &format!("v{version}"));
+            format!("{top} {version}\n{bottom} {instructions}\n\n{onboarding}")
+        };
+        let expanded_now = self.tool_output_expanded.get();
+        let header = Rc::new(ExpandableText::new(
+            collapsed,
+            expanded,
+            expanded_now,
+            1.0,
+            0.0,
+        ));
+        *self.header.borrow_mut() = Some(header.clone());
         self.header_container.add_child(Rc::new(Spacer::new(1.0)));
-        self.header_container.add_child(Rc::new(header));
+        self.header_container.add_child(header);
         self.header_container.add_child(Rc::new(Spacer::new(1.0)));
         self.ui().request_render(false);
 
@@ -1082,6 +1137,12 @@ impl Mode {
                 m.handle_ctrl_c();
             }
         });
+        let weak = self.weak();
+        self.editor.on_action("app.tools.expand", move || {
+            if let Some(m) = weak.upgrade() {
+                m.set_tools_expanded(!m.tool_output_expanded.get());
+            }
+        });
         // shortcut: the other app actions are consumed with no effect until their slices port them.
         for action in [
             "app.suspend",
@@ -1089,7 +1150,6 @@ impl Mode {
             "app.model.cycleForward",
             "app.model.cycleBackward",
             "app.model.select",
-            "app.tools.expand",
             "app.thinking.toggle",
             "app.editor.external",
             "app.message.copy",
@@ -1286,6 +1346,7 @@ impl Mode {
             }
             m.loaded_resources_container.clear();
             m.chat_container.clear();
+            m.tool_rows.borrow_mut().clear();
             m.pending_messages_container.clear();
             *m.streaming_component.borrow_mut() = None;
             m.pending_tools.borrow_mut().clear();
@@ -1743,14 +1804,36 @@ impl Mode {
             .map(|(_, row)| row.clone())
     }
 
-    /// A new `ToolExecutionComponent` in the chat, collapsed (`toolOutputExpanded` is false), for the tools whose
-    /// rows are ported.
+    /// A new `ToolExecutionComponent` in the chat, for the tools whose rows are ported.
     fn add_tool_row(&self, id: &str, name: &str, args: &serde_json::Value) {
-        if let Some(row) = ToolExecution::new(name, args, self.ui.clone(), self.tool_paths.clone())
-        {
+        if let Some(row) = self.new_tool_row(name, args) {
             self.chat_container.add_child(row.clone());
             self.pending_tools.borrow_mut().push((id.to_string(), row));
         }
+    }
+
+    /// `new ToolExecutionComponent(...)` with `setExpanded(this.toolOutputExpanded)`; Ctrl+O reaches it later.
+    fn new_tool_row(&self, name: &str, args: &serde_json::Value) -> Option<Rc<ToolExecution>> {
+        let row = ToolExecution::new(name, args, self.ui.clone(), self.tool_paths.clone())?;
+        row.set_expanded(self.tool_output_expanded.get());
+        self.tool_rows.borrow_mut().push(row.clone());
+        Some(row)
+    }
+
+    /// `setToolsExpanded(expanded)`: the header and every expandable chat row (only tool rows are ported).
+    fn set_tools_expanded(&self, expanded: bool) {
+        if expanded == self.tool_output_expanded.get() {
+            return;
+        }
+        self.tool_output_expanded.set(expanded);
+        if let Some(header) = self.header.borrow().as_ref() {
+            header.set_expanded(expanded);
+        }
+        for row in self.tool_rows.borrow().iter() {
+            row.set_expanded(expanded);
+        }
+        let state = if expanded { "expanded" } else { "collapsed" };
+        self.show_status(&format!("Tool output: {state}"));
     }
 
     /// `renderInitialMessages()`: a resumed session's branch as `renderSessionItems` adds it, with the footer
@@ -1771,13 +1854,7 @@ impl Mode {
                     let calls = message["content"].as_array().into_iter().flatten();
                     for content in calls.filter(|c| c["type"] == "toolCall") {
                         let name = content["name"].as_str().unwrap_or("");
-                        let tool_paths = self.tool_paths.clone();
-                        let Some(row) = ToolExecution::new(
-                            name,
-                            &content["arguments"],
-                            self.ui.clone(),
-                            tool_paths,
-                        ) else {
+                        let Some(row) = self.new_tool_row(name, &content["arguments"]) else {
                             continue;
                         };
                         self.chat_container.add_child(row.clone());

@@ -79,20 +79,24 @@ fn format_key_text_with(key: &str, capitalize: bool) -> String {
         .join("/")
 }
 
-/// `keyText(keybinding)`.
+/// `keyText(keybinding)`: an app or editor keybinding's keys.
 pub fn key_text(id: &str) -> String {
-    format_key_text(&app_keys(id).join("/"))
+    format_key_text(&keys_of(id).join("/"))
 }
 
 /// `keyDisplayText(keybinding)`: an app or editor keybinding's keys, capitalized.
 pub fn key_display_text(id: &str) -> String {
+    format_key_text_with(&keys_of(id).join("/"), true)
+}
+
+/// `getKeybindings().getKeys(id)`: an app keybinding's keys, else the editor's.
+fn keys_of(id: &str) -> &'static [&'static str] {
     let app = app_keys(id);
-    let keys = if app.is_empty() {
+    if app.is_empty() {
         tui_rs::editor::default_keys(id)
     } else {
         app
-    };
-    format_key_text_with(&keys.join("/"), true)
+    }
 }
 
 /// `DynamicBorder` with the default `border` colour.

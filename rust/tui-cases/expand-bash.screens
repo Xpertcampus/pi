@@ -1,0 +1,173 @@
+# snapshot reply
+size 100x40
+active alternate
+cursor 37 1 hidden
+modes bracketed-paste mouse=any mouse-encoding=SGR focus-events no-autowrap
+title π - proj
+text
+  1| ! to run bash                                                                                      
+  2| !! to run bash (no context)                                                                        
+  3| option+enter to queue follow-up                                                                    
+  4| option+up to edit all queued messages                                                              
+  5| ctrl+v to paste files on macOS, images, or text                                                    
+  6| drop files to attach                                                                               
+  7|                                                                                                    
+  8| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+  9|
+ 10|
+ 11| Warning: fd not found. Offline mode enabled, skipping download.                                    
+ 12| Warning: ripgrep not found. Offline mode enabled, skipping download.                               
+ 13|
+ 14| Tool output: expanded                                                                              
+ 15|
+ 16|                                                                                                    
+ 17| TOOL:bash {"command": "printf 'l1\\\\nl2\\\\nl3\\\\nl4\\\\nl5\\\\nl6\\\\nl7\\\\n'"}                              
+ 18|                                                                                                    
+ 19|
+ 20|                                                                                                    
+ 21| $ printf 'l1\\nl2\\nl3\\nl4\\nl5\\nl6\\nl7\\n'                                                            
+ 22|                                                                                                    
+ 23| l1                                                                                                 
+ 24| l2                                                                                                 
+ 25| l3                                                                                                 
+ 26| l4                                                                                                 
+ 27| l5                                                                                                 
+ 28| l6                                                                                                 
+ 29| l7                                                                                                 
+ 30|                                                                                                    
+ 31| Took 0.0s                                                                                          
+ 32|                                                                                                    
+ 33|
+ 34| tool said 21 chars. fake reply f2b36fb6b969                                                        
+ 35|
+ 36|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 37|                                                                                                    
+ 38|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 39|~/proj
+ 40|↑200 ↓10 0.1%/128k (auto)                                                                     fake-1
+attrs
+1: 1-1 fg=p244; 2-13 fg=p247
+2: 1-2 fg=p244; 3-27 fg=p247
+3: 1-12 fg=p244; 13-31 fg=p247
+4: 1-9 fg=p244; 10-37 fg=p247
+5: 1-6 fg=p244; 7-47 fg=p247
+6: 1-10 fg=p244; 11-20 fg=p247
+8: 1-85 fg=p244
+11: 1-63 fg=p142
+12: 1-68 fg=p142
+14: 1-21 fg=p244
+16: 0-99 bg=p17
+17: 0-99 bg=p17
+18: 0-99 bg=p17
+20: 0-99 bg=p22
+21: 0-0 bg=p22; 1-39 bg=p22 bold; 40-99 bg=p22
+22: 0-99 bg=p22
+23: 0-0 bg=p22; 1-2 fg=p247 bg=p22; 3-99 bg=p22
+24: 0-0 bg=p22; 1-2 fg=p247 bg=p22; 3-99 bg=p22
+25: 0-0 bg=p22; 1-2 fg=p247 bg=p22; 3-99 bg=p22
+26: 0-0 bg=p22; 1-2 fg=p247 bg=p22; 3-99 bg=p22
+27: 0-0 bg=p22; 1-2 fg=p247 bg=p22; 3-99 bg=p22
+28: 0-0 bg=p22; 1-2 fg=p247 bg=p22; 3-99 bg=p22
+29: 0-0 bg=p22; 1-2 fg=p247 bg=p22; 3-99 bg=p22
+30: 0-99 bg=p22
+31: 0-0 bg=p22; 1-9 fg=p247 bg=p22; 10-99 bg=p22
+32: 0-99 bg=p22
+36: 0-99 fg=p242
+37: 0-0 inverse
+38: 0-99 fg=p242
+39: 0-5 fg=p244
+40: 0-99 fg=p244
+# snapshot exit
+size 100x40
+active normal
+cursor 40 1 visible
+modes 
+title π - proj
+text
+  1| !! to run bash (no context)                                                                        
+  2| option+enter to queue follow-up                                                                    
+  3| option+up to edit all queued messages                                                              
+  4| ctrl+v to paste files on macOS, images, or text                                                    
+  5| drop files to attach                                                                               
+  6|                                                                                                    
+  7| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+  8|
+  9|
+ 10| Warning: fd not found. Offline mode enabled, skipping download.                                    
+ 11| Warning: ripgrep not found. Offline mode enabled, skipping download.                               
+ 12|
+ 13| Tool output: expanded                                                                              
+ 14|
+ 15|                                                                                                    
+ 16| TOOL:bash {"command": "printf 'l1\\\\nl2\\\\nl3\\\\nl4\\\\nl5\\\\nl6\\\\nl7\\\\n'"}                              
+ 17|                                                                                                    
+ 18|
+ 19|                                                                                                    
+ 20| $ printf 'l1\\nl2\\nl3\\nl4\\nl5\\nl6\\nl7\\n'                                                            
+ 21|                                                                                                    
+ 22| l1                                                                                                 
+ 23| l2                                                                                                 
+ 24| l3                                                                                                 
+ 25| l4                                                                                                 
+ 26| l5                                                                                                 
+ 27| l6                                                                                                 
+ 28| l7                                                                                                 
+ 29|                                                                                                    
+ 30| Took 0.0s                                                                                          
+ 31|                                                                                                    
+ 32|
+ 33| tool said 21 chars. fake reply f2b36fb6b969                                                        
+ 34|
+ 35|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 36|                                                                                                    
+ 37|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 38|~/proj
+ 39|↑200 ↓10 0.1%/128k (auto)                                                                     fake-1
+ 40|
+attrs
+1: 1-2 fg=p244; 3-27 fg=p247
+2: 1-12 fg=p244; 13-31 fg=p247
+3: 1-9 fg=p244; 10-37 fg=p247
+4: 1-6 fg=p244; 7-47 fg=p247
+5: 1-10 fg=p244; 11-20 fg=p247
+7: 1-85 fg=p244
+10: 1-63 fg=p142
+11: 1-68 fg=p142
+13: 1-21 fg=p244
+15: 0-99 bg=p17
+16: 0-99 bg=p17
+17: 0-99 bg=p17
+19: 0-99 bg=p22
+20: 0-0 bg=p22; 1-39 bg=p22 bold; 40-99 bg=p22
+21: 0-99 bg=p22
+22: 0-0 bg=p22; 1-2 fg=p247 bg=p22; 3-99 bg=p22
+23: 0-0 bg=p22; 1-2 fg=p247 bg=p22; 3-99 bg=p22
+24: 0-0 bg=p22; 1-2 fg=p247 bg=p22; 3-99 bg=p22
+25: 0-0 bg=p22; 1-2 fg=p247 bg=p22; 3-99 bg=p22
+26: 0-0 bg=p22; 1-2 fg=p247 bg=p22; 3-99 bg=p22
+27: 0-0 bg=p22; 1-2 fg=p247 bg=p22; 3-99 bg=p22
+28: 0-0 bg=p22; 1-2 fg=p247 bg=p22; 3-99 bg=p22
+29: 0-99 bg=p22
+30: 0-0 bg=p22; 1-9 fg=p247 bg=p22; 10-99 bg=p22
+31: 0-99 bg=p22
+35: 0-99 fg=p242
+37: 0-99 fg=p242
+38: 0-5 fg=p244
+39: 0-99 fg=p244
+scrollback 16
+   |
+   | ▀▀█  v<VERSION>                                                                                        
+   | █▀ █ escape to interrupt                                                                           
+   | ctrl+c to clear                                                                                    
+   | ctrl+c twice to exit                                                                               
+   | ctrl+d to exit (empty)                                                                             
+   | ctrl+z to suspend                                                                                  
+   | ctrl+k to delete to end                                                                            
+   | shift+tab to cycle thinking level                                                                  
+   | ctrl+p/shift+ctrl+p to cycle models                                                                
+   | ctrl+l to select model                                                                             
+   | ctrl+o to expand tools                                                                             
+   | ctrl+t to expand thinking                                                                          
+   | ctrl+g for external editor                                                                         
+   | / for commands                                                                                     
+   | ! to run bash                                                                                      

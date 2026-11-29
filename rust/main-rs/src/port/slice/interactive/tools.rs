@@ -4,7 +4,7 @@
 //!
 //! shortcut: extension tools' renderers and the generic fallback are not ported:
 //! [`has_renderer`] says which tools get a row, the session shows a warning for the rest.
-//! The rows stay collapsed: expanding (Ctrl+O, a click on the row) is not ported, and images are off.
+//! Ctrl+O expands every row (`set_expanded`); a click on a row does not, and images are off.
 
 use std::cell::{Cell, RefCell};
 use std::path::Path;
@@ -110,7 +110,7 @@ pub struct ToolExecution {
     this: Weak<ToolExecution>,
     renderer: Renderer,
     args: RefCell<Value>,
-    expanded: bool,
+    expanded: Cell<bool>,
     output_pad: f64,
     is_partial: Cell<bool>,
     execution_started: Cell<bool>,
@@ -146,7 +146,7 @@ impl ToolExecution {
             this: this.clone(),
             renderer,
             args: RefCell::new(args.clone()),
-            expanded: false,
+            expanded: Cell::new(false),
             output_pad: super::messages::OUTPUT_PAD,
             is_partial: Cell::new(true),
             execution_started: Cell::new(false),
@@ -184,6 +184,12 @@ impl ToolExecution {
         self.execution_started.set(true);
         self.update_display();
         self.ui.get().request_render(false);
+    }
+
+    /// `setExpanded(expanded)`.
+    pub fn set_expanded(&self, expanded: bool) {
+        self.expanded.set(expanded);
+        self.update_display();
     }
 
     pub fn set_args_complete(&self) {
@@ -232,7 +238,7 @@ impl ToolExecution {
         let args = self.args.borrow().clone();
         let text = match self.renderer {
             Renderer::Read => {
-                let classification = if self.expanded {
+                let classification = if self.expanded.get() {
                     None
                 } else {
                     compact_read_classification(&args, &self.paths)
@@ -249,7 +255,7 @@ impl ToolExecution {
             Renderer::Ls => format_ls_call(&args, &self.paths),
             Renderer::Grep => format_search_call("grep", &args, &self.paths),
             Renderer::Find => format_search_call("find", &args, &self.paths),
-            Renderer::Write => format_write_call(&args, self.expanded, &self.paths),
+            Renderer::Write => format_write_call(&args, self.expanded.get(), &self.paths),
             // Edit draws its own box (`update_edit_display`).
             Renderer::Edit => String::new(),
         };
@@ -261,23 +267,33 @@ impl ToolExecution {
         match self.renderer {
             Renderer::Read => {
                 let args = self.args.borrow().clone();
-                let text = format_read_result(&args, result, self.expanded, self.is_error());
+                let text = format_read_result(&args, result, self.expanded.get(), self.is_error());
                 Rc::new(Text::new(&text, 0.0, 0.0))
             }
             Renderer::Ls => Rc::new(Text::new(
-                &format_listing_result(result, self.expanded, 20, ("entryLimitReached", "entries")),
+                &format_listing_result(
+                    result,
+                    self.expanded.get(),
+                    20,
+                    ("entryLimitReached", "entries"),
+                ),
                 0.0,
                 0.0,
             )),
             Renderer::Grep => Rc::new(Text::new(
-                &format_listing_result(result, self.expanded, 15, ("matchLimitReached", "matches")),
+                &format_listing_result(
+                    result,
+                    self.expanded.get(),
+                    15,
+                    ("matchLimitReached", "matches"),
+                ),
                 0.0,
                 0.0,
             )),
             Renderer::Find => Rc::new(Text::new(
                 &format_listing_result(
                     result,
-                    self.expanded,
+                    self.expanded.get(),
                     20,
                     ("resultLimitReached", "results"),
                 ),
@@ -293,7 +309,13 @@ impl ToolExecution {
             Renderer::Bash => {
                 let timer_text = self.tool_timer_text(is_partial);
                 let component = Container::new();
-                rebuild_bash_result(&component, result, self.expanded, is_partial, timer_text);
+                rebuild_bash_result(
+                    &component,
+                    result,
+                    self.expanded.get(),
+                    is_partial,
+                    timer_text,
+                );
                 component
             }
         }
@@ -791,13 +813,9 @@ fn format_compact_read_call(c: &Compact, args: &Value) -> String {
         + &expand_hint
 }
 
-/// `formatReadResult(...)`, collapsed (the expanded view and its highlighting are not reachable here).
-fn format_read_result(
-    _args: &Value,
-    result: &ToolResult,
-    expanded: bool,
-    is_error: bool,
-) -> String {
+/// `formatReadResult(...)`: nothing while collapsed (unless an error), else the output, highlighted by the file's
+/// language unless the call failed.
+fn format_read_result(args: &Value, result: &ToolResult, expanded: bool, is_error: bool) -> String {
     let t = theme::theme();
     let image_warning = match result.details["imageUnsupportedByModel"].as_str() {
         Some(by) if !by.is_empty() => format!(
@@ -813,15 +831,28 @@ fn format_read_result(
         return image_warning;
     }
     let output = get_text_output(result);
-    let mut lines: Vec<&str> = output.split('\n').collect();
-    while lines.last() == Some(&"") {
-        lines.pop();
-    }
+    let raw_path = str_arg(arg(args, "file_path").or_else(|| arg(args, "path")));
+    let lang = raw_path
+        .filter(|p| !is_error && !p.is_empty())
+        .and_then(|p| get_language_from_path(&p));
+    let rendered: Vec<String> = match &lang {
+        Some(lang) => super::messages::highlight_code(&replace_tabs(&output), Some(lang)),
+        None => output.split('\n').map(str::to_string).collect(),
+    };
+    // trimTrailingEmptyLines
+    let end = rendered
+        .iter()
+        .rposition(|l| !l.is_empty())
+        .map_or(0, |i| i + 1);
+    let lines = &rendered[..end];
     let max_lines = if expanded { lines.len() } else { 10 };
     let shown: Vec<String> = lines
         .iter()
         .take(max_lines)
-        .map(|l| t.fg("toolOutput", &replace_tabs(l)))
+        .map(|l| match lang {
+            Some(_) => replace_tabs(l),
+            None => t.fg("toolOutput", &replace_tabs(l)),
+        })
         .collect();
     let mut text = format!("\n{}", shown.join("\n"));
     if lines.len() > max_lines {

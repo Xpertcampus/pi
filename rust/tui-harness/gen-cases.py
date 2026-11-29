@@ -176,6 +176,15 @@ case("tool-edit-fail", [STARTED, 'type TOOL:edit {"path": "a.txt", "edits": [{"o
 case("tool-edit-missing", [STARTED, 'type TOOL:edit {"path": "nope.txt", "edits": [{"oldText": "a", "newText": "b"}]}',
                            "send enter", r"wait tool said \d+ chars", "snapshot reply", *EXIT])
 
+# Ctrl+O (`app.tools.expand`): the expanded header, a row made while expanded (read highlights the file), and back.
+case("expand", [STARTED, "send ctrl+o", "wait Tool output: expanded", "snapshot header",
+                'type TOOL:read {"path": "src/main.ts"}', "send enter", r"wait tool said \d+ chars", "snapshot read",
+                "send ctrl+o", "wait Tool output: collapsed", "snapshot collapsed", *EXIT], size="100x50")
+PRINTF_7 = "printf '" + r"l1\\nl2\\nl3\\nl4\\nl5\\nl6\\nl7\\n" + "'"
+case("expand-bash", [STARTED, "send ctrl+o", "wait Tool output: expanded",
+                     'type TOOL:bash {"command": "' + PRINTF_7 + '"}',
+                     "send enter", r"wait tool said \d+ chars", "snapshot reply", *EXIT], size="100x40")
+
 
 def toml_value(v):
     if isinstance(v, bool):

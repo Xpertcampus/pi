@@ -1,0 +1,18 @@
+args = ["--model", "fake/fake-1", "--no-session"]
+size = "100x50"
+steps = [
+  "wait fake-1$",
+  "send ctrl+o",
+  "wait Tool output: expanded",
+  "snapshot header",
+  "type TOOL:read {\"path\": \"src/main.ts\"}",
+  "send enter",
+  "wait tool said \\d+ chars",
+  "snapshot read",
+  "send ctrl+o",
+  "wait Tool output: collapsed",
+  "snapshot collapsed",
+  "send ctrl+c ctrl+c",
+  "expect-exit 0",
+  "snapshot exit",
+]
