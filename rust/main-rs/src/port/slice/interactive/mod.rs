@@ -31,6 +31,7 @@ pub mod messages;
 mod selectors;
 pub mod theme;
 pub mod tools;
+mod trust;
 
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
@@ -1288,6 +1289,11 @@ impl Mode {
                 m.editor.set_text("");
                 return;
             }
+            if text == "/trust" {
+                m.show_trust_selector();
+                m.editor.set_text("");
+                return;
+            }
             // shortcut: these need the worker, which is busy with the run (a level or name it took would only apply
             // after the run); they warn while it works.
             if !m.is_streaming.get() && m.bash_component.borrow().is_none() {
@@ -1687,6 +1693,48 @@ impl Mode {
             }),
             default.as_deref().unwrap_or("medium"),
         );
+        self.show_selector(token, selector.clone(), selector);
+    }
+
+    /// `showTrustSelector()`: the saved decision for the cwd, saved again in the agent dir's `trust.json`.
+    /// The session is always trusted here: `prepare` declines a project with resources that need trust.
+    fn show_trust_selector(&self) {
+        let (cwd, agent_dir) = (self.plan.cwd.clone(), self.plan.agent_dir.clone());
+        // shortcut: the original lets a read error escape; it is shown instead.
+        let saved = match trust::get_entry(&agent_dir, &cwd) {
+            Ok(saved) => saved,
+            Err(error) => return self.show_error(&error),
+        };
+        let token = self.selector_tokens.get() + 1;
+        let (weak, weak2) = (self.weak(), self.weak());
+        let selector = Rc::new(selectors::TrustSelector::new(
+            &cwd,
+            trust::trust_options(&cwd),
+            saved,
+            true,
+            Rc::new(move |option: &trust::TrustOption| {
+                let Some(m) = weak.upgrade() else { return };
+                let saved = trust::set_many(&m.plan.agent_dir, &option.updates);
+                m.selector_done(token);
+                match saved {
+                    Ok(()) => m.show_status(&format!(
+                        "Saved trust decision: {}. Restart {APP_NAME} for this to take effect.",
+                        if option.trusted {
+                            "trusted"
+                        } else {
+                            "untrusted"
+                        }
+                    )),
+                    Err(error) => m.show_error(&error),
+                }
+            }),
+            Rc::new(move || {
+                if let Some(m) = weak2.upgrade() {
+                    m.selector_done(token);
+                    m.ui().request_render(false);
+                }
+            }),
+        ));
         self.show_selector(token, selector.clone(), selector);
     }
 

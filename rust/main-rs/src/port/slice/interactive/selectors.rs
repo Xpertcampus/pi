@@ -1,5 +1,6 @@
 //! The pickers shown in place of the editor (`showSelector`): `ThinkingSelectorComponent`
-//! (`components/thinking-selector.ts`) and `UserMessageSelectorComponent` (`components/user-message-selector.ts`).
+//! (`components/thinking-selector.ts`), `UserMessageSelectorComponent` (`components/user-message-selector.ts`) and
+//! `TrustSelectorComponent` (`components/trust-selector.ts`).
 
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
@@ -10,8 +11,11 @@ use tui_rs::components::{Spacer, Text};
 use tui_rs::editor::{Field, List};
 use tui_rs::tui::{Component, ComponentRef};
 
-use super::components::{DynamicBorder, key_display_text, key_matches, select_list_theme};
+use super::components::{
+    DynamicBorder, key_display_text, key_hint, key_matches, raw_key_hint, select_list_theme,
+};
 use super::theme;
+use super::trust::{TrustEntry, TrustOption};
 
 type Pick = Rc<dyn Fn(String)>;
 
@@ -374,6 +378,161 @@ impl Component for UserMessageSelector {
 
     fn children(&self) -> Vec<ComponentRef> {
         self.children.clone()
+    }
+}
+
+/// `formatDecision(trustPath, decision)`.
+fn format_decision(trust_path: Option<&str>, decision: Option<&TrustEntry>) -> String {
+    let Some(decision) = decision else {
+        return "none".into();
+    };
+    let label = if decision.decision {
+        "trusted"
+    } else {
+        "untrusted"
+    };
+    if trust_path.is_some_and(|p| p != decision.path) {
+        return format!("{label} (inherited from {})", decision.path);
+    }
+    format!("{label} ({})", decision.path)
+}
+
+/// `TrustSelectorComponent`: the saved and current decisions, then the options; Enter saves the selected one.
+pub struct TrustSelector {
+    header: Vec<ComponentRef>,
+    footer: Vec<ComponentRef>,
+    options: Vec<TrustOption>,
+    saved: Option<TrustEntry>,
+    selected: Cell<usize>,
+    on_select: Rc<dyn Fn(&TrustOption)>,
+    on_cancel: Rc<dyn Fn()>,
+}
+
+impl TrustSelector {
+    pub fn new(
+        cwd: &str,
+        options: Vec<TrustOption>,
+        saved: Option<TrustEntry>,
+        project_trusted: bool,
+        on_select: Rc<dyn Fn(&TrustOption)>,
+        on_cancel: Rc<dyn Fn()>,
+    ) -> Self {
+        let t = theme::theme();
+        let text = |s: &str| -> ComponentRef { Rc::new(Text::new(s, 1.0, 0.0)) };
+        let saved_text = format_decision(options[0].saved_path.as_deref(), saved.as_ref());
+        let current = if project_trusted {
+            "trusted"
+        } else {
+            "untrusted"
+        };
+        let header = vec![
+            Rc::new(DynamicBorder("border")) as ComponentRef,
+            Rc::new(Spacer::new(1.0)),
+            text(&t.fg("accent", &t.bold("Project trust"))),
+            text(&t.fg("muted", cwd)),
+            Rc::new(Spacer::new(1.0)),
+            text(&t.fg("muted", &format!("Saved decision: {saved_text}"))),
+            text(&t.fg("muted", &format!("Current session: {current}"))),
+            Rc::new(Spacer::new(1.0)),
+        ];
+        let hints = raw_key_hint("↑↓", "navigate")
+            + "  "
+            + &key_hint("tui.select.confirm", "save")
+            + "  "
+            + &key_hint("tui.select.cancel", "cancel");
+        let footer = vec![
+            Rc::new(Spacer::new(1.0)) as ComponentRef,
+            text(&hints),
+            Rc::new(Spacer::new(1.0)),
+            Rc::new(DynamicBorder("border")),
+        ];
+        let selector = TrustSelector {
+            header,
+            footer,
+            options,
+            saved,
+            selected: Cell::new(0),
+            on_select,
+            on_cancel,
+        };
+        let saved_index = (0..selector.options.len()).find(|&i| selector.is_saved_option(i));
+        selector.selected.set(saved_index.unwrap_or(0));
+        selector
+    }
+
+    fn is_saved_option(&self, i: usize) -> bool {
+        let option = &self.options[i];
+        self.saved.as_ref().is_some_and(|saved| {
+            saved.decision == option.trusted && Some(&saved.path) == option.saved_path.as_ref()
+        })
+    }
+
+    /// `updateList()`: one row per option.
+    fn list(&self) -> Vec<ComponentRef> {
+        let t = theme::theme();
+        (0..self.options.len())
+            .map(|i| {
+                let selected = i == self.selected.get();
+                let current = if self.is_saved_option(i) {
+                    t.fg("accent", "✓ ")
+                } else {
+                    "  ".into()
+                };
+                let prefix = if selected {
+                    t.fg("accent", "→ ")
+                } else {
+                    "  ".into()
+                };
+                let label = t.fg(
+                    if selected { "accent" } else { "text" },
+                    &self.options[i].label,
+                );
+                Rc::new(Text::new(&format!("{prefix}{current}{label}"), 1.0, 0.0)) as ComponentRef
+            })
+            .collect()
+    }
+}
+
+impl Component for TrustSelector {
+    fn render(&self, width: f64) -> Vec<String> {
+        self.children()
+            .iter()
+            .flat_map(|c| c.render(width))
+            .collect()
+    }
+
+    fn accepts_input(&self) -> bool {
+        true
+    }
+
+    fn handle_input(&self, data: &[u16]) {
+        let key = String::from_utf16_lossy(data);
+        let selected = self.selected.get();
+        if key_matches(&key, "tui.select.up") || key == "k" {
+            self.selected.set(selected.saturating_sub(1));
+        } else if key_matches(&key, "tui.select.down") || key == "j" {
+            self.selected
+                .set((selected + 1).min(self.options.len() - 1));
+        } else if key_matches(&key, "tui.select.confirm") || key == "\n" {
+            if let Some(option) = self.options.get(selected) {
+                (self.on_select)(option);
+            }
+        } else if key_matches(&key, "tui.select.cancel") {
+            (self.on_cancel)();
+        }
+    }
+
+    fn invalidate(&self) {
+        for child in self.header.iter().chain(&self.footer) {
+            child.invalidate();
+        }
+    }
+
+    fn children(&self) -> Vec<ComponentRef> {
+        (self.header.iter().cloned())
+            .chain(self.list())
+            .chain(self.footer.iter().cloned())
+            .collect()
     }
 }
 

@@ -306,6 +306,15 @@ case("cmd-fork-saved", [STARTED, "type say hi", "send enter", REPLY, "type secon
                         "wc -l | tr -d ' '; echo done-$((1+1))", "send enter", "wait done-2", "snapshot files",
                         *EXIT], session=(), size="160x50")
 
+# /trust: the saved decision, then the project or its parent folder saved in the agent dir's trust.json.
+TRUST_FILE = "type !cat .pi-agent/trust.json; echo done-$((1+1))"
+case("cmd-trust", [STARTED, "type /trust", "send enter", "wait Project trust", "snapshot picker", "send enter",
+                   "wait Saved trust decision: trusted", "snapshot saved", TRUST_FILE, "send enter", "wait done-2",
+                   "type /trust", "send enter", r"wait Saved decision: trusted \(", "send down", "snapshot again",
+                   "send enter", "wait Restart pi(?s:.*)Restart pi", "type !cat .pi-agent/trust.json; echo done-$((2+1))",
+                   "send enter", "wait done-3", "type /trust", "send enter", "wait inherited from", "snapshot inherited",
+                   "send esc", "wait not Project trust", "snapshot cancelled", *EXIT], size="120x50")
+
 
 def toml_value(v):
     if isinstance(v, bool):
