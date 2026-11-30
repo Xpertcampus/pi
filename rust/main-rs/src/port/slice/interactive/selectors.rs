@@ -1,7 +1,8 @@
 //! The pickers shown in place of the editor (`showSelector`): `ThinkingSelectorComponent`
 //! (`components/thinking-selector.ts`), `UserMessageSelectorComponent` (`components/user-message-selector.ts`) and
 //! `TrustSelectorComponent` (`components/trust-selector.ts`), `OAuthSelectorComponent` in logout mode
-//! (`components/oauth-selector.ts`) and `ExtensionSelectorComponent` (`components/extension-selector.ts`).
+//! (`components/oauth-selector.ts`), `ExtensionSelectorComponent` (`components/extension-selector.ts`) and
+//! `ModelSelectorComponent` (`components/model-selector.ts`, with `model-search.ts`).
 
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
@@ -12,6 +13,7 @@ use tui_rs::components::{Spacer, Text, TruncatedText};
 use tui_rs::editor::{Field, List};
 use tui_rs::tui::{Component, ComponentRef};
 
+use super::super::config::models::Model;
 use super::components::{
     DynamicBorder, key_display_text, key_hint, key_matches, raw_key_hint, select_list_theme,
 };
@@ -19,6 +21,8 @@ use super::theme;
 use super::trust::{TrustEntry, TrustOption};
 
 type Pick = Rc<dyn Fn(String)>;
+/// A model, and whether to save it as the default.
+type PickModel = Rc<dyn Fn(&Model, bool)>;
 
 /// `LEVEL_DESCRIPTIONS`.
 fn level_description(level: &str) -> &'static str {
@@ -653,6 +657,324 @@ impl Component for ExtensionSelector {
     }
 }
 
+/// `getModelSearchText(item)`: the `/model` argument completions' search text.
+pub fn model_search_text(model: &Model) -> String {
+    let (id, provider) = (&model.id, &model.provider);
+    let name = model
+        .name
+        .as_ref()
+        .map_or(String::new(), |n| format!(" {n}"));
+    format!("{id} {provider} {provider}/{id} {provider} {id}{name}")
+}
+
+/// `getModelSelectorSearchText(item)`: the provider leads, so `provider/id` queries rank first.
+fn model_selector_search_text(model: &Model) -> String {
+    let (id, provider) = (&model.id, &model.provider);
+    let name = model
+        .name
+        .as_ref()
+        .map_or(String::new(), |n| format!(" {n}"));
+    format!("{provider} {provider}/{id} {provider} {id}{name}")
+}
+
+/// `getDistinctModelName(item)`: the name, unless its words only restate the id.
+fn distinct_model_name(model: &Model) -> Option<&str> {
+    let name = model
+        .name
+        .as_deref()?
+        .trim_matches(tui_rs::utils::is_js_space);
+    // splitModelLabel: lowercase words of letters and numbers (`/[^\p{L}\p{N}]+/u`).
+    let words = |s: &str| -> Vec<String> {
+        s.to_lowercase()
+            .split(|c: char| !c.is_alphanumeric())
+            .filter(|w| !w.is_empty())
+            .map(String::from)
+            .collect()
+    };
+    let id_words = words(&model.id);
+    let compact_id = id_words.concat();
+    // A single-character word must match a whole id token.
+    let covered = |w: &String| {
+        id_words.contains(w) || (w.chars().count() > 1 && compact_id.contains(w.as_str()))
+    };
+    (!name.is_empty() && !words(name).iter().all(covered)).then_some(name)
+}
+
+fn same_model(a: &Model, b: &(String, String)) -> bool {
+    a.provider == b.0 && a.id == b.1
+}
+
+/// Max models visible.
+const MAX_VISIBLE_MODELS: usize = 10;
+
+/// `ModelSelectorComponent` over the available models: the current model first, then the default, then by provider.
+/// shortcut: no scoped models (`--models`, Tab), and no catalog refresh: this port runs only with an empty catalog
+/// store, so the list is what an offline refresh finds and the status says the catalogs were refreshed.
+pub struct ModelSelector {
+    this: std::rc::Weak<ModelSelector>,
+    header: Vec<ComponentRef>,
+    footer: Vec<ComponentRef>,
+    search: Rc<Field>,
+    models: Vec<Model>,
+    filtered: RefCell<Vec<usize>>,
+    selected: Cell<usize>,
+    current: (String, String),
+    default: Option<(String, String)>,
+    /// The model, and whether to save it as the default (Ctrl+S).
+    on_select: PickModel,
+    on_cancel: Rc<dyn Fn()>,
+}
+
+impl ModelSelector {
+    pub fn new(
+        mut models: Vec<Model>,
+        current: (String, String),
+        default: Option<(String, String)>,
+        initial_search: Option<&str>,
+        on_select: PickModel,
+        on_cancel: Rc<dyn Fn()>,
+    ) -> Rc<ModelSelector> {
+        let t = theme::theme();
+        let is_default = |m: &Model| default.as_ref().is_some_and(|d| same_model(m, d));
+        // sortModels: current first, default second, then by provider (a stable sort).
+        models.sort_by(|a, b| {
+            let rank = |m: &Model| (!same_model(m, &current), !is_default(m));
+            let by_provider =
+                super::super::config::collate::locale_compare(&a.provider, &b.provider)
+                    .unwrap_or(a.provider.cmp(&b.provider));
+            rank(a).cmp(&rank(b)).then(by_provider)
+        });
+        let search = Field::new();
+        let hint = "Only showing models from configured providers. Use /login to add providers.";
+        let header: Vec<ComponentRef> = vec![
+            Rc::new(DynamicBorder("border")),
+            Rc::new(Spacer::new(1.0)),
+            Rc::new(Text::new(&t.fg("warning", hint), 0.0, 0.0)),
+            Rc::new(Spacer::new(1.0)),
+            search.clone(),
+            Rc::new(Spacer::new(1.0)),
+        ];
+        let keys = format!(
+            "  {} to select · {} to set as default · {} to cancel",
+            key_display_text("tui.select.confirm"),
+            key_display_text("app.models.save"),
+            key_display_text("tui.select.cancel")
+        );
+        let footer: Vec<ComponentRef> = vec![
+            Rc::new(Spacer::new(1.0)),
+            Rc::new(Text::new(&t.fg("dim", &keys), 0.0, 0.0)),
+            Rc::new(DynamicBorder("border")),
+        ];
+        let selected = models
+            .iter()
+            .position(|m| same_model(m, &current))
+            .unwrap_or(0);
+        let selector = Rc::new_cyclic(|this| ModelSelector {
+            this: this.clone(),
+            header,
+            footer,
+            search,
+            filtered: RefCell::new((0..models.len()).collect()),
+            models,
+            selected: Cell::new(selected),
+            current,
+            default,
+            on_select,
+            on_cancel,
+        });
+        if let Some(query) = initial_search.filter(|q| !q.is_empty()) {
+            selector.search.set_value(query);
+            selector.filter(query);
+        }
+        let weak = selector.this.clone();
+        *selector.search.on_submit.borrow_mut() = Some(Rc::new(move |_| {
+            if let Some(s) = weak.upgrade() {
+                s.select(false);
+            }
+        }));
+        selector
+    }
+
+    fn is_default(&self, model: &Model) -> bool {
+        self.default.as_ref().is_some_and(|d| same_model(model, d))
+    }
+
+    fn select(&self, persist: bool) {
+        let index = self.filtered.borrow().get(self.selected.get()).copied();
+        if let Some(i) = index {
+            (self.on_select)(&self.models[i], persist);
+        }
+    }
+
+    /// `filterModels(query)`: a "default" prefix lists the default model first.
+    fn filter(&self, query: &str) {
+        let filtered: Vec<usize> = if query.is_empty() {
+            (0..self.models.len()).collect()
+        } else {
+            let texts: Vec<String> = (self.models.iter())
+                .map(|m| {
+                    let default = if self.is_default(m) { " default" } else { "" };
+                    model_selector_search_text(m) + default
+                })
+                .collect();
+            let matched =
+                fuzzy_filter(&texts.iter().map(String::as_str).collect::<Vec<_>>(), query);
+            let normalized = query
+                .trim_matches(tui_rs::utils::is_js_space)
+                .to_lowercase();
+            if !normalized.is_empty() && "default".starts_with(&normalized) {
+                let defaults = (0..self.models.len()).filter(|&i| self.is_default(&self.models[i]));
+                let rest = matched
+                    .into_iter()
+                    .filter(|&i| !self.is_default(&self.models[i]));
+                defaults.chain(rest).collect()
+            } else {
+                matched
+            }
+        };
+        let last = filtered.len().saturating_sub(1);
+        self.selected.set(if query.is_empty() {
+            self.selected.get().min(last)
+        } else {
+            0
+        });
+        *self.filtered.borrow_mut() = filtered;
+    }
+
+    /// `updateList()`.
+    fn list(&self) -> Vec<ComponentRef> {
+        let t = theme::theme();
+        let filtered = self.filtered.borrow();
+        let (selected, count) = (self.selected.get(), filtered.len());
+        let start = (selected as i64 - (MAX_VISIBLE_MODELS / 2) as i64)
+            .min(count as i64 - MAX_VISIBLE_MODELS as i64)
+            .max(0) as usize;
+        let end = (start + MAX_VISIBLE_MODELS).min(count);
+        let text = |line: String| Rc::new(Text::new(&line, 0.0, 0.0)) as ComponentRef;
+        let mut rows: Vec<ComponentRef> = (start..end)
+            .map(|i| {
+                let model = &self.models[filtered[i]];
+                let is_selected = i == selected;
+                let cursor = if is_selected {
+                    t.fg("accent", "→ ")
+                } else {
+                    "  ".into()
+                };
+                let current = if same_model(model, &self.current) {
+                    t.fg("accent", "✓ ")
+                } else {
+                    "  ".into()
+                };
+                let id = if is_selected {
+                    t.fg("accent", &model.id)
+                } else {
+                    model.id.clone()
+                };
+                let name = distinct_model_name(model)
+                    .map_or(String::new(), |n| t.fg("muted", &format!(" ({n})")));
+                let provider = t.fg("muted", &format!("[{}]", model.provider));
+                let default = if self.is_default(model) {
+                    t.fg("muted", " · default")
+                } else {
+                    String::new()
+                };
+                text(format!("{cursor}{current}{id}{name} {provider}{default}"))
+            })
+            .collect();
+        if start > 0 || end < count {
+            rows.push(text(
+                t.fg("muted", &format!("  ({}/{count})", selected + 1)),
+            ));
+        }
+        match filtered.get(selected) {
+            None => rows.push(text(t.fg("muted", "  No matching models"))),
+            Some(&i) => {
+                let name = self.models[i].name.as_deref().unwrap_or("");
+                rows.push(Rc::new(Spacer::new(1.0)));
+                rows.push(text(t.fg("muted", &format!("  Model Name: {name}"))));
+            }
+        }
+        rows.push(Rc::new(Spacer::new(1.0)));
+        rows.push(text(t.fg("success", "  Model catalogs refreshed.")));
+        rows
+    }
+}
+
+impl Component for ModelSelector {
+    fn render(&self, width: f64) -> Vec<String> {
+        self.children()
+            .iter()
+            .flat_map(|c| c.render(width))
+            .collect()
+    }
+
+    fn accepts_input(&self) -> bool {
+        true
+    }
+
+    fn captures_viewport_input(&self) -> bool {
+        true
+    }
+
+    fn handle_input(&self, data: &[u16]) {
+        let key = String::from_utf16_lossy(data);
+        let (selected, count) = (self.selected.get(), self.filtered.borrow().len());
+        let last = count.saturating_sub(1);
+        let page = |direction: i64| {
+            (selected as i64 + direction * MAX_VISIBLE_MODELS as i64).clamp(0, last as i64) as usize
+        };
+        let moved = if key_matches(&key, "tui.input.tab") {
+            return;
+        } else if key_matches(&key, "tui.select.up") {
+            Some(if selected == 0 { last } else { selected - 1 })
+        } else if key_matches(&key, "tui.select.down") {
+            Some(if selected == last { 0 } else { selected + 1 })
+        } else if key_matches(&key, "tui.select.pageUp") {
+            Some(page(-1))
+        } else if key_matches(&key, "tui.select.pageDown") {
+            Some(page(1))
+        } else {
+            None
+        };
+        if let Some(index) = moved {
+            if count > 0 {
+                self.selected.set(index);
+            }
+        } else if key_matches(&key, "tui.select.confirm") {
+            self.select(false);
+        } else if key_matches(&key, "tui.select.cancel") {
+            (self.on_cancel)();
+        } else if key_matches(&key, "app.models.save") {
+            self.select(true);
+        } else {
+            // Cursor keys leave the query as it is and must not move the selection.
+            let previous = self.search.get_value();
+            self.search.handle_input(data);
+            let query = self.search.get_value();
+            if query != previous {
+                self.filter(&query);
+            }
+        }
+    }
+
+    fn invalidate(&self) {
+        for child in self.header.iter().chain(&self.footer) {
+            child.invalidate();
+        }
+    }
+
+    fn set_focused(&self, focused: bool) {
+        self.search.set_focused(focused);
+    }
+
+    fn children(&self) -> Vec<ComponentRef> {
+        (self.header.iter().cloned())
+            .chain(self.list())
+            .chain(self.footer.iter().cloned())
+            .collect()
+    }
+}
+
 /// `AuthSelectorProvider` of a stored credential: its status is always "configured" from a stored credential.
 pub struct AuthProvider {
     pub id: String,
@@ -939,6 +1261,72 @@ mod tests {
         assert!(text(&selector).contains("No matching providers"));
         selector.handle_input(&[0x0d]);
         assert_eq!(*p.borrow(), ["fake"]);
+    }
+
+    fn model(provider: &str, id: &str, name: &str) -> Model {
+        Model {
+            provider: provider.into(),
+            id: id.into(),
+            name: Some(name.into()),
+            api: "openai-completions".into(),
+            base_url: String::new(),
+            reasoning: false,
+            input: vec!["text".into()],
+            context_window: 128000.0,
+            max_tokens: 16384.0,
+            raw: json!({}),
+        }
+    }
+
+    #[test]
+    fn model_names_show_only_when_they_add_words() {
+        assert_eq!(
+            distinct_model_name(&model("p", "fake-2", "Fake Two")),
+            Some("Fake Two")
+        );
+        assert_eq!(distinct_model_name(&model("p", "fake-1", "Fake 1")), None);
+        assert_eq!(
+            distinct_model_name(&model("p", "gpt-5-mini", "GPT-5 Mini")),
+            None
+        );
+        assert_eq!(
+            distinct_model_name(&model("p", "m-2603", "M 2")),
+            Some("M 2")
+        );
+    }
+
+    #[test]
+    fn model_selector_orders_current_and_default_first_and_saves() {
+        let picked = Rc::new(RefCell::new(Vec::new()));
+        let p = picked.clone();
+        let selector = ModelSelector::new(
+            vec![
+                model("b", "one", "One"),
+                model("a", "two", "Two"),
+                model("c", "three", "Three"),
+            ],
+            ("c".into(), "three".into()),
+            Some(("b".into(), "one".into())),
+            None,
+            Rc::new(move |m: &Model, persist| p.borrow_mut().push((m.id.clone(), persist))),
+            Rc::new(|| {}),
+        );
+        let ids: Vec<&str> = selector.models.iter().map(|m| m.id.as_str()).collect();
+        assert_eq!(ids, ["three", "one", "two"]);
+        // "def" lists the default first; Ctrl+S picks it to save.
+        for c in "def".encode_utf16() {
+            selector.handle_input(&[c]);
+        }
+        selector.handle_input(&[0x13]);
+        // Up from the top wraps to the last match.
+        selector.handle_input(&[0x1b, 0x5b, 0x41]);
+        selector.handle_input(&[0x0d]);
+        let last = selector.filtered.borrow().len() - 1;
+        let wrapped = selector.models[selector.filtered.borrow()[last]].id.clone();
+        assert_eq!(
+            *picked.borrow(),
+            [("one".to_string(), true), (wrapped, false)]
+        );
     }
 
     #[test]

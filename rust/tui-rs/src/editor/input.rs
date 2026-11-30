@@ -1,7 +1,7 @@
 //! `Input` (`components/input.ts`): copied from rust/list-input-rs/src/port.rs, with `Field` the component the app
 //! focuses (callbacks in place of the wire's signals).
 //!
-//! shortcut: no mouse (`handleMouse`) and no `setValue`; the app's pickers use neither yet.
+//! shortcut: no mouse (`handleMouse`); the app's pickers do not use it yet.
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -371,6 +371,13 @@ impl Field {
 
     pub fn get_value(&self) -> String {
         decode(&self.inner.borrow().value)
+    }
+
+    /// `setValue(value)`: the cursor stays where it was, within the new value.
+    pub fn set_value(&self, value: &str) {
+        let mut input = self.inner.borrow_mut();
+        input.value = value.encode_utf16().collect();
+        input.cursor = input.cursor.min(input.value.len());
     }
 }
 

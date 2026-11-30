@@ -340,6 +340,20 @@ case("cmd-import", [STARTED, "type /import", "send enter", "wait Usage: /import"
                     "type and again", "send enter", r"wait (?s:fake reply 88579677fae7.*fake reply [0-9a-f]{12})",
                     "snapshot reply", *EXIT], files={"saved.jsonl": SAVED + NAMED}, size="160x50", session=())
 
+# /model: the picker (current model first), a switch (the footer and thinking level follow, and the next reply comes
+# from it), `/model <ref>` through its completion menu (Enter accepts, Enter again matches exactly), a search with no
+# match (the picker, filtered), and Ctrl+S saving the default.
+case("cmd-model", [STARTED, "type /model", "send enter", "wait Model Name:", "quiet 300", "snapshot picker",
+                   "send down", "wait Model Name: Fake Two", "snapshot moved", "send enter", "wait Model: fake-2",
+                   "snapshot switched", "type say hi", "send enter", REPLY, "snapshot reply",
+                   "type /model fake/fake-1", "wait (?m)^→ fake-1", "snapshot completions", "send enter",
+                   "quiet 200", "send enter", "wait Model: fake-1", "snapshot exact",
+                   "type /model zzz", "send enter", "wait No matching models", "quiet 300", "snapshot search",
+                   "send esc", "wait not No matching", "type /model", "send enter", "wait Model Name:", "send down",
+                   "send ctrl+s", "wait Default model: fake/fake-2", "snapshot default",
+                   "type !cat .pi-agent/settings.json; echo done-$((1+1))", "send enter", "wait done-2",
+                   "snapshot settings", *EXIT], size="100x50")
+
 def toml_value(v):
     if isinstance(v, bool):
         return "true" if v else "false"

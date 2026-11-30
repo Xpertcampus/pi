@@ -32,6 +32,7 @@ pub fn app_keys(id: &str) -> &'static [&'static str] {
         "app.model.cycleForward" => &["ctrl+p"],
         "app.model.cycleBackward" => &["shift+ctrl+p"],
         "app.model.select" => &["ctrl+l"],
+        "app.models.save" => &["ctrl+s"],
         "app.tools.expand" => &["ctrl+o"],
         "app.thinking.toggle" => &["ctrl+t"],
         "app.editor.external" => &["ctrl+g"],
@@ -247,12 +248,13 @@ impl Component for ExpandableText {
 pub struct FooterData {
     pub cwd: String,
     pub home: Option<String>,
-    pub model_id: String,
-    pub provider: String,
-    pub reasoning: bool,
+    /// The session's model (`/model` changes it).
+    pub model_id: RefCell<String>,
+    pub provider: RefCell<String>,
+    pub reasoning: Cell<bool>,
     /// The agent's thinking level; Shift+Tab changes it.
     pub thinking_level: RefCell<String>,
-    pub context_window: f64,
+    pub context_window: Cell<f64>,
     pub auto_compact: bool,
     pub available_provider_count: Cell<usize>,
     /// `footerData.getGitBranch()`: None outside a repo.
@@ -313,8 +315,9 @@ impl Component for Footer {
         }
         let stats = self.stats.borrow();
         // getContextUsage(): no usage for a model without a context window.
-        let context_percent_value = if d.context_window > 0.0 {
-            stats.context_tokens / d.context_window * 100.0
+        let context_window = d.context_window.get();
+        let context_percent_value = if context_window > 0.0 {
+            stats.context_tokens / context_window * 100.0
         } else {
             0.0
         };
@@ -343,7 +346,7 @@ impl Component for Footer {
         let display = format!(
             "{}%/{}{auto}",
             to_fixed(context_percent_value, 1),
-            format_tokens(d.context_window)
+            format_tokens(context_window)
         );
         stats_parts.push(if context_percent_value > 90.0 {
             t.fg("error", &display)
@@ -360,18 +363,19 @@ impl Component for Footer {
             stats_left_width = utils::width_of(&stats_left);
         }
         let min_padding = 2.0;
-        let mut right_without_provider = d.model_id.clone();
-        if d.reasoning {
+        let model_id = d.model_id.borrow().clone();
+        let mut right_without_provider = model_id.clone();
+        if d.reasoning.get() {
             let level = d.thinking_level.borrow();
             right_without_provider = if *level == "off" {
-                format!("{} • thinking off", d.model_id)
+                format!("{model_id} • thinking off")
             } else {
-                format!("{} • {level}", d.model_id)
+                format!("{model_id} • {level}")
             };
         }
         let mut right = right_without_provider.clone();
         if d.available_provider_count.get() > 1 {
-            right = format!("({}) {right_without_provider}", d.provider);
+            right = format!("({}) {right_without_provider}", d.provider.borrow());
             if stats_left_width + min_padding + utils::width_of(&right) > width {
                 right = right_without_provider;
             }
@@ -853,11 +857,11 @@ mod tests {
             data: FooterData {
                 cwd: "/h/proj".into(),
                 home: Some("/h".into()),
-                model_id: "fake-1".into(),
-                provider: "fake".into(),
-                reasoning: false,
+                model_id: RefCell::new("fake-1".into()),
+                provider: RefCell::new("fake".into()),
+                reasoning: Cell::new(false),
                 thinking_level: RefCell::new("off".into()),
-                context_window: 128000.0,
+                context_window: Cell::new(128000.0),
                 auto_compact: true,
                 available_provider_count: Cell::new(1),
                 branch: RefCell::new(Some("main".into())),

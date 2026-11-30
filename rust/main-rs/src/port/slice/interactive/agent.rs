@@ -58,6 +58,14 @@ pub enum Request {
     /// `runtimeHost.importFromJsonl(path)` of a resolved path (`shown` as typed, for the status): answered with
     /// `forked` (`import` set), `import_failed` (the original's error), or `import_declined` (not ported).
     Import { path: String, shown: String },
+    /// `session.setModel(model)` with the thinking level the UI chose for it (`_getThinkingLevelForModelSwitch`, clamped):
+    /// answered with `model_set`, `model_failed` (the original's error), or `model_declined` (not ported; the session
+    /// keeps its model).
+    SetModel {
+        provider: String,
+        id: String,
+        thinking: String,
+    },
     /// `getLogoutProviderOptions()`: answered with `credentials` or `credentials_failed`.
     Credentials,
     /// `modelRuntime.logout(id)` of a listed credential (its name and type come back for the message): answered with
@@ -675,6 +683,52 @@ fn work(
                         reply["shown"] = json!(shown);
                         reply
                     }
+                });
+                continue;
+            }
+            Request::SetModel {
+                provider,
+                id,
+                thinking,
+            } => {
+                let registry = &prepared.config.registry;
+                let model = registry
+                    .models
+                    .iter()
+                    .find(|m| m.provider == provider && m.id == id);
+                let declined = |why: String| json!({"type": "model_declined", "why": why});
+                send(match model {
+                    // The API and its cache warming status are decided once, for the startup model.
+                    Some(m) if m.api != prepared.model.api => {
+                        declined("a model with another API".into())
+                    }
+                    Some(m) => {
+                        match super::unsupported_model(m, registry, &ctx.env).and_then(|()| {
+                            match registry.check_auth(&provider, &ctx.env) {
+                                Ok(true) => session.set_model(m, registry, ctx).map(|()| true),
+                                _ => Ok(false),
+                            }
+                        }) {
+                            Ok(true) => {
+                                if session.thinking_level != thinking {
+                                    session.thinking_level = thinking.clone();
+                                    if let Err(e) =
+                                        session.log.append_thinking_level_change(&thinking)
+                                    {
+                                        let why = format!("session file ({e})");
+                                        send(json!({"type": "stopped", "why": why}));
+                                        stopped = Some(why);
+                                    }
+                                }
+                                json!({"type": "model_set"})
+                            }
+                            Ok(false) => {
+                                json!({"type": "model_failed", "error": format!("No API key for {provider}/{id}")})
+                            }
+                            Err(Unsupported(why)) => declined(why),
+                        }
+                    }
+                    None => declined("a model the worker does not list".into()),
                 });
                 continue;
             }

@@ -1079,6 +1079,26 @@ impl<'a> Session<'a> {
     }
 
     /// `getSessionStats()` and `getContextUsage().tokens` (no compaction, so the projection's estimate).
+    /// `setModel(model)` past its auth check: the agent's model, with its provider, route and request auth, then the
+    /// `model_change` entry. The thinking level is set apart.
+    pub fn set_model(
+        &mut self,
+        model: &'a Model,
+        registry: &'a config::models::Registry,
+        ctx: &'a Context,
+    ) -> Result<(), Unsupported> {
+        let provider = ai::check_provider(model)?;
+        let env = |k: &str| ctx.env.get(k).cloned();
+        let route = ai::check_transport(model, &env)?;
+        let id = model.provider.as_str();
+        let auth = registry.request_auth(id, &ctx.env).map_err(Unsupported)?;
+        let auth = auth.ok_or(Unsupported("model without request auth".into()))?;
+        (self.model, self.provider, self.route, self.auth) = (model, provider, route, auth);
+        self.auth_source = Some(Box::new(move || registry.request_auth(id, &ctx.env)));
+        (self.log.append_model_change(&model.provider, &model.id))
+            .map_err(|e| Unsupported(format!("session file ({e})")))
+    }
+
     pub fn footer_stats(&self) -> FooterStats {
         let mut stats = FooterStats {
             context_tokens: self.projected_tokens(),

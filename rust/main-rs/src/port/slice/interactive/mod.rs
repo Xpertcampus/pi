@@ -56,6 +56,7 @@ use self::components::{
 use self::messages::{AssistantMessage, StatusIndicator, StatusKind, UserMessage};
 use self::theme::ColorMode;
 use self::tools::{Paths, ToolExecution, ToolResult};
+use super::config::models::Model;
 use super::config::{self, AppMode, Context, Prepared};
 use super::session::{Unsupported, user_message_text as user_text};
 
@@ -162,8 +163,18 @@ pub struct Plan {
     hyperlinks: bool,
     /// `getTerminalColorMode()`.
     color_mode: ColorMode,
-    /// `getAvailableThinkingLevels()` of the model, for Shift+Tab and `/thinking`.
-    thinking_levels: Vec<String>,
+    /// `getAvailableThinkingLevels()` of the model, for Shift+Tab, `/thinking` and its completions.
+    thinking_levels: Rc<RefCell<Vec<String>>>,
+    /// `getAvailableSnapshot()` at startup, for `/model`'s picker, completions and exact match.
+    models: Vec<Model>,
+    /// The CLI's model: `/new`, and a session that the worker opens, start with it again.
+    initial_model: Model,
+    /// The session's model (`/model` changes it).
+    model: RefCell<Model>,
+    /// `settings.modelThinkingLevels`, for the level a model switch takes.
+    model_thinking_levels: serde_json::Map<String, serde_json::Value>,
+    /// `getDefaultProvider()` and `getDefaultModel()`, which Ctrl+S in the model picker changes.
+    default_model: RefCell<Option<(String, String)>>,
     /// `settingsManager.getDefaultThinkingLevel()` at startup (only the global settings file is read).
     default_thinking_level: Option<String>,
     /// `getPackageDir()`, for the read rows of pi's own docs.
@@ -177,6 +188,54 @@ pub struct Plan {
     warming_inactive: bool,
     /// `FooterDataProvider`'s git paths, found once at startup.
     git: Option<git::GitPaths>,
+}
+
+/// What the slice does not run a model with, at startup and for `/model`.
+pub fn unsupported_model(
+    model: &Model,
+    registry: &config::models::Registry,
+    env: &HashMap<String, String>,
+) -> Result<(), Unsupported> {
+    if model.provider == "anthropic" {
+        // The subscription warning needs the auth type; only plain API keys are in scope.
+        let auth = registry
+            .request_auth("anthropic", env)
+            .map_err(Unsupported)?;
+        let plain_key = auth.as_ref().is_some_and(|a| {
+            a.headers.is_empty()
+                && a.api_key
+                    .as_deref()
+                    .is_some_and(|k| !k.starts_with("sk-ant-oat"))
+        });
+        if !plain_key {
+            return unsupported("anthropic subscription auth");
+        }
+    }
+    // Cache warming (`core/cache-warmer.ts`) is not ported: with a prompt cache lifetime the original sends refresh
+    // requests while idle, which a Rust session would silently skip.
+    if model.raw.get("promptCache").is_some() {
+        return unsupported("cache warming (model with a prompt cache lifetime)");
+    }
+    if model.provider == "kimi-coding" {
+        return unsupported("subscription provider");
+    }
+    Ok(())
+}
+
+/// `getAvailableThinkingLevels()` of a model.
+fn thinking_levels(model: &Model) -> Vec<String> {
+    (super::ai::supported_thinking_levels(model).into_iter())
+        .map(String::from)
+        .collect()
+}
+
+/// A model switch the worker has yet to answer: the picker it closes (0 for none) and the command that asked.
+struct PendingModel {
+    model: Model,
+    thinking: String,
+    persist: bool,
+    token: u64,
+    text: String,
 }
 
 /// Whether `name` runs from `PATH` (`spawnSync(name, ["--version"])` without ENOENT).
@@ -293,31 +352,7 @@ pub fn prepare(prepared: &Prepared, ctx: &Context) -> Result<Plan, Unsupported> 
         return unsupported("Apple Terminal");
     }
     let model = &prepared.model;
-    if model.provider == "anthropic" {
-        // The subscription warning needs the auth type; only plain API keys are in scope.
-        let auth = prepared
-            .config
-            .registry
-            .request_auth("anthropic", env)
-            .map_err(Unsupported)?;
-        let plain_key = auth.as_ref().is_some_and(|a| {
-            a.headers.is_empty()
-                && a.api_key
-                    .as_deref()
-                    .is_some_and(|k| !k.starts_with("sk-ant-oat"))
-        });
-        if !plain_key {
-            return unsupported("anthropic subscription auth");
-        }
-    }
-    // Cache warming (`core/cache-warmer.ts`) is not ported: with a prompt cache lifetime the original sends refresh
-    // requests while idle, which a Rust session would silently skip.
-    if model.raw.get("promptCache").is_some() {
-        return unsupported("cache warming (model with a prompt cache lifetime)");
-    }
-    if model.provider == "kimi-coding" {
-        return unsupported("subscription provider");
-    }
+    unsupported_model(model, &prepared.config.registry, env)?;
 
     let cwd = config::resolve_path(&ctx.cwd, Path::new("."));
     // The user's skills become `/skill:<name>` commands in the autocomplete; none are loaded here.
@@ -431,11 +466,11 @@ pub fn prepare(prepared: &Prepared, ctx: &Context) -> Result<Plan, Unsupported> 
             home: get("HOME")
                 .or_else(|| get("USERPROFILE"))
                 .filter(|h| !h.is_empty()),
-            model_id: model.id.clone(),
-            provider: model.provider.clone(),
-            reasoning: model.reasoning,
+            model_id: RefCell::new(model.id.clone()),
+            provider: RefCell::new(model.provider.clone()),
+            reasoning: Cell::new(model.reasoning),
             thinking_level: RefCell::new(thinking),
-            context_window: model.context_window,
+            context_window: Cell::new(model.context_window),
             auto_compact: true,
             available_provider_count: Cell::new(agent::available_provider_count(prepared)),
             branch: RefCell::new(None),
@@ -445,10 +480,14 @@ pub fn prepare(prepared: &Prepared, ctx: &Context) -> Result<Plan, Unsupported> 
         fd_path,
         changelog_write,
         hyperlinks: caps.hyperlinks,
-        thinking_levels: super::ai::supported_thinking_levels(model)
-            .into_iter()
-            .map(String::from)
-            .collect(),
+        thinking_levels: Rc::new(RefCell::new(thinking_levels(model))),
+        models: (prepared.config.registry.available().into_iter().cloned()).collect(),
+        initial_model: model.clone(),
+        model: RefCell::new(model.clone()),
+        model_thinking_levels: prepared.config.settings.model_thinking_levels.clone(),
+        default_model: RefCell::new(
+            (prepared.config.settings.default_model()).map(|(p, m)| (p.to_string(), m.to_string())),
+        ),
         default_thinking_level: prepared.config.settings.default_thinking_level.clone(),
         color_mode: if caps.true_color {
             ColorMode::TrueColor
@@ -521,6 +560,7 @@ struct Mode {
     selector_tokens: Cell<u64>,
     /// `getDefaultThinkingLevel()`, which Ctrl+S in the thinking picker changes.
     default_thinking_level: RefCell<Option<String>>,
+    pending_model: RefCell<Option<PendingModel>>,
     active_status_indicator: RefCell<Option<Rc<StatusIndicator>>>,
     streaming_component: RefCell<Option<Rc<AssistantMessage>>>,
     /// `pendingTools`: the rows of calls without a final result, in insertion order.
@@ -555,9 +595,9 @@ impl Mode {
                 home: plan.footer.home.clone(),
                 model_id: plan.footer.model_id.clone(),
                 provider: plan.footer.provider.clone(),
-                reasoning: plan.footer.reasoning,
+                reasoning: plan.footer.reasoning.clone(),
                 thinking_level: RefCell::new(plan.footer.thinking_level.borrow().clone()),
-                context_window: plan.footer.context_window,
+                context_window: plan.footer.context_window.clone(),
                 auto_compact: plan.footer.auto_compact,
                 available_provider_count: Cell::new(plan.footer.available_provider_count.get()),
                 // getGitBranch() on the first render.
@@ -613,6 +653,7 @@ impl Mode {
             active_selector: Cell::new(0),
             selector_tokens: Cell::new(0),
             default_thinking_level,
+            pending_model: RefCell::new(None),
             active_status_indicator: RefCell::new(None),
             streaming_component: RefCell::new(None),
             pending_tools: RefCell::new(Vec::new()),
@@ -1112,9 +1153,9 @@ impl Mode {
 
     /// `setupAutocompleteProvider()` with `createBaseAutocompleteProvider()`: the built-in commands, then the
     /// built-in extensions' (`/llama`, `/mcp`); no prompt templates, extensions or skills are loaded.
-    /// `/thinking` completes the model's levels.
-    /// shortcut: the other argument completions (`/model`, `/login`, `/mcp` arguments) are not ported; those
-    /// prefixes show no list.
+    /// `/thinking` completes the model's levels, `/model` the available models.
+    /// shortcut: the other argument completions (`/login`, `/mcp` arguments) are not ported; those prefixes show no
+    /// list. `/model` completes the models available at startup.
     fn setup_autocomplete_provider(&self) {
         use tui_rs::autocomplete::{CombinedAutocompleteProvider, SlashCommand};
         let command = |name: &str, description: &str, hint: Option<&str>| SlashCommand {
@@ -1135,12 +1176,39 @@ impl Mode {
             let levels = self.plan.thinking_levels.clone();
             // createFuzzyAutocompleteItems(levels, prefix, level => level, level => ({ value: level, label: level }))
             thinking.get_argument_completions = Some(Box::new(move |prefix: &str| {
+                let levels = levels.borrow();
                 let texts: Vec<&str> = levels.iter().map(String::as_str).collect();
                 let items: Vec<serde_json::Value> =
                     tui_rs::autocomplete::fuzzy_filter(&texts, prefix)
                         .into_iter()
                         .map(|i| serde_json::json!({"value": levels[i], "label": levels[i]}))
                         .collect();
+                Ok(if items.is_empty() {
+                    serde_json::Value::Null
+                } else {
+                    items.into()
+                })
+            }));
+        }
+        if let Some(model) = commands
+            .iter_mut()
+            .find(|c| c.name.as_deref() == Some("model"))
+        {
+            let models = self.plan.models.clone();
+            // createFuzzyAutocompleteItems(models, prefix, getModelSearchText, ...): `provider/id`, shown as the id.
+            model.get_argument_completions = Some(Box::new(move |prefix: &str| {
+                let texts: Vec<String> = models.iter().map(selectors::model_search_text).collect();
+                let texts: Vec<&str> = texts.iter().map(String::as_str).collect();
+                let items: Vec<serde_json::Value> = (tui_rs::autocomplete::fuzzy_filter(
+                    &texts, prefix,
+                )
+                .into_iter())
+                .map(|i| &models[i])
+                .map(|m| {
+                    let value = format!("{}/{}", m.provider, m.id);
+                    serde_json::json!({"value": value, "label": m.id, "description": m.provider})
+                })
+                .collect();
                 Ok(if items.is_empty() {
                     serde_json::Value::Null
                 } else {
@@ -1223,12 +1291,21 @@ impl Mode {
                 m.handle_dequeue();
             }
         });
+        // shortcut: the picker needs the worker, so while it works Ctrl+L does nothing.
+        let weak = self.weak();
+        self.editor.on_action("app.model.select", move || {
+            if let Some(m) = weak.upgrade()
+                && !m.is_streaming.get()
+                && m.bash_component.borrow().is_none()
+            {
+                m.show_model_selector("/model", None);
+            }
+        });
         // shortcut: the other app actions are consumed with no effect until their slices port them.
         for action in [
             "app.suspend",
             "app.model.cycleForward",
             "app.model.cycleBackward",
-            "app.model.select",
             "app.thinking.toggle",
             "app.editor.external",
             "app.message.copy",
@@ -1294,6 +1371,14 @@ impl Mode {
                         .map(|t| t.trim_matches(tui_rs::utils::is_js_space).to_string());
                     m.editor.set_text("");
                     m.handle_thinking_command(search.as_deref());
+                    return;
+                }
+                if text == "/model" || text.starts_with("/model ") {
+                    let search = text
+                        .strip_prefix("/model ")
+                        .map(|t| t.trim_matches(tui_rs::utils::is_js_space).to_string());
+                    m.editor.set_text("");
+                    m.handle_model_command(&text, search.as_deref());
                     return;
                 }
                 if text == "/session" {
@@ -1500,11 +1585,9 @@ impl Mode {
             m.render_current_session_state(&[]);
             *m.footer.stats.borrow_mut() = Default::default();
             *m.footer.data.session_name.borrow_mut() = None;
-            // The new runtime takes the CLI's (or the settings') thinking level again.
+            // The new runtime takes the CLI's model and (or the settings') thinking level again.
             let initial = m.plan.footer.thinking_level.borrow().clone();
-            *m.footer.data.thinking_level.borrow_mut() = initial;
-            m.footer.invalidate();
-            m.update_editor_border_color();
+            m.show_model(&m.plan.initial_model, &initial);
             m.ui().request_render(false);
             m.rebind_current_session().await;
             m.apply_from_settings();
@@ -1547,9 +1630,10 @@ impl Mode {
             *m.footer.stats.borrow_mut() = agent::stats_from_json(&message["stats"]);
             *m.footer.data.session_name.borrow_mut() =
                 message["sessionName"].as_str().map(String::from);
-            if let Some(level) = message["thinkingLevel"].as_str() {
-                *m.footer.data.thinking_level.borrow_mut() = level.to_string();
-            }
+            // A session the worker opens runs the CLI's model (another one is declined there).
+            let level = message["thinkingLevel"].as_str().map(String::from);
+            let level = level.unwrap_or_else(|| m.footer.data.thinking_level.borrow().clone());
+            m.show_model(&m.plan.initial_model, &level);
             let transcript = message["transcript"]
                 .as_array()
                 .cloned()
@@ -1608,7 +1692,7 @@ impl Mode {
 
     /// `handleThinkingCommand(searchTerm)`: the picker, or the named level.
     fn handle_thinking_command(&self, search: Option<&str>) {
-        let levels = &self.plan.thinking_levels;
+        let levels = self.plan.thinking_levels.borrow().clone();
         let Some(search) = search.filter(|s| !s.is_empty()) else {
             self.show_thinking_selector();
             return;
@@ -1645,13 +1729,34 @@ impl Mode {
     /// original reports it through `drainErrors` later).
     fn set_default_thinking_level(&self, level: &str) {
         *self.default_thinking_level.borrow_mut() = Some(level.to_string());
+        self.write_settings(&[("defaultThinkingLevel", level.into())]);
+    }
+
+    /// Fields set on the global settings file as it is on disk (new keys last, as on a JS object); a dotted key sets
+    /// a field of a nested object.
+    fn write_settings(&self, fields: &[(&str, serde_json::Value)]) {
         let path = self.plan.agent_dir.join("settings.json");
         let current = std::fs::read_to_string(&path).ok();
         let mut settings: serde_json::Map<String, serde_json::Value> = current
             .as_deref()
             .and_then(|t| serde_json::from_str(config::json::strip_bom(t)).ok())
             .unwrap_or_default();
-        settings.insert("defaultThinkingLevel".into(), level.into());
+        for (key, value) in fields {
+            let mut target = &mut settings;
+            let mut path = key.split('.').peekable();
+            while let Some(part) = path.next() {
+                if path.peek().is_none() {
+                    target.insert(part.to_string(), value.clone());
+                    break;
+                }
+                let next = target.entry(part).or_insert_with(|| serde_json::json!({}));
+                if !next.is_object() {
+                    *next = serde_json::json!({});
+                }
+                // INFALLIBLE: made an object just above.
+                target = next.as_object_mut().expect("object");
+            }
+        }
         if let Ok(text) = serde_json::to_string_pretty(&serde_json::Value::Object(settings)) {
             let _ = std::fs::write(&path, text);
         }
@@ -1674,7 +1779,7 @@ impl Mode {
         let default = self.default_thinking_level.borrow().clone();
         let selector = selectors::ThinkingSelector::new(
             &current,
-            &self.plan.thinking_levels,
+            &self.plan.thinking_levels.borrow(),
             Rc::new(move |level: String| {
                 if let Some(m) = weak.upgrade() {
                     m.select_thinking_level(&level, false);
@@ -1738,6 +1843,133 @@ impl Mode {
             }),
         ));
         self.show_selector(token, selector.clone(), selector);
+    }
+
+    /// `handleModelCommand(searchTerm)`: an exact `provider/id` or id switches at once, anything else opens the
+    /// picker searching for it.
+    fn handle_model_command(&self, text: &str, search: Option<&str>) {
+        use config::resolve::{
+            ReferenceRequest, ReferenceResult, ThinkingSuffix, resolve_model_reference,
+        };
+        let Some(search) = search.filter(|s| !s.is_empty()) else {
+            return self.show_model_selector(text, None);
+        };
+        let request = ReferenceRequest {
+            text: search,
+            provider: None,
+            thinking_suffix: ThinkingSuffix::None,
+            fuzzy: false,
+        };
+        let models: Vec<&Model> = self.plan.models.iter().collect();
+        match resolve_model_reference(&request, &models, &|_| true) {
+            Ok(ReferenceResult::Resolved { model, .. }) => {
+                self.select_model(model.clone(), false, 0, text)
+            }
+            Ok(_) => {
+                // The refresh finds nothing new here (see `ModelSelector`).
+                self.show_status("Refreshing model catalogs…");
+                self.show_model_selector(text, Some(search));
+            }
+            Err(_) => self.not_ported(text),
+        }
+    }
+
+    /// `showModelSelector(initialSearchInput)`.
+    fn show_model_selector(&self, text: &str, search: Option<&str>) {
+        let token = self.selector_tokens.get() + 1;
+        let (weak, weak2, text) = (self.weak(), self.weak(), text.to_string());
+        let current = self.plan.model.borrow().clone();
+        let selector = selectors::ModelSelector::new(
+            self.plan.models.clone(),
+            (current.provider, current.id),
+            self.plan.default_model.borrow().clone(),
+            search,
+            Rc::new(move |model: &Model, persist: bool| {
+                if let Some(m) = weak.upgrade() {
+                    m.select_model(model.clone(), persist, token, &text);
+                }
+            }),
+            Rc::new(move || {
+                if let Some(m) = weak2.upgrade() {
+                    m.selector_done(token);
+                    m.ui().request_render(false);
+                }
+            }),
+        );
+        self.show_selector(token, selector.clone(), selector);
+    }
+
+    /// `session.setModel(model, { persist })` on the worker, with `_getThinkingLevelForModelSwitch`'s level: the
+    /// model's own setting, else the default, else the current level, clamped to the model.
+    fn select_model(&self, model: Model, persist: bool, token: u64, text: &str) {
+        let per_model = self
+            .plan
+            .model_thinking_levels
+            .get(&format!("{}/{}", model.provider, model.id));
+        let level = (per_model
+            .and_then(|l| l.as_str())
+            .filter(|l| !l.is_empty())
+            .map(String::from))
+        .or_else(|| self.default_thinking_level.borrow().clone())
+        .unwrap_or_else(|| self.footer.data.thinking_level.borrow().clone());
+        let thinking = super::ai::clamp_thinking_level(&model, &level);
+        let (provider, id) = (model.provider.clone(), model.id.clone());
+        *self.pending_model.borrow_mut() = Some(PendingModel {
+            model,
+            thinking: thinking.clone(),
+            persist,
+            token,
+            text: text.to_string(),
+        });
+        self.send_agent(agent::Request::SetModel {
+            provider,
+            id,
+            thinking,
+        });
+    }
+
+    /// The worker's answer to [`Mode::select_model`]: the picker closes, then the footer, thinking levels and editor
+    /// border follow the model, the default is saved with Ctrl+S, and the status says which.
+    fn handle_model_reply(&self, message: &serde_json::Value) {
+        let Some(pending) = self.pending_model.borrow_mut().take() else {
+            return;
+        };
+        if pending.token != 0 {
+            self.selector_done(pending.token);
+        }
+        match message["type"].as_str() {
+            Some("model_set") => {
+                let model = pending.model;
+                self.show_model(&model, &pending.thinking);
+                if pending.persist {
+                    *self.plan.default_model.borrow_mut() =
+                        Some((model.provider.clone(), model.id.clone()));
+                    self.write_settings(&[
+                        ("defaultProvider", model.provider.clone().into()),
+                        ("defaultModel", model.id.clone().into()),
+                    ]);
+                    self.show_status(&format!("Default model: {}/{}", model.provider, model.id));
+                } else {
+                    self.show_status(&format!("Model: {}", model.id));
+                }
+            }
+            Some("model_failed") => self.show_error(message["error"].as_str().unwrap_or("")),
+            _ => self.not_ported(&pending.text),
+        }
+    }
+
+    /// The footer, thinking levels and editor border for the session's model and thinking level.
+    fn show_model(&self, model: &Model, thinking_level: &str) {
+        let data = &self.footer.data;
+        *data.model_id.borrow_mut() = model.id.clone();
+        *data.provider.borrow_mut() = model.provider.clone();
+        data.reasoning.set(model.reasoning);
+        data.context_window.set(model.context_window);
+        *data.thinking_level.borrow_mut() = thinking_level.to_string();
+        *self.plan.thinking_levels.borrow_mut() = thinking_levels(model);
+        *self.plan.model.borrow_mut() = model.clone();
+        self.footer.invalidate();
+        self.update_editor_border_color();
     }
 
     /// `showOAuthSelector("logout")` with the worker's stored credentials.
@@ -2359,6 +2591,9 @@ impl Mode {
                 "/import {}",
                 message["shown"].as_str().unwrap_or("")
             )),
+            Some("model_set" | "model_failed" | "model_declined") => {
+                self.handle_model_reply(message)
+            }
             Some("credentials") => self.show_logout_selector(&message["providers"]),
             Some("credentials_failed") => self.show_error(&format!(
                 "Could not read stored credentials: {}",
@@ -2602,11 +2837,11 @@ impl Mode {
     /// `cycleThinkingLevel()`: the model's next supported level, for the agent (on the worker), the footer and the
     /// editor border.
     fn cycle_thinking_level(&self) {
-        if !self.footer.data.reasoning {
+        if !self.footer.data.reasoning.get() {
             self.show_status("Current model does not support thinking");
             return;
         }
-        let levels = &self.plan.thinking_levels;
+        let levels = self.plan.thinking_levels.borrow().clone();
         let current = self.footer.data.thinking_level.borrow().clone();
         // indexOf: -1 for a level the list lacks, so the cycle starts at the first.
         let next = levels
