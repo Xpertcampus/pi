@@ -316,6 +316,17 @@ case("cmd-trust", [STARTED, "type /trust", "send enter", "wait Project trust", "
                    "send esc", "wait not Project trust", "snapshot cancelled", *EXIT], size="120x50")
 
 
+# /logout: the stored credentials in a picker that filters as you type, each removal, then nothing left to remove.
+AUTH = {".pi-agent/auth.json": '{"fake": {"type": "api_key", "key": "stored-key"}, '
+                               '"anthropic": {"type": "api_key", "key": "sk-ant-stored"}}'}
+case("cmd-logout", [STARTED, "type /logout", "send enter", "wait Select provider to logout", "snapshot picker",
+                    "type fak", "wait → fake ✓", "snapshot filtered", "send enter",
+                    "wait Removed stored API key", "snapshot removed", "type !cat .pi-agent/auth.json; echo done-$((1+1))",
+                    "send enter", "wait done-2", "type /logout", "send enter", "wait Select provider to logout",
+                    "send enter", "wait Removed stored API key(?s:.*)Removed stored API key", "snapshot both",
+                    "type /logout", "send enter", "wait No stored credentials", "snapshot none",
+                    "type say hi", "send enter", REPLY, "snapshot reply", *EXIT], size="100x50", files=AUTH)
+
 def toml_value(v):
     if isinstance(v, bool):
         return "true" if v else "false"

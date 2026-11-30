@@ -55,6 +55,15 @@ pub enum Request {
     Fork(Option<String>),
     /// `getUserMessagesForForking()`: answered with `fork_messages`.
     ForkMessages,
+    /// `getLogoutProviderOptions()`: answered with `credentials` or `credentials_failed`.
+    Credentials,
+    /// `modelRuntime.logout(id)` of a listed credential (its name and type come back for the message): answered with
+    /// `logged_out`, `logout_failed`, or `logout_declined`.
+    Logout {
+        id: String,
+        name: String,
+        kind: String,
+    },
 }
 
 /// The UI's side of the worker.
@@ -251,6 +260,68 @@ fn export_jsonl(session: &session::Session, path: &str) -> Result<(), String> {
         .map_err(|e| fs_error(&e, "open", Some(path)))
 }
 
+/// `auth.json`'s entries: absent when there is no file.
+fn read_auth_file(prepared: &Prepared) -> Result<serde_json::Map<String, Value>, String> {
+    let path = prepared.config.agent_dir.join("auth.json");
+    let text = match std::fs::read_to_string(&path) {
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(Default::default()),
+        r => r.map_err(|e| e.to_string())?,
+    };
+    match serde_json::from_str(super::super::config::json::strip_bom(&text)) {
+        Ok(Value::Object(data)) => Ok(data),
+        // shortcut: serde's message for a file another process broke mid-session (startup declines it).
+        Ok(_) => Err("auth.json is not an object".into()),
+        Err(e) => Err(e.to_string()),
+    }
+}
+
+/// `getLogoutProviderOptions()`: each stored credential's id, name and type, partner providers first, then by name.
+fn stored_credentials(prepared: &Prepared) -> Result<Vec<Value>, String> {
+    let registry = &prepared.config.registry;
+    let rank = |id: &str| {
+        ["radius", "openrouter"]
+            .iter()
+            .position(|p| *p == id)
+            .unwrap_or(2)
+    };
+    let mut providers: Vec<(&str, &str, &str)> = Vec::new();
+    let data = read_auth_file(prepared)?;
+    for (id, credential) in &data {
+        let kind = credential["type"].as_str().unwrap_or("");
+        providers.push((id, registry.provider_name(id), kind));
+    }
+    // shortcut: a name with non-ASCII characters compares by code point, not by ICU collation.
+    providers.sort_by(|a, b| {
+        let by_name = super::super::config::collate::locale_compare(a.1, b.1);
+        rank(a.0)
+            .cmp(&rank(b.0))
+            .then(by_name.unwrap_or(a.1.cmp(b.1)))
+    });
+    Ok(providers
+        .into_iter()
+        .map(|(id, name, kind)| json!({"id": id, "name": name, "type": kind}))
+        .collect())
+}
+
+/// `AuthStorage.delete(id)`: the file written back without the entry, as `JSON.stringify(data, null, 2)`.
+fn delete_credential(prepared: &Prepared, id: &str) -> Result<(), String> {
+    let failed = || format!("Credential store delete failed for {id}");
+    let mut data = read_auth_file(prepared).map_err(|_| failed())?;
+    data.remove(id);
+    let text = serde_json::to_string_pretty(&data).map_err(|_| failed())?;
+    std::fs::write(prepared.config.agent_dir.join("auth.json"), text).map_err(|_| failed())
+}
+
+/// `updateAvailableProviderCount()`: the providers with available models.
+pub fn available_provider_count(prepared: &Prepared) -> usize {
+    let mut providers: Vec<&str> = (prepared.config.registry.available().iter())
+        .map(|m| m.provider.as_str())
+        .collect();
+    providers.sort_unstable();
+    providers.dedup();
+    providers.len()
+}
+
 /// What the UI shows of the session before any prompt, from [`check`].
 pub struct Checked {
     /// The request auth, so a `!command` key runs once for the first request, as there.
@@ -423,7 +494,7 @@ fn run_bash(
 fn work(
     prepared: &Prepared,
     ctx: &Context,
-    auth: RequestAuth,
+    mut auth: RequestAuth,
     (header, file): (Value, Option<std::path::PathBuf>),
     prompts: &Receiver<Request>,
     io: Sender<Io>,
@@ -519,6 +590,34 @@ fn work(
                             "stats": stats_json(&session.footer_stats())})
                         }
                         Err(reply) => reply,
+                    },
+                );
+                continue;
+            }
+            Request::Credentials => {
+                send(match stored_credentials(prepared) {
+                    Ok(providers) => json!({"type": "credentials", "providers": providers}),
+                    Err(error) => json!({"type": "credentials_failed", "error": error}),
+                });
+                continue;
+            }
+            Request::Logout { id, name, kind } => {
+                let registry = &prepared.config.registry;
+                let provider = prepared.model.provider.as_str();
+                let delete = || delete_credential(prepared, &id);
+                send(
+                    match registry.remove_stored(&id, provider, &ctx.env, delete) {
+                        Ok(true) => {
+                            // The session's provider may have used the removed key: its requests take the new auth.
+                            if let Ok(Some(next)) = registry.request_auth(provider, &ctx.env) {
+                                session.auth = next.clone();
+                                auth = next;
+                            }
+                            json!({"type": "logged_out", "name": name, "kind": kind,
+                        "providerCount": available_provider_count(prepared)})
+                        }
+                        Ok(false) => json!({"type": "logout_declined"}),
+                        Err(error) => json!({"type": "logout_failed", "error": error}),
                     },
                 );
                 continue;

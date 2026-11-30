@@ -2,6 +2,7 @@
 //! `models.json` (`core/model-config.ts`), how they compose (`core/provider-composer.ts`) and which
 //! providers have auth (`core/model-runtime.ts`, `core/resolve-config-value.ts`).
 
+use std::cell::RefCell;
 use std::collections::HashMap;
 use std::path::Path;
 
@@ -265,6 +266,8 @@ pub fn builtin_models() -> Vec<Model> {
 #[derive(Clone, Debug)]
 pub struct CustomProvider {
     pub id: String,
+    /// `name`, else the id.
+    pub name: String,
     pub base_url: String,
     pub api_key: String,
     pub models: Vec<Model>,
@@ -396,6 +399,11 @@ fn custom_providers(parsed: &Value) -> Option<ProvidersJson> {
         }
         out.push(CustomProvider {
             id: id.clone(),
+            name: p
+                .get("name")
+                .and_then(non_empty_str)
+                .unwrap_or(id)
+                .to_string(),
             base_url: base_url.unwrap_or_default().to_string(),
             api_key,
             models,
@@ -497,9 +505,11 @@ pub struct BuiltinOverride {
 #[derive(Debug)]
 pub struct Registry {
     pub models: Vec<Model>,
-    configured: Vec<String>,
+    configured: RefCell<Vec<String>>,
     /// The providers whose auth is ported: id, built-in anthropic, `models.json` `apiKey`.
     providers: Vec<(String, bool, Option<String>)>,
+    /// Each of `providers`' display name (`Provider.name`).
+    names: Vec<String>,
     credentials: Credentials,
     /// `Availability refresh: <error>` of `ModelRuntime.getError()`: a stored credential threw
     /// when read, so the availability snapshot stayed empty.
@@ -546,14 +556,17 @@ impl Registry {
             .find(|o| o.id == "anthropic")
             .and_then(|o| o.api_key.clone());
         let mut providers = vec![("anthropic".to_string(), true, anthropic_key)];
+        let mut names = vec!["Anthropic".to_string()];
         for provider in custom {
+            names.push(provider.name.clone());
             models.extend(provider.models.iter().cloned());
             providers.push((provider.id.clone(), false, Some(provider.api_key.clone())));
         }
         let mut registry = Registry {
             models,
-            configured: Vec::new(),
+            configured: RefCell::default(),
             providers,
+            names,
             credentials,
             availability_error: None,
         };
@@ -577,13 +590,13 @@ impl Registry {
                 .expect("listed")
                 .check(&registry.credentials, &env)
             {
-                Ok(true) => registry.configured.push(id.clone()),
+                Ok(true) => registry.configured.get_mut().push(id.clone()),
                 Ok(false) => {}
                 Err(e) => registry.availability_error = Some(e),
             }
         }
         if registry.availability_error.is_some() {
-            registry.configured.clear();
+            registry.configured.get_mut().clear();
         }
         Ok(registry)
     }
@@ -611,10 +624,49 @@ impl Registry {
         let configured = self
             .auth_of(provider)
             .is_some_and(|a| a.check(&self.credentials, &Env(env)) == Ok(true));
-        self.configured.retain(|p| p != provider);
+        self.set_configured(provider, configured);
+    }
+
+    fn set_configured(&self, provider: &str, configured: bool) {
+        let mut list = self.configured.borrow_mut();
+        list.retain(|p| p != provider);
         if configured {
-            self.configured.push(provider.into());
+            list.push(provider.into());
         }
+    }
+
+    /// `logout(provider)`: `delete` (the file's part) under the stored credential dropped, then the provider's
+    /// availability checked again. `Ok(false)`, with nothing deleted, when `current` (the session's provider) would
+    /// lose its auth: its next prompt shows an error this port does not. A failed `delete` keeps the credential.
+    pub fn remove_stored(
+        &self,
+        provider: &str,
+        current: &str,
+        env: &HashMap<String, String>,
+        delete: impl FnOnce() -> Result<(), String>,
+    ) -> Result<bool, String> {
+        let Some(stored) = self.credentials.remove(provider) else {
+            return delete().map(|()| true);
+        };
+        let configured = self.check_auth(provider, env) == Ok(true);
+        if provider == current && !configured {
+            self.credentials.restore(provider, stored);
+            return Ok(false);
+        }
+        if let Err(e) = delete() {
+            self.credentials.restore(provider, stored);
+            return Err(e);
+        }
+        self.set_configured(provider, configured);
+        Ok(true)
+    }
+
+    /// `getProvider(id)?.name ?? id`.
+    /// shortcut: built-in providers other than anthropic show their id; their stored credentials make startup fall
+    /// back, so only a credential saved by another process mid-session shows one.
+    pub fn provider_name<'a>(&'a self, id: &'a str) -> &'a str {
+        let index = self.providers.iter().position(|(p, ..)| p == id);
+        index.map_or(id, |i| &self.names[i])
     }
 
     /// Whether the port computes auth for `provider` (others must have none).
@@ -624,7 +676,7 @@ impl Registry {
 
     /// `hasConfiguredAuth(provider)`.
     pub fn has_configured_auth(&self, provider: &str) -> bool {
-        self.configured.iter().any(|p| p == provider)
+        self.configured.borrow().iter().any(|p| p == provider)
     }
 
     /// `checkAuth(provider)`, done again for one provider (the prompt's auth check).
@@ -745,6 +797,7 @@ mod tests {
     fn auth_follows_the_api_key() {
         let p = |key: &str| CustomProvider {
             id: "x".into(),
+            name: "x".into(),
             base_url: String::new(),
             api_key: key.into(),
             models: vec![],
@@ -763,5 +816,46 @@ mod tests {
             auth("literal") && auth("!cmd") && auth("$SET") && auth("a${SET}b") && auth("$$UNSET")
         );
         assert!(!auth("$UNSET") && !auth("${UNSET}") && !auth("$BLANK"));
+    }
+
+    #[test]
+    fn removing_a_stored_key_keeps_the_current_providers_auth() {
+        let dir = std::env::temp_dir().join(format!("pi-logout-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("auth.json");
+        std::fs::write(&path, r#"{"anthropic": {"type": "api_key", "key": "k"}, "x": {"type": "api_key", "key": "s"}}"#)
+            .unwrap();
+        let credentials = Credentials::load(&path, &|_| true, &|_| true).unwrap();
+        std::fs::remove_dir_all(&dir).unwrap();
+        let x = CustomProvider {
+            id: "x".into(),
+            name: "Ex".into(),
+            base_url: String::new(),
+            api_key: "models-key".into(),
+            models: vec![],
+        };
+        let env = HashMap::new();
+        let registry = Registry::with_auth(vec![], &[x], &[], credentials, &env).unwrap();
+        assert_eq!(
+            (registry.provider_name("x"), registry.provider_name("y")),
+            ("Ex", "y")
+        );
+        // anthropic's only key: kept while it is the session's provider, and when the file write fails.
+        assert_eq!(
+            registry.remove_stored("anthropic", "anthropic", &env, || Ok(())),
+            Ok(false)
+        );
+        let failed = registry.remove_stored("anthropic", "x", &env, || Err("no".into()));
+        assert_eq!(failed, Err("no".into()));
+        assert!(registry.has_configured_auth("anthropic"));
+        assert_eq!(
+            registry.remove_stored("anthropic", "x", &env, || Ok(())),
+            Ok(true)
+        );
+        assert!(!registry.has_configured_auth("anthropic"));
+        // x falls back to its models.json key.
+        assert_eq!(registry.remove_stored("x", "x", &env, || Ok(())), Ok(true));
+        let auth = registry.request_auth("x", &env).unwrap().unwrap();
+        assert_eq!(auth.api_key.as_deref(), Some("models-key"));
     }
 }

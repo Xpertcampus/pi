@@ -13,6 +13,7 @@
 //! refresh, which writes auth.json), unknown credential types, credential `env` maps, and
 //! auth.json files that do not parse as an object.
 
+use std::cell::RefCell;
 use std::collections::HashMap;
 use std::path::Path;
 use std::sync::Mutex;
@@ -236,7 +237,7 @@ pub fn resolve_or_throw(config: &str, description: &str, env: &Env) -> Result<St
 
 /// A stored `api_key` credential as `AuthStorage.read` returns it.
 #[derive(Clone, Debug, PartialEq)]
-enum Stored {
+pub(super) enum Stored {
     /// The raw `key` (a config value), absent when the entry has none.
     Key(Option<String>),
     /// A non-string `key`: `resolveConfigValue` throws this TypeError.
@@ -246,7 +247,7 @@ enum Stored {
 /// `auth.json` and `--api-key`, for the providers this port gives auth to.
 #[derive(Debug, Default)]
 pub struct Credentials {
-    stored: HashMap<String, Stored>,
+    stored: RefCell<HashMap<String, Stored>>,
     /// `setRuntimeApiKey(provider, key)`: read back verbatim, never resolved.
     runtime: Option<(String, String)>,
 }
@@ -300,7 +301,7 @@ impl Credentials {
             stored.insert(id.clone(), key);
         }
         Ok(Credentials {
-            stored,
+            stored: RefCell::new(stored),
             runtime: None,
         })
     }
@@ -318,17 +319,19 @@ impl Credentials {
         {
             return Ok(Some(Some(key.clone())));
         }
-        match self.stored.get(provider) {
+        let stored = self.stored.borrow().get(provider).cloned();
+        match stored {
             None => Ok(None),
-            Some(Stored::Crash(e)) => Err(e.clone()),
+            Some(Stored::Crash(e)) => Err(e),
             Some(Stored::Key(None)) => Ok(Some(None)),
-            Some(Stored::Key(Some(k))) => Ok(Some(resolve_cached(k, env))),
+            Some(Stored::Key(Some(k))) => Ok(Some(resolve_cached(&k, env))),
         }
     }
 
     /// Whether a stored key is a `!command`.
     pub fn has_command(&self) -> bool {
         self.stored
+            .borrow()
             .values()
             .any(|s| matches!(s, Stored::Key(Some(k)) if is_command(k)))
     }
@@ -337,6 +340,7 @@ impl Credentials {
     pub fn crashing(&self) -> Vec<String> {
         let mut ids: Vec<String> = self
             .stored
+            .borrow()
             .iter()
             .filter(|(id, s)| {
                 matches!(s, Stored::Crash(_))
@@ -349,6 +353,15 @@ impl Credentials {
             .collect();
         ids.sort();
         ids
+    }
+
+    /// `delete(provider)` in memory: the stored credential, returned so it can be put back.
+    pub(super) fn remove(&self, provider: &str) -> Option<Stored> {
+        self.stored.borrow_mut().remove(provider)
+    }
+
+    pub(super) fn restore(&self, provider: &str, stored: Stored) {
+        self.stored.borrow_mut().insert(provider.into(), stored);
     }
 }
 

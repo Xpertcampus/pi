@@ -1,13 +1,14 @@
 //! The pickers shown in place of the editor (`showSelector`): `ThinkingSelectorComponent`
 //! (`components/thinking-selector.ts`), `UserMessageSelectorComponent` (`components/user-message-selector.ts`) and
-//! `TrustSelectorComponent` (`components/trust-selector.ts`).
+//! `TrustSelectorComponent` (`components/trust-selector.ts`) and `OAuthSelectorComponent` in logout mode
+//! (`components/oauth-selector.ts`).
 
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
 use serde_json::{Value, json};
 use tui_rs::autocomplete::fuzzy_filter;
-use tui_rs::components::{Spacer, Text};
+use tui_rs::components::{Spacer, Text, TruncatedText};
 use tui_rs::editor::{Field, List};
 use tui_rs::tui::{Component, ComponentRef};
 
@@ -536,6 +537,227 @@ impl Component for TrustSelector {
     }
 }
 
+/// `AuthSelectorProvider` of a stored credential: its status is always "configured" from a stored credential.
+pub struct AuthProvider {
+    pub id: String,
+    pub name: String,
+    /// `"oauth"` or `"api_key"`.
+    pub auth_type: String,
+}
+
+/// `formatAuthSelectorProviderType(authType, subscription)`: a stored credential's `subscription` is only true for a
+/// provider whose OAuth is a subscription, which this port has none of.
+fn auth_type_label(auth_type: &str) -> &'static str {
+    if auth_type == "api_key" {
+        "API key"
+    } else {
+        "account"
+    }
+}
+
+/// Max providers visible.
+const MAX_VISIBLE_PROVIDERS: usize = 8;
+
+/// `OAuthSelectorComponent` in logout mode: the stored credentials, filtered by the search field as you type.
+/// shortcut: no partner marker (" ✦") or brand animation; a partner provider's stored credential makes startup fall
+/// back, so neither shows here.
+pub struct AuthSelector {
+    this: std::rc::Weak<AuthSelector>,
+    header: Vec<ComponentRef>,
+    footer: Vec<ComponentRef>,
+    search: Rc<Field>,
+    all: Vec<AuthProvider>,
+    filtered: RefCell<Vec<usize>>,
+    selected: Cell<usize>,
+    show_auth_type_labels: bool,
+    on_select: Rc<dyn Fn(&AuthProvider)>,
+    on_cancel: Rc<dyn Fn()>,
+}
+
+impl AuthSelector {
+    pub fn new(
+        providers: Vec<AuthProvider>,
+        on_select: Rc<dyn Fn(&AuthProvider)>,
+        on_cancel: Rc<dyn Fn()>,
+    ) -> Rc<AuthSelector> {
+        let t = theme::theme();
+        let search = Field::new();
+        let title = t.fg("accent", &t.bold("Select provider to logout:"));
+        let header: Vec<ComponentRef> = vec![
+            Rc::new(DynamicBorder("border")),
+            Rc::new(Spacer::new(1.0)),
+            Rc::new(TruncatedText::new(&title, 1.0, 0.0)),
+            Rc::new(Spacer::new(1.0)),
+            search.clone(),
+            Rc::new(Spacer::new(1.0)),
+        ];
+        let footer: Vec<ComponentRef> =
+            vec![Rc::new(Spacer::new(1.0)), Rc::new(DynamicBorder("border"))];
+        let show_auth_type_labels = providers
+            .iter()
+            .any(|p| p.auth_type != providers[0].auth_type);
+        let selector = Rc::new_cyclic(|this| AuthSelector {
+            this: this.clone(),
+            header,
+            footer,
+            search,
+            filtered: RefCell::new((0..providers.len()).collect()),
+            all: providers,
+            selected: Cell::new(0),
+            show_auth_type_labels,
+            on_select,
+            on_cancel,
+        });
+        let weak = selector.this.clone();
+        *selector.search.on_submit.borrow_mut() = Some(Rc::new(move |_| {
+            if let Some(s) = weak.upgrade() {
+                s.select();
+            }
+        }));
+        selector
+    }
+
+    fn select(&self) {
+        let index = self.filtered.borrow().get(self.selected.get()).copied();
+        if let Some(i) = index {
+            (self.on_select)(&self.all[i]);
+        }
+    }
+
+    /// `filterProviders(query)`: a query moves the selection to the top row, so the best match is highlighted.
+    fn filter(&self, query: &str) {
+        let filtered = if query.is_empty() {
+            (0..self.all.len()).collect()
+        } else {
+            let texts: Vec<String> = (self.all.iter())
+                .map(|p| format!("{} {} {} ", p.name, p.id, p.auth_type))
+                .collect();
+            fuzzy_filter(&texts.iter().map(String::as_str).collect::<Vec<_>>(), query)
+        };
+        let last = filtered.len().saturating_sub(1);
+        self.selected.set(if query.is_empty() {
+            self.selected.get().min(last)
+        } else {
+            0
+        });
+        *self.filtered.borrow_mut() = filtered;
+    }
+
+    /// `updateList()`: a window of rows around the selection.
+    fn list(&self) -> Vec<ComponentRef> {
+        let t = theme::theme();
+        let filtered = self.filtered.borrow();
+        let (selected, count) = (self.selected.get(), filtered.len());
+        let start = (selected as i64 - (MAX_VISIBLE_PROVIDERS / 2) as i64)
+            .min(count as i64 - MAX_VISIBLE_PROVIDERS as i64)
+            .max(0) as usize;
+        let end = (start + MAX_VISIBLE_PROVIDERS).min(count);
+        let row = |line: String| Rc::new(TruncatedText::new(&line, 1.0, 0.0)) as ComponentRef;
+        let mut rows: Vec<ComponentRef> = (start..end)
+            .map(|i| {
+                let provider = &self.all[filtered[i]];
+                let status = t.fg("success", " ✓ configured");
+                let label = if self.show_auth_type_labels {
+                    t.fg(
+                        "muted",
+                        &format!(" [{}]", auth_type_label(&provider.auth_type)),
+                    )
+                } else {
+                    String::new()
+                };
+                row(if i == selected {
+                    t.fg("accent", "→ ") + &t.fg("accent", &provider.name) + &label + &status
+                } else {
+                    format!("  {}{label}{status}", t.fg("text", &provider.name))
+                })
+            })
+            .collect();
+        if start > 0 || end < count {
+            rows.push(row(t.fg("muted", &format!("  ({}/{count})", selected + 1))));
+        }
+        if count == 0 {
+            let message = if self.all.is_empty() {
+                "No providers logged in. Use /login first."
+            } else {
+                "No matching providers"
+            };
+            rows.push(row(t.fg("muted", &format!("  {message}"))));
+        }
+        rows
+    }
+}
+
+impl Component for AuthSelector {
+    fn render(&self, width: f64) -> Vec<String> {
+        self.children()
+            .iter()
+            .flat_map(|c| c.render(width))
+            .collect()
+    }
+
+    fn accepts_input(&self) -> bool {
+        true
+    }
+
+    fn captures_viewport_input(&self) -> bool {
+        true
+    }
+
+    fn handle_input(&self, data: &[u16]) {
+        let key = String::from_utf16_lossy(data);
+        let (selected, count) = (self.selected.get(), self.filtered.borrow().len());
+        let last = count.saturating_sub(1) as i64;
+        let page = |direction: i64| {
+            (selected as i64 + direction * MAX_VISIBLE_PROVIDERS as i64).clamp(0, last) as usize
+        };
+        let moved = if key_matches(&key, "tui.select.up") {
+            Some(selected.saturating_sub(1))
+        } else if key_matches(&key, "tui.select.down") {
+            Some((selected + 1).min(last as usize))
+        } else if key_matches(&key, "tui.select.pageUp") {
+            Some(page(-1))
+        } else if key_matches(&key, "tui.select.pageDown") {
+            Some(page(1))
+        } else {
+            None
+        };
+        if let Some(index) = moved {
+            if count > 0 {
+                self.selected.set(index);
+            }
+        } else if key_matches(&key, "tui.select.confirm") {
+            self.select();
+        } else if key_matches(&key, "tui.select.cancel") {
+            (self.on_cancel)();
+        } else {
+            // Cursor keys leave the query as it is and must not move the selection.
+            let previous = self.search.get_value();
+            self.search.handle_input(data);
+            let query = self.search.get_value();
+            if query != previous {
+                self.filter(&query);
+            }
+        }
+    }
+
+    fn invalidate(&self) {
+        for child in self.header.iter().chain(&self.footer) {
+            child.invalidate();
+        }
+    }
+
+    fn set_focused(&self, focused: bool) {
+        self.search.set_focused(focused);
+    }
+
+    fn children(&self) -> Vec<ComponentRef> {
+        (self.header.iter().cloned())
+            .chain(self.list())
+            .chain(self.footer.iter().cloned())
+            .collect()
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -569,6 +791,38 @@ mod tests {
         }
         selector.handle_input(&[0x0d]);
         assert_eq!(*picked.borrow(), ["high"]);
+    }
+
+    #[test]
+    fn auth_selector_filters_labels_mixed_types_and_selects() {
+        let picked = Rc::new(RefCell::new(Vec::new()));
+        let p = picked.clone();
+        let provider = |id: &str, auth_type: &str| AuthProvider {
+            id: id.into(),
+            name: id.to_uppercase(),
+            auth_type: auth_type.into(),
+        };
+        let selector = AuthSelector::new(
+            vec![provider("anthropic", "api_key"), provider("fake", "oauth")],
+            Rc::new(move |p: &AuthProvider| picked.borrow_mut().push(p.id.clone())),
+            Rc::new(|| {}),
+        );
+        let text =
+            |s: &AuthSelector| super::super::super::ansi::strip_ansi(&s.render(60.0).join("\n"));
+        let lines = text(&selector);
+        assert!(lines.contains("ANTHROPIC [API key] ✓ configured"));
+        assert!(lines.contains("FAKE [account] ✓ configured"));
+        for c in "fak".encode_utf16() {
+            selector.handle_input(&[c]);
+        }
+        assert!(!text(&selector).contains("ANTHROPIC"));
+        selector.handle_input(&[0x0d]);
+        for c in "zz".encode_utf16() {
+            selector.handle_input(&[c]);
+        }
+        assert!(text(&selector).contains("No matching providers"));
+        selector.handle_input(&[0x0d]);
+        assert_eq!(*p.borrow(), ["fake"]);
     }
 
     #[test]

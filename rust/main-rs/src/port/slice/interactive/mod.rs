@@ -398,15 +398,6 @@ pub fn prepare(prepared: &Prepared, ctx: &Context) -> Result<Plan, Unsupported> 
         &model.id,
     );
     let thinking = super::ai::clamp_thinking_level(model, &thinking);
-    let mut providers: Vec<&str> = prepared
-        .config
-        .registry
-        .available()
-        .iter()
-        .map(|m| m.provider.as_str())
-        .collect();
-    providers.sort_unstable();
-    providers.dedup();
     let cwd_text = cwd
         .to_str()
         .ok_or(Unsupported("interactive: path".into()))?
@@ -446,7 +437,7 @@ pub fn prepare(prepared: &Prepared, ctx: &Context) -> Result<Plan, Unsupported> 
             thinking_level: RefCell::new(thinking),
             context_window: model.context_window,
             auto_compact: true,
-            available_provider_count: Cell::new(providers.len()),
+            available_provider_count: Cell::new(agent::available_provider_count(prepared)),
             branch: RefCell::new(None),
             session_name: RefCell::new(session.session_name.clone()),
         },
@@ -1339,6 +1330,11 @@ impl Mode {
                     m.send_agent(agent::Request::Fork(None));
                     return;
                 }
+                if text == "/logout" {
+                    m.editor.set_text("");
+                    m.send_agent(agent::Request::Credentials);
+                    return;
+                }
                 if text == "/debug" {
                     m.handle_debug_command();
                     m.editor.set_text("");
@@ -1736,6 +1732,60 @@ impl Mode {
             }),
         ));
         self.show_selector(token, selector.clone(), selector);
+    }
+
+    /// `showOAuthSelector("logout")` with the worker's stored credentials.
+    fn show_logout_selector(&self, providers: &serde_json::Value) {
+        let text = |p: &serde_json::Value, k: &str| p[k].as_str().unwrap_or("").to_string();
+        let providers: Vec<selectors::AuthProvider> = (providers.as_array().into_iter().flatten())
+            .map(|p| selectors::AuthProvider {
+                id: text(p, "id"),
+                name: text(p, "name"),
+                auth_type: text(p, "type"),
+            })
+            .collect();
+        if providers.is_empty() {
+            return self.show_status(
+                "No stored credentials to remove. /logout only removes credentials saved by /login; environment variables and models.json config are unchanged.",
+            );
+        }
+        let token = self.selector_tokens.get() + 1;
+        let (weak, weak2) = (self.weak(), self.weak());
+        let selector = selectors::AuthSelector::new(
+            providers,
+            Rc::new(move |provider: &selectors::AuthProvider| {
+                if let Some(m) = weak.upgrade() {
+                    m.selector_done(token);
+                    m.send_agent(agent::Request::Logout {
+                        id: provider.id.clone(),
+                        name: provider.name.clone(),
+                        kind: provider.auth_type.clone(),
+                    });
+                }
+            }),
+            Rc::new(move || {
+                if let Some(m) = weak2.upgrade() {
+                    m.selector_done(token);
+                    m.ui().request_render(false);
+                }
+            }),
+        );
+        self.show_selector(token, selector.clone(), selector);
+    }
+
+    /// The end of `/logout`: the footer's provider count, then what was removed.
+    fn handle_logged_out(&self, message: &serde_json::Value) {
+        let count = message["providerCount"].as_u64().unwrap_or(1) as usize;
+        self.footer.data.available_provider_count.set(count);
+        self.footer.invalidate();
+        let name = message["name"].as_str().unwrap_or("");
+        self.show_status(&if message["kind"] == "oauth" {
+            format!("Logged out of {name}")
+        } else {
+            format!(
+                "Removed stored API key for {name}. Environment variables and models.json config are unchanged."
+            )
+        });
     }
 
     /// `showSelector(create)`: the picker in place of the editor, with the focus.
@@ -2237,6 +2287,17 @@ impl Mode {
             Some("nothing_to_clone") => self.show_status("Nothing to clone yet"),
             Some("fork_messages") => self.show_user_message_selector(&message["messages"]),
             Some("fork_failed") => self.show_error(message["error"].as_str().unwrap_or("")),
+            Some("credentials") => self.show_logout_selector(&message["providers"]),
+            Some("credentials_failed") => self.show_error(&format!(
+                "Could not read stored credentials: {}",
+                message["error"].as_str().unwrap_or("")
+            )),
+            Some("logged_out") => self.handle_logged_out(message),
+            Some("logout_failed") => self.show_error(&format!(
+                "Logout failed: {}",
+                message["error"].as_str().unwrap_or("")
+            )),
+            Some("logout_declined") => self.not_ported("/logout"),
             Some("fork_declined") => self.not_ported(if message["clone"] == true {
                 "/clone"
             } else {

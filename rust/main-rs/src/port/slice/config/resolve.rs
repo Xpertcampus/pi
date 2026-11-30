@@ -633,6 +633,7 @@ mod tests {
     fn fake_registry() -> Registry {
         let custom = CustomProvider {
             id: "fake".into(),
+            name: "fake".into(),
             base_url: "http://x".into(),
             api_key: "test-key".into(),
             models: vec![
