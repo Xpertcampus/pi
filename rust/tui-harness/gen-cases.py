@@ -327,6 +327,19 @@ case("cmd-logout", [STARTED, "type /logout", "send enter", "wait Select provider
                     "type /logout", "send enter", "wait No stored credentials", "snapshot none",
                     "type say hi", "send enter", REPLY, "snapshot reply", *EXIT], size="100x50", files=AUTH)
 
+# /import (a saved session: in memory the original crashes on `mkdir ''`): usage, a Yes/No confirm (No cancels), a missing file, then the import: a copy in the session dir, its
+# transcript drawn, and the next prompt in it.
+CONFIRM = "wait (?m)^ → Yes"
+case("cmd-import", [STARTED, "type /import", "send enter", "wait Usage: /import", "snapshot usage",
+                    "type /import saved.jsonl", "send enter", CONFIRM, "snapshot confirm", "send down", "wait → No",
+                    "send enter", "wait Import cancelled", "snapshot cancelled",
+                    "type /import missing.jsonl", "send enter", CONFIRM, "send enter", "wait Failed to import",
+                    "snapshot missing", "type /import saved.jsonl", "send enter", CONFIRM, "send enter",
+                    "wait Session imported from", "snapshot imported",
+                    "type !ls .pi-agent/sessions/*/; echo done-$((1+1))", "send enter", "wait done-2",
+                    "type and again", "send enter", r"wait (?s:fake reply 88579677fae7.*fake reply [0-9a-f]{12})",
+                    "snapshot reply", *EXIT], files={"saved.jsonl": SAVED + NAMED}, size="160x50", session=())
+
 def toml_value(v):
     if isinstance(v, bool):
         return "true" if v else "false"

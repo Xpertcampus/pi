@@ -1,7 +1,7 @@
 //! The pickers shown in place of the editor (`showSelector`): `ThinkingSelectorComponent`
 //! (`components/thinking-selector.ts`), `UserMessageSelectorComponent` (`components/user-message-selector.ts`) and
-//! `TrustSelectorComponent` (`components/trust-selector.ts`) and `OAuthSelectorComponent` in logout mode
-//! (`components/oauth-selector.ts`).
+//! `TrustSelectorComponent` (`components/trust-selector.ts`), `OAuthSelectorComponent` in logout mode
+//! (`components/oauth-selector.ts`) and `ExtensionSelectorComponent` (`components/extension-selector.ts`).
 
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
@@ -537,6 +537,122 @@ impl Component for TrustSelector {
     }
 }
 
+/// `ExtensionSelectorComponent`: a title and a list of options (`showExtensionSelector`, `showExtensionConfirm`).
+/// shortcut: no countdown (`timeout`) and no description; the dialogs shown so far use neither.
+pub struct ExtensionSelector {
+    header: Vec<ComponentRef>,
+    footer: Vec<ComponentRef>,
+    options: Vec<String>,
+    selected: Cell<usize>,
+    on_select: Pick,
+    on_cancel: Rc<dyn Fn()>,
+    on_toggle_tools_expanded: Rc<dyn Fn()>,
+}
+
+impl ExtensionSelector {
+    pub fn new(
+        title: &str,
+        options: Vec<String>,
+        on_select: Pick,
+        on_cancel: Rc<dyn Fn()>,
+        on_toggle_tools_expanded: Rc<dyn Fn()>,
+    ) -> Self {
+        let t = theme::theme();
+        let hints = raw_key_hint("↑↓", "navigate")
+            + "  "
+            + &key_hint("tui.select.confirm", "select")
+            + "  "
+            + &key_hint("tui.select.cancel", "cancel");
+        ExtensionSelector {
+            header: vec![
+                Rc::new(DynamicBorder("border")),
+                Rc::new(Spacer::new(1.0)),
+                Rc::new(Text::new(&t.fg("accent", &t.bold(title)), 1.0, 0.0)),
+                Rc::new(Spacer::new(1.0)),
+            ],
+            footer: vec![
+                Rc::new(Spacer::new(1.0)),
+                Rc::new(Text::new(&hints, 1.0, 0.0)),
+                Rc::new(Spacer::new(1.0)),
+                Rc::new(DynamicBorder("border")),
+            ],
+            options,
+            selected: Cell::new(0),
+            on_select,
+            on_cancel,
+            on_toggle_tools_expanded,
+        }
+    }
+
+    /// `updateList()`: at most 10 rows, centered on the selection.
+    fn list(&self) -> Vec<ComponentRef> {
+        let t = theme::theme();
+        let (selected, count) = (self.selected.get(), self.options.len());
+        let start = (selected as i64 - 5).min(count as i64 - 10).max(0) as usize;
+        let end = (start + 10).min(count);
+        let mut rows: Vec<ComponentRef> = (start..end)
+            .map(|i| {
+                let text = if i == selected {
+                    t.fg("accent", "→ ") + &t.fg("accent", &self.options[i])
+                } else {
+                    format!("  {}", t.fg("text", &self.options[i]))
+                };
+                Rc::new(Text::new(&text, 1.0, 0.0)) as ComponentRef
+            })
+            .collect();
+        if start > 0 || end < count {
+            let info = t.fg("muted", &format!("  ({}/{count})", selected + 1));
+            rows.push(Rc::new(Text::new(&info, 0.0, 0.0)));
+        }
+        rows
+    }
+}
+
+impl Component for ExtensionSelector {
+    fn render(&self, width: f64) -> Vec<String> {
+        self.children()
+            .iter()
+            .flat_map(|c| c.render(width))
+            .collect()
+    }
+
+    fn accepts_input(&self) -> bool {
+        true
+    }
+
+    fn handle_input(&self, data: &[u16]) {
+        let key = String::from_utf16_lossy(data);
+        let selected = self.selected.get();
+        if key_matches(&key, "app.tools.expand") {
+            (self.on_toggle_tools_expanded)();
+        } else if key_matches(&key, "tui.select.up") || key == "k" {
+            self.selected.set(selected.saturating_sub(1));
+        } else if key_matches(&key, "tui.select.down") || key == "j" {
+            self.selected
+                .set((selected + 1).min(self.options.len().saturating_sub(1)));
+        } else if key_matches(&key, "tui.select.confirm") || key == "\n" {
+            if let Some(option) = self.options.get(selected) {
+                (self.on_select)(option.clone());
+            }
+        } else if key_matches(&key, "tui.select.cancel") {
+            (self.on_cancel)();
+        }
+    }
+
+    fn invalidate(&self) {
+        for child in self.header.iter().chain(&self.footer) {
+            child.invalidate();
+        }
+    }
+
+    fn children(&self) -> Vec<ComponentRef> {
+        (self.header.iter().cloned())
+            .chain(self.list())
+            .chain(self.footer.iter().cloned())
+            .collect()
+    }
+}
+
 /// `AuthSelectorProvider` of a stored credential: its status is always "configured" from a stored credential.
 pub struct AuthProvider {
     pub id: String,
@@ -823,6 +939,34 @@ mod tests {
         assert!(text(&selector).contains("No matching providers"));
         selector.handle_input(&[0x0d]);
         assert_eq!(*p.borrow(), ["fake"]);
+    }
+
+    #[test]
+    fn extension_selector_moves_within_its_options() {
+        let picked = Rc::new(RefCell::new(Vec::new()));
+        let p = picked.clone();
+        let selector = ExtensionSelector::new(
+            "Import session\nReplace?",
+            vec!["Yes".into(), "No".into()],
+            Rc::new(move |o| p.borrow_mut().push(o)),
+            Rc::new(|| {}),
+            Rc::new(|| {}),
+        );
+        let lines = selector.render(40.0);
+        let lines = lines
+            .iter()
+            .map(|l| super::super::super::ansi::strip_ansi(l));
+        let text = lines
+            .map(|l| l.trim_end().to_string())
+            .collect::<Vec<_>>()
+            .join("\n");
+        assert!(text.contains(" Import session\n Replace?") && text.contains(" → Yes"));
+        for key in ["j", "j", "\r"] {
+            selector.handle_input(&key.encode_utf16().collect::<Vec<_>>());
+        }
+        selector.handle_input(&[0x1b, 0x5b, 0x41]); // up
+        selector.handle_input(&[0x0d]);
+        assert_eq!(*picked.borrow(), ["No", "Yes"]);
     }
 
     #[test]

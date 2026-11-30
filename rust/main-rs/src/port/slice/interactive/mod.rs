@@ -1330,6 +1330,10 @@ impl Mode {
                     m.send_agent(agent::Request::Fork(None));
                     return;
                 }
+                if text == "/import" || text.starts_with("/import ") {
+                    m.handle_import_command(&text);
+                    return;
+                }
                 if text == "/logout" {
                     m.editor.set_text("");
                     m.send_agent(agent::Request::Credentials);
@@ -1553,7 +1557,9 @@ impl Mode {
             m.render_current_session_state(&transcript);
             m.rebind_current_session().await;
             m.apply_from_settings();
-            if message["clone"] == true {
+            if let Some(path) = message["import"].as_str() {
+                m.show_status(&format!("Session imported from: {path}"));
+            } else if message["clone"] == true {
                 m.editor.set_text("");
                 m.show_status("Cloned to new session");
             } else {
@@ -2218,10 +2224,68 @@ impl Mode {
     /// `handleExportCommand(text)` for a `.jsonl` path: `exportToJsonl` resolves it against the cwd.
     /// shortcut: a `file://` path is taken as a relative path; the original converts it.
     fn handle_export_command(&self, output_path: &str) {
+        self.send_agent(agent::Request::ExportJsonl(self.resolve_path(output_path)));
+    }
+
+    /// `resolvePath(input)`: `~` expanded, then against the cwd.
+    fn resolve_path(&self, input: &str) -> String {
         let home = self.plan.env.get("HOME").map_or("", String::as_str);
-        let expanded = super::tools::path_utils::expand_tilde(output_path, home);
-        let file = super::tools::path_utils::resolve(&self.plan.cwd, &expanded);
-        self.send_agent(agent::Request::ExportJsonl(file));
+        let expanded = super::tools::path_utils::expand_tilde(input, home);
+        super::tools::path_utils::resolve(&self.plan.cwd, &expanded)
+    }
+
+    /// `handleImportCommand(text)`: the usage, else a confirm, then the worker's import.
+    fn handle_import_command(&self, text: &str) {
+        let Some(input) = get_path_command_argument(text, "/import") else {
+            self.editor.set_text("");
+            return self.show_error("Usage: /import <path.jsonl>");
+        };
+        self.editor.set_text("");
+        let (path, weak) = (self.resolve_path(&input), self.weak());
+        self.show_extension_confirm(
+            "Import session",
+            &format!("Replace current session with {input}?"),
+            Rc::new(move |confirmed| {
+                let Some(m) = weak.upgrade() else { return };
+                if !confirmed {
+                    return m.show_status("Import cancelled");
+                }
+                m.clear_status_indicator(None);
+                let (path, shown) = (path.clone(), input.clone());
+                m.send_agent(agent::Request::Import { path, shown });
+            }),
+        );
+    }
+
+    /// `showExtensionConfirm(title, message)`: Yes or No; a cancel is No.
+    /// shortcut: no `blocked` program status while it is open; only `idle` is reported to the terminal.
+    fn show_extension_confirm(&self, title: &str, message: &str, done: Rc<dyn Fn(bool)>) {
+        let token = self.selector_tokens.get() + 1;
+        let (weak, weak2, weak3, done2) = (self.weak(), self.weak(), self.weak(), done.clone());
+        let selector = Rc::new(selectors::ExtensionSelector::new(
+            &format!("{title}\n{message}"),
+            vec!["Yes".into(), "No".into()],
+            Rc::new(move |option: String| {
+                if let Some(m) = weak.upgrade() {
+                    m.selector_done(token);
+                    m.ui().request_render(false);
+                    done(option == "Yes");
+                }
+            }),
+            Rc::new(move || {
+                if let Some(m) = weak2.upgrade() {
+                    m.selector_done(token);
+                    m.ui().request_render(false);
+                    done2(false);
+                }
+            }),
+            Rc::new(move || {
+                if let Some(m) = weak3.upgrade() {
+                    m.set_tools_expanded(!m.tool_output_expanded.get());
+                }
+            }),
+        ));
+        self.show_selector(token, selector.clone(), selector);
     }
 
     // ---- the agent session's events ----
@@ -2287,6 +2351,14 @@ impl Mode {
             Some("nothing_to_clone") => self.show_status("Nothing to clone yet"),
             Some("fork_messages") => self.show_user_message_selector(&message["messages"]),
             Some("fork_failed") => self.show_error(message["error"].as_str().unwrap_or("")),
+            Some("import_failed") => self.show_error(&format!(
+                "Failed to import session: {}",
+                message["error"].as_str().unwrap_or("")
+            )),
+            Some("import_declined") => self.not_ported(&format!(
+                "/import {}",
+                message["shown"].as_str().unwrap_or("")
+            )),
             Some("credentials") => self.show_logout_selector(&message["providers"]),
             Some("credentials_failed") => self.show_error(&format!(
                 "Could not read stored credentials: {}",

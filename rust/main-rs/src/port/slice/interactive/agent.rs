@@ -55,6 +55,9 @@ pub enum Request {
     Fork(Option<String>),
     /// `getUserMessagesForForking()`: answered with `fork_messages`.
     ForkMessages,
+    /// `runtimeHost.importFromJsonl(path)` of a resolved path (`shown` as typed, for the status): answered with
+    /// `forked` (`import` set), `import_failed` (the original's error), or `import_declined` (not ported).
+    Import { path: String, shown: String },
     /// `getLogoutProviderOptions()`: answered with `credentials` or `credentials_failed`.
     Credentials,
     /// `modelRuntime.logout(id)` of a listed credential (its name and type come back for the message): answered with
@@ -235,6 +238,72 @@ fn fork<'a>(
         return Err(failed(&error));
     }
     Ok((next, selected_text))
+}
+
+/// `runtimeHost.importFromJsonl(path)` up to the next runtime: the file copied into the session dir (as
+/// `name-N.jsonl` when the name is taken; a file already there opens in place), then opened. `Err` is the reply that
+/// says why not; a declined import leaves no copy.
+fn import<'a>(
+    prepared: &'a Prepared,
+    ctx: &'a Context,
+    auth: &RequestAuth,
+    path: &Path,
+) -> Result<session::Session<'a>, Value> {
+    let declined = |why: &str| json!({"type": "import_declined", "why": why});
+    if !path.exists() {
+        let error = format!("File not found: {}", path.display());
+        return Err(json!({"type": "import_failed", "error": error}));
+    }
+    // In memory the original fails on `mkdir('')` and reports a crash.
+    let Some(dir) = prepared.session.session_dir() else {
+        return Err(declined("import into an in-memory session"));
+    };
+    std::fs::create_dir_all(&dir).map_err(|e| declined(&e.to_string()))?;
+    let name = path.file_name().unwrap_or_default();
+    let mut destination = dir.join(name);
+    let canonical = |p: &Path| std::fs::canonicalize(p).ok();
+    let stored = canonical(path) == canonical(&dir).map(|d| d.join(name));
+    if !stored {
+        let stem = path.file_stem().unwrap_or_default().to_string_lossy();
+        let ext = path
+            .extension()
+            .map(|e| format!(".{}", e.to_string_lossy()))
+            .unwrap_or_default();
+        let mut suffix = 1;
+        while destination.exists() {
+            destination = dir.join(format!("{stem}-{suffix}{ext}"));
+            suffix += 1;
+        }
+        std::fs::copy(path, &destination).map_err(|e| declined(&e.to_string()))?;
+    }
+    let cwd = super::super::config::resolve_path(&ctx.cwd, Path::new("."));
+    let target = SessionTarget::Open {
+        file: destination.clone(),
+        dir,
+    };
+    session::build_session_for(prepared, ctx, &target)
+        .and_then(|s| {
+            // The original's next runtime runs in the session's cwd (or asks for one when it is gone).
+            if s.log.header["cwd"].as_str() != cwd.to_str() {
+                return Err(Unsupported("imported session from another cwd".into()));
+            }
+            start(prepared, ctx, Some(auth.clone()), s, false)
+        })
+        .map_err(|Unsupported(why)| {
+            if !stored {
+                let _ = std::fs::remove_file(&destination);
+            }
+            declined(&why)
+        })
+}
+
+/// What the UI redraws after a session switch (`forked`): the new session, its transcript and footer state.
+fn switched(session: &session::Session) -> Value {
+    let transcript = session.resumed.as_ref().map(|c| c.shown.clone());
+    json!({"type": "forked", "id": session.log.session_id(),
+    "file": session.log.file.as_ref().map(|f| f.to_string_lossy()),
+    "transcript": transcript.unwrap_or_default(), "sessionName": session.log.session_name(),
+    "thinkingLevel": session.thinking_level, "stats": stats_json(&session.footer_stats())})
 }
 
 /// The new runtime's session takes the worker's abort signal, queues and subscriber from the one it replaces.
@@ -582,16 +651,31 @@ fn work(
                             adopt(&mut next, &mut session, &abort, &queue);
                             session = next;
                             stopped = None;
-                            let transcript = session.resumed.as_ref().map(|c| c.shown.clone());
-                            json!({"type": "forked", "clone": entry_id.is_none(), "id": session.log.session_id(),
-                            "file": session.log.file.as_ref().map(|f| f.to_string_lossy()),
-                            "transcript": transcript.unwrap_or_default(), "selectedText": selected_text,
-                            "sessionName": session.log.session_name(), "thinkingLevel": session.thinking_level,
-                            "stats": stats_json(&session.footer_stats())})
+                            let mut reply = switched(&session);
+                            reply["clone"] = json!(entry_id.is_none());
+                            reply["selectedText"] = json!(selected_text);
+                            reply
                         }
                         Err(reply) => reply,
                     },
                 );
+                continue;
+            }
+            Request::Import { path, shown } => {
+                send(match import(prepared, ctx, &auth, Path::new(&path)) {
+                    Ok(mut next) => {
+                        adopt(&mut next, &mut session, &abort, &queue);
+                        session = next;
+                        stopped = None;
+                        let mut reply = switched(&session);
+                        reply["import"] = json!(shown);
+                        reply
+                    }
+                    Err(mut reply) => {
+                        reply["shown"] = json!(shown);
+                        reply
+                    }
+                });
                 continue;
             }
             Request::Credentials => {
