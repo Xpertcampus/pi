@@ -10,9 +10,9 @@ use std::time::Duration;
 use serde_json::{Map, Value, json};
 
 mod fuzzy;
+pub use fuzzy::fuzzy_filter;
 mod text;
 
-use self::fuzzy::fuzzy_filter;
 use self::text::{
     basename, dirname, has_separator, is_separator, is_token_start, join, len16, locale_compare,
     slice, trim, trim_start,
@@ -763,5 +763,43 @@ mod tests {
         assert_eq!(extract_path_prefix("hello", false), None);
         assert_eq!(after_last_delimiter("看，src/"), "src/");
         assert_eq!(score_entry("src/", "src", true), 110);
+    }
+}
+
+#[cfg(test)]
+mod argument_tests {
+    use super::*;
+
+    #[test]
+    fn argument_completions_answer_after_the_space() {
+        let levels = ["off".to_string(), "high".to_string()];
+        let p = CombinedAutocompleteProvider {
+            commands: vec![SlashCommand {
+                name: Some("thinking".into()),
+                value: None,
+                description: None,
+                argument_hint: None,
+                get_argument_completions: Some(Box::new(move |prefix: &str| {
+                    let texts: Vec<&str> = levels.iter().map(String::as_str).collect();
+                    Ok(fuzzy_filter(&texts, prefix)
+                        .into_iter()
+                        .map(|i| json!({"value": levels[i]}))
+                        .collect())
+                })),
+            }],
+            base_path: ".".into(),
+            fd_path: None,
+            home: String::new(),
+        };
+        struct No;
+        impl Signal for No {
+            fn aborted(&self) -> bool {
+                false
+            }
+        }
+        let r = p
+            .get_suggestions(&["/thinking HI".into()], 0, 12, &No, false)
+            .unwrap();
+        assert_eq!(r["items"][0]["value"], "high");
     }
 }

@@ -1,6 +1,9 @@
 // shared with list-input-rs: copied from rust/list-input-rs/src/port.rs (`SelectList`, select-list.ts), without the
 // `truncatePrimary` template the editor never sets.
 
+use std::cell::RefCell;
+use std::rc::Rc;
+
 use serde_json::Value;
 
 use super::utils;
@@ -307,6 +310,79 @@ impl SelectList {
     fn notify(&self, signals: &mut Vec<Signal>) {
         if at(&self.filtered, self.selected).is_some() {
             signals.push(Signal::Change);
+        }
+    }
+}
+
+type Callback<T> = RefCell<Option<Rc<dyn Fn(T)>>>;
+
+/// `new SelectList(items, maxVisible, theme, layout)` with `onSelect` and `onCancel`, as a component the app focuses.
+/// shortcut: no mouse and no `onSelectionChange`; the app's pickers use neither yet.
+pub struct List {
+    inner: RefCell<SelectList>,
+    pub on_select: Callback<Value>,
+    pub on_cancel: Callback<()>,
+}
+
+impl List {
+    /// `layout`: `minPrimaryColumnWidth` and `maxPrimaryColumnWidth`.
+    pub fn new(
+        items: Vec<Value>,
+        max_visible: f64,
+        theme: SelectTheme,
+        layout: (Option<f64>, Option<f64>),
+    ) -> Rc<List> {
+        let mut inner = SelectList::new(items, max_visible, theme);
+        (inner.min_primary, inner.max_primary) = layout;
+        Rc::new(List {
+            inner: RefCell::new(inner),
+            on_select: RefCell::new(None),
+            on_cancel: RefCell::new(None),
+        })
+    }
+
+    pub fn set_selected_index(&self, index: f64) {
+        self.inner.borrow_mut().set_selected_index(index);
+    }
+
+    pub fn get_selected_item(&self) -> Option<Value> {
+        let inner = self.inner.borrow();
+        at(&inner.filtered, inner.selected).cloned()
+    }
+}
+
+impl crate::tui::Component for List {
+    fn render(&self, width: f64) -> Vec<String> {
+        // INFALLIBLE: the app's items have string values, labels and descriptions.
+        self.inner.borrow().render(width).unwrap_or_default()
+    }
+
+    fn accepts_input(&self) -> bool {
+        true
+    }
+
+    fn handle_input(&self, data: &[u16]) {
+        let mut signals = Vec::new();
+        let _ = self
+            .inner
+            .borrow_mut()
+            .handle_input(&super::decode(data), &mut signals);
+        for signal in signals {
+            match signal {
+                Signal::Select(item) => {
+                    let callback = self.on_select.borrow().clone();
+                    if let Some(f) = callback {
+                        f(item);
+                    }
+                }
+                Signal::Cancel => {
+                    let callback = self.on_cancel.borrow().clone();
+                    if let Some(f) = callback {
+                        f(());
+                    }
+                }
+                Signal::Change => {}
+            }
         }
     }
 }

@@ -227,6 +227,31 @@ case("queue-bash", [STARTED, *SLEEP, "type !echo meanwhile", "send enter", r"see
                     r"wait tool said \d+ chars", "snapshot pending", "type what ran", "send enter",
                     r"wait what ran(?s:.*)fake reply [0-9a-f]{12}", "snapshot reply", *EXIT], size="100x50")
 
+# The ported UI-only commands while a held reply streams (the original runs built-in commands then too).
+case("busy-hotkeys", [STARTED, "type HOLD say hi", "send enter", "see fake reply", "type /hotkeys", "send enter",
+                      r"see excluded from context\)", "send esc", "wait not Working", "snapshot shortcuts", *EXIT],
+     size="100x60")
+# Regular mode leaves the spinner's last frame on the main screen, so only fullscreen.
+case("busy-quit", [STARTED, "type HOLD say hi", "send enter", "see fake reply", "type /quit", "send enter",
+                   "expect-exit 0", "snapshot exit"], both=False)
+
+# `/thinking`: the picker (the current level ticked, the default marked), a filter, Enter, then a prompt whose request
+# carries the level; Ctrl+S sets the default (the settings file and the next picker show it); a named level and an
+# unknown one.
+FAKE2 = ("--model", "fake/fake-2")
+case("cmd-thinking", [r"wait fake-2", "type /thinking", "send enter", "wait Thinking Level", "snapshot picker",
+                      "type deep", r"wait > deep", "snapshot filtered", "send enter", "wait Thinking level: high",
+                      "snapshot selected", "type say hi", "send enter", REPLY, "snapshot reply", *EXIT], args=FAKE2)
+case("cmd-thinking-default", [r"wait fake-2", "type /thinking", "send enter", "wait Thinking Level", "send down",
+                              "send ctrl+s", "wait Default thinking level: high", "snapshot saved",
+                              "type !cat .pi-agent/settings.json", "send enter", "wait defaultThinkingLevel",
+                              "type /thinking", "send enter", "wait Thinking Level", "snapshot again", "send esc",
+                              "wait not Thinking Level", "snapshot cancelled", *EXIT], args=FAKE2, size="100x40")
+# Typing an argument opens its completions (Enter takes the selected one); Escape closes them, so Enter sends the text.
+case("cmd-thinking-arg", [r"wait fake-2", "type /thinking HI", "wait → high", "snapshot completions", "send enter",
+                          "wait /thinking high", "send enter", "wait Thinking level: high", "type /thinking huge",
+                          "send esc", "send enter", "wait Unknown thinking level", "snapshot named", *EXIT], args=FAKE2)
+
 
 def toml_value(v):
     if isinstance(v, bool):

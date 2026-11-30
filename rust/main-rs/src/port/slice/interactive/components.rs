@@ -50,6 +50,11 @@ pub fn app_matches(data: &str, id: &str) -> bool {
     app_keys(id).iter().any(|k| keys::matches_key(data, k))
 }
 
+/// `keybindings.matches(data, id)` for an app or editor keybinding.
+pub fn key_matches(data: &str, id: &str) -> bool {
+    keys_of(id).iter().any(|k| keys::matches_key(data, k))
+}
+
 /// `formatKeyText` (`alt` reads `option` on macOS).
 pub fn format_key_text(key: &str) -> String {
     format_key_text_with(key, false)
@@ -472,7 +477,7 @@ type Handler = Rc<dyn Fn()>;
 type TextHandler = RefCell<Option<Rc<dyn Fn(String)>>>;
 
 /// `getSelectListTheme()`, with the theme as it is now.
-fn select_list_theme() -> SelectTheme {
+pub fn select_list_theme() -> SelectTheme {
     let t = theme::theme();
     let wrap = |token: &str| {
         let (before, after) = t.fg_wrap(token);

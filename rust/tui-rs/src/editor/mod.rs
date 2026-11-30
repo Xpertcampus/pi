@@ -14,6 +14,7 @@
     reason = "editor-rs's layout: the component's own module beside its glue"
 )]
 pub mod editor;
+mod input;
 mod select_list;
 mod text;
 mod words;
@@ -22,7 +23,8 @@ use serde_json::{Map, Value, json};
 
 use crate::{js, keys, utils};
 pub use editor::Editor;
-pub use select_list::SelectTheme;
+pub use input::Field;
+pub use select_list::{List, SelectTheme};
 use utils::{js_max, spaces};
 
 pub type Event = Vec<Value>;

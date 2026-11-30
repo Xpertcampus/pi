@@ -1,0 +1,17 @@
+args = ["--model", "fake/fake-1", "--no-session"]
+size = "100x60"
+steps = [
+  "wait fake-1$",
+  "type HOLD say hi",
+  "send enter",
+  "see fake reply",
+  "type /hotkeys",
+  "send enter",
+  "see excluded from context\\)",
+  "send esc",
+  "wait not Working",
+  "snapshot shortcuts",
+  "send ctrl+c ctrl+c",
+  "expect-exit 0",
+  "snapshot exit",
+]

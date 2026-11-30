@@ -28,6 +28,7 @@ pub mod components;
 mod diff;
 mod git;
 pub mod messages;
+mod selectors;
 pub mod theme;
 pub mod tools;
 
@@ -157,8 +158,10 @@ pub struct Plan {
     hyperlinks: bool,
     /// `getTerminalColorMode()`.
     color_mode: ColorMode,
-    /// `getAvailableThinkingLevels()` of the model, for Shift+Tab.
+    /// `getAvailableThinkingLevels()` of the model, for Shift+Tab and `/thinking`.
     thinking_levels: Vec<String>,
+    /// `settingsManager.getDefaultThinkingLevel()` at startup (only the global settings file is read).
+    default_thinking_level: Option<String>,
     /// `getPackageDir()`, for the read rows of pi's own docs.
     package_dir: String,
     /// The session as checked: the first request's auth, its header and file, and what a resumed one shows.
@@ -451,6 +454,7 @@ pub fn prepare(prepared: &Prepared, ctx: &Context) -> Result<Plan, Unsupported> 
             .into_iter()
             .map(String::from)
             .collect(),
+        default_thinking_level: prepared.config.settings.default_thinking_level.clone(),
         color_mode: if caps.true_color {
             ColorMode::TrueColor
         } else {
@@ -517,6 +521,11 @@ struct Mode {
     bash_rows: RefCell<Vec<Rc<bash::BashExecution>>>,
     /// A prompt runs on the worker (`session.isStreaming`, as the submit handler reads it).
     is_streaming: Cell<bool>,
+    /// `activeSelectorToken`: the picker in place of the editor (0 for none), and the last token handed out.
+    active_selector: Cell<u64>,
+    selector_tokens: Cell<u64>,
+    /// `getDefaultThinkingLevel()`, which Ctrl+S in the thinking picker changes.
+    default_thinking_level: RefCell<Option<String>>,
     active_status_indicator: RefCell<Option<Rc<StatusIndicator>>>,
     streaming_component: RefCell<Option<Rc<AssistantMessage>>>,
     /// `pendingTools`: the rows of calls without a final result, in insertion order.
@@ -567,6 +576,7 @@ impl Mode {
             package_dir: plan.package_dir.clone(),
             hyperlinks: plan.hyperlinks,
         });
+        let default_thinking_level = RefCell::new(plan.default_thinking_level.clone());
         let mode = Rc::new_cyclic(|this| Mode {
             this: this.clone(),
             plan,
@@ -605,6 +615,9 @@ impl Mode {
             bash_component: RefCell::new(None),
             bash_rows: RefCell::new(Vec::new()),
             is_streaming: Cell::new(false),
+            active_selector: Cell::new(0),
+            selector_tokens: Cell::new(0),
+            default_thinking_level,
             active_status_indicator: RefCell::new(None),
             streaming_component: RefCell::new(None),
             pending_tools: RefCell::new(Vec::new()),
@@ -1104,7 +1117,8 @@ impl Mode {
 
     /// `setupAutocompleteProvider()` with `createBaseAutocompleteProvider()`: the built-in commands, then the
     /// built-in extensions' (`/llama`, `/mcp`); no prompt templates, extensions or skills are loaded.
-    /// shortcut: argument completions (`/model`, `/thinking`, `/login`, `/mcp` arguments) are not ported; those
+    /// `/thinking` completes the model's levels.
+    /// shortcut: the other argument completions (`/model`, `/login`, `/mcp` arguments) are not ported; those
     /// prefixes show no list.
     fn setup_autocomplete_provider(&self) {
         use tui_rs::autocomplete::{CombinedAutocompleteProvider, SlashCommand};
@@ -1119,6 +1133,26 @@ impl Mode {
             .iter()
             .map(|(name, description, hint)| command(name, description, *hint))
             .collect();
+        if let Some(thinking) = commands
+            .iter_mut()
+            .find(|c| c.name.as_deref() == Some("thinking"))
+        {
+            let levels = self.plan.thinking_levels.clone();
+            // createFuzzyAutocompleteItems(levels, prefix, level => level, level => ({ value: level, label: level }))
+            thinking.get_argument_completions = Some(Box::new(move |prefix: &str| {
+                let texts: Vec<&str> = levels.iter().map(String::as_str).collect();
+                let items: Vec<serde_json::Value> =
+                    tui_rs::autocomplete::fuzzy_filter(&texts, prefix)
+                        .into_iter()
+                        .map(|i| serde_json::json!({"value": levels[i], "label": levels[i]}))
+                        .collect();
+                Ok(if items.is_empty() {
+                    serde_json::Value::Null
+                } else {
+                    items.into()
+                })
+            }));
+        }
         commands.push(command("llama", "Manage llama.cpp router models", None));
         commands.push(command(
             "mcp",
@@ -1224,21 +1258,31 @@ impl Mode {
             let bash = ["!!", "!"].into_iter().find_map(|p| text.strip_prefix(p));
             let is_bash =
                 bash.is_some_and(|c| !c.trim_matches(tui_rs::utils::is_js_space).is_empty());
-            // The built-in commands that are ported; the original also takes them while the agent works.
+            // The built-in commands that are ported; the original takes them while the agent works too.
+            if text == "/quit" {
+                m.editor.set_text("");
+                runtime::spawn(m.clone().shutdown(false));
+                return;
+            }
+            if text == "/changelog" {
+                m.handle_changelog_command();
+                m.editor.set_text("");
+                return;
+            }
+            if text == "/hotkeys" {
+                m.handle_hotkeys_command();
+                m.editor.set_text("");
+                return;
+            }
+            // shortcut: these need the worker, which is busy with the run (a level or name it took would only apply
+            // after the run); they warn while it works.
             if !m.is_streaming.get() && m.bash_component.borrow().is_none() {
-                if text == "/quit" {
+                if text == "/thinking" || text.starts_with("/thinking ") {
+                    let search = text
+                        .strip_prefix("/thinking ")
+                        .map(|t| t.trim_matches(tui_rs::utils::is_js_space).to_string());
                     m.editor.set_text("");
-                    runtime::spawn(m.clone().shutdown(false));
-                    return;
-                }
-                if text == "/changelog" {
-                    m.handle_changelog_command();
-                    m.editor.set_text("");
-                    return;
-                }
-                if text == "/hotkeys" {
-                    m.handle_hotkeys_command();
-                    m.editor.set_text("");
+                    m.handle_thinking_command(search.as_deref());
                     return;
                 }
                 if text == "/session" {
@@ -1277,8 +1321,9 @@ impl Mode {
                 m.update_editor_border_color();
                 return;
             }
-            // shortcut: the other commands (built-in, extension, templates, skills), and the ported ones while the
-            // agent works or a `!` command runs, are later slices; keep the text and say so.
+            // shortcut: the other commands (built-in, extension, templates, skills), and `/thinking`, `/session`,
+            // `/new` and `/name` while the agent works or a `!` command runs, are later slices; keep the text and say
+            // so.
             if text.starts_with('/') {
                 m.not_ported(&text);
                 return;
@@ -1435,6 +1480,125 @@ impl Mode {
             )));
             m.ui().request_render(false);
         });
+    }
+
+    /// `handleThinkingCommand(searchTerm)`: the picker, or the named level.
+    fn handle_thinking_command(&self, search: Option<&str>) {
+        let levels = &self.plan.thinking_levels;
+        let Some(search) = search.filter(|s| !s.is_empty()) else {
+            self.show_thinking_selector();
+            return;
+        };
+        let normalized = search.to_lowercase();
+        match levels.iter().find(|l| l.to_lowercase() == normalized) {
+            Some(level) => self.select_thinking_level(&level.clone(), false),
+            None => self.show_error(&format!(
+                "Unknown thinking level \"{search}\". Available levels: {}.",
+                levels.join(", ")
+            )),
+        }
+    }
+
+    /// `selectThinkingLevel(level, persist)`: a level the model supports, so the agent takes it as it is.
+    fn select_thinking_level(&self, level: &str, persist: bool) {
+        self.send_agent(agent::Request::ThinkingLevel(level.to_string()));
+        if persist {
+            self.set_default_thinking_level(level);
+        }
+        *self.footer.data.thinking_level.borrow_mut() = level.to_string();
+        self.footer.invalidate();
+        self.update_editor_border_color();
+        let what = if persist {
+            "Default thinking level"
+        } else {
+            "Thinking level"
+        };
+        self.show_status(&format!("{what}: {level}"));
+    }
+
+    /// `settingsManager.setDefaultThinkingLevel(level)`: the field set on the settings file as it is on disk.
+    /// shortcut: written at once, without the original's lock and write queue; a write error is dropped (the
+    /// original reports it through `drainErrors` later).
+    fn set_default_thinking_level(&self, level: &str) {
+        *self.default_thinking_level.borrow_mut() = Some(level.to_string());
+        let path = self.plan.agent_dir.join("settings.json");
+        let current = std::fs::read_to_string(&path).ok();
+        let mut settings: serde_json::Map<String, serde_json::Value> = current
+            .as_deref()
+            .and_then(|t| serde_json::from_str(config::json::strip_bom(t)).ok())
+            .unwrap_or_default();
+        settings.insert("defaultThinkingLevel".into(), level.into());
+        if let Ok(text) = serde_json::to_string_pretty(&serde_json::Value::Object(settings)) {
+            let _ = std::fs::write(&path, text);
+        }
+    }
+
+    /// `showThinkingSelector()`.
+    fn show_thinking_selector(&self) {
+        let token = self.selector_tokens.get() + 1;
+        let weak = self.weak();
+        let done = move || {
+            if let Some(m) = weak.upgrade() {
+                m.selector_done(token);
+            }
+        };
+        let (pick, save, cancel) = (done.clone(), done.clone(), done);
+        let weak = self.weak();
+        let weak2 = self.weak();
+        let weak3 = self.weak();
+        let current = self.footer.data.thinking_level.borrow().clone();
+        let default = self.default_thinking_level.borrow().clone();
+        let selector = selectors::ThinkingSelector::new(
+            &current,
+            &self.plan.thinking_levels,
+            Rc::new(move |level: String| {
+                if let Some(m) = weak.upgrade() {
+                    m.select_thinking_level(&level, false);
+                }
+                pick();
+            }),
+            Rc::new(move || {
+                cancel();
+                if let Some(m) = weak3.upgrade() {
+                    m.ui().request_render(false);
+                }
+            }),
+            Rc::new(move |level: String| {
+                if let Some(m) = weak2.upgrade() {
+                    m.select_thinking_level(&level, true);
+                }
+                save();
+            }),
+            default.as_deref().unwrap_or("medium"),
+        );
+        self.show_selector(token, selector.clone(), selector);
+    }
+
+    /// `showSelector(create)`: the picker in place of the editor, with the focus.
+    fn show_selector(&self, token: u64, component: ComponentRef, focus: ComponentRef) {
+        self.dispose_active_selector();
+        self.selector_tokens.set(token);
+        self.active_selector.set(token);
+        self.editor_container.clear();
+        self.editor_container.add_child(component);
+        self.ui().set_focus(Some(focus));
+        self.ui().request_render(false);
+    }
+
+    /// `done()` of `showSelector`: the editor back, unless another picker replaced this one.
+    fn selector_done(&self, token: u64) {
+        if self.active_selector.get() != token {
+            return;
+        }
+        self.active_selector.set(0);
+        self.editor_container.clear();
+        self.editor_container.add_child(as_component(&self.editor));
+        self.ui().set_focus(Some(as_component(&self.editor)));
+    }
+
+    /// `disposeActiveSelector()`: the thinking picker has nothing to dispose.
+    fn dispose_active_selector(&self) {
+        self.active_selector.set(0);
     }
 
     /// `handleNameCommand(text)`: shows the name, or sets it (an entry the worker appends) and refreshes the
@@ -2458,6 +2622,8 @@ impl Mode {
 
     /// `stop()`.
     fn stop(&self) {
+        self.dispose_active_selector();
+        self.clear_status_indicator(None);
         self.disable_auto_sync();
         if self.is_initialized.replace(false) {
             self.stop_interactive_tui();

@@ -117,7 +117,7 @@ fn fuzzy_score(query: &str, text: &str) -> Option<f64> {
 
 /// Port of `fuzzyFilter` (`packages/tui/src/fuzzy.ts:124`) over `texts`: the indexes of the items whose text matches
 /// every whitespace- or slash-separated token, best first (stable).
-pub(super) fn fuzzy_filter(texts: &[&str], query: &str) -> Vec<usize> {
+pub fn fuzzy_filter(texts: &[&str], query: &str) -> Vec<usize> {
     let space = |c: char| c.len_utf16() == 1 && is_js_space(c as u16);
     let tokens: Vec<&str> = query
         .trim_matches(space)
