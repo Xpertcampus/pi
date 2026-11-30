@@ -1,10 +1,11 @@
 //! `TuiMainScreen` (`packages/tui/src/tui-main-screen.ts`, research/tui.md section 1): the differential renderer of
 //! the main screen and its scrollback. Shared with main-screen-rs (copied from rust/main-screen-rs/src/port.rs, gated
 //! byte for byte there): `doRender` with its full and partial redraws, Kitty image blocks, hardware cursor placement,
-//! the crash of a line wider than the terminal and `beforeTerminalStop`; the recording terminal became the real one.
+//! the crash of a line wider than the terminal, `beforeTerminalStop` and `captureRenderState`/`restoreRenderState`
+//! (a clone of the state); the recording terminal became the real one.
 //!
 //! shortcut: the 1 MiB `BoundedTerminalWriter` writes each frame in one piece (chunks mean nothing, trap 30), and the
-//! `PI_TUI_DEBUG_REDRAW` log and `captureRenderState`/`restoreRenderState` are left out; the Kitty image registry is
+//! `PI_TUI_DEBUG_REDRAW` log is left out; the Kitty image registry is
 //! empty (images are declined), so blocks are one row.
 
 use std::path::Path;
@@ -19,7 +20,7 @@ use crate::tui::{
 use crate::utils::width_of;
 
 /// `TuiMainScreenRenderState` and the Kitty ids of `previousLines`.
-#[derive(Default)]
+#[derive(Clone, Default)]
 pub struct MainScreen {
     previous_lines: Vec<String>,
     previous_kitty_ids: Vec<f64>,
@@ -41,6 +42,17 @@ impl MainScreen {
         self.hardware_cursor_row = 0;
         self.max_lines_rendered = 0;
         self.previous_viewport_top = 0;
+    }
+
+    /// `restoreRenderState(state)`: image lines come back empty, with no Kitty ids.
+    pub fn restore_render_state(&mut self, state: &MainScreen) {
+        *self = state.clone();
+        for line in &mut self.previous_lines {
+            if is_image_line(line) {
+                line.clear();
+            }
+        }
+        self.previous_kitty_ids.clear();
     }
 
     /// `beforeTerminalStop`: leave the cursor on a fresh line below the content.

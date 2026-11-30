@@ -373,6 +373,21 @@ impl Tui {
         })
     }
 
+    /// `captureRenderState()` of a main-screen renderer.
+    pub fn capture_render_state(&self) -> Option<MainScreen> {
+        match &*self.renderer.borrow() {
+            Renderer::Main(main) => Some(main.clone()),
+            Renderer::Alt(_) => None,
+        }
+    }
+
+    /// `restoreRenderState(state)` of a main-screen renderer.
+    pub fn restore_render_state(&self, state: &MainScreen) {
+        if let Renderer::Main(main) = &mut *self.renderer.borrow_mut() {
+            main.restore_render_state(state);
+        }
+    }
+
     pub fn mode(&self) -> TuiMode {
         match &*self.renderer.borrow() {
             Renderer::Main(_) => TuiMode::Regular,

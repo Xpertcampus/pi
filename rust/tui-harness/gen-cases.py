@@ -354,6 +354,22 @@ case("cmd-model", [STARTED, "type /model", "send enter", "wait Model Name:", "qu
                    "type !cat .pi-agent/settings.json; echo done-$((1+1))", "send enter", "wait done-2",
                    "snapshot settings", *EXIT], size="100x50")
 
+# /settings: the list (values, the selected one's description), a page down, a search, values cycled with Enter
+# (written to the settings file; editor padding shows at once), and the TUI mode switched from the list.
+SETTINGS_FILE = "type !cat .pi-agent/settings.json; echo done-$((1+1))"
+case("cmd-settings", [STARTED, "type /settings", "send enter", "wait Type to search", "snapshot view",
+                      "send pagedown", r"wait → Steering mode", "snapshot paged", "type quiet",
+                      r"wait → Quiet startup", "snapshot search", "send enter", r"wait → Quiet startup\s+true",
+                      "snapshot changed", "send esc", "wait not Type to search",
+                      "type /settings", "send enter", "wait Type to search", "type editor pad",
+                      r"wait → Editor padding", "send enter", r"wait → Editor padding\s+1", "send esc",
+                      "wait not Type to search", "type /settings", "send enter", "wait Type to search",
+                      "type clear on", r"wait → Clear on shrink", "send enter", r"wait → Clear on shrink\s+true",
+                      "send esc", "wait not Type to search", "snapshot padded", SETTINGS_FILE, "send enter",
+                      "wait done-2", "snapshot settings", "type /settings", "send enter", "wait Type to search",
+                      "type tui mode", r"wait → TUI mode", "send enter", "wait TUI mode: ", "quiet 300",
+                      "snapshot switched", "send esc", "wait not Type to search", *EXIT], size="100x50")
+
 def toml_value(v):
     if isinstance(v, bool):
         return "true" if v else "false"

@@ -229,6 +229,28 @@ fn thinking_levels(model: &Model) -> Vec<String> {
         .collect()
 }
 
+/// A settings field by its dotted key, making the objects on the way.
+fn set_field(
+    target: &mut serde_json::Map<String, serde_json::Value>,
+    key: &str,
+    value: serde_json::Value,
+) {
+    match key.split_once('.') {
+        None => {
+            target.insert(key.to_string(), value);
+        }
+        Some((head, rest)) => {
+            let next = target.entry(head).or_insert_with(|| serde_json::json!({}));
+            if !next.is_object() {
+                *next = serde_json::json!({});
+            }
+            if let serde_json::Value::Object(map) = next {
+                set_field(map, rest, value);
+            }
+        }
+    }
+}
+
 /// A model switch the worker has yet to answer: the picker it closes (0 for none) and the command that asked.
 struct PendingModel {
     model: Model,
@@ -561,6 +583,8 @@ struct Mode {
     /// `getDefaultThinkingLevel()`, which Ctrl+S in the thinking picker changes.
     default_thinking_level: RefCell<Option<String>>,
     pending_model: RefCell<Option<PendingModel>>,
+    /// `mainScreenRenderState`: the regular renderer's state when it was left, for a switch back.
+    main_screen_render_state: RefCell<Option<tui_rs::main_screen::MainScreen>>,
     active_status_indicator: RefCell<Option<Rc<StatusIndicator>>>,
     streaming_component: RefCell<Option<Rc<AssistantMessage>>>,
     /// `pendingTools`: the rows of calls without a final result, in insertion order.
@@ -654,6 +678,7 @@ impl Mode {
             selector_tokens: Cell::new(0),
             default_thinking_level,
             pending_model: RefCell::new(None),
+            main_screen_render_state: RefCell::new(None),
             active_status_indicator: RefCell::new(None),
             streaming_component: RefCell::new(None),
             pending_tools: RefCell::new(Vec::new()),
@@ -1362,6 +1387,11 @@ impl Mode {
                 m.editor.set_text("");
                 return;
             }
+            if text == "/settings" {
+                m.show_settings_selector();
+                m.editor.set_text("");
+                return;
+            }
             // shortcut: these need the worker, which is busy with the run (a level or name it took would only apply
             // after the run); they warn while it works.
             if !m.is_streaming.get() && m.bash_component.borrow().is_none() {
@@ -1732,6 +1762,408 @@ impl Mode {
         self.write_settings(&[("defaultThinkingLevel", level.into())]);
     }
 
+    /// `showSettingsSelector()`: each value from the global settings file, else its default (this port runs only with
+    /// the settings it reads), and from the session.
+    fn show_settings_selector(&self) {
+        use selectors::SettingItem;
+        let text =
+            std::fs::read_to_string(self.plan.agent_dir.join("settings.json")).unwrap_or_default();
+        let settings: serde_json::Value =
+            serde_json::from_str(config::json::strip_bom(&text)).unwrap_or_default();
+        let at = |path: &str| path.split('.').fold(&settings, |v, k| &v[k]);
+        let flag = |path: &str, default: bool| at(path).as_bool().unwrap_or(default).to_string();
+        let one_of = |path: &str, values: &[&str], default: &str| {
+            let value = at(path).as_str().filter(|v| values.contains(v));
+            value.unwrap_or(default).to_string()
+        };
+        let env_on = |name: &str| self.plan.env.get(name).is_some_and(|v| v == "1");
+        let item = |id, label, description: &str, current: String, values: &[&str]| SettingItem {
+            id,
+            label,
+            description: description.to_string(),
+            current,
+            values: values.iter().map(|v| v.to_string()).collect(),
+        };
+        let bools = ["true", "false"];
+        let modes = ["one-at-a-time", "all"];
+        let wheel = at("fullscreenWheelScrollLines")
+            .as_f64()
+            .filter(|n| n.is_finite());
+        let wheel = wheel.map(|n| n.floor().clamp(1.0, 100.0) as u64);
+        let mut wheel_values: Vec<u64> = [1, 2, 3, 5, 10].into_iter().chain(wheel).collect();
+        wheel_values.sort_unstable();
+        wheel_values.dedup();
+        let wheel_values: Vec<String> = std::iter::once("auto".to_string())
+            .chain(wheel_values.iter().map(u64::to_string))
+            .collect();
+        let quiet = match &at("quietStartup") {
+            serde_json::Value::Bool(true) => "true".to_string(),
+            serde_json::Value::String(v) if v == "header" => "header".into(),
+            _ => "false".into(),
+        };
+        let trust = match at("defaultProjectTrust").as_str() {
+            Some("always") => "Always trust",
+            Some("never") => "Never trust",
+            _ => "Ask",
+        };
+        let overrides = self.plan.model_thinking_levels.len();
+        let overrides = if overrides == 0 {
+            "none".to_string()
+        } else {
+            format!("{overrides} configured")
+        };
+        let follow_up = key_display_text("app.message.followUp");
+        let cycle = key_display_text("app.thinking.cycle");
+        let copy = key_display_text("app.message.copy");
+        let mut items = vec![
+            item(
+                "autocompact",
+                "Auto-compact",
+                "Automatically compact context when it gets too large",
+                self.footer.data.auto_compact.to_string(),
+                &bools,
+            ),
+            item(
+                "auto-resize-images",
+                "Auto-resize images",
+                "Resize large images to 2000x2000 max for better model compatibility",
+                flag("images.autoResize", true),
+                &bools,
+            ),
+            item(
+                "block-images",
+                "Block images",
+                "Prevent images from being sent to LLM providers",
+                flag("images.blockImages", false),
+                &bools,
+            ),
+            item(
+                "skill-commands",
+                "Skill commands",
+                "Register skills as /skill:name commands",
+                flag("enableSkillCommands", true),
+                &bools,
+            ),
+            item(
+                "show-hardware-cursor",
+                "Show hardware cursor",
+                "Use the terminal cursor instead of Pi's drawn cursor",
+                flag("showHardwareCursor", env_on("PI_HARDWARE_CURSOR")),
+                &bools,
+            ),
+            item(
+                "editor-padding",
+                "Editor padding",
+                "Horizontal padding for input editor (0-3)",
+                at("editorPaddingX").as_u64().unwrap_or(0).to_string(),
+                &["0", "1", "2", "3"],
+            ),
+            item(
+                "output-padding",
+                "Output padding",
+                "Horizontal padding for messages, tool output, and command output",
+                if at("outputPad").as_u64() == Some(0) {
+                    "0"
+                } else {
+                    "1"
+                }
+                .into(),
+                &["0", "1"],
+            ),
+            item(
+                "autocomplete-max-visible",
+                "Autocomplete max items",
+                "Max visible items in autocomplete dropdown (3-20)",
+                at("autocompleteMaxVisible")
+                    .as_u64()
+                    .unwrap_or(5)
+                    .to_string(),
+                &["3", "5", "7", "10", "15", "20"],
+            ),
+            item(
+                "clear-on-shrink",
+                "Clear on shrink",
+                "Clear empty rows when content shrinks (may cause flicker)",
+                flag("terminal.clearOnShrink", env_on("PI_CLEAR_ON_SHRINK")),
+                &bools,
+            ),
+            item(
+                "terminal-progress",
+                "Terminal progress",
+                "Show OSC 9;4 progress indicators in the terminal tab bar",
+                flag("terminal.showTerminalProgress", false),
+                &bools,
+            ),
+            item(
+                "steering-mode",
+                "Steering mode",
+                "Enter while streaming queues steering messages. 'one-at-a-time': deliver one, wait for response. 'all': deliver all at once.",
+                one_of("steeringMode", &modes, "one-at-a-time"),
+                &modes,
+            ),
+            item(
+                "follow-up-mode",
+                "Follow-up mode",
+                &format!(
+                    "{follow_up} queues follow-up messages until agent stops. 'one-at-a-time': deliver one, wait for response. 'all': deliver all at once."
+                ),
+                one_of("followUpMode", &modes, "one-at-a-time"),
+                &modes,
+            ),
+            item(
+                "transport",
+                "Transport",
+                "Preferred transport for providers that support multiple transports",
+                one_of(
+                    "transport",
+                    &["sse", "websocket", "websocket-cached", "auto"],
+                    "auto",
+                ),
+                &["sse", "websocket", "websocket-cached", "auto"],
+            ),
+            item(
+                "share-destination",
+                "Session share destination",
+                "Where to upload sessions with /share (auto prefers Radius when authenticated, otherwise GitHub Gist)",
+                one_of("sessionShareDestination", &["gist", "radius"], "auto"),
+                &["auto", "gist", "radius"],
+            ),
+            // shortcut: shows the default; startup declines an `httpIdleTimeoutMs` setting.
+            item(
+                "http-idle-timeout",
+                "HTTP idle timeout",
+                "Maximum idle gap while waiting for HTTP headers or body chunks. Disable for local models that pause longer than five minutes.",
+                "5 min".into(),
+                &["30 sec", "1 min", "2 min", "5 min", "disabled"],
+            ),
+            item(
+                "cache-warming-mode",
+                "Cache warming",
+                "off; streaming while the agent runs; idle also between runs while continuation stays profitable",
+                one_of("cacheWarming", &["off", "streaming", "idle"], "idle"),
+                &["off", "streaming", "idle"],
+            ),
+            item(
+                "hide-thinking",
+                "Hide thinking",
+                "Hide thinking blocks in assistant responses",
+                flag("hideThinkingBlock", false),
+                &bools,
+            ),
+            item(
+                "mermaid-rendering",
+                "Mermaid diagrams",
+                "Render Mermaid code blocks as Unicode diagrams",
+                one_of("markdown.mermaid", &["off", "final"], "streaming"),
+                &["off", "final", "streaming"],
+            ),
+            item(
+                "collapse-changelog",
+                "Collapse changelog",
+                "Show condensed changelog after updates",
+                flag("collapseChangelog", false),
+                &bools,
+            ),
+            item(
+                "quiet-startup",
+                "Quiet startup",
+                "Disable verbose printing at startup (header: keep only the startup header)",
+                quiet,
+                &["true", "header", "false"],
+            ),
+            item(
+                "default-project-trust",
+                "Default project trust",
+                "Fallback behavior when no extension or saved trust decision decides project trust",
+                trust.into(),
+                &["Ask", "Always trust", "Never trust"],
+            ),
+            item(
+                "double-escape-action",
+                "Double-escape action",
+                "Action when pressing Escape twice with empty editor",
+                one_of("doubleEscapeAction", &["fork", "none"], "tree"),
+                &["tree", "fork", "none"],
+            ),
+            item(
+                "tree-filter-mode",
+                "Tree filter mode",
+                "Default filter when opening /tree",
+                one_of(
+                    "treeFilterMode",
+                    &["no-tools", "user-only", "labeled-only", "all"],
+                    "default",
+                ),
+                &["default", "no-tools", "user-only", "labeled-only", "all"],
+            ),
+            item(
+                "warnings",
+                "Warnings",
+                "Enable or disable individual warnings",
+                "configure".into(),
+                &[],
+            ),
+            item(
+                "notices",
+                "Notices",
+                "Notices about cache misses, cache warming, compaction costs and dropped reasoning",
+                "configure".into(),
+                &[],
+            ),
+            item(
+                "model-thinking",
+                "Default thinking level per model",
+                &format!(
+                    "Override the default thinking level for specific models. {cycle} cycles in-session."
+                ),
+                overrides,
+                &[],
+            ),
+            item(
+                "tui-mode",
+                "TUI mode",
+                "Interface layout; regular mode uses the terminal's normal scrollback",
+                self.tui_mode_name().into(),
+                &["regular", "fullscreen"],
+            ),
+            item(
+                "fullscreen-exit-output",
+                "Fullscreen exit output",
+                "Print the transcript or only a session resume hint when exiting fullscreen mode",
+                one_of("fullscreenExitOutput", &["resume-hint"], "transcript"),
+                &["transcript", "resume-hint"],
+            ),
+            item(
+                "fullscreen-scrollbar",
+                "Fullscreen scrollbar",
+                "Scrollbar behavior in fullscreen mode; has no effect in regular mode",
+                one_of("fullscreenScrollbar", &["always", "hidden"], "auto"),
+                &["auto", "always", "hidden"],
+            ),
+            item(
+                "fullscreen-copy-on-select",
+                "Fullscreen copy on select",
+                &format!(
+                    "Automatically copy selected text in fullscreen mode; disable to copy selections with {copy}"
+                ),
+                flag("fullscreenCopyOnSelect", true),
+                &bools,
+            ),
+            item(
+                "fullscreen-wheel-scroll-lines",
+                "Fullscreen wheel scrolling",
+                "Lines per mouse-wheel event in fullscreen mode; 'auto' speeds up fast wheel spins where the terminal does not",
+                wheel.map_or("auto".into(), |n| n.to_string()),
+                &[],
+            ),
+            item(
+                "theme",
+                "Theme",
+                "Color theme for the interface",
+                at("theme")
+                    .as_str()
+                    .unwrap_or(theme::SYSTEM_THEME_NAME)
+                    .into(),
+                &[],
+            ),
+        ];
+        // No "Show images" or "Image width": `prepare` declines terminals with images.
+        items[30].values = wheel_values;
+        let token = self.selector_tokens.get() + 1;
+        let (weak, weak2) = (self.weak(), self.weak());
+        let view = Rc::new(selectors::SettingsView::new(
+            items,
+            Rc::new(move |id: &str, value: &str| {
+                weak.upgrade().is_some_and(|m| m.change_setting(id, value))
+            }),
+            Rc::new(move || {
+                if let Some(m) = weak2.upgrade() {
+                    m.selector_done(token);
+                    m.ui().request_render(false);
+                }
+            }),
+        ));
+        self.show_selector(token, view.clone(), view);
+    }
+
+    fn tui_mode_name(&self) -> &'static str {
+        match self.ui().mode() {
+            TuiMode::Regular => "regular",
+            TuiMode::Fullscreen => "fullscreen",
+        }
+    }
+
+    /// The settings view's `onChange(id, value)`: the setting saved and applied. A change this port does not apply
+    /// keeps the old value and says so.
+    fn change_setting(&self, id: &str, value: &str) -> bool {
+        let on = value == "true";
+        let write = |key: &str, v: serde_json::Value| self.write_settings(&[(key, v)]);
+        match id {
+            // Read at the next startup, or by commands this port does not run yet.
+            "auto-resize-images" => write("images.autoResize", on.into()),
+            "block-images" => write("images.blockImages", on.into()),
+            "skill-commands" => write("enableSkillCommands", on.into()),
+            "transport" => write("transport", value.into()),
+            "share-destination" => write("sessionShareDestination", value.into()),
+            "collapse-changelog" => write("collapseChangelog", on.into()),
+            "quiet-startup" => write(
+                "quietStartup",
+                if value == "header" {
+                    value.into()
+                } else {
+                    on.into()
+                },
+            ),
+            "default-project-trust" => write(
+                "defaultProjectTrust",
+                match value {
+                    "Always trust" => "always",
+                    "Never trust" => "never",
+                    _ => "ask",
+                }
+                .into(),
+            ),
+            "tree-filter-mode" => write("treeFilterMode", value.into()),
+            "show-hardware-cursor" => {
+                write("showHardwareCursor", on.into());
+                self.ui().set_show_hardware_cursor(on);
+            }
+            "editor-padding" => {
+                let padding = value.parse::<f64>().unwrap_or(0.0);
+                write("editorPaddingX", (padding as u64).into());
+                self.editor.set_padding_x(padding);
+            }
+            "clear-on-shrink" => {
+                write("terminal.clearOnShrink", on.into());
+                self.ui().set_clear_on_shrink(on);
+                if !on && self.active_status_indicator.borrow().is_none() {
+                    self.status_container.clear();
+                }
+            }
+            "tui-mode" => {
+                let mode = if value == "regular" {
+                    TuiMode::Regular
+                } else {
+                    TuiMode::Fullscreen
+                };
+                self.switch_tui_mode(mode, true);
+                write("tuiMode", value.into());
+                if self.active_status_indicator.borrow().is_none() {
+                    self.status_container.clear();
+                }
+                self.show_status(&format!("TUI mode: {value}"));
+            }
+            // shortcut: the other settings (and the submenus) change what this port renders or sends.
+            _ => {
+                self.show_warning(
+                    "Changing this setting is not ported to the Rust TUI yet (unset PI_RUST_TUI to use pi).",
+                );
+                return false;
+            }
+        }
+        true
+    }
+
     /// Fields set on the global settings file as it is on disk (new keys last, as on a JS object); a dotted key sets
     /// a field of a nested object.
     fn write_settings(&self, fields: &[(&str, serde_json::Value)]) {
@@ -1742,20 +2174,7 @@ impl Mode {
             .and_then(|t| serde_json::from_str(config::json::strip_bom(t)).ok())
             .unwrap_or_default();
         for (key, value) in fields {
-            let mut target = &mut settings;
-            let mut path = key.split('.').peekable();
-            while let Some(part) = path.next() {
-                if path.peek().is_none() {
-                    target.insert(part.to_string(), value.clone());
-                    break;
-                }
-                let next = target.entry(part).or_insert_with(|| serde_json::json!({}));
-                if !next.is_object() {
-                    *next = serde_json::json!({});
-                }
-                // INFALLIBLE: made an object just above.
-                target = next.as_object_mut().expect("object");
-            }
+            set_field(&mut settings, key, value.clone());
         }
         if let Ok(text) = serde_json::to_string_pretty(&serde_json::Value::Object(settings)) {
             let _ = std::fs::write(&path, text);
@@ -3204,6 +3623,9 @@ impl Mode {
         let show_hardware_cursor = previous.get_show_hardware_cursor();
         let clear_on_shrink = previous.get_clear_on_shrink();
         let on_debug = previous.on_debug.borrow().clone();
+        if let Some(state) = previous.capture_render_state() {
+            *self.main_screen_render_state.borrow_mut() = Some(state);
+        }
         previous.stop(StopOptions {
             preserve_screen: true,
         });
@@ -3214,6 +3636,9 @@ impl Mode {
         next.set_show_hardware_cursor(show_hardware_cursor);
         next.set_clear_on_shrink(clear_on_shrink);
         *next.on_debug.borrow_mut() = on_debug;
+        if let Some(state) = self.main_screen_render_state.borrow().as_ref() {
+            next.restore_render_state(state);
+        }
         self.ui.set(next.clone());
         self.mount(&next, components);
         next.invalidate();
@@ -3406,6 +3831,21 @@ pub fn run(plan: Plan, prepared: Prepared, ctx: Context) -> ! {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn settings_fields_keep_order_and_nest() {
+        let mut settings: serde_json::Map<String, serde_json::Value> =
+            serde_json::from_str(r#"{"a": 1, "terminal": 2}"#).unwrap();
+        set_field(&mut settings, "quietStartup", true.into());
+        set_field(&mut settings, "terminal.clearOnShrink", true.into());
+        set_field(&mut settings, "images.autoResize", false.into());
+        set_field(&mut settings, "a", 3.into());
+        let text = serde_json::to_string(&settings).unwrap();
+        assert_eq!(
+            text,
+            r#"{"a":3,"terminal":{"clearOnShrink":true},"quietStartup":true,"images":{"autoResize":false}}"#
+        );
+    }
 
     #[test]
     fn path_command_argument_takes_the_first_word_or_quoted_text() {

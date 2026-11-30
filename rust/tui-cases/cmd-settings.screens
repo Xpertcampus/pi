@@ -1,0 +1,624 @@
+# snapshot view
+size 100x50
+active alternate
+cursor 48 101 hidden
+modes bracketed-paste mouse=any mouse-encoding=SGR focus-events no-autowrap
+title π - proj
+text
+  1|
+  2| ▀▀█  v<VERSION>                                                                                        
+  3| █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more               
+  4| Press ctrl+o to show full startup help and loaded resources.                                       
+  5|                                                                                                    
+  6| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+  7|
+  8|
+  9| Warning: fd not found. Offline mode enabled, skipping download.                                    
+ 10| Warning: ripgrep not found. Offline mode enabled, skipping download.                               
+ 11|
+ 12|
+ 13|
+ 14|
+ 15|
+ 16|
+ 17|
+ 18|
+ 19|
+ 20|
+ 21|
+ 22|
+ 23|
+ 24|
+ 25|
+ 26|
+ 27|
+ 28|
+ 29|
+ 30|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 31|>                                                                                                   
+ 32|
+ 33|→ Auto-compact                      true
+ 34|  Auto-resize images                true
+ 35|  Block images                      false
+ 36|  Skill commands                    true
+ 37|  Show hardware cursor              false
+ 38|  Editor padding                    0
+ 39|  Output padding                    1
+ 40|  Autocomplete max items            5
+ 41|  Clear on shrink                   false
+ 42|  Terminal progress                 false
+ 43|  (1/32)
+ 44|
+ 45|  Automatically compact context when it gets too large
+ 46|
+ 47|  Type to search · enter/space to change · escape/ctrl+c to cancel
+ 48|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 49|~/proj
+ 50|0.0%/128k (auto)                                                                              fake-1
+attrs
+2: 1-1 fg=p174 bg=p67; 2-3 fg=p174; 6-11 fg=p244
+3: 1-2 fg=p67; 4-4 fg=p179; 6-11 fg=p244; 12-24 fg=p247; 25-37 fg=p244; 38-51 fg=p247; 52-52 fg=p244; 53-64 fg=p247; 65-65 fg=p244; 66-73 fg=p247; 74-79 fg=p244; 80-84 fg=p247
+4: 1-60 fg=p244
+6: 1-85 fg=p244
+9: 1-63 fg=p142
+10: 1-68 fg=p142
+30: 0-99 fg=p69
+31: 2-2 inverse
+33: 0-33 fg=p170; 36-39 fg=p170
+34: 36-39 fg=p247
+35: 36-40 fg=p247
+36: 36-39 fg=p247
+37: 36-40 fg=p247
+38: 36-36 fg=p247
+39: 36-36 fg=p247
+40: 36-36 fg=p247
+41: 36-40 fg=p247
+42: 36-40 fg=p247
+43: 0-7 fg=p244
+45: 0-53 fg=p244
+47: 0-65 fg=p244
+48: 0-99 fg=p69
+49: 0-5 fg=p244
+50: 0-99 fg=p244
+# snapshot paged
+size 100x50
+active alternate
+cursor 45 30 hidden
+modes bracketed-paste mouse=any mouse-encoding=SGR focus-events no-autowrap
+title π - proj
+text
+  1|
+  2| ▀▀█  v<VERSION>                                                                                        
+  3| █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more               
+  4| Press ctrl+o to show full startup help and loaded resources.                                       
+  5|                                                                                                    
+  6| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+  7|
+  8|
+  9| Warning: fd not found. Offline mode enabled, skipping download.                                    
+ 10| Warning: ripgrep not found. Offline mode enabled, skipping download.                               
+ 11|
+ 12|
+ 13|
+ 14|
+ 15|
+ 16|
+ 17|
+ 18|
+ 19|
+ 20|
+ 21|
+ 22|
+ 23|
+ 24|
+ 25|
+ 26|
+ 27|
+ 28|
+ 29|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 30|>                                                                                                   
+ 31|
+ 32|  Editor padding                    0
+ 33|  Output padding                    1
+ 34|  Autocomplete max items            5
+ 35|  Clear on shrink                   false
+ 36|  Terminal progress                 false
+ 37|→ Steering mode                     one-at-a-time
+ 38|  Follow-up mode                    one-at-a-time
+ 39|  Transport                         auto
+ 40|  Session share destination         auto
+ 41|  HTTP idle timeout                 5 min
+ 42|  (11/32)
+ 43|
+ 44|  Enter while streaming queues steering messages. 'one-at-a-time': deliver one, wait for response.
+ 45|  'all': deliver all at once.
+ 46|
+ 47|  Type to search · enter/space to change · escape/ctrl+c to cancel
+ 48|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 49|~/proj
+ 50|0.0%/128k (auto)                                                                              fake-1
+attrs
+2: 1-1 fg=p174 bg=p67; 2-3 fg=p174; 6-11 fg=p244
+3: 1-2 fg=p67; 4-4 fg=p179; 6-11 fg=p244; 12-24 fg=p247; 25-37 fg=p244; 38-51 fg=p247; 52-52 fg=p244; 53-64 fg=p247; 65-65 fg=p244; 66-73 fg=p247; 74-79 fg=p244; 80-84 fg=p247
+4: 1-60 fg=p244
+6: 1-85 fg=p244
+9: 1-63 fg=p142
+10: 1-68 fg=p142
+29: 0-99 fg=p69
+30: 2-2 inverse
+32: 36-36 fg=p247
+33: 36-36 fg=p247
+34: 36-36 fg=p247
+35: 36-40 fg=p247
+36: 36-40 fg=p247
+37: 0-33 fg=p170; 36-48 fg=p170
+38: 36-48 fg=p247
+39: 36-39 fg=p247
+40: 36-39 fg=p247
+41: 36-40 fg=p247
+42: 0-8 fg=p244
+44: 0-97 fg=p244
+45: 0-28 fg=p244
+47: 0-65 fg=p244
+48: 0-99 fg=p69
+49: 0-5 fg=p244
+50: 0-99 fg=p244
+# snapshot search
+size 100x50
+active alternate
+cursor 41 101 hidden
+modes bracketed-paste mouse=any mouse-encoding=SGR focus-events no-autowrap
+title π - proj
+text
+  1|
+  2| ▀▀█  v<VERSION>                                                                                        
+  3| █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more               
+  4| Press ctrl+o to show full startup help and loaded resources.                                       
+  5|                                                                                                    
+  6| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+  7|
+  8|
+  9| Warning: fd not found. Offline mode enabled, skipping download.                                    
+ 10| Warning: ripgrep not found. Offline mode enabled, skipping download.                               
+ 11|
+ 12|
+ 13|
+ 14|
+ 15|
+ 16|
+ 17|
+ 18|
+ 19|
+ 20|
+ 21|
+ 22|
+ 23|
+ 24|
+ 25|
+ 26|
+ 27|
+ 28|
+ 29|
+ 30|
+ 31|
+ 32|
+ 33|
+ 34|
+ 35|
+ 36|
+ 37|
+ 38|
+ 39|
+ 40|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 41|> quiet                                                                                             
+ 42|
+ 43|→ Quiet startup                     false
+ 44|
+ 45|  Disable verbose printing at startup (header: keep only the startup header)
+ 46|
+ 47|  Type to search · enter/space to change · escape/ctrl+c to cancel
+ 48|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 49|~/proj
+ 50|0.0%/128k (auto)                                                                              fake-1
+attrs
+2: 1-1 fg=p174 bg=p67; 2-3 fg=p174; 6-11 fg=p244
+3: 1-2 fg=p67; 4-4 fg=p179; 6-11 fg=p244; 12-24 fg=p247; 25-37 fg=p244; 38-51 fg=p247; 52-52 fg=p244; 53-64 fg=p247; 65-65 fg=p244; 66-73 fg=p247; 74-79 fg=p244; 80-84 fg=p247
+4: 1-60 fg=p244
+6: 1-85 fg=p244
+9: 1-63 fg=p142
+10: 1-68 fg=p142
+40: 0-99 fg=p69
+41: 7-7 inverse
+43: 0-33 fg=p170; 36-40 fg=p170
+45: 0-75 fg=p244
+47: 0-65 fg=p244
+48: 0-99 fg=p69
+49: 0-5 fg=p244
+50: 0-99 fg=p244
+# snapshot changed
+size 100x50
+active alternate
+cursor 43 41 hidden
+modes bracketed-paste mouse=any mouse-encoding=SGR focus-events no-autowrap
+title π - proj
+text
+  1|
+  2| ▀▀█  v<VERSION>                                                                                        
+  3| █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more               
+  4| Press ctrl+o to show full startup help and loaded resources.                                       
+  5|                                                                                                    
+  6| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+  7|
+  8|
+  9| Warning: fd not found. Offline mode enabled, skipping download.                                    
+ 10| Warning: ripgrep not found. Offline mode enabled, skipping download.                               
+ 11|
+ 12|
+ 13|
+ 14|
+ 15|
+ 16|
+ 17|
+ 18|
+ 19|
+ 20|
+ 21|
+ 22|
+ 23|
+ 24|
+ 25|
+ 26|
+ 27|
+ 28|
+ 29|
+ 30|
+ 31|
+ 32|
+ 33|
+ 34|
+ 35|
+ 36|
+ 37|
+ 38|
+ 39|
+ 40|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 41|> quiet                                                                                             
+ 42|
+ 43|→ Quiet startup                     true
+ 44|
+ 45|  Disable verbose printing at startup (header: keep only the startup header)
+ 46|
+ 47|  Type to search · enter/space to change · escape/ctrl+c to cancel
+ 48|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 49|~/proj
+ 50|0.0%/128k (auto)                                                                              fake-1
+attrs
+2: 1-1 fg=p174 bg=p67; 2-3 fg=p174; 6-11 fg=p244
+3: 1-2 fg=p67; 4-4 fg=p179; 6-11 fg=p244; 12-24 fg=p247; 25-37 fg=p244; 38-51 fg=p247; 52-52 fg=p244; 53-64 fg=p247; 65-65 fg=p244; 66-73 fg=p247; 74-79 fg=p244; 80-84 fg=p247
+4: 1-60 fg=p244
+6: 1-85 fg=p244
+9: 1-63 fg=p142
+10: 1-68 fg=p142
+40: 0-99 fg=p69
+41: 7-7 inverse
+43: 0-33 fg=p170; 36-39 fg=p170
+45: 0-75 fg=p244
+47: 0-65 fg=p244
+48: 0-99 fg=p69
+49: 0-5 fg=p244
+50: 0-99 fg=p244
+# snapshot padded
+size 100x50
+active alternate
+cursor 47 2 hidden
+modes bracketed-paste mouse=any mouse-encoding=SGR focus-events no-autowrap
+title π - proj
+text
+  1|
+  2| ▀▀█  v<VERSION>                                                                                        
+  3| █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more               
+  4| Press ctrl+o to show full startup help and loaded resources.                                       
+  5|                                                                                                    
+  6| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+  7|
+  8|
+  9| Warning: fd not found. Offline mode enabled, skipping download.                                    
+ 10| Warning: ripgrep not found. Offline mode enabled, skipping download.                               
+ 11|
+ 12|
+ 13|
+ 14|
+ 15|
+ 16|
+ 17|
+ 18|
+ 19|
+ 20|
+ 21|
+ 22|
+ 23|
+ 24|
+ 25|
+ 26|
+ 27|
+ 28|
+ 29|
+ 30|
+ 31|
+ 32|
+ 33|
+ 34|
+ 35|
+ 36|
+ 37|
+ 38|
+ 39|
+ 40|
+ 41|
+ 42|
+ 43|
+ 44|
+ 45|
+ 46|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 47|                                                                                                    
+ 48|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 49|~/proj
+ 50|0.0%/128k (auto)                                                                              fake-1
+attrs
+2: 1-1 fg=p174 bg=p67; 2-3 fg=p174; 6-11 fg=p244
+3: 1-2 fg=p67; 4-4 fg=p179; 6-11 fg=p244; 12-24 fg=p247; 25-37 fg=p244; 38-51 fg=p247; 52-52 fg=p244; 53-64 fg=p247; 65-65 fg=p244; 66-73 fg=p247; 74-79 fg=p244; 80-84 fg=p247
+4: 1-60 fg=p244
+6: 1-85 fg=p244
+9: 1-63 fg=p142
+10: 1-68 fg=p142
+46: 0-99 fg=p242
+47: 1-1 inverse
+48: 0-99 fg=p242
+49: 0-5 fg=p244
+50: 0-99 fg=p244
+# snapshot settings
+size 100x50
+active alternate
+cursor 47 2 hidden
+modes bracketed-paste mouse=any mouse-encoding=SGR focus-events no-autowrap
+title π - proj
+text
+  1|
+  2| ▀▀█  v<VERSION>                                                                                        
+  3| █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more               
+  4| Press ctrl+o to show full startup help and loaded resources.                                       
+  5|                                                                                                    
+  6| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+  7|
+  8|
+  9| Warning: fd not found. Offline mode enabled, skipping download.                                    
+ 10| Warning: ripgrep not found. Offline mode enabled, skipping download.                               
+ 11|
+ 12|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 13| $ cat .pi-agent/settings.json; echo done-$((1+1))                                                  
+ 14|                                                                                                    
+ 15| {                                                                                                  
+ 16|   "lastChangelogVersion": "<VERSION>",                                                                 
+ 17|   "quietStartup": true,                                                                            
+ 18|   "editorPaddingX": 1,                                                                             
+ 19|   "terminal": {                                                                                    
+ 20|     "clearOnShrink": true                                                                          
+ 21|   }                                                                                                
+ 22| }done-2                                                                                            
+ 23|                                                                                                    
+ 24|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 25|
+ 26|
+ 27|
+ 28|
+ 29|
+ 30|
+ 31|
+ 32|
+ 33|
+ 34|
+ 35|
+ 36|
+ 37|
+ 38|
+ 39|
+ 40|
+ 41|
+ 42|
+ 43|
+ 44|
+ 45|
+ 46|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 47|                                                                                                    
+ 48|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 49|~/proj
+ 50|0.0%/128k (auto)                                                                              fake-1
+attrs
+2: 1-1 fg=p174 bg=p67; 2-3 fg=p174; 6-11 fg=p244
+3: 1-2 fg=p67; 4-4 fg=p179; 6-11 fg=p244; 12-24 fg=p247; 25-37 fg=p244; 38-51 fg=p247; 52-52 fg=p244; 53-64 fg=p247; 65-65 fg=p244; 66-73 fg=p247; 74-79 fg=p244; 80-84 fg=p247
+4: 1-60 fg=p244
+6: 1-85 fg=p244
+9: 1-63 fg=p142
+10: 1-68 fg=p142
+12: 0-99 fg=p34
+13: 1-49 fg=p34 bold
+15: 1-1 fg=p247
+16: 1-34 fg=p247
+17: 1-23 fg=p247
+18: 1-22 fg=p247
+19: 1-15 fg=p247
+20: 1-25 fg=p247
+21: 1-3 fg=p247
+22: 1-7 fg=p247
+24: 0-99 fg=p34
+46: 0-99 fg=p242
+47: 1-1 inverse
+48: 0-99 fg=p242
+49: 0-5 fg=p244
+50: 0-99 fg=p244
+# snapshot switched
+size 100x50
+active normal
+cursor 38 101 hidden
+modes bracketed-paste
+title π - proj
+text
+  1|
+  2| ▀▀█  v<VERSION>                                                                                        
+  3| █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more               
+  4| Press ctrl+o to show full startup help and loaded resources.                                       
+  5|                                                                                                    
+  6| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+  7|
+  8|
+  9| Warning: fd not found. Offline mode enabled, skipping download.                                    
+ 10| Warning: ripgrep not found. Offline mode enabled, skipping download.                               
+ 11|
+ 12|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 13| $ cat .pi-agent/settings.json; echo done-$((1+1))                                                  
+ 14|                                                                                                    
+ 15| {                                                                                                  
+ 16|   "lastChangelogVersion": "<VERSION>",                                                                 
+ 17|   "quietStartup": true,                                                                            
+ 18|   "editorPaddingX": 1,                                                                             
+ 19|   "terminal": {                                                                                    
+ 20|     "clearOnShrink": true                                                                          
+ 21|   }                                                                                                
+ 22| }done-2                                                                                            
+ 23|                                                                                                    
+ 24|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 25|
+ 26| TUI mode: regular                                                                                  
+ 27|
+ 28|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 29|> tui mode                                                                                          
+ 30|
+ 31|→ TUI mode                          regular
+ 32|
+ 33|  Interface layout; regular mode uses the terminal's normal scrollback
+ 34|
+ 35|  Type to search · enter/space to change · escape/ctrl+c to cancel
+ 36|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 37|~/proj
+ 38|0.0%/128k (auto)                                                                              fake-1
+ 39|
+ 40|
+ 41|
+ 42|
+ 43|
+ 44|
+ 45|
+ 46|
+ 47|
+ 48|
+ 49|
+ 50|
+attrs
+2: 1-1 fg=p174 bg=p67; 2-3 fg=p174; 6-11 fg=p244
+3: 1-2 fg=p67; 4-4 fg=p179; 6-11 fg=p244; 12-24 fg=p247; 25-37 fg=p244; 38-51 fg=p247; 52-52 fg=p244; 53-64 fg=p247; 65-65 fg=p244; 66-73 fg=p247; 74-79 fg=p244; 80-84 fg=p247
+4: 1-60 fg=p244
+6: 1-85 fg=p244
+9: 1-63 fg=p142
+10: 1-68 fg=p142
+12: 0-99 fg=p34
+13: 1-49 fg=p34 bold
+15: 1-1 fg=p247
+16: 1-34 fg=p247
+17: 1-23 fg=p247
+18: 1-22 fg=p247
+19: 1-15 fg=p247
+20: 1-25 fg=p247
+21: 1-3 fg=p247
+22: 1-7 fg=p247
+24: 0-99 fg=p34
+26: 1-17 fg=p244
+28: 0-99 fg=p69
+29: 10-10 inverse
+31: 0-33 fg=p170; 36-42 fg=p170
+33: 0-69 fg=p244
+35: 0-65 fg=p244
+36: 0-99 fg=p69
+37: 0-5 fg=p244
+38: 0-99 fg=p244
+scrollback 0
+# snapshot exit
+size 100x50
+active normal
+cursor 34 1 visible
+modes 
+title π - proj
+text
+  1|
+  2| ▀▀█  v<VERSION>                                                                                        
+  3| █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more               
+  4| Press ctrl+o to show full startup help and loaded resources.                                       
+  5|                                                                                                    
+  6| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+  7|
+  8|
+  9| Warning: fd not found. Offline mode enabled, skipping download.                                    
+ 10| Warning: ripgrep not found. Offline mode enabled, skipping download.                               
+ 11|
+ 12|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 13| $ cat .pi-agent/settings.json; echo done-$((1+1))                                                  
+ 14|                                                                                                    
+ 15| {                                                                                                  
+ 16|   "lastChangelogVersion": "<VERSION>",                                                                 
+ 17|   "quietStartup": true,                                                                            
+ 18|   "editorPaddingX": 1,                                                                             
+ 19|   "terminal": {                                                                                    
+ 20|     "clearOnShrink": true                                                                          
+ 21|   }                                                                                                
+ 22| }done-2                                                                                            
+ 23|                                                                                                    
+ 24|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 25|
+ 26| TUI mode: regular                                                                                  
+ 27|
+ 28|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 29|                                                                                                    
+ 30|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 31|~/proj
+ 32|0.0%/128k (auto)                                                                              fake-1
+ 33|
+ 34|
+ 35|
+ 36|
+ 37|
+ 38|
+ 39|
+ 40|
+ 41|
+ 42|
+ 43|
+ 44|
+ 45|
+ 46|
+ 47|
+ 48|
+ 49|
+ 50|
+attrs
+2: 1-1 fg=p174 bg=p67; 2-3 fg=p174; 6-11 fg=p244
+3: 1-2 fg=p67; 4-4 fg=p179; 6-11 fg=p244; 12-24 fg=p247; 25-37 fg=p244; 38-51 fg=p247; 52-52 fg=p244; 53-64 fg=p247; 65-65 fg=p244; 66-73 fg=p247; 74-79 fg=p244; 80-84 fg=p247
+4: 1-60 fg=p244
+6: 1-85 fg=p244
+9: 1-63 fg=p142
+10: 1-68 fg=p142
+12: 0-99 fg=p34
+13: 1-49 fg=p34 bold
+15: 1-1 fg=p247
+16: 1-34 fg=p247
+17: 1-23 fg=p247
+18: 1-22 fg=p247
+19: 1-15 fg=p247
+20: 1-25 fg=p247
+21: 1-3 fg=p247
+22: 1-7 fg=p247
+24: 0-99 fg=p34
+26: 1-17 fg=p244
+28: 0-99 fg=p242
+30: 0-99 fg=p242
+31: 0-5 fg=p244
+32: 0-99 fg=p244
+scrollback 0

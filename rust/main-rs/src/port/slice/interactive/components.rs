@@ -543,6 +543,12 @@ impl CustomEditor {
         })
     }
 
+    /// `setPaddingX(padding)`.
+    pub fn set_padding_x(&self, padding: f64) {
+        self.inner.borrow_mut().set_padding_x(padding);
+        self.ui.get().request_render(false);
+    }
+
     /// `setAutocompleteProvider(provider)`.
     pub fn set_autocomplete_provider(&self, provider: Box<dyn Provider>) {
         self.inner.borrow_mut().set_provider(provider);

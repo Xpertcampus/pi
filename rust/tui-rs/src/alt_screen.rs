@@ -301,7 +301,7 @@ pub(crate) fn do_render(tui: &Tui) {
 
 /// The viewport's input listener, as far as this port goes: focus reports and mouse reports are consumed, and so
 /// are the `tui.altScreen.*` keys (their scrolling and search are not ported).
-pub(crate) fn handle_viewport_input(_tui: &Tui, data: &[u16]) -> ListenerResult {
+pub(crate) fn handle_viewport_input(tui: &Tui, data: &[u16]) -> ListenerResult {
     let text = String::from_utf16_lossy(data);
     if text == "\x1b[I" || text == "\x1b[O" {
         return ListenerResult::Consume;
@@ -309,8 +309,17 @@ pub(crate) fn handle_viewport_input(_tui: &Tui, data: &[u16]) -> ListenerResult 
     if is_mouse_sequence(&text) {
         return ListenerResult::Consume;
     }
-    const VIEWPORT_KEYS: [&str; 7] = [
-        "ctrl+shift+f",
+    if keys::matches_key(&text, "ctrl+shift+f") {
+        return ListenerResult::Consume;
+    }
+    // shouldDeferViewportInput(): a focused component that captures viewport keys gets them instead.
+    if tui
+        .get_focused_component()
+        .is_some_and(|c| c.captures_viewport_input())
+    {
+        return ListenerResult::Pass;
+    }
+    const VIEWPORT_KEYS: [&str; 6] = [
         "pageUp",
         "pageDown",
         "ctrl+shift+up",
@@ -318,8 +327,8 @@ pub(crate) fn handle_viewport_input(_tui: &Tui, data: &[u16]) -> ListenerResult 
         "ctrl+shift+down",
         "ctrl+down",
     ];
-    // shortcut: `shouldDeferViewportInput` (a focused component capturing viewport keys) and the search keys apply
-    // once search and overlays are ported; the defaults above match the keybindings without user overrides.
+    // shortcut: the search keys and focused overlays apply once search and overlays are ported; the defaults above
+    // match the keybindings without user overrides.
     if VIEWPORT_KEYS
         .iter()
         .chain(&["ctrl+home", "ctrl+end"])

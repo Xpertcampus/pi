@@ -2,7 +2,8 @@
 //! (`components/thinking-selector.ts`), `UserMessageSelectorComponent` (`components/user-message-selector.ts`) and
 //! `TrustSelectorComponent` (`components/trust-selector.ts`), `OAuthSelectorComponent` in logout mode
 //! (`components/oauth-selector.ts`), `ExtensionSelectorComponent` (`components/extension-selector.ts`) and
-//! `ModelSelectorComponent` (`components/model-selector.ts`, with `model-search.ts`).
+//! `ModelSelectorComponent` (`components/model-selector.ts`, with `model-search.ts`) and the list of
+//! `SettingsSelectorComponent` (`components/settings-selector.ts`, pi-tui's `SettingsList` with search).
 
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
@@ -23,6 +24,8 @@ use super::trust::{TrustEntry, TrustOption};
 type Pick = Rc<dyn Fn(String)>;
 /// A model, and whether to save it as the default.
 type PickModel = Rc<dyn Fn(&Model, bool)>;
+/// A setting's id and new value; false keeps the old value.
+type ChangeSetting = Rc<dyn Fn(&str, &str) -> bool>;
 
 /// `LEVEL_DESCRIPTIONS`.
 fn level_description(level: &str) -> &'static str {
@@ -975,6 +978,207 @@ impl Component for ModelSelector {
     }
 }
 
+/// A `SettingItem`: `values` cycle on Enter or Space; an item without them opens a submenu in the original.
+pub struct SettingItem {
+    pub id: &'static str,
+    pub label: &'static str,
+    pub description: String,
+    pub current: String,
+    pub values: Vec<String>,
+}
+
+/// Rows of the settings list at once.
+const SETTINGS_MAX_VISIBLE: usize = 10;
+
+/// `SettingsSelectorComponent`: pi-tui's `SettingsList` (search on, 10 rows) between borders. `on_change(id, value)`
+/// returns false to keep the old value (a change this port does not apply).
+/// shortcut: no submenus (warnings, notices, per-model thinking levels, theme): activating one calls `on_change`
+/// with an empty value, which says so.
+pub struct SettingsView {
+    items: RefCell<Vec<SettingItem>>,
+    search: Rc<Field>,
+    filtered: RefCell<Vec<usize>>,
+    selected: Cell<usize>,
+    on_change: ChangeSetting,
+    on_cancel: Rc<dyn Fn()>,
+}
+
+impl SettingsView {
+    pub fn new(items: Vec<SettingItem>, on_change: ChangeSetting, on_cancel: Rc<dyn Fn()>) -> Self {
+        SettingsView {
+            filtered: RefCell::new((0..items.len()).collect()),
+            items: RefCell::new(items),
+            search: Field::new(),
+            selected: Cell::new(0),
+            on_change,
+            on_cancel,
+        }
+    }
+
+    /// `updateValue(id, value)`.
+    pub fn update_value(&self, id: &str, value: &str) {
+        if let Some(item) = self.items.borrow_mut().iter_mut().find(|i| i.id == id) {
+            item.current = value.to_string();
+        }
+    }
+
+    /// `activateItem()`: the next value, kept when `on_change` takes it.
+    fn activate(&self) {
+        let Some(&index) = self.filtered.borrow().get(self.selected.get()) else {
+            return;
+        };
+        let (id, next) = {
+            let items = self.items.borrow();
+            let item = &items[index];
+            let next = (item.values.iter().position(|v| *v == item.current))
+                .map_or(0, |i| (i + 1) % item.values.len().max(1));
+            (item.id, item.values.get(next).cloned().unwrap_or_default())
+        };
+        if (self.on_change)(id, &next) && !next.is_empty() {
+            self.update_value(id, &next);
+        }
+    }
+
+    /// `renderMainList(width)`.
+    fn list(&self, width: f64) -> Vec<String> {
+        let t = theme::theme();
+        let width_of = tui_rs::utils::width_of;
+        let truncate = |text: &str, max: f64, ellipsis: &str| {
+            tui_rs::utils::truncate_to_width(text.into(), max, Some(ellipsis.into()), None)
+                .unwrap_or_default()
+        };
+        let mut lines = self.search.render(width);
+        lines.push(String::new());
+        let items = self.items.borrow();
+        let filtered = self.filtered.borrow();
+        if filtered.is_empty() {
+            lines.push(truncate(
+                &t.fg("dim", "  No matching settings"),
+                width,
+                "...",
+            ));
+        } else {
+            let (selected, count) = (self.selected.get(), filtered.len());
+            let start = (selected as i64 - (SETTINGS_MAX_VISIBLE / 2) as i64)
+                .min(count as i64 - SETTINGS_MAX_VISIBLE as i64)
+                .max(0) as usize;
+            let end = (start + SETTINGS_MAX_VISIBLE).min(count);
+            let max_label = items
+                .iter()
+                .map(|i| width_of(i.label))
+                .fold(0.0, f64::max)
+                .min(36.0);
+            for (i, &index) in filtered.iter().enumerate().take(end).skip(start) {
+                let item = &items[index];
+                let is_selected = i == selected;
+                let prefix = if is_selected {
+                    t.fg("accent", "→ ")
+                } else {
+                    "  ".into()
+                };
+                let padded = format!(
+                    "{}{}",
+                    item.label,
+                    " ".repeat((max_label - width_of(item.label)).max(0.0) as usize)
+                );
+                let label = if is_selected {
+                    t.fg("accent", &padded)
+                } else {
+                    padded
+                };
+                let value_max = width - (width_of(&prefix) + max_label + 2.0) - 2.0;
+                let value = truncate(&item.current, value_max, "");
+                let value = t.fg(if is_selected { "accent" } else { "muted" }, &value);
+                lines.push(truncate(&format!("{prefix}{label}  {value}"), width, "..."));
+            }
+            if start > 0 || end < count {
+                let scroll = format!("  ({}/{count})", selected + 1);
+                lines.push(t.fg("dim", &truncate(&scroll, width - 2.0, "")));
+            }
+            let description = &items[filtered[selected]].description;
+            if !description.is_empty() {
+                lines.push(String::new());
+                let wrapped = tui_rs::utils::wrap_text_with_ansi(description.clone(), width - 4.0);
+                for line in wrapped.unwrap_or_default() {
+                    lines.push(t.fg("dim", &format!("  {line}")));
+                }
+            }
+        }
+        // addHintLine: the confirm keys and Space, then the cancel keys.
+        let keys = |id: &str| tui_rs::editor::default_keys(id).join("/");
+        let hint = format!(
+            "  Type to search · {}/space to change · {} to cancel",
+            keys("tui.select.confirm"),
+            keys("tui.select.cancel")
+        );
+        lines.push(String::new());
+        lines.push(truncate(&t.fg("dim", &hint), width, "..."));
+        lines
+    }
+}
+
+// Not `Focusable` (a plain `Container`): its search field never shows the cursor.
+impl Component for SettingsView {
+    fn render(&self, width: f64) -> Vec<String> {
+        let border = DynamicBorder("border");
+        let mut lines = border.render(width);
+        lines.extend(self.list(width));
+        lines.extend(border.render(width));
+        lines
+    }
+
+    fn accepts_input(&self) -> bool {
+        true
+    }
+
+    fn captures_viewport_input(&self) -> bool {
+        true
+    }
+
+    fn handle_input(&self, data: &[u16]) {
+        let key = String::from_utf16_lossy(data);
+        let (selected, count) = (self.selected.get(), self.filtered.borrow().len());
+        let last = count.saturating_sub(1);
+        let page = |direction: i64| {
+            (selected as i64 + direction * SETTINGS_MAX_VISIBLE as i64).clamp(0, last as i64)
+                as usize
+        };
+        let moved = if key_matches(&key, "tui.select.up") {
+            Some(if selected == 0 { last } else { selected - 1 })
+        } else if key_matches(&key, "tui.select.down") {
+            Some(if selected == last { 0 } else { selected + 1 })
+        } else if key_matches(&key, "tui.select.pageUp") {
+            Some(page(-1))
+        } else if key_matches(&key, "tui.select.pageDown") {
+            Some(page(1))
+        } else {
+            None
+        };
+        if let Some(index) = moved {
+            if count > 0 {
+                self.selected.set(index);
+            }
+        } else if key_matches(&key, "tui.select.confirm")
+            || (key == " " && self.search.get_value().is_empty())
+        {
+            self.activate();
+        } else if key_matches(&key, "tui.select.cancel") {
+            (self.on_cancel)();
+        } else {
+            // Cursor keys leave the query as it is and must not move the selection.
+            let previous = self.search.get_value();
+            self.search.handle_input(data);
+            let query = self.search.get_value();
+            if query != previous {
+                let items = self.items.borrow();
+                let labels: Vec<&str> = items.iter().map(|i| i.label).collect();
+                *self.filtered.borrow_mut() = fuzzy_filter(&labels, &query);
+                self.selected.set(0);
+            }
+        }
+    }
+}
+
 /// `AuthSelectorProvider` of a stored credential: its status is always "configured" from a stored credential.
 pub struct AuthProvider {
     pub id: String,
@@ -1327,6 +1531,45 @@ mod tests {
             *picked.borrow(),
             [("one".to_string(), true), (wrapped, false)]
         );
+    }
+
+    #[test]
+    fn settings_view_cycles_searches_and_keeps_refused_values() {
+        let changes = Rc::new(RefCell::new(Vec::new()));
+        let c = changes.clone();
+        let item = |id, label, current: &str, values: &[&str]| SettingItem {
+            id,
+            label,
+            description: String::new(),
+            current: current.into(),
+            values: values.iter().map(|v| v.to_string()).collect(),
+        };
+        let view = SettingsView::new(
+            vec![
+                item(
+                    "quiet",
+                    "Quiet startup",
+                    "false",
+                    &["true", "header", "false"],
+                ),
+                item("theme", "Theme", "dark", &[]),
+            ],
+            Rc::new(move |id: &str, value: &str| {
+                c.borrow_mut().push(format!("{id}={value}"));
+                id != "theme"
+            }),
+            Rc::new(|| {}),
+        );
+        view.handle_input(&[0x20]); // Space changes while the search is empty
+        view.handle_input(&[0x0d]);
+        for c in "them".encode_utf16() {
+            view.handle_input(&[c]);
+        }
+        view.handle_input(&[0x0d]);
+        let text = super::super::super::ansi::strip_ansi(&view.render(60.0).join("\n"));
+        assert!(text.contains("→ Theme          dark") && !text.contains("Quiet"));
+        assert_eq!(*changes.borrow(), ["quiet=true", "quiet=header", "theme="]);
+        assert_eq!(view.items.borrow()[0].current, "header");
     }
 
     #[test]
