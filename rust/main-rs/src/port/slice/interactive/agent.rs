@@ -15,12 +15,14 @@
 //! read), ends the response as aborted and sends the rest of the run as usual. Batches already queued before the
 //! abort are still shown first, as the original had handled those events before its Escape.
 
+use std::path::Path;
 use std::sync::mpsc::{Receiver, Sender, channel};
 use std::sync::{Arc, Mutex};
 
 use serde_json::{Value, json};
 use tui_rs::runtime::{self, Io};
 
+use super::super::ai;
 use super::super::config::auth::RequestAuth;
 use super::super::config::{Context, Prepared, SessionTarget};
 use super::super::http::Abort;
@@ -41,6 +43,11 @@ pub enum Request {
     ThinkingLevel(String),
     /// `recordBashResult` of a `!` command that ended while the agent was idle: answered with a `stats` message.
     RecordBash(Value),
+    /// `/debug`'s log at `path`: the UI's part, then `agent.state.messages` as JSON lines. Answered with a
+    /// `debug_written` message; a failed write answers nothing, as the original throws before it shows anything.
+    Debug { path: String, head: String },
+    /// `exportToJsonl(path)` with a resolved path: answered with `exported` or `export_failed`.
+    ExportJsonl(String),
 }
 
 /// The UI's side of the worker.
@@ -149,6 +156,17 @@ fn session_stats(session: &session::Session) -> Value {
         "cost": cost,
         "requested": session.requested,
     })
+}
+
+/// `exportSessionToJsonl(sessionManager, path)`: Node's message for a directory or file that cannot be written.
+fn export_jsonl(session: &session::Session, path: &str) -> Result<(), String> {
+    use super::super::tools::path_utils::fs_error;
+    let dir = Path::new(path).parent().unwrap_or(Path::new("/"));
+    if !dir.exists() {
+        std::fs::create_dir_all(dir).map_err(|e| fs_error(&e, "mkdir", dir.to_str()))?;
+    }
+    std::fs::write(path, session.log.serialize_branch())
+        .map_err(|e| fs_error(&e, "open", Some(path)))
 }
 
 /// What the UI shows of the session before any prompt, from [`check`].
@@ -381,6 +399,24 @@ fn work(
             }
             Request::Stats => {
                 send(session_stats(&session));
+                continue;
+            }
+            Request::Debug { path, head } => {
+                let messages = session.messages.iter().map(|m| ai::stringify(m) + "\n");
+                let data: String = std::iter::once(head).chain(messages).collect();
+                if let Some(dir) = Path::new(&path).parent() {
+                    let _ = std::fs::create_dir_all(dir);
+                }
+                if std::fs::write(&path, data).is_ok() {
+                    send(json!({"type": "debug_written", "path": path}));
+                }
+                continue;
+            }
+            Request::ExportJsonl(path) => {
+                send(match export_jsonl(&session, &path) {
+                    Ok(()) => json!({"type": "exported", "path": path}),
+                    Err(error) => json!({"type": "export_failed", "error": error}),
+                });
                 continue;
             }
             Request::New => {

@@ -61,6 +61,9 @@ use super::session::Unsupported;
 /// `APP_TITLE` and `APP_NAME` of the unbranded package.
 const APP_TITLE: &str = "π";
 const APP_NAME: &str = "pi";
+/// What a command or prompt the Rust TUI cannot take yet shows.
+const NOT_PORTED: &str =
+    "Sending prompts is not ported to the Rust TUI yet (unset PI_RUST_TUI to use pi).";
 /// `TERMINAL_QUERY_TIMEOUT_MS` (theme-controller.ts:25).
 const TERMINAL_QUERY_TIMEOUT_MS: f64 = 100.0;
 
@@ -1193,6 +1196,17 @@ impl Mode {
                 m.handle_ctrl_c();
             }
         });
+        // Global debug handler on TUI (works regardless of focus)
+        let weak = self.weak();
+        *self.ui().on_debug.borrow_mut() = Some(Rc::new(move || {
+            let Some(m) = weak.upgrade() else { return };
+            // shortcut: the worker holds the messages and is busy while the agent works; say so instead.
+            if m.is_streaming.get() || m.bash_component.borrow().is_some() {
+                m.show_warning(NOT_PORTED);
+            } else {
+                m.handle_debug_command();
+            }
+        }));
         let weak = self.weak();
         self.editor.on_action("app.thinking.cycle", move || {
             if let Some(m) = weak.upgrade() {
@@ -1298,6 +1312,19 @@ impl Mode {
                 }
                 if text == "/name" || text.starts_with("/name ") {
                     m.handle_name_command(&text);
+                    m.editor.set_text("");
+                    return;
+                }
+                // shortcut: the HTML export (`exportToHtml`: its template, theme colors and tool renderers) is not
+                // ported; `/export` without a `.jsonl` path keeps the text and says so.
+                let export = get_path_command_argument(&text, "/export");
+                if let Some(path) = export.filter(|p| p.ends_with(".jsonl")) {
+                    m.handle_export_command(&path);
+                    m.editor.set_text("");
+                    return;
+                }
+                if text == "/debug" {
+                    m.handle_debug_command();
                     m.editor.set_text("");
                     return;
                 }
@@ -1944,9 +1971,70 @@ impl Mode {
     /// What slice 1 does with every prompt: the text goes back into the editor, with a warning.
     fn not_ported(&self, text: &str) {
         self.editor.set_text(text);
-        self.show_warning(
-            "Sending prompts is not ported to the Rust TUI yet (unset PI_RUST_TUI to use pi).",
-        );
+        self.show_warning(NOT_PORTED);
+    }
+
+    /// `handleDebugCommand()`: the rendered lines now; the worker adds the agent's messages and writes the log.
+    fn handle_debug_command(&self) {
+        let ui = self.ui();
+        let (width, height) = (ui.terminal.columns(), ui.terminal.rows());
+        let all_lines = ui.render(width);
+        let mut head = vec![
+            format!(
+                "Debug output at {}",
+                super::session::iso_timestamp(super::ai::now_ms())
+            ),
+            format!("Terminal: {width}x{height}"),
+            format!("Total lines: {}", all_lines.len()),
+            String::new(),
+            "=== All rendered lines with visible widths ===".into(),
+        ];
+        head.extend(all_lines.iter().enumerate().map(|(idx, line)| {
+            let vw = tui_rs::utils::width_of(line);
+            format!(
+                "[{idx}] (w={vw}) {}",
+                super::ai::stringify(&serde_json::json!(line))
+            )
+        }));
+        // The messages follow, each ending the line it is on.
+        head.extend([
+            String::new(),
+            "=== Agent messages (JSONL) ===".into(),
+            String::new(),
+        ]);
+        let path = debug_log_path(&self.plan.env);
+        self.send_agent(agent::Request::Debug {
+            path,
+            head: head.join("\n"),
+        });
+    }
+
+    /// The worker wrote the debug log.
+    fn show_debug_written(&self, path: &str) {
+        self.chat_container.add_child(Rc::new(Spacer::new(1.0)));
+        let path = path.to_string();
+        self.chat_container.add_child(Rc::new(ThemedText::new(
+            move || {
+                let t = theme::theme();
+                format!(
+                    "{}\n{}",
+                    t.fg("accent", "✓ Debug log written"),
+                    t.fg("muted", &path)
+                )
+            },
+            1.0,
+            1.0,
+        )));
+        self.ui().request_render(false);
+    }
+
+    /// `handleExportCommand(text)` for a `.jsonl` path: `exportToJsonl` resolves it against the cwd.
+    /// shortcut: a `file://` path is taken as a relative path; the original converts it.
+    fn handle_export_command(&self, output_path: &str) {
+        let home = self.plan.env.get("HOME").map_or("", String::as_str);
+        let expanded = super::tools::path_utils::expand_tilde(output_path, home);
+        let file = super::tools::path_utils::resolve(&self.plan.cwd, &expanded);
+        self.send_agent(agent::Request::ExportJsonl(file));
     }
 
     // ---- the agent session's events ----
@@ -1962,6 +2050,17 @@ impl Mode {
                 }
             }
             Some("session_stats") => self.handle_session_stats(message),
+            Some("debug_written") => {
+                self.show_debug_written(message["path"].as_str().unwrap_or(""))
+            }
+            Some("exported") => {
+                let path = message["path"].as_str().unwrap_or("");
+                self.show_status(&format!("Session exported to: {path}"));
+            }
+            Some("export_failed") => {
+                let error = message["error"].as_str().unwrap_or("Unknown error");
+                self.show_error(&format!("Failed to export session: {error}"));
+            }
             Some("bash_chunk") => {
                 if let Some(row) = self.bash_component.borrow().as_ref() {
                     row.append_output(message["delta"].as_str().unwrap_or(""));
@@ -2590,6 +2689,7 @@ impl Mode {
         let focus = previous.get_focused_component();
         let show_hardware_cursor = previous.get_show_hardware_cursor();
         let clear_on_shrink = previous.get_clear_on_shrink();
+        let on_debug = previous.on_debug.borrow().clone();
         previous.stop(StopOptions {
             preserve_screen: true,
         });
@@ -2599,6 +2699,7 @@ impl Mode {
         let next = create_interactive_tui(mode, &self.terminal, &self.plan.agent_dir, &self.env);
         next.set_show_hardware_cursor(show_hardware_cursor);
         next.set_clear_on_shrink(clear_on_shrink);
+        *next.on_debug.borrow_mut() = on_debug;
         self.ui.set(next.clone());
         self.mount(&next, components);
         next.invalidate();
@@ -2692,6 +2793,30 @@ impl Resume {
 
 /// Whether `toLocaleString()` groups digits as en-US does: ICU's default locale is the first of `LC_ALL`,
 /// `LC_MESSAGES` and `LANG` that is set; empty, `C` and `POSIX` mean en-US.
+/// `getPathCommandArgument(text, command)`: the first argument, unquoted when it starts with a quote.
+fn get_path_command_argument(text: &str, command: &str) -> Option<String> {
+    let is_space = tui_rs::utils::is_js_space;
+    let args = text.strip_prefix(command)?.strip_prefix(' ')?;
+    let args = args.trim_start_matches(is_space);
+    let first = args.chars().next()?;
+    if first == '"' || first == '\'' {
+        let rest = &args[1..];
+        return rest.find(first).map(|end| rest[..end].to_string());
+    }
+    Some(args.split(is_space).next().unwrap_or(args).to_string())
+}
+
+/// `getDebugLogPath()`: `pi-debug.log` in `getAgentDir()`, the environment's directory as it is given.
+fn debug_log_path(env: &HashMap<String, String>) -> String {
+    use super::tools::path_utils::{expand_tilde, join};
+    let home = env.get("HOME").map_or("", String::as_str);
+    let dir = match env.get("PI_CODING_AGENT_DIR").filter(|d| !d.is_empty()) {
+        Some(dir) => expand_tilde(dir, home),
+        None => join(home, ".pi/agent"),
+    };
+    join(&dir, &format!("{APP_NAME}-debug.log"))
+}
+
 fn en_us_locale(env: &HashMap<String, String>) -> bool {
     let value = ["LC_ALL", "LC_MESSAGES", "LANG"]
         .iter()
@@ -2781,6 +2906,40 @@ pub fn run(plan: Plan, prepared: Prepared, ctx: Context) -> ! {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn path_command_argument_takes_the_first_word_or_quoted_text() {
+        let arg = |t: &str| get_path_command_argument(t, "/export");
+        assert_eq!(arg("/export"), None);
+        assert_eq!(arg("/exports x"), None);
+        assert_eq!(arg("/export   out.jsonl rest"), Some("out.jsonl".into()));
+        assert_eq!(arg("/export 'a b.jsonl' extra"), Some("a b.jsonl".into()));
+        assert_eq!(arg("/export \"a b"), None);
+        assert_eq!(arg("/export \"\""), Some(String::new()));
+    }
+
+    #[test]
+    fn debug_log_path_keeps_the_agent_dir_as_given() {
+        let env = |pairs: &[(&str, &str)]| -> HashMap<String, String> {
+            pairs
+                .iter()
+                .map(|(k, v)| (k.to_string(), v.to_string()))
+                .collect()
+        };
+        let path = debug_log_path(&env(&[
+            ("HOME", "/h"),
+            ("PI_CODING_AGENT_DIR", ".pi-agent"),
+        ]));
+        assert_eq!(path, ".pi-agent/pi-debug.log");
+        assert_eq!(
+            debug_log_path(&env(&[("HOME", "/h"), ("PI_CODING_AGENT_DIR", "~/a")])),
+            "/h/a/pi-debug.log"
+        );
+        assert_eq!(
+            debug_log_path(&env(&[("HOME", "/h")])),
+            "/h/.pi/agent/pi-debug.log"
+        );
+    }
 
     #[test]
     fn session_numbers_follow_the_locale() {

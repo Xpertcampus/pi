@@ -1,0 +1,250 @@
+\e[?2004h\e[>7u\e[?u\e]7501;?\e\\\e[c\e[?25l\e[?2031h\e]10;?\x07\e]11;?\x07\e]4;0;?\x07\e]4;1;?\x07\e]4;2;?\x07\e]4;3;?\x07\e]4;4;?\x07\e]4;5;?\x07\e]4;6;?\x07\e]4;7;?\x07\e]4;8;?\x07\e]4;9;?\x07\e]4;10;?\x07\e]4;11;?\x07\e]4;12;?\x07\e]4;13;?\x07\e]4;14;?\x07\e]4;15;?\x07\e[c\e[?2026h\e[0m\e]8;;\x07\x0d\x0a
+\e[39m\e[2m────────────────────────────────────────────────────────────────────────────────────────────────────\e[22;39m\e[0m\e]8;;\x07\x0d\x0a
+\e[7m \e[27m                                                                                                   \e[0m\e]8;;\x07\x0d\x0a
+\e[39m\e[2m────────────────────────────────────────────────────────────────────────────────────────────────────\e[22;39m\e[0m\e]8;;\x07\x0d\x0a
+\e[39m\e[2m~/proj\e[22;39m\e[0m\e]8;;\x07\x0d\x0a
+\e[39m\e[2m0.0%/128k (auto)\e[22;39m\e[39m\e[2m                                                                              fake-1\e[22;39m\e[0m\e]8;;\x07\e[?2026l
+\e[3A\e[1G\e[?25l\e]0;π - proj\x07\e[?2026h\e[1A\x0d\e[2K \e[38;5;174m\e[48;5;67m▀\e[0m\e[38;5;174m▀█\e[0m  \e[38;5;244mv<VERSION>\e[39m                                                                                        \e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;67m█▀\e[0m \e[38;5;179m█\e[0m \e[38;5;244mescape\e[39m\e[38;5;247m interrupt\e[39m\e[38;5;247m · \e[39m\e[38;5;244mctrl+c/ctrl+d\e[39m\e[38;5;247m clear/exit\e[39m\e[38;5;247m · \e[39m\e[38;5;244m/\e[39m\e[38;5;247m commands\e[39m\e[38;5;247m · \e[39m\e[38;5;244m!\e[39m\e[38;5;247m bash\e[39m\e[38;5;247m · \e[39m\e[38;5;244mctrl+o\e[39m\e[38;5;247m more\e[39m               \e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;244mPress ctrl+o to show full startup help and loaded resources.\e[39m                                       \e[0m\e]8;;\x07\x0d\x0a
+\e[2K                                                                                                    \e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;244mPi can explain its own features and look up its docs. Ask it how to use or extend Pi.\e[39m              \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;142mWarning: fd not found. Offline mode enabled, skipping download.\e[39m                                    \e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;142mWarning: ripgrep not found. Offline mode enabled, skipping download.\e[39m                               \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[7m \e[27m                                                                                                   \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m~/proj\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m0.0%/128k (auto)\e[39m\e[38;5;244m                                                                              fake-1\e[39m\e[0m\e]8;;\x07\e[?2026l
+\e[3A\e[1G\e[?25l\e[1G\e[?25l\e[?2026h\x0d\e[2Ks\e[7m \e[27m                                                                                                  \e[0m\e]8;;\x07\e[?2026l
+\e[2G\e[?25l\e[?2026h\x0d\e[2Ksa\e[7m \e[27m                                                                                                 \e[0m\e]8;;\x07\e[?2026l
+\e[3G\e[?25l\e[?2026h\x0d\e[2Ksay\e[7m \e[27m                                                                                                \e[0m\e]8;;\x07\e[?2026l
+\e[4G\e[?25l\e[?2026h\x0d\e[2Ksay \e[7m \e[27m                                                                                               \e[0m\e]8;;\x07\e[?2026l
+\e[5G\e[?25l\e[?2026h\x0d\e[2Ksay h\e[7m \e[27m                                                                                              \e[0m\e]8;;\x07\e[?2026l
+\e[6G\e[?25l\e[?2026h\x0d\e[2Ksay hi\e[7m \e[27m                                                                                             \e[0m\e]8;;\x07\e[?2026l
+\e[7G\e[?25l\e[?2026h\x0d\e[2K\e[7m \e[27m                                                                                                   \e[0m\e]8;;\x07\e[?2026l
+\e[1G\e[?25l\e[?2026h\e[1A\x0d\e[2K\e[48;5;17m                                                                                                    \e[49m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[48;5;17m \e[39msay hi                                                                                             \e[49m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[48;5;17m                                                                                                    \e[49m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;242m── \e[39m\e[38;5;242m⠋\e[39m \e[38;5;242mWorking\e[39m\e[38;5;242m ───────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[7m \e[27m                                                                                                   \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m~/proj\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m1.0%/128k (auto)\e[39m\e[38;5;244m                                                                              fake-1\e[39m\e[0m\e]8;;\x07\e[?2026l
+\e[3A\e[1G\e[?25l\e[?2026h\e[1A\x0d\e[2K fake reply 31eb78404125                                                                            \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[7m \e[27m                                                                                                   \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m~/proj\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m↑100 ↓5 0.1%/128k (auto)\e[39m\e[38;5;244m                                                                      fake-1\e[39m\e[0m\e]8;;\x07\e[?2026l
+\e[3A\e[1G\e[?25l\e[?2026h\x0d\e[2K/\e[7m \e[27m                                                                                                  \e[0m\e]8;;\x07\e[?2026l
+\e[2G\e[?25l\e[?2026h\e[2B\x0d\e[2K\e[38;5;170m→ settings       Open settings menu\e[39m                                                                 \e[0m\e]8;;\x07\x0d\x0a
+\e[2K  model\e[38;5;247m          <provider/model> — Select model (opens selector UI)\e[39m                                \e[0m\e]8;;\x07\x0d\x0a
+\e[2K  tree\e[38;5;247m           Navigate session tree (switch branches)\e[39m                                            \e[0m\e]8;;\x07\x0d\x0a
+\e[2K  thinking\e[38;5;247m       <level> — Set thinking level\e[39m                                                       \e[0m\e]8;;\x07\x0d\x0a
+\e[2K  scoped-models\e[38;5;247m  Enable/disable models for Ctrl+P cycling\e[39m                                           \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;247m  (1/26)\e[39m                                                                                            \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m~/proj\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m↑100 ↓5 0.1%/128k (auto)\e[39m\e[38;5;244m                                                                      fake-1\e[39m\e[0m\e]8;;\x07\e[?2026l
+\e[9A\e[2G\e[?25l\e[?2026h\x0d\e[2K/e\e[7m \e[27m                                                                                                 \e[0m\e]8;;\x07\e[?2026l
+\e[3G\e[?25l\e[?2026h\e[2B\x0d\e[2K\e[38;5;170m→ export         Export session (HTML default, or specify path: .html/.jsonl)\e[39m                       \e[0m\e]8;;\x07\x0d\x0a
+\e[2K  settings\e[38;5;247m       Open settings menu\e[39m                                                                 \e[0m\e]8;;\x07\x0d\x0a
+\e[2K  session\e[38;5;247m        Show session info and stats\e[39m                                                        \e[0m\e]8;;\x07\x0d\x0a
+\e[2K  new\e[38;5;247m            Start a new session\e[39m                                                                \e[0m\e]8;;\x07\x0d\x0a
+\e[2K  resume\e[38;5;247m         Resume another session\e[39m                                                             \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;247m  (1/14)\e[39m                                                                                            \e[0m\e]8;;\x07\e[?2026l
+\e[7A\e[3G\e[?25l\e[?2026h\x0d\e[2K/ex\e[7m \e[27m                                                                                                \e[0m\e]8;;\x07\e[?2026l
+\e[4G\e[?25l\e[?2026h\e[2B\x0d\e[2K\e[38;5;170m→ export      Export session (HTML default, or specify path: .html/.jsonl)\e[39m                          \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m~/proj\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m↑100 ↓5 0.1%/128k (auto)\e[39m\e[38;5;244m                                                                      fake-1\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\e[5A\e[?2026l
+\e[4A\e[4G\e[?25l\e[?2026h\x0d\e[2K/exp\e[7m \e[27m                                                                                               \e[0m\e]8;;\x07\e[?2026l
+\e[5G\e[?25l\e[5G\e[?25l\e[?2026h\x0d\e[2K/expo\e[7m \e[27m                                                                                              \e[0m\e]8;;\x07\e[?2026l
+\e[6G\e[?25l\e[6G\e[?25l\e[?2026h\x0d\e[2K/expor\e[7m \e[27m                                                                                             \e[0m\e]8;;\x07\e[?2026l
+\e[7G\e[?25l\e[7G\e[?25l\e[?2026h\x0d\e[2K/export\e[7m \e[27m                                                                                            \e[0m\e]8;;\x07\e[?2026l
+\e[8G\e[?25l\e[8G\e[?25l\e[?2026h\x0d\e[2K/export \e[7m \e[27m                                                                                           \e[0m\e]8;;\x07\e[?2026l
+\e[9G\e[?25l\e[?2026h\e[2B\x0d\e[2K\e[38;5;244m~/proj\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m↑100 ↓5 0.1%/128k (auto)\e[39m\e[38;5;244m                                                                      fake-1\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[1A\e[?2026l
+\e[3A\e[9G\e[?25l\e[?2026h\x0d\e[2K/export o\e[7m \e[27m                                                                                          \e[0m\e]8;;\x07\e[?2026l
+\e[10G\e[?25l\e[10G\e[?25l\e[?2026h\x0d\e[2K/export ou\e[7m \e[27m                                                                                         \e[0m\e]8;;\x07\e[?2026l
+\e[11G\e[?25l\e[11G\e[?25l\e[?2026h\x0d\e[2K/export out\e[7m \e[27m                                                                                        \e[0m\e]8;;\x07\e[?2026l
+\e[12G\e[?25l\e[12G\e[?25l\e[?2026h\x0d\e[2K/export out/\e[7m \e[27m                                                                                       \e[0m\e]8;;\x07\e[?2026l
+\e[13G\e[?25l\e[?2026h\x0d\e[2K/export out/s\e[7m \e[27m                                                                                      \e[0m\e]8;;\x07\e[?2026l
+\e[14G\e[?25l\e[14G\e[?25l\e[?2026h\x0d\e[2K/export out/s.\e[7m \e[27m                                                                                     \e[0m\e]8;;\x07\e[?2026l
+\e[15G\e[?25l\e[15G\e[?25l\e[?2026h\x0d\e[2K/export out/s.j\e[7m \e[27m                                                                                    \e[0m\e]8;;\x07\e[?2026l
+\e[16G\e[?25l\e[16G\e[?25l\e[?2026h\x0d\e[2K/export out/s.js\e[7m \e[27m                                                                                   \e[0m\e]8;;\x07\e[?2026l
+\e[17G\e[?25l\e[17G\e[?25l\e[?2026h\x0d\e[2K/export out/s.jso\e[7m \e[27m                                                                                  \e[0m\e]8;;\x07\e[?2026l
+\e[18G\e[?25l\e[18G\e[?25l\e[?2026h\x0d\e[2K/export out/s.json\e[7m \e[27m                                                                                 \e[0m\e]8;;\x07\e[?2026l
+\e[19G\e[?25l\e[19G\e[?25l\e[?2026h\x0d\e[2K/export out/s.jsonl\e[7m \e[27m                                                                                \e[0m\e]8;;\x07\e[?2026l
+\e[20G\e[?25l\e[20G\e[?25l\e[?2026h\e[1A\x0d\e[2K \e[38;5;244mSession exported to: <RUN>/home/proj/out/s.jsonl\e[39m                                     \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[7m \e[27m                                                                                                   \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m~/proj\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m↑100 ↓5 0.1%/128k (auto)\e[39m\e[38;5;244m                                                                      fake-1\e[39m\e[0m\e]8;;\x07\e[?2026l
+\e[3A\e[1G\e[?25l
+# snapshot exported
+\e[?2026h\e[1A\x0d\e[2K\e[38;5;34m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K!\e[7m \e[27m                                                                                                  \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;34m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\e[?2026l
+\e[1A\e[2G\e[?25l\e[?2026h\x0d\e[2K!g\e[7m \e[27m                                                                                                 \e[0m\e]8;;\x07\e[?2026l
+\e[3G\e[?25l\e[?2026h\x0d\e[2K!gr\e[7m \e[27m                                                                                                \e[0m\e]8;;\x07\e[?2026l
+\e[4G\e[?25l\e[?2026h\x0d\e[2K!gre\e[7m \e[27m                                                                                               \e[0m\e]8;;\x07\e[?2026l
+\e[5G\e[?25l\e[?2026h\x0d\e[2K!grep\e[7m \e[27m                                                                                              \e[0m\e]8;;\x07\e[?2026l
+\e[6G\e[?25l\e[?2026h\x0d\e[2K!grep \e[7m \e[27m                                                                                             \e[0m\e]8;;\x07\e[?2026l
+\e[7G\e[?25l\e[?2026h\x0d\e[2K!grep -\e[7m \e[27m                                                                                            \e[0m\e]8;;\x07\e[?2026l
+\e[8G\e[?25l\e[?2026h\x0d\e[2K!grep -o\e[7m \e[27m                                                                                           \e[0m\e]8;;\x07\e[?2026l
+\e[9G\e[?25l\e[?2026h\x0d\e[2K!grep -o \e[7m \e[27m                                                                                          \e[0m\e]8;;\x07\e[?2026l
+\e[10G\e[?25l\e[?2026h\x0d\e[2K!grep -o '\e[7m \e[27m                                                                                         \e[0m\e]8;;\x07\e[?2026l
+\e[11G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"\e[7m \e[27m                                                                                        \e[0m\e]8;;\x07\e[?2026l
+\e[12G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"t\e[7m \e[27m                                                                                       \e[0m\e]8;;\x07\e[?2026l
+\e[13G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"ty\e[7m \e[27m                                                                                      \e[0m\e]8;;\x07\e[?2026l
+\e[14G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"typ\e[7m \e[27m                                                                                     \e[0m\e]8;;\x07\e[?2026l
+\e[15G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"type\e[7m \e[27m                                                                                    \e[0m\e]8;;\x07\e[?2026l
+\e[16G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"type"\e[7m \e[27m                                                                                   \e[0m\e]8;;\x07\e[?2026l
+\e[17G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"type":\e[7m \e[27m                                                                                  \e[0m\e]8;;\x07\e[?2026l
+\e[18G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"type":"\e[7m \e[27m                                                                                 \e[0m\e]8;;\x07\e[?2026l
+\e[19G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"type":"[\e[7m \e[27m                                                                                \e[0m\e]8;;\x07\e[?2026l
+\e[20G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"type":"[a\e[7m \e[27m                                                                               \e[0m\e]8;;\x07\e[?2026l
+\e[21G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"type":"[a-\e[7m \e[27m                                                                              \e[0m\e]8;;\x07\e[?2026l
+\e[22G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"type":"[a-z\e[7m \e[27m                                                                             \e[0m\e]8;;\x07\e[?2026l
+\e[23G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"type":"[a-zA\e[7m \e[27m                                                                            \e[0m\e]8;;\x07\e[?2026l
+\e[24G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"type":"[a-zA-\e[7m \e[27m                                                                           \e[0m\e]8;;\x07\e[?2026l
+\e[25G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"type":"[a-zA-Z\e[7m \e[27m                                                                          \e[0m\e]8;;\x07\e[?2026l
+\e[26G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"type":"[a-zA-Z_\e[7m \e[27m                                                                         \e[0m\e]8;;\x07\e[?2026l
+\e[27G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"type":"[a-zA-Z_]\e[7m \e[27m                                                                        \e[0m\e]8;;\x07\e[?2026l
+\e[28G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"type":"[a-zA-Z_]*\e[7m \e[27m                                                                       \e[0m\e]8;;\x07\e[?2026l
+\e[29G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"type":"[a-zA-Z_]*"\e[7m \e[27m                                                                      \e[0m\e]8;;\x07\e[?2026l
+\e[30G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"type":"[a-zA-Z_]*"'\e[7m \e[27m                                                                     \e[0m\e]8;;\x07\e[?2026l
+\e[31G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"type":"[a-zA-Z_]*"' \e[7m \e[27m                                                                    \e[0m\e]8;;\x07\e[?2026l
+\e[32G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"type":"[a-zA-Z_]*"' o\e[7m \e[27m                                                                   \e[0m\e]8;;\x07\e[?2026l
+\e[33G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"type":"[a-zA-Z_]*"' ou\e[7m \e[27m                                                                  \e[0m\e]8;;\x07\e[?2026l
+\e[34G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"type":"[a-zA-Z_]*"' out\e[7m \e[27m                                                                 \e[0m\e]8;;\x07\e[?2026l
+\e[35G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"type":"[a-zA-Z_]*"' out/\e[7m \e[27m                                                                \e[0m\e]8;;\x07\e[?2026l
+\e[36G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"type":"[a-zA-Z_]*"' out/s\e[7m \e[27m                                                               \e[0m\e]8;;\x07\e[?2026l
+\e[37G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"type":"[a-zA-Z_]*"' out/s.\e[7m \e[27m                                                              \e[0m\e]8;;\x07\e[?2026l
+\e[38G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"type":"[a-zA-Z_]*"' out/s.j\e[7m \e[27m                                                             \e[0m\e]8;;\x07\e[?2026l
+\e[39G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"type":"[a-zA-Z_]*"' out/s.js\e[7m \e[27m                                                            \e[0m\e]8;;\x07\e[?2026l
+\e[40G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"type":"[a-zA-Z_]*"' out/s.jso\e[7m \e[27m                                                           \e[0m\e]8;;\x07\e[?2026l
+\e[41G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"type":"[a-zA-Z_]*"' out/s.json\e[7m \e[27m                                                          \e[0m\e]8;;\x07\e[?2026l
+\e[42G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"type":"[a-zA-Z_]*"' out/s.jsonl\e[7m \e[27m                                                         \e[0m\e]8;;\x07\e[?2026l
+\e[43G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"type":"[a-zA-Z_]*"' out/s.jsonl \e[7m \e[27m                                                        \e[0m\e]8;;\x07\e[?2026l
+\e[44G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"type":"[a-zA-Z_]*"' out/s.jsonl |\e[7m \e[27m                                                       \e[0m\e]8;;\x07\e[?2026l
+\e[45G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"type":"[a-zA-Z_]*"' out/s.jsonl | \e[7m \e[27m                                                      \e[0m\e]8;;\x07\e[?2026l
+\e[46G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"type":"[a-zA-Z_]*"' out/s.jsonl | t\e[7m \e[27m                                                     \e[0m\e]8;;\x07\e[?2026l
+\e[47G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"type":"[a-zA-Z_]*"' out/s.jsonl | tr\e[7m \e[27m                                                    \e[0m\e]8;;\x07\e[?2026l
+\e[48G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"type":"[a-zA-Z_]*"' out/s.jsonl | tr \e[7m \e[27m                                                   \e[0m\e]8;;\x07\e[?2026l
+\e[49G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"type":"[a-zA-Z_]*"' out/s.jsonl | tr '\e[7m \e[27m                                                  \e[0m\e]8;;\x07\e[?2026l
+\e[50G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"type":"[a-zA-Z_]*"' out/s.jsonl | tr '\\\e[7m \e[27m                                                 \e[0m\e]8;;\x07\e[?2026l
+\e[51G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"type":"[a-zA-Z_]*"' out/s.jsonl | tr '\\n\e[7m \e[27m                                                \e[0m\e]8;;\x07\e[?2026l
+\e[52G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"type":"[a-zA-Z_]*"' out/s.jsonl | tr '\\n'\e[7m \e[27m                                               \e[0m\e]8;;\x07\e[?2026l
+\e[53G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"type":"[a-zA-Z_]*"' out/s.jsonl | tr '\\n' \e[7m \e[27m                                              \e[0m\e]8;;\x07\e[?2026l
+\e[54G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"type":"[a-zA-Z_]*"' out/s.jsonl | tr '\\n' '\e[7m \e[27m                                             \e[0m\e]8;;\x07\e[?2026l
+\e[55G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"type":"[a-zA-Z_]*"' out/s.jsonl | tr '\\n' ' \e[7m \e[27m                                            \e[0m\e]8;;\x07\e[?2026l
+\e[56G\e[?25l\e[?2026h\x0d\e[2K!grep -o '"type":"[a-zA-Z_]*"' out/s.jsonl | tr '\\n' ' '\e[7m \e[27m                                           \e[0m\e]8;;\x07\e[?2026l
+\e[57G\e[?25l\e[?2026h\e[1A\x0d\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[7m \e[27m                                                                                                   \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\e[?2026l
+\e[1A\e[1G\e[?25l\e[?2026h\e[1A\x0d\e[2K\e[38;5;34m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;34m\e[1m$ grep -o '"type":"[a-zA-Z_]*"' out/s.jsonl | tr '\\n' ' '\e[22m\e[39m                                          \e[0m\e]8;;\x07\x0d\x0a
+\e[2K                                                                                                    \e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;247m"type":"session" "type":"model_change" "type":"thinking_level_change" "type":"message"             \e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;247m"type":"object" "type":"string" "type":"number" "type":"number" "type":"json_schema"               \e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;247m"type":"object" "type":"string" "type":"number" "type":"json_schema" "type":"object"               \e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;247m"type":"string" "type":"array" "type":"object" "type":"string" "type":"string"                     \e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;247m"type":"json_schema" "type":"object" "type":"string" "type":"string" "type":"json_schema"          \e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;247m"type":"message" "type":"text" "type":"message" "type":"text" \e[39m                                     \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;34m⠋\e[39m \e[38;5;247mRunning... (escape to cancel)\e[39m                                                                    \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;34m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[7m \e[27m                                                                                                   \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m~/proj\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m↑100 ↓5 0.1%/128k (auto)\e[39m\e[38;5;244m                                                                      fake-1\e[39m\e[0m\e]8;;\x07\e[?2026l
+\e[3A\e[1G\e[?25l\e[?2026h\e[5A\x0d\e[2K\e[38;5;34m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[7m \e[27m                                                                                                   \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m~/proj\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m↑100 ↓5 0.2%/128k (auto)\e[39m\e[38;5;244m                                                                      fake-1\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\e[2A\e[?2026l
+\e[3A\e[1G\e[?25l
+# snapshot types
+\e[?2026h\x0d\e[2K/\e[7m \e[27m                                                                                                  \e[0m\e]8;;\x07\e[?2026l
+\e[2G\e[?25l\e[?2026h\e[2B\x0d\e[2K\e[38;5;170m→ settings       Open settings menu\e[39m                                                                 \e[0m\e]8;;\x07\x0d\x0a
+\e[2K  model\e[38;5;247m          <provider/model> — Select model (opens selector UI)\e[39m                                \e[0m\e]8;;\x07\x0d\x0a
+\e[2K  tree\e[38;5;247m           Navigate session tree (switch branches)\e[39m                                            \e[0m\e]8;;\x07\x0d\x0a
+\e[2K  thinking\e[38;5;247m       <level> — Set thinking level\e[39m                                                       \e[0m\e]8;;\x07\x0d\x0a
+\e[2K  scoped-models\e[38;5;247m  Enable/disable models for Ctrl+P cycling\e[39m                                           \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;247m  (1/26)\e[39m                                                                                            \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m~/proj\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m↑100 ↓5 0.2%/128k (auto)\e[39m\e[38;5;244m                                                                      fake-1\e[39m\e[0m\e]8;;\x07\e[?2026l
+\e[9A\e[2G\e[?25l\e[?2026h\x0d\e[2K/e\e[7m \e[27m                                                                                                 \e[0m\e]8;;\x07\e[?2026l
+\e[3G\e[?25l\e[?2026h\e[2B\x0d\e[2K\e[38;5;170m→ export         Export session (HTML default, or specify path: .html/.jsonl)\e[39m                       \e[0m\e]8;;\x07\x0d\x0a
+\e[2K  settings\e[38;5;247m       Open settings menu\e[39m                                                                 \e[0m\e]8;;\x07\x0d\x0a
+\e[2K  session\e[38;5;247m        Show session info and stats\e[39m                                                        \e[0m\e]8;;\x07\x0d\x0a
+\e[2K  new\e[38;5;247m            Start a new session\e[39m                                                                \e[0m\e]8;;\x07\x0d\x0a
+\e[2K  resume\e[38;5;247m         Resume another session\e[39m                                                             \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;247m  (1/14)\e[39m                                                                                            \e[0m\e]8;;\x07\e[?2026l
+\e[7A\e[3G\e[?25l\e[?2026h\x0d\e[2K/ex\e[7m \e[27m                                                                                                \e[0m\e]8;;\x07\e[?2026l
+\e[4G\e[?25l\e[?2026h\e[2B\x0d\e[2K\e[38;5;170m→ export      Export session (HTML default, or specify path: .html/.jsonl)\e[39m                          \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m~/proj\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m↑100 ↓5 0.2%/128k (auto)\e[39m\e[38;5;244m                                                                      fake-1\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\e[5A\e[?2026l
+\e[4A\e[4G\e[?25l\e[?2026h\x0d\e[2K/exp\e[7m \e[27m                                                                                               \e[0m\e]8;;\x07\e[?2026l
+\e[5G\e[?25l\e[5G\e[?25l\e[?2026h\x0d\e[2K/expo\e[7m \e[27m                                                                                              \e[0m\e]8;;\x07\e[?2026l
+\e[6G\e[?25l\e[6G\e[?25l\e[?2026h\x0d\e[2K/expor\e[7m \e[27m                                                                                             \e[0m\e]8;;\x07\e[?2026l
+\e[7G\e[?25l\e[7G\e[?25l\e[?2026h\x0d\e[2K/export\e[7m \e[27m                                                                                            \e[0m\e]8;;\x07\e[?2026l
+\e[8G\e[?25l\e[8G\e[?25l\e[?2026h\x0d\e[2K/export \e[7m \e[27m                                                                                           \e[0m\e]8;;\x07\e[?2026l
+\e[9G\e[?25l\e[?2026h\e[2B\x0d\e[2K\e[38;5;244m~/proj\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m↑100 ↓5 0.2%/128k (auto)\e[39m\e[38;5;244m                                                                      fake-1\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[1A\e[?2026l
+\e[3A\e[9G\e[?25l\e[?2026h\x0d\e[2K/export '\e[7m \e[27m                                                                                          \e[0m\e]8;;\x07\e[?2026l
+\e[10G\e[?25l\e[?2026h\x0d\e[2K/export 'a\e[7m \e[27m                                                                                         \e[0m\e]8;;\x07\e[?2026l
+\e[11G\e[?25l\e[11G\e[?25l\e[?2026h\x0d\e[2K/export 'a \e[7m \e[27m                                                                                        \e[0m\e]8;;\x07\e[?2026l
+\e[12G\e[?25l\e[?2026h\x0d\e[2K/export 'a b\e[7m \e[27m                                                                                       \e[0m\e]8;;\x07\e[?2026l
+\e[13G\e[?25l\e[13G\e[?25l\e[?2026h\x0d\e[2K/export 'a b.\e[7m \e[27m                                                                                      \e[0m\e]8;;\x07\e[?2026l
+\e[14G\e[?25l\e[14G\e[?25l\e[?2026h\x0d\e[2K/export 'a b.j\e[7m \e[27m                                                                                     \e[0m\e]8;;\x07\e[?2026l
+\e[15G\e[?25l\e[15G\e[?25l\e[?2026h\x0d\e[2K/export 'a b.js\e[7m \e[27m                                                                                    \e[0m\e]8;;\x07\e[?2026l
+\e[16G\e[?25l\e[16G\e[?25l\e[?2026h\x0d\e[2K/export 'a b.jso\e[7m \e[27m                                                                                   \e[0m\e]8;;\x07\e[?2026l
+\e[17G\e[?25l\e[17G\e[?25l\e[?2026h\x0d\e[2K/export 'a b.json\e[7m \e[27m                                                                                  \e[0m\e]8;;\x07\e[?2026l
+\e[18G\e[?25l\e[18G\e[?25l\e[?2026h\x0d\e[2K/export 'a b.jsonl\e[7m \e[27m                                                                                 \e[0m\e]8;;\x07\e[?2026l
+\e[19G\e[?25l\e[19G\e[?25l\e[?2026h\x0d\e[2K/export 'a b.jsonl'\e[7m \e[27m                                                                                \e[0m\e]8;;\x07\e[?2026l
+\e[20G\e[?25l\e[?2026h\x0d\e[2K/export 'a b.jsonl' \e[7m \e[27m                                                                               \e[0m\e]8;;\x07\e[?2026l
+\e[21G\e[?25l\e[?2026h\x0d\e[2K/export 'a b.jsonl' e\e[7m \e[27m                                                                              \e[0m\e]8;;\x07\e[?2026l
+\e[22G\e[?25l\e[22G\e[?25l\e[?2026h\x0d\e[2K/export 'a b.jsonl' ex\e[7m \e[27m                                                                             \e[0m\e]8;;\x07\e[?2026l
+\e[23G\e[?25l\e[23G\e[?25l\e[?2026h\x0d\e[2K/export 'a b.jsonl' ext\e[7m \e[27m                                                                            \e[0m\e]8;;\x07\e[?2026l
+\e[24G\e[?25l\e[24G\e[?25l\e[?2026h\x0d\e[2K/export 'a b.jsonl' extr\e[7m \e[27m                                                                           \e[0m\e]8;;\x07\e[?2026l
+\e[25G\e[?25l\e[25G\e[?25l\e[?2026h\x0d\e[2K/export 'a b.jsonl' extra\e[7m \e[27m                                                                          \e[0m\e]8;;\x07\e[?2026l
+\e[26G\e[?25l\e[26G\e[?25l\e[?2026h\e[1A\x0d\e[2K \e[38;5;244mSession exported to: <RUN>/home/proj/a b.jsonl\e[39m                                       \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[7m \e[27m                                                                                                   \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m~/proj\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m↑100 ↓5 0.2%/128k (auto)\e[39m\e[38;5;244m                                                                      fake-1\e[39m\e[0m\e]8;;\x07\e[?2026l
+\e[3A\e[1G\e[?25l
+# snapshot quoted
+\e[1G\e[?25l\e[?2031l\e[<u\e[1G\e[?25l \e[4B\x0d\x0a
+\e[?25h\e[?2004l\e]0;π - proj\x07
+# snapshot exit
+# snapshot <end>

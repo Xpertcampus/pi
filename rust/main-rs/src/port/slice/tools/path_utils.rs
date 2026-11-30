@@ -31,7 +31,7 @@ fn normalize(path: &str) -> String {
 }
 
 /// `path.join(home, rest)`.
-fn join(home: &str, rest: &str) -> String {
+pub fn join(home: &str, rest: &str) -> String {
     let joined = format!("{home}/{rest}");
     let absolute = joined.starts_with('/');
     let mut parts: Vec<&str> = Vec::new();

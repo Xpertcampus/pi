@@ -252,6 +252,18 @@ case("cmd-thinking-arg", [r"wait fake-2", "type /thinking HI", "wait → high", 
                           "wait /thinking high", "send enter", "wait Thinking level: high", "type /thinking huge",
                           "send esc", "send enter", "wait Unknown thinking level", "snapshot named", *EXIT], args=FAKE2)
 
+# /debug writes the rendered lines and the agent's messages to the agent dir's pi-debug.log.
+case("cmd-debug", [STARTED, "type say hi", "send enter", REPLY, "type /debug", "send enter", "wait Debug log written",
+                   "snapshot written", "type !sed -n 2,3p .pi-agent/pi-debug.log; tail -n 3 .pi-agent/pi-debug.log | cut -c1-50",
+                   "send enter", r"wait Total lines(?s:.*)role.:.assistant", "snapshot log", *EXIT], size="100x40")
+# /export <file>.jsonl writes the session's branch after a fresh header.
+case("cmd-export", [STARTED, "type say hi", "send enter", REPLY, "type /export out/s.jsonl", "send enter",
+                    "wait Session exported to", "snapshot exported",
+                    """type !grep -o '"type":"[a-zA-Z_]*"' out/s.jsonl | tr '\\n' ' '""", "send enter",
+                    r'wait "type":"session" "type"', "snapshot types",
+                    "type /export 'a b.jsonl' extra", "send enter", r"wait exported to: .*a b\.jsonl", "snapshot quoted", *EXIT],
+     size="100x40")
+
 
 def toml_value(v):
     if isinstance(v, bool):

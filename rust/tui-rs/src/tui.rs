@@ -301,6 +301,8 @@ pub struct Tui {
     pub(crate) log_directory: Option<PathBuf>,
     pub(crate) renderer: RefCell<Renderer>,
     pub(crate) env: Rc<Env>,
+    /// `onDebug`: Shift+Ctrl+D, before the focused component sees it.
+    pub on_debug: RefCell<Option<Rc<dyn Fn()>>>,
 }
 
 impl Tui {
@@ -328,6 +330,7 @@ impl Tui {
             clear_on_shrink: Cell::new(false),
             full_redraw_count: Cell::new(0),
             stopped: Cell::new(false),
+            on_debug: RefCell::default(),
             pending_color_queries: RefCell::default(),
             color_scheme_listeners: RefCell::default(),
             color_scheme_notifications: Cell::new(false),
@@ -394,6 +397,18 @@ impl Tui {
     /// `TuiBase.render` (the `Container`'s): the children's lines.
     pub(crate) fn render_children(&self, width: f64) -> Vec<String> {
         self.root.render(width)
+    }
+
+    /// `render(width)`: the alternate screen's layout root when it has one (`TuiAltScreen`), else the children.
+    pub fn render(&self, width: f64) -> Vec<String> {
+        let layout_root = match &*self.renderer.borrow() {
+            Renderer::Alt(alt) => alt.layout_root(),
+            Renderer::Main(_) => None,
+        };
+        match layout_root {
+            Some(root) => root.render(width),
+            None => self.render_children(width),
+        }
     }
 
     /// `getMountedRoots()`.
@@ -761,6 +776,12 @@ impl Tui {
                 self.invalidate();
                 self.request_render(false);
             }
+            return;
+        }
+        // Global debug key handler (Shift+Ctrl+D)
+        let on_debug = self.on_debug.borrow().clone();
+        if let Some(on_debug) = on_debug.filter(|_| keys::matches_key(&text, "shift+ctrl+d")) {
+            on_debug();
             return;
         }
         // Pass input to focused component (including Ctrl+C); it decides how to handle Ctrl+C.

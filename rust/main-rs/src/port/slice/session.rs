@@ -479,6 +479,20 @@ impl SessionLog {
         path
     }
 
+    /// `serializeSessionBranch(sessionManager)`: a fresh header, then the branch linked as a chain, as JSON lines.
+    pub fn serialize_branch(&self) -> String {
+        let header = json!({"type": "session", "version": 3, "id": self.session_id(),
+            "timestamp": iso_timestamp(ai::now_ms()), "cwd": self.header["cwd"]});
+        let mut out = ai::stringify(&header) + "\n";
+        let mut parent_id = Value::Null;
+        for entry in self.branch() {
+            let mut entry = entry.clone();
+            entry["parentId"] = std::mem::replace(&mut parent_id, entry["id"].clone());
+            out += &(ai::stringify(&entry) + "\n");
+        }
+        out
+    }
+
     /// `buildSessionContext()` with no compaction (`open` declines it): the model-visible messages after context
     /// edits, the thinking level and model the branch ends with, and whether it has a thinking level entry.
     pub fn context(&self) -> SessionContext {
@@ -1761,7 +1775,7 @@ fn prompts(prepared: &Prepared, cwd: &Path) -> Result<Vec<String>, Unsupported> 
 }
 
 /// `new Date(ms).toISOString()`.
-fn iso_timestamp(ms: u64) -> String {
+pub fn iso_timestamp(ms: u64) -> String {
     let days = (ms / 86_400_000) as i64;
     let rem = ms % 86_400_000;
     // Howard Hinnant's civil_from_days.
@@ -2199,6 +2213,29 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         dir
+    }
+
+    #[test]
+    fn serialized_branch_has_a_fresh_header_and_chained_parents() {
+        let mut log = SessionLog::new("/w", &SessionTarget::InMemory);
+        log.append_model_change("fake", "fake-1").unwrap();
+        log.append_message(&json!({"role": "user", "content": "hi"}))
+            .unwrap();
+        let lines: Vec<Value> = log
+            .serialize_branch()
+            .lines()
+            .map(|l| serde_json::from_str(l).unwrap())
+            .collect();
+        assert_eq!(lines.len(), 3);
+        assert_eq!(lines[0]["type"], "session");
+        assert_eq!(lines[0]["id"], log.session_id());
+        assert_eq!(lines[0]["cwd"], "/w");
+        assert_eq!(lines[1]["parentId"], Value::Null);
+        assert_eq!(lines[2]["parentId"], lines[1]["id"]);
+        // `{...entry, parentId}` keeps the key where the entry has it.
+        let keys: Vec<&String> = lines[2].as_object().unwrap().keys().collect();
+        let stored: Vec<&String> = log.entries()[1].as_object().unwrap().keys().collect();
+        assert_eq!(keys, stored);
     }
 
     #[test]

@@ -1,0 +1,19 @@
+args = ["--model", "fake/fake-1", "--no-session"]
+size = "100x40"
+steps = [
+  "wait fake-1$",
+  "type say hi",
+  "send enter",
+  "wait fake reply [0-9a-f]{12}",
+  "type /debug",
+  "send enter",
+  "wait Debug log written",
+  "snapshot written",
+  "type !sed -n 2,3p .pi-agent/pi-debug.log; tail -n 3 .pi-agent/pi-debug.log | cut -c1-50",
+  "send enter",
+  "wait Total lines(?s:.*)role.:.assistant",
+  "snapshot log",
+  "send ctrl+c ctrl+c",
+  "expect-exit 0",
+  "snapshot exit",
+]

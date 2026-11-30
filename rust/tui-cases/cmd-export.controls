@@ -1,0 +1,43 @@
+# until snapshot exported
+\e[?1049h
+\e[?7l
+\e[?1000h
+\e[?1002h
+\e[?1003h
+\e[?1004h
+\e[?1006h
+\e[?2004h
+\e[>7u
+\e[?u
+\e]7501;?\e\\
+\e[c
+\e[?2031h
+\e]10;?\x07
+\e]11;?\x07
+\e]4;0;?\x07
+\e]4;1;?\x07
+\e]4;2;?\x07
+\e]4;3;?\x07
+\e]4;4;?\x07
+\e]4;5;?\x07
+\e]4;6;?\x07
+\e]4;7;?\x07
+\e]4;8;?\x07
+\e]4;9;?\x07
+\e]4;10;?\x07
+\e]4;11;?\x07
+\e]4;12;?\x07
+\e]4;13;?\x07
+\e]4;14;?\x07
+\e]4;15;?\x07
+\e[c
+\e]0;π - proj\x07
+# until snapshot types
+# until snapshot quoted
+# until snapshot exit
+\e[?2031l
+\e[<u
+\e[?2004l
+\e[?2004l
+\e]0;π - proj\x07
+# until snapshot <end>
