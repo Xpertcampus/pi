@@ -1,0 +1,30 @@
+args = [
+  "--model",
+  "fake/fake-1",
+  "--tui-mode",
+  "regular",
+]
+size = "160x50"
+steps = [
+  "wait fake-1$",
+  "type say hi",
+  "send enter",
+  "wait fake reply [0-9a-f]{12}",
+  "type second",
+  "send enter",
+  "wait (?s:second.*fake reply [0-9a-f]{12})",
+  "type /fork",
+  "send enter",
+  "wait Fork from Message",
+  "send enter",
+  "wait Forked to new session",
+  "snapshot forked",
+  "send ctrl+c",
+  "type !ls .pi-agent/sessions/*/ | wc -l | tr -d ' '; grep -rl parentSession .pi-agent/sessions | wc -l | tr -d ' '; echo done-$((1+1))",
+  "send enter",
+  "wait done-2",
+  "snapshot files",
+  "send ctrl+c ctrl+c",
+  "expect-exit 0",
+  "snapshot exit",
+]

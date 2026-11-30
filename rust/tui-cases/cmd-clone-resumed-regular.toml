@@ -1,0 +1,23 @@
+args = [
+  "--model",
+  "fake/fake-1",
+  "--session",
+  "saved.jsonl",
+  "--tui-mode",
+  "regular",
+]
+size = "100x50"
+steps = [
+  "wait fake reply 88579677fae7",
+  "type /clone",
+  "send enter",
+  "wait (?s:fake reply 88579677fae7\\s*Cloned to new session)",
+  "snapshot cloned",
+  "type !ls | paste -sd' ' -; echo done-$((1+1))",
+  "send enter",
+  "wait done-2",
+  "snapshot files",
+  "send ctrl+c ctrl+c",
+  "expect-exit 0",
+  "snapshot exit",
+]

@@ -1,7 +1,7 @@
 //! The pickers shown in place of the editor (`showSelector`): `ThinkingSelectorComponent`
-//! (`components/thinking-selector.ts`).
+//! (`components/thinking-selector.ts`) and `UserMessageSelectorComponent` (`components/user-message-selector.ts`).
 
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
 use serde_json::{Value, json};
@@ -233,6 +233,150 @@ impl Component for ThinkingSelector {
     }
 }
 
+/// `UserMessageList`: the user messages, oldest first, two lines each; `(entry id, text)`.
+pub struct UserMessageList {
+    messages: Vec<(String, String)>,
+    selected: Cell<usize>,
+    on_select: Pick,
+    on_cancel: Rc<dyn Fn()>,
+}
+
+/// Max messages visible.
+const MAX_VISIBLE: usize = 10;
+
+impl Component for UserMessageList {
+    fn render(&self, width: f64) -> Vec<String> {
+        let t = theme::theme();
+        let count = self.messages.len();
+        if count == 0 {
+            return vec![t.fg("muted", "  No user messages found")];
+        }
+        let selected = self.selected.get();
+        // Scroll so the selection sits mid-window.
+        let start = (selected as i64 - (MAX_VISIBLE / 2) as i64)
+            .min(count as i64 - MAX_VISIBLE as i64)
+            .max(0) as usize;
+        let end = (start + MAX_VISIBLE).min(count);
+        let mut lines = Vec::new();
+        for (i, (_, text)) in self.messages.iter().enumerate().take(end).skip(start) {
+            let is_selected = i == selected;
+            let normalized = text.replace('\n', " ");
+            let normalized = normalized.trim_matches(tui_rs::utils::is_js_space);
+            let cursor = if is_selected {
+                t.fg("accent", "› ")
+            } else {
+                "  ".into()
+            };
+            let truncated =
+                tui_rs::utils::truncate_to_width(normalized.into(), width - 2.0, None, None)
+                    .unwrap_or_default();
+            let message = if is_selected {
+                t.bold(&truncated)
+            } else {
+                truncated
+            };
+            lines.push(cursor + &message);
+            lines.push(t.fg("muted", &format!("  Message {} of {count}", i + 1)));
+            lines.push(String::new());
+        }
+        if start > 0 || end < count {
+            lines.push(t.fg("muted", &format!("  ({}/{count})", selected + 1)));
+        }
+        lines
+    }
+
+    fn accepts_input(&self) -> bool {
+        true
+    }
+
+    fn captures_viewport_input(&self) -> bool {
+        true
+    }
+
+    fn handle_input(&self, data: &[u16]) {
+        let key = String::from_utf16_lossy(data);
+        let (selected, count) = (self.selected.get(), self.messages.len());
+        let last = count.saturating_sub(1);
+        let page = |direction: i64| {
+            (selected as i64 + direction * MAX_VISIBLE as i64).clamp(0, last as i64) as usize
+        };
+        if key_matches(&key, "tui.select.up") {
+            self.selected
+                .set(if selected == 0 { last } else { selected - 1 });
+        } else if key_matches(&key, "tui.select.down") {
+            self.selected
+                .set(if selected == last { 0 } else { selected + 1 });
+        } else if key_matches(&key, "tui.select.pageUp") {
+            self.selected.set(page(-1));
+        } else if key_matches(&key, "tui.select.pageDown") {
+            self.selected.set(page(1));
+        } else if key_matches(&key, "tui.select.confirm") {
+            if let Some((id, _)) = self.messages.get(selected) {
+                (self.on_select)(id.clone());
+            }
+        } else if key_matches(&key, "tui.select.cancel") {
+            (self.on_cancel)();
+        }
+    }
+}
+
+/// `UserMessageSelectorComponent`: the header, then the list between borders. The list takes the focus.
+pub struct UserMessageSelector {
+    children: Vec<ComponentRef>,
+    pub list: Rc<UserMessageList>,
+}
+
+impl UserMessageSelector {
+    /// The selection starts at `initial` (the latest message when it is absent).
+    pub fn new(
+        messages: Vec<(String, String)>,
+        on_select: Pick,
+        on_cancel: Rc<dyn Fn()>,
+        initial: Option<&str>,
+    ) -> Self {
+        let t = theme::theme();
+        let selected = initial
+            .and_then(|id| messages.iter().position(|(m, _)| m == id))
+            .unwrap_or(messages.len().saturating_sub(1));
+        let list = Rc::new(UserMessageList {
+            messages,
+            selected: Cell::new(selected),
+            on_select,
+            on_cancel,
+        });
+        let note =
+            "Select a user message to copy the active path up to that point into a new session";
+        let children: Vec<ComponentRef> = vec![
+            Rc::new(Spacer::new(1.0)),
+            Rc::new(Text::new(&t.bold("Fork from Message"), 1.0, 0.0)),
+            Rc::new(Text::new(&t.fg("muted", note), 1.0, 0.0)),
+            Rc::new(Spacer::new(1.0)),
+            Rc::new(DynamicBorder("border")),
+            Rc::new(Spacer::new(1.0)),
+            list.clone(),
+            Rc::new(Spacer::new(1.0)),
+            Rc::new(DynamicBorder("border")),
+        ];
+        UserMessageSelector { children, list }
+    }
+}
+
+impl Component for UserMessageSelector {
+    fn render(&self, width: f64) -> Vec<String> {
+        self.children.iter().flat_map(|c| c.render(width)).collect()
+    }
+
+    fn invalidate(&self) {
+        for child in &self.children {
+            child.invalidate();
+        }
+    }
+
+    fn children(&self) -> Vec<ComponentRef> {
+        self.children.clone()
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -266,5 +410,28 @@ mod tests {
         }
         selector.handle_input(&[0x0d]);
         assert_eq!(*picked.borrow(), ["high"]);
+    }
+
+    #[test]
+    fn user_message_list_starts_at_the_latest_and_wraps() {
+        let picked = Rc::new(RefCell::new(Vec::new()));
+        let p = picked.clone();
+        let messages = vec![
+            ("a".to_string(), "first\nline".to_string()),
+            ("b".into(), "second".into()),
+        ];
+        let selector = UserMessageSelector::new(
+            messages,
+            Rc::new(move |id| p.borrow_mut().push(id)),
+            Rc::new(|| {}),
+            None,
+        );
+        let list = &selector.list;
+        let lines = list.render(40.0);
+        assert!(lines[0].starts_with("  first line"));
+        assert!(lines[4].contains("Message 2 of 2"));
+        list.handle_input(&[0x1b, 0x5b, 0x42]); // down wraps to the first
+        list.handle_input(&[0x0d]);
+        assert_eq!(*picked.borrow(), ["a"]);
     }
 }

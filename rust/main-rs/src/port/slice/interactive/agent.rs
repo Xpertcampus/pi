@@ -48,6 +48,13 @@ pub enum Request {
     Debug { path: String, head: String },
     /// `exportToJsonl(path)` with a resolved path: answered with `exported` or `export_failed`.
     ExportJsonl(String),
+    /// `runtimeHost.fork(leafId, { position: "at" })` (`/clone`, `None`) or `fork(entryId)` (`/fork`: the new session
+    /// ends before that user message). Answered with `forked` (the new session, its transcript and the message's
+    /// text), `nothing_to_clone`, `fork_failed` (the original's error), or `fork_declined` (not ported; the session
+    /// stays as it was).
+    Fork(Option<String>),
+    /// `getUserMessagesForForking()`: answered with `fork_messages`.
+    ForkMessages,
 }
 
 /// The UI's side of the worker.
@@ -156,6 +163,81 @@ fn session_stats(session: &session::Session) -> Value {
         "cost": cost,
         "requested": session.requested,
     })
+}
+
+/// `runtimeHost.fork(entryId, { position })` up to the next runtime: its session, and for `/fork` the chosen
+/// message's text. `Err` is the reply that says why not.
+fn fork<'a>(
+    prepared: &'a Prepared,
+    ctx: &'a Context,
+    auth: &RequestAuth,
+    session: &session::Session<'a>,
+    entry_id: Option<&str>,
+) -> Result<(session::Session<'a>, Option<String>), Value> {
+    let failed = |error: &str| json!({"type": "fork_failed", "error": error});
+    let log = &session.log;
+    // position "at" forks at the leaf; "before" at the parent of a user message, whose text goes back to the editor.
+    let (target, selected_text) = match entry_id {
+        None => match log.leaf_id() {
+            Some(leaf) => (Some(leaf.to_string()), None),
+            None => return Err(json!({"type": "nothing_to_clone"})),
+        },
+        Some(id) => {
+            let entry = log.entries().iter().find(|e| e["id"] == id);
+            let Some(entry) =
+                entry.filter(|e| e["type"] == "message" && e["message"]["role"] == "user")
+            else {
+                return Err(failed("Invalid entry ID for forking"));
+            };
+            let text = session::user_message_text(&entry["message"]);
+            (entry["parentId"].as_str().map(String::from), Some(text))
+        }
+    };
+    let dir = prepared.session.session_dir();
+    let next = match target {
+        // From the start: a new session (a new file in the session dir) that names this one as its parent.
+        None => {
+            let target = dir.map_or(SessionTarget::InMemory, SessionTarget::NewIn);
+            let mut next =
+                session::SessionLog::new(log.header["cwd"].as_str().unwrap_or(""), &target);
+            if let Some(file) = &log.file {
+                next.header["parentSession"] = json!(file.to_string_lossy());
+            }
+            next
+        }
+        // A saved session forks from its file, which exists once it holds a conversation.
+        Some(_) if log.file.as_ref().is_some_and(|f| !f.exists()) => {
+            return Err(failed(
+                "This session has not been saved yet. Send a message before cloning or forking it.",
+            ));
+        }
+        Some(leaf) => log.branched(&leaf, dir.as_deref()),
+    };
+    let mut next = session::build_session_with(prepared, ctx, |_| Ok(next))
+        .and_then(|s| start(prepared, ctx, Some(auth.clone()), s, false))
+        .map_err(|Unsupported(why)| json!({"type": "fork_declined", "clone": entry_id.is_none(), "why": why}))?;
+    if let Err(e) = next.log.write_if_conversation() {
+        let file = next
+            .log
+            .file
+            .as_ref()
+            .map(|f| f.to_string_lossy().into_owned());
+        let error = super::super::tools::path_utils::fs_error(&e, "open", file.as_deref());
+        return Err(failed(&error));
+    }
+    Ok((next, selected_text))
+}
+
+/// The new runtime's session takes the worker's abort signal, queues and subscriber from the one it replaces.
+fn adopt<'a>(
+    next: &mut session::Session<'a>,
+    previous: &mut session::Session<'a>,
+    abort: &Arc<Abort>,
+    queue: &Arc<Mutex<Queue>>,
+) {
+    next.set_abort(abort.clone());
+    next.queue = Some(queue.clone());
+    next.observer = previous.observer.take();
 }
 
 /// `exportSessionToJsonl(sessionManager, path)`: Node's message for a directory or file that cannot be written.
@@ -412,6 +494,35 @@ fn work(
                 }
                 continue;
             }
+            Request::ForkMessages => {
+                let messages: Vec<Value> = (session.log.entries().iter())
+                    .filter(|e| e["type"] == "message" && e["message"]["role"] == "user")
+                    .map(|e| (e["id"].clone(), session::user_message_text(&e["message"])))
+                    .filter(|(_, text)| !text.is_empty())
+                    .map(|(id, text)| json!({"id": id, "text": text}))
+                    .collect();
+                send(json!({"type": "fork_messages", "messages": messages}));
+                continue;
+            }
+            Request::Fork(entry_id) => {
+                send(
+                    match fork(prepared, ctx, &auth, &session, entry_id.as_deref()) {
+                        Ok((mut next, selected_text)) => {
+                            adopt(&mut next, &mut session, &abort, &queue);
+                            session = next;
+                            stopped = None;
+                            let transcript = session.resumed.as_ref().map(|c| c.shown.clone());
+                            json!({"type": "forked", "clone": entry_id.is_none(), "id": session.log.session_id(),
+                            "file": session.log.file.as_ref().map(|f| f.to_string_lossy()),
+                            "transcript": transcript.unwrap_or_default(), "selectedText": selected_text,
+                            "sessionName": session.log.session_name(), "thinkingLevel": session.thinking_level,
+                            "stats": stats_json(&session.footer_stats())})
+                        }
+                        Err(reply) => reply,
+                    },
+                );
+                continue;
+            }
             Request::ExportJsonl(path) => {
                 send(match export_jsonl(&session, &path) {
                     Ok(()) => json!({"type": "exported", "path": path}),
@@ -430,9 +541,7 @@ fn work(
                     .and_then(|s| start(prepared, ctx, Some(auth.clone()), s, false));
                 match next {
                     Ok(mut next) => {
-                        next.set_abort(abort.clone());
-                        next.queue = Some(queue.clone());
-                        next.observer = session.observer.take();
+                        adopt(&mut next, &mut session, &abort, &queue);
                         session = next;
                         stopped = None;
                         send(

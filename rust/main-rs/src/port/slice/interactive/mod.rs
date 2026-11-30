@@ -56,7 +56,7 @@ use self::messages::{AssistantMessage, StatusIndicator, StatusKind, UserMessage}
 use self::theme::ColorMode;
 use self::tools::{Paths, ToolExecution, ToolResult};
 use super::config::{self, AppMode, Context, Prepared};
-use super::session::Unsupported;
+use super::session::{Unsupported, user_message_text as user_text};
 
 /// `APP_TITLE` and `APP_NAME` of the unbranded package.
 const APP_TITLE: &str = "π";
@@ -1063,7 +1063,7 @@ impl Mode {
         self.setup_key_handlers();
         self.ui().request_render(false);
         self.rebind_current_session().await;
-        self.render_initial_messages();
+        self.render_initial_messages(&self.plan.session.transcript);
         // onThemeChange(...): theme file changes re-render (no watched theme here, but late colour replies do).
         self.theme_change_callback.set(true);
         self.watch_git_branch();
@@ -1323,6 +1323,16 @@ impl Mode {
                     m.editor.set_text("");
                     return;
                 }
+                if text == "/fork" {
+                    m.editor.set_text("");
+                    m.send_agent(agent::Request::ForkMessages);
+                    return;
+                }
+                if text == "/clone" {
+                    m.editor.set_text("");
+                    m.send_agent(agent::Request::Fork(None));
+                    return;
+                }
                 if text == "/debug" {
                     m.handle_debug_command();
                     m.editor.set_text("");
@@ -1481,14 +1491,7 @@ impl Mode {
                 resume.id = id;
                 resume.file = file.unwrap_or_default();
             }
-            m.loaded_resources_container.clear();
-            m.chat_container.clear();
-            m.tool_rows.borrow_mut().clear();
-            m.bash_rows.borrow_mut().clear();
-            m.pending_messages_container.clear();
-            m.pending_bash_components.borrow_mut().clear();
-            *m.streaming_component.borrow_mut() = None;
-            m.pending_tools.borrow_mut().clear();
+            m.render_current_session_state(&[]);
             *m.footer.stats.borrow_mut() = Default::default();
             *m.footer.data.session_name.borrow_mut() = None;
             // The new runtime takes the CLI's (or the settings') thinking level again.
@@ -1507,6 +1510,92 @@ impl Mode {
             )));
             m.ui().request_render(false);
         });
+    }
+
+    /// `renderCurrentSessionState()`: the chat and pending rows cleared, then the session's messages.
+    fn render_current_session_state(&self, transcript: &[serde_json::Value]) {
+        self.loaded_resources_container.clear();
+        self.chat_container.clear();
+        self.tool_rows.borrow_mut().clear();
+        self.bash_rows.borrow_mut().clear();
+        self.pending_messages_container.clear();
+        self.pending_bash_components.borrow_mut().clear();
+        *self.streaming_component.borrow_mut() = None;
+        self.pending_tools.borrow_mut().clear();
+        self.render_initial_messages(transcript);
+    }
+
+    /// `handleCloneCommand()` once the worker forked (`runtimeHost.fork` and the rebind that draws the new session).
+    fn handle_forked(&self, message: &serde_json::Value) {
+        let Some(m) = self.this.upgrade() else { return };
+        let message = message.clone();
+        runtime::spawn(async move {
+            m.dispose_runtime();
+            if let Some(resume) = m.plan.resume.borrow_mut().as_mut() {
+                resume.id = message["id"].as_str().unwrap_or("").to_string();
+                resume.file = message["file"]
+                    .as_str()
+                    .map(PathBuf::from)
+                    .unwrap_or_default();
+            }
+            *m.footer.stats.borrow_mut() = agent::stats_from_json(&message["stats"]);
+            *m.footer.data.session_name.borrow_mut() =
+                message["sessionName"].as_str().map(String::from);
+            if let Some(level) = message["thinkingLevel"].as_str() {
+                *m.footer.data.thinking_level.borrow_mut() = level.to_string();
+            }
+            let transcript = message["transcript"]
+                .as_array()
+                .cloned()
+                .unwrap_or_default();
+            m.render_current_session_state(&transcript);
+            m.rebind_current_session().await;
+            m.apply_from_settings();
+            if message["clone"] == true {
+                m.editor.set_text("");
+                m.show_status("Cloned to new session");
+            } else {
+                m.editor
+                    .set_text(message["selectedText"].as_str().unwrap_or(""));
+                m.show_status("Forked to new session");
+            }
+        });
+    }
+
+    /// `showUserMessageSelector()` with the worker's `getUserMessagesForForking()`.
+    fn show_user_message_selector(&self, messages: &serde_json::Value) {
+        let messages: Vec<(String, String)> = (messages.as_array().into_iter().flatten())
+            .map(|m| {
+                (
+                    m["id"].as_str().unwrap_or("").into(),
+                    m["text"].as_str().unwrap_or("").into(),
+                )
+            })
+            .collect();
+        if messages.is_empty() {
+            self.show_status("No messages to fork from");
+            return;
+        }
+        let token = self.selector_tokens.get() + 1;
+        let (weak, weak2) = (self.weak(), self.weak());
+        let selector = Rc::new(selectors::UserMessageSelector::new(
+            messages,
+            Rc::new(move |entry_id: String| {
+                if let Some(m) = weak.upgrade() {
+                    m.selector_done(token);
+                    m.send_agent(agent::Request::Fork(Some(entry_id)));
+                }
+            }),
+            Rc::new(move || {
+                if let Some(m) = weak2.upgrade() {
+                    m.selector_done(token);
+                    m.ui().request_render(false);
+                }
+            }),
+            None,
+        ));
+        let focus = selector.list.clone();
+        self.show_selector(token, selector, focus);
     }
 
     /// `handleThinkingCommand(searchTerm)`: the picker, or the named level.
@@ -2096,6 +2185,15 @@ impl Mode {
                 self.ui().request_render(false);
             }
             Some("new_session") => self.handle_new_session(message),
+            Some("forked") => self.handle_forked(message),
+            Some("nothing_to_clone") => self.show_status("Nothing to clone yet"),
+            Some("fork_messages") => self.show_user_message_selector(&message["messages"]),
+            Some("fork_failed") => self.show_error(message["error"].as_str().unwrap_or("")),
+            Some("fork_declined") => self.not_ported(if message["clone"] == true {
+                "/clone"
+            } else {
+                "/fork"
+            }),
             Some("declined") => {
                 self.is_streaming.set(false);
                 self.not_ported(message["text"].as_str().unwrap_or(""));
@@ -2394,12 +2492,12 @@ impl Mode {
     /// `renderInitialMessages()`: a resumed session's branch as `renderSessionItems` adds it, with the footer
     /// updated and user messages in the editor's history. `prepare` declines what it would draw that is not
     /// ported; a session file holds no custom, usage or compaction entries (`SessionLog::open`).
-    fn render_initial_messages(&self) {
+    fn render_initial_messages(&self, transcript: &[serde_json::Value]) {
         self.pending_tools.borrow_mut().clear();
         self.footer.invalidate();
         self.update_editor_border_color();
         let mut rendered: Vec<(String, Rc<ToolExecution>)> = Vec::new();
-        for message in &self.plan.session.transcript {
+        for message in transcript {
             match message["role"].as_str() {
                 Some("assistant") => {
                     let component = Rc::new(AssistantMessage::new(self.plan.hyperlinks));
@@ -2836,20 +2934,6 @@ fn group_digits(n: f64) -> String {
         out.push(c);
     }
     if n < 0.0 { format!("-{out}") } else { out }
-}
-
-/// `getUserMessageText(message)`: a string, or the text blocks joined.
-fn user_text(message: &serde_json::Value) -> String {
-    match &message["content"] {
-        serde_json::Value::String(s) => s.clone(),
-        content => content
-            .as_array()
-            .into_iter()
-            .flatten()
-            .filter(|c| c["type"] == "text")
-            .map(|c| c["text"].as_str().unwrap_or(""))
-            .collect(),
-    }
 }
 
 /// `createInteractiveTui(options)`.

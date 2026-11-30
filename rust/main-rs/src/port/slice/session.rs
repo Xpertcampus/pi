@@ -466,8 +466,18 @@ impl SessionLog {
 
     /// `getBranch()`: the entries from the root to the leaf.
     pub fn branch(&self) -> Vec<&Value> {
+        self.branch_to(self.leaf.as_deref())
+    }
+
+    /// `getLeafId()`.
+    pub fn leaf_id(&self) -> Option<&str> {
+        self.leaf.as_deref()
+    }
+
+    /// `getBranch(leafId)`.
+    fn branch_to(&self, leaf: Option<&str>) -> Vec<&Value> {
         let mut path = Vec::new();
-        let mut current = self.leaf.as_deref();
+        let mut current = leaf;
         while let Some(id) = current {
             let Some(entry) = self.entries.iter().find(|e| e["id"] == id) else {
                 break;
@@ -477,6 +487,39 @@ impl SessionLog {
         }
         path.reverse();
         path
+    }
+
+    /// `createBranchedSession(leafId)` without writing (`write_if_conversation` does; `open` declines labels and
+    /// compaction, so neither is handled): a new id, the path to `leaf_id` chained by `parentId`, and for a saved
+    /// session a new file in `dir` whose header names this one as its parent.
+    pub fn branched(&self, leaf_id: &str, dir: Option<&Path>) -> SessionLog {
+        let mut header = session_header(self.header["cwd"].as_str().unwrap_or(""));
+        let mut parent_id = Value::Null;
+        let entries = (self.branch_to(Some(leaf_id)).into_iter())
+            .map(|entry| {
+                let mut entry = entry.clone();
+                entry["parentId"] = std::mem::replace(&mut parent_id, entry["id"].clone());
+                entry
+            })
+            .collect();
+        let file = self.file.as_ref().map(|previous| {
+            header["parentSession"] = json!(previous.to_string_lossy());
+            let stamp = header["timestamp"]
+                .as_str()
+                .unwrap_or("")
+                .replace([':', '.'], "-");
+            let name = format!("{stamp}_{}.jsonl", header["id"].as_str().unwrap_or(""));
+            dir.or(previous.parent())
+                .unwrap_or(Path::new("."))
+                .join(name)
+        });
+        SessionLog {
+            header,
+            entries,
+            file,
+            flushed: false,
+            leaf: Some(leaf_id.to_string()),
+        }
     }
 
     /// `serializeSessionBranch(sessionManager)`: a fresh header, then the branch linked as a chain, as JSON lines.
@@ -592,6 +635,15 @@ impl SessionLog {
                 .open(file)?;
             return f.write_all(format!("{}\n", ai::stringify(entry)).as_bytes());
         }
+        self.write_if_conversation()
+    }
+
+    /// The whole file, once the entries hold a user or assistant message (`_persist`, `_rewriteFile`).
+    pub fn write_if_conversation(&mut self) -> std::io::Result<()> {
+        use std::io::Write;
+        let Some(file) = &self.file else {
+            return Ok(());
+        };
         let conversation = self.entries.iter().any(|e| {
             e["type"] == "message"
                 && matches!(e["message"]["role"].as_str(), Some("user" | "assistant"))
@@ -702,6 +754,20 @@ pub struct SessionContext {
 
 /// `settings.compaction.reserveTokens` default.
 const RESERVE_TOKENS: f64 = 16384.0;
+
+/// `getUserMessageText(message)`: a string, or the text blocks joined.
+pub fn user_message_text(message: &serde_json::Value) -> String {
+    match &message["content"] {
+        serde_json::Value::String(s) => s.clone(),
+        content => content
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter(|c| c["type"] == "text")
+            .map(|c| c["text"].as_str().unwrap_or(""))
+            .collect(),
+    }
+}
 
 /// `bashExecutionToText(msg)`: how a `!` command reaches the model.
 pub fn bash_execution_to_text(msg: &Value) -> String {
@@ -1837,6 +1903,18 @@ pub fn build_session_for<'a>(
     ctx: &'a Context,
     target: &SessionTarget,
 ) -> Result<Session<'a>, Unsupported> {
+    build_session_with(prepared, ctx, |cwd| match target {
+        SessionTarget::Open { file, .. } => SessionLog::open(file),
+        target => Ok(SessionLog::new(cwd, target)),
+    })
+}
+
+/// [`build_session`] on the log `log(cwd)` gives (interactive `/clone`): a log with messages is restored from.
+pub fn build_session_with<'a>(
+    prepared: &'a Prepared,
+    ctx: &'a Context,
+    log: impl FnOnce(&str) -> Result<SessionLog, Unsupported>,
+) -> Result<Session<'a>, Unsupported> {
     let parsed = &prepared.parsed;
     let cwd = config::resolve_path(&ctx.cwd, Path::new("."));
     let cwd_text = cwd.to_str().ok_or(Unsupported("path".into()))?.to_string();
@@ -1912,14 +1990,8 @@ pub fn build_session_for<'a>(
         package_dir,
     };
     let settings = &prepared.config.settings;
-    let (log, resumed) = match target {
-        SessionTarget::Open { file, .. } => {
-            let log = SessionLog::open(file)?;
-            let context = log.context();
-            (log, Some(context).filter(|c| !c.messages.is_empty()))
-        }
-        target => (SessionLog::new(&cwd_text, target), None),
-    };
+    let log = log(&cwd_text)?;
+    let resumed = Some(log.context()).filter(|c| !c.messages.is_empty());
     let thinking = match &resumed {
         // An existing session restores its thinking level (`createAgentSession`); a CLI level or model would be
         // applied on top of it, which is not ported.
@@ -2213,6 +2285,40 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         dir
+    }
+
+    #[test]
+    fn branched_log_is_written_beside_with_its_parent_named() {
+        let dir = temp_dir("branched");
+        let file = dir.join("s.jsonl");
+        let mut log = SessionLog::new("/w", &SessionTarget::File(file.clone()));
+        log.append_model_change("fake", "fake-1").unwrap();
+        let user = log
+            .append_message(&json!({"role": "user", "content": "hi"}))
+            .unwrap();
+        log.append_message(&json!({"role": "assistant", "content": []}))
+            .unwrap();
+        let mut branched = log.branched(&user, None);
+        assert_ne!(branched.session_id(), log.session_id());
+        assert_eq!(
+            branched.header["parentSession"],
+            file.to_string_lossy().as_ref()
+        );
+        assert_eq!(
+            branched.file.as_ref().unwrap().parent(),
+            Some(dir.as_path())
+        );
+        assert_eq!(branched.entries().len(), 2);
+        assert_eq!(branched.leaf_id(), Some(user.as_str()));
+        branched.write_if_conversation().unwrap();
+        let written = std::fs::read_to_string(branched.file.as_ref().unwrap()).unwrap();
+        assert_eq!(written.lines().count(), 3);
+        // In memory: no file and no parent.
+        let mut memory = SessionLog::new("/w", &SessionTarget::InMemory);
+        memory.append_model_change("fake", "fake-1").unwrap();
+        let leaf = memory.leaf_id().unwrap().to_string();
+        let copy = memory.branched(&leaf, None);
+        assert!(copy.file.is_none() && copy.header.get("parentSession").is_none());
     }
 
     #[test]

@@ -264,6 +264,48 @@ case("cmd-export", [STARTED, "type say hi", "send enter", REPLY, "type /export o
                     "type /export 'a b.jsonl' extra", "send enter", r"wait exported to: .*a b\.jsonl", "snapshot quoted", *EXIT],
      size="100x40")
 
+# /clone: a new session from the branch up to the leaf (`fork(leafId, {position: "at"})`). The entry types of a file,
+# one word each.
+def types(f):
+    return f"type !grep -o '^{{\"type\":\"[a-z_]*' {f} | cut -c10- | paste -sd' ' -"
+CLONED = r"wait (?s:fake reply [0-9a-f]{12}\s*Cloned to new session)"
+# In memory: a fresh session clones its model and thinking entries, and the new runtime records them again.
+case("cmd-clone", [STARTED, "type /clone", "send enter", "wait Cloned to new session", "snapshot empty",
+                   "type /export a.jsonl", "send enter", r"wait exported to: .*a\.jsonl", types("a.jsonl"), "send enter",
+                   "wait session model_change thinking_level_change model_change", "snapshot empty-types",
+                   "type say hi", "send enter", REPLY, "type /clone", "send enter", CLONED, "snapshot cloned",
+                   "type /export b.jsonl", "send enter", r"wait exported to: .*b\.jsonl", types("b.jsonl"), "send enter",
+                   r"wait session model_change(?: [a-z_]+)* message message", "snapshot types", *EXIT], size="100x50")
+# A saved session: not before its file exists; then a second file that names the first as its parent.
+case("cmd-clone-saved", [STARTED, "type /clone", "send enter", "wait has not been saved yet", "snapshot unsaved",
+                         "type say hi", "send enter", REPLY, "type /clone", "send enter", CLONED, "snapshot cloned",
+                         "type !ls .pi-agent/sessions/*/ | wc -l | tr -d ' '; grep -rl parentSession .pi-agent/sessions | "
+                         "wc -l | tr -d ' '; echo done-$((1+1))", "send enter", "wait done-2", "snapshot files",
+                         *EXIT], session=(), size="160x50")
+# A resumed session's transcript is drawn again from the clone.
+case("cmd-clone-resumed", [r"wait fake reply 88579677fae7", "type /clone", "send enter",
+                           r"wait (?s:fake reply 88579677fae7\s*Cloned to new session)", "snapshot cloned",
+                           "type !ls | paste -sd' ' -; echo done-$((1+1))", "send enter", "wait done-2", "snapshot files",
+                           *EXIT], session=("--session", "saved.jsonl"), files={"saved.jsonl": SAVED + NAMED},
+     size="100x50")
+
+# /fork: a picker of the user messages; the new session ends before the chosen one, whose text goes in the editor.
+SECOND = r"wait (?s:second.*fake reply [0-9a-f]{12})"
+case("cmd-fork", [STARTED, "type /fork", "send enter", "wait No messages to fork from", "snapshot none",
+                  "type first", "send enter", REPLY, "type second", "send enter", SECOND, "type /fork", "send enter",
+                  "wait Fork from Message", "snapshot picker", "send esc", "wait not Fork from Message",
+                  "snapshot cancelled", "type /fork", "send enter", "wait Fork from Message", "send up",
+                  "wait › first", "snapshot up", "send enter", "wait Forked to new session", "snapshot forked",
+                  "send ctrl+c", "type /export f.jsonl", "send enter", r"wait exported to: .*f\.jsonl",
+                  types("f.jsonl"), "send enter", r"wait (?m)session model_change thinking_level_change message\s*$",
+                  "snapshot types", *EXIT], size="100x50")
+case("cmd-fork-saved", [STARTED, "type say hi", "send enter", REPLY, "type second", "send enter", SECOND,
+                        "type /fork", "send enter", "wait Fork from Message", "send enter",
+                        "wait Forked to new session", "snapshot forked", "send ctrl+c",
+                        "type !ls .pi-agent/sessions/*/ | wc -l | tr -d ' '; grep -rl parentSession .pi-agent/sessions | "
+                        "wc -l | tr -d ' '; echo done-$((1+1))", "send enter", "wait done-2", "snapshot files",
+                        *EXIT], session=(), size="160x50")
+
 
 def toml_value(v):
     if isinstance(v, bool):

@@ -1,0 +1,23 @@
+args = ["--model", "fake/fake-1"]
+size = "160x50"
+steps = [
+  "wait fake-1$",
+  "type /clone",
+  "send enter",
+  "wait has not been saved yet",
+  "snapshot unsaved",
+  "type say hi",
+  "send enter",
+  "wait fake reply [0-9a-f]{12}",
+  "type /clone",
+  "send enter",
+  "wait (?s:fake reply [0-9a-f]{12}\\s*Cloned to new session)",
+  "snapshot cloned",
+  "type !ls .pi-agent/sessions/*/ | wc -l | tr -d ' '; grep -rl parentSession .pi-agent/sessions | wc -l | tr -d ' '; echo done-$((1+1))",
+  "send enter",
+  "wait done-2",
+  "snapshot files",
+  "send ctrl+c ctrl+c",
+  "expect-exit 0",
+  "snapshot exit",
+]
