@@ -206,6 +206,28 @@ case("bash-long", [STARTED, "type !seq 1 30", "send enter", r"wait \d+ more line
      size="100x40")
 
 
+# Prompts while the agent works. A bash tool call that sleeps keeps the run going: Enter queues a steering message
+# (sent after the tool's result, in the same run), Alt+Enter a follow-up (sent once the agent would stop), and `!`
+# runs at once, its row in the pending area until the next prompt moves it to the chat (its message joins the
+# context when the run ends). On a held reply, Alt+Up puts the queue back in the editor, as Escape does before it
+# aborts. Only settled screens are snapshots: the spinner runs while the queue shows.
+SLEEP = ['type TOOL:bash {"command": "sleep 2"}', "send enter", r"see \$ sleep 2"]
+case("queue-steer", [STARTED, *SLEEP, "type and steer", "send enter", r"see Steering: and steer",
+                     r"wait \n and steer(?s:.*)fake reply [0-9a-f]{12}", "snapshot reply", *EXIT], size="100x40")
+case("queue-follow-up", [STARTED, *SLEEP, "type then this", "send alt+enter", r"see Follow-up: then this",
+                         r"wait tool said \d+ chars(?s:.*)then this(?s:.*)fake reply [0-9a-f]{12}", "snapshot reply",
+                         *EXIT], size="100x40")
+case("queue-escape", [STARTED, "type HOLD say hi", "send enter", "see fake reply", "type first", "send enter",
+                      "see Steering: first", "type second", "send alt+enter", "see Follow-up: second", "type draft",
+                      "send esc", "wait Operation aborted", "snapshot restored", *EXIT])
+case("queue-dequeue", [STARTED, "type HOLD say hi", "send enter", "see fake reply", "type first", "send enter",
+                       "see Steering: first", "send alt+up", "see Restored 1 queued message to editor", "send esc",
+                       "wait Operation aborted", "snapshot restored", *EXIT])
+case("queue-bash", [STARTED, *SLEEP, "type !echo meanwhile", "send enter", r"see \$ echo meanwhile",
+                    r"wait tool said \d+ chars", "snapshot pending", "type what ran", "send enter",
+                    r"wait what ran(?s:.*)fake reply [0-9a-f]{12}", "snapshot reply", *EXIT], size="100x50")
+
+
 def toml_value(v):
     if isinstance(v, bool):
         return "true" if v else "false"

@@ -50,15 +50,16 @@ def answer(profile, m):
 LEGACY = {"enter": b"\r", "tab": b"\t", "shift+tab": b"\x1b[Z", "backspace": b"\x7f", "esc": b"\x1b", "space": b" ",
           "up": b"\x1b[A", "down": b"\x1b[B", "right": b"\x1b[C", "left": b"\x1b[D", "home": b"\x1b[H",
           "end": b"\x1b[F", "delete": b"\x1b[3~", "pageup": b"\x1b[5~", "pagedown": b"\x1b[6~",
-          "shift+enter": b"\x1b[27;2;13~"}  # shift+enter as xterm's modifyOtherKeys 2, which pi turns on
+          "shift+enter": b"\x1b[27;2;13~",  # shift+enter as xterm's modifyOtherKeys 2, which pi turns on
+          "alt+enter": b"\x1b\r", "alt+up": b"\x1b[1;3A"}
 
 
 def key_bytes(profile, name):
     kitty = profile == "kitty"
     if kitty and name == "esc":
         return b"\x1b[27u"
-    if kitty and name == "shift+enter":
-        return b"\x1b[13;2u"
+    if kitty and name in ("shift+enter", "alt+enter"):
+        return b"\x1b[13;%du" % (2 if name == "shift+enter" else 3)
     mod, _, k = name.rpartition("+")
     if len(k) == 1 and mod in ("ctrl", "alt"):
         if kitty:
@@ -77,6 +78,7 @@ def normalizer():
              (r"\b\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}-\d{3}Z", "<DATE>"),
              (r"\b\d{4}-\d{2}-\d{2}(?:[T ][\d:.]+Z?)?", "<DATE>"),
              (r"(?<![0-9a-f])[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?![0-9a-f])", "<UUID>"),
+             (r"\bTook [1-9]\d*\.\ds\b", "Took <N>s"),
              (r"(?<![\d.])" + re.escape(VERSION) + r"(?![\d.])", "<VERSION>"),
              (r"(\x1b_G[^\x1b]*?\bi=)\d+", r"\1<ID>")]
     rules = [(re.compile(p), r) for p, r in rules]

@@ -885,6 +885,45 @@ pub struct Session<'a> {
     pub observer: Option<Box<dyn Observer + 'a>>,
     /// The session file's context, when the session was opened with messages (`hasExistingSession`).
     pub resumed: Option<SessionContext>,
+    /// The agent's steering and follow-up queues, which the interactive UI fills while a run is active.
+    pub queue: Option<std::sync::Arc<std::sync::Mutex<Queue>>>,
+}
+
+/// `Agent`'s `steeringQueue` and `followUpQueue` (`PendingMessageQueue` in its default "one-at-a-time" mode: the
+/// settings that change it decline), and the user `!` results held while a run is active (`_pendingBashMessages`).
+#[derive(Default)]
+pub struct Queue {
+    pub steering: std::collections::VecDeque<Value>,
+    pub follow_up: std::collections::VecDeque<Value>,
+    /// `isStreaming`, as `recordBashResult` reads it.
+    pub streaming: bool,
+    pub pending_bash: Vec<Value>,
+}
+
+/// What a user `!` command's tool context is made of, for the thread that runs it: the tools' context without
+/// the session values (`createLocalBashOperations` uses `getShellEnv()`).
+#[derive(Clone)]
+pub struct UserBashContext {
+    cwd: PathBuf,
+    agent_dir: PathBuf,
+    env: Vec<(String, String)>,
+    model_without_images: Option<String>,
+}
+
+impl UserBashContext {
+    pub fn context(&self) -> tools::ToolContext<'static> {
+        let mut ctx = tools::ToolContext::new(&self.cwd);
+        ctx.agent_dir = self.agent_dir.clone();
+        for (key, value) in &self.env {
+            ctx.env.retain(|(k, _)| k != key);
+            ctx.env.push((key.clone(), value.clone()));
+            if key == "PI_OFFLINE" {
+                ctx.offline = true;
+            }
+        }
+        ctx.model_without_images = self.model_without_images.clone();
+        ctx
+    }
 }
 
 impl<'a> Session<'a> {
@@ -930,6 +969,7 @@ impl<'a> Session<'a> {
             last_assistant: None,
             observer: None,
             resumed: None,
+            queue: None,
         })
     }
 
@@ -1253,18 +1293,7 @@ impl<'a> Session<'a> {
 
     /// The tool context of one call: the session values bash exposes (`PI_SESSION_ID`, ...).
     fn tool_context(&self) -> tools::ToolContext<'static> {
-        let mut ctx = tools::ToolContext::new(&self.tool_cwd);
-        ctx.agent_dir = self.agent_dir.clone();
-        for (key, value) in &self.tool_env {
-            ctx.env.retain(|(k, _)| k != key);
-            ctx.env.push((key.clone(), value.clone()));
-            if key == "PI_OFFLINE" {
-                ctx.offline = true;
-            }
-        }
-        if !self.model.input.iter().any(|i| i == "image") {
-            ctx.model_without_images = Some(self.model.id.clone());
-        }
+        let mut ctx = self.user_bash_context().context();
         ctx.session_env = Some(tools::SessionEnv {
             session_id: self.log.session_id().to_string(),
             session_file: self.log.file.as_ref().map(|f| f.display().to_string()),
@@ -1292,10 +1321,14 @@ impl<'a> Session<'a> {
 
     /// The tool context a user `!` command runs in: the tools' environment without the session variables
     /// (`createLocalBashOperations` uses `getShellEnv()`).
-    pub fn user_bash_context(&self) -> tools::ToolContext<'static> {
-        let mut ctx = self.tool_context();
-        ctx.session_env = None;
-        ctx
+    pub fn user_bash_context(&self) -> UserBashContext {
+        UserBashContext {
+            cwd: self.tool_cwd.clone(),
+            agent_dir: self.agent_dir.clone(),
+            env: self.tool_env.clone(),
+            model_without_images: (!self.model.input.iter().any(|i| i == "image"))
+                .then(|| self.model.id.clone()),
+        }
     }
 
     /// `createToolResultMessage`.
@@ -1471,8 +1504,27 @@ impl<'a> Session<'a> {
         self.emit(json!({"type": "agent_end", "messages": messages, "willRetry": will_retry}));
     }
 
-    /// `runAgentLoop` with `prompts`, `runAgentLoopContinue` without, through `runLoop`.
-    fn run_agent_loop(&mut self, prompts: Option<Vec<Value>>) -> Result<(), Unsupported> {
+    /// `getSteeringMessages()` or `getFollowUpMessages()`: the queue's first message ("one-at-a-time").
+    fn poll_queue(&self, steering: bool) -> Vec<Value> {
+        let Some(queue) = &self.queue else {
+            return Vec::new();
+        };
+        let mut queue = queue.lock().unwrap_or_else(|e| e.into_inner());
+        let messages = if steering {
+            &mut queue.steering
+        } else {
+            &mut queue.follow_up
+        };
+        messages.pop_front().into_iter().collect()
+    }
+
+    /// `runAgentLoop` with `prompts`, `runAgentLoopContinue` without, through `runLoop`; `skip_initial_poll` is
+    /// `skipInitialSteeringPoll`.
+    fn run_agent_loop(
+        &mut self,
+        prompts: Option<Vec<Value>>,
+        skip_initial_poll: bool,
+    ) -> Result<(), Unsupported> {
         let mut new_messages = Vec::new();
         let initial = prompts.map(|p| self.declare_tool_changes(p));
         self.emit(json!({"type": "agent_start"}));
@@ -1481,19 +1533,37 @@ impl<'a> Session<'a> {
             self.emit_whole(message)?;
             new_messages.push(message.clone());
         }
+        // Steering typed while the run started joins its first turn.
+        let mut pending = if skip_initial_poll {
+            Vec::new()
+        } else {
+            self.poll_queue(true)
+        };
         let mut first = true;
+        let mut more_tool_calls = true;
         loop {
+            if !more_tool_calls && pending.is_empty() {
+                // The agent would stop here: a follow-up starts another turn.
+                pending = self.poll_queue(false);
+                if pending.is_empty() {
+                    break;
+                }
+            }
+            let mut prepared = Vec::new();
             if !first {
                 // prepareNextTurn: compaction, then the refreshed system prompt.
                 if self.exceeds_threshold(self.projected_tokens()) {
                     return unsupported("compaction");
                 }
-                let pending: Vec<Value> = self
-                    .system_prompt_update(ai::now_ms())
-                    .into_iter()
-                    .collect();
+                prepared.extend(self.system_prompt_update(ai::now_ms()));
+                if pending.is_empty() {
+                    pending = self.poll_queue(true);
+                }
                 self.emit(json!({"type": "turn_start"}));
-                for message in self.declare_tool_changes(pending) {
+            }
+            if !first || !pending.is_empty() {
+                prepared.append(&mut pending);
+                for message in self.declare_tool_changes(prepared) {
                     self.emit_whole(&message)?;
                     new_messages.push(message);
                 }
@@ -1534,9 +1604,8 @@ impl<'a> Session<'a> {
             }
             let message = self.messages[at].clone();
             self.emit(json!({"type": "turn_end", "message": message, "toolResults": results}));
-            if calls.is_empty() {
-                break;
-            }
+            more_tool_calls = !calls.is_empty();
+            pending = self.poll_queue(true);
         }
         self.agent_end(new_messages);
         Ok(())
@@ -1603,20 +1672,34 @@ impl<'a> Session<'a> {
         if text.is_empty() || text.starts_with('/') {
             return unsupported("command, template or empty prompt");
         }
-        let prompts = self.prompt_messages(text);
-        self.run_agent_loop(Some(prompts))?;
-        // _handlePostAgentRun
-        while let Some((message, entry_id)) = self.last_assistant.take() {
-            if self.is_retryable(&message) && self.prepare_retry(&message, &entry_id)? {
-                self.run_agent_loop(None)?;
-                continue;
+        let mut run = Some((self.prompt_messages(text), false));
+        while let Some((prompts, skip_initial_poll)) = run.take() {
+            self.run_agent_loop(Some(prompts), skip_initial_poll)?;
+            // _handlePostAgentRun
+            while let Some((message, entry_id)) = self.last_assistant.take() {
+                if self.is_retryable(&message) && self.prepare_retry(&message, &entry_id)? {
+                    self.run_agent_loop(None, false)?;
+                    continue;
+                }
+                if message["stopReason"] == "error" && self.retry_attempt > 0 {
+                    self.emit(json!({"type": "auto_retry_end", "success": false,
+                        "attempt": self.retry_attempt, "finalError": message["errorMessage"]}));
+                    self.retry_attempt = 0;
+                }
+                self.check_compaction(&message)?;
             }
-            if message["stopReason"] == "error" && self.retry_attempt > 0 {
-                self.emit(json!({"type": "auto_retry_end", "success": false,
-                    "attempt": self.retry_attempt, "finalError": message["errorMessage"]}));
-                self.retry_attempt = 0;
+            // `_runBeforeSettleBoundary()` and `agent.continue()`: messages still queued (the run ended on an error)
+            // start another run, steering first.
+            if !self.aborted() {
+                let steering = self.poll_queue(true);
+                run = if steering.is_empty() {
+                    Some(self.poll_queue(false))
+                        .filter(|m| !m.is_empty())
+                        .map(|m| (m, false))
+                } else {
+                    Some((steering, true))
+                };
             }
-            self.check_compaction(&message)?;
         }
         // `_agentRunAbortRequested`
         let aborted = self.aborted();
@@ -2288,6 +2371,44 @@ mod tests {
             .iter()
             .map(|e| e["type"].as_str().unwrap().to_string())
             .collect()
+    }
+
+    #[test]
+    fn queued_messages_join_the_run() {
+        let dir = temp_dir("queue");
+        std::fs::write(dir.join("a.txt"), "hello\n").unwrap();
+        let call = json!({"role": "assistant", "tool_calls": [
+            {"index": 0, "id": "c1", "type": "function", "function": {"name": "read", "arguments": "{\"path\":\"a.txt\"}"}}]});
+        let reply =
+            |text: &str| chunk(json!({"content": text}), json!("stop")) + "data: [DONE]\n\n";
+        let (url, server) = serve(vec![
+            chunk(call, json!("tool_calls")) + "data: [DONE]\n\n",
+            reply("read it"),
+            reply("one"),
+            reply("two"),
+        ]);
+        let model = test_model(&url);
+        let mut s = session(&model, &dir, &["read"]);
+        let user = |text: &str| json!({"role": "user", "content": [{"type": "text", "text": text}], "timestamp": 1});
+        let queue = Queue {
+            steering: [user("steer")].into(),
+            follow_up: [user("first"), user("second")].into(),
+            ..Queue::default()
+        };
+        s.queue = Some(std::sync::Arc::new(std::sync::Mutex::new(queue)));
+        s.prompt("go").unwrap();
+        let bodies = server.join().unwrap();
+        // Steering queued while the run started joins its first request; each follow-up gets a turn of its own
+        // once the agent would stop, one at a time, in the same run.
+        assert_eq!(bodies.len(), 4);
+        assert!(bodies[0].contains("go") && bodies[0].contains("steer"));
+        assert!(bodies[2].contains("first"));
+        assert!(!bodies[2].contains("second") && bodies[3].contains("second"));
+        let kinds = types(&s.events);
+        assert_eq!(kinds.iter().filter(|t| *t == "turn_start").count(), 4);
+        assert_eq!(kinds.iter().filter(|t| *t == "agent_end").count(), 1);
+        let queue = s.queue.as_ref().unwrap().lock().unwrap();
+        assert!(queue.steering.is_empty() && queue.follow_up.is_empty());
     }
 
     #[test]

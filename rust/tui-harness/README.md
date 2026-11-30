@@ -124,6 +124,7 @@ Applied to the screen text, title, controls and bytes (not to attribute columns)
 - other temp paths (`/tmp/...`, `/private/var/...`) -> `<TMP>`
 - dates `YYYY-MM-DD[THH:MM:SS.sssZ]`, and session file names' `YYYY-MM-DDTHH-MM-SS-sssZ` -> `<DATE>`
 - UUIDs (session ids, time-based) -> `<UUID>` (ADR-003)
+- a tool row's duration of a second or more, `Took 2.0s` -> `Took <N>s` (a command that sleeps)
 - the pi version from `packages/coding-agent/package.json` (`1.7.0`) -> `<VERSION>`
 - Kitty image ids `i=<n>` inside `\e_G` -> `i=<ID>`
 - bytes and controls only: `\r\r\n` -> `\r\n` (the pty's ONLCR on libuv's raw mode; a `cfmakeraw` port sends `\r\n`)

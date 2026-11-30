@@ -4,8 +4,8 @@
 //!
 //! `BgBox` is `box.ts`, without its mouse dispatch and render cache (the cache only saves work).
 //!
-//! shortcut: the custom background of `Text` and the other leaf components (truncated text, stacks other than
-//! `VStack`) come with the slices that show them.
+//! shortcut: the custom background of `Text` and the other leaf components (stacks other than `VStack`) come with
+//! the slices that show them.
 
 use std::cell::{Cell, RefCell};
 use std::rc::{Rc, Weak};
@@ -13,7 +13,8 @@ use std::rc::{Rc, Weak};
 use crate::runtime::{self, Interval};
 use crate::tui::{Component, ComponentRef, Container, TuiRef};
 use crate::utils::{
-    is_js_space, js_max as max, js_min as min, spaces, width_of, wrap_text_with_ansi,
+    is_js_space, js_max as max, js_min as min, spaces, truncate_to_width, width_of,
+    wrap_text_with_ansi,
 };
 
 /// `Text`: multi-line text with word wrapping and padding.
@@ -88,6 +89,39 @@ impl Component for Text {
 
     fn invalidate(&self) {
         *self.cache.borrow_mut() = None;
+    }
+}
+
+/// `TruncatedText`: the first line of a text, cut to the width.
+pub struct TruncatedText {
+    text: String,
+    padding_x: f64,
+    padding_y: f64,
+}
+
+impl TruncatedText {
+    pub fn new(text: &str, padding_x: f64, padding_y: f64) -> TruncatedText {
+        TruncatedText {
+            text: text.to_string(),
+            padding_x,
+            padding_y,
+        }
+    }
+}
+
+impl Component for TruncatedText {
+    fn render(&self, width: f64) -> Vec<String> {
+        let empty = spaces(width).unwrap_or_default();
+        let available = max(1.0, width - self.padding_x * 2.0);
+        let line = self.text.split('\n').next().unwrap_or("");
+        let shown = truncate_to_width(line.to_string(), available, None, None).unwrap_or_default();
+        let margin = spaces(self.padding_x).unwrap_or_default();
+        let line = format!("{margin}{shown}{margin}");
+        let pad = spaces(max(0.0, width - width_of(&line))).unwrap_or_default();
+        let mut result = vec![empty.clone(); times(self.padding_y)];
+        result.push(line + &pad);
+        result.extend(vec![empty; times(self.padding_y)]);
+        result
     }
 }
 
@@ -319,6 +353,18 @@ mod tests {
             [" a ", "   ", " b "]
         );
         assert_eq!(Spacer::new(2.0).render(5.0), ["", ""]);
+    }
+
+    #[test]
+    fn truncated_text_keeps_the_first_line() {
+        let t = TruncatedText::new("Steering: a long message\nsecond", 1.0, 0.0);
+        // The original's output: truncateToWidth resets styles around the ellipsis.
+        assert_eq!(t.render(12.0), [" Steerin\x1b[0m...\x1b[0m "]);
+        assert_eq!(t.render(30.0), [" Steering: a long message     "]);
+        assert_eq!(
+            TruncatedText::new("ab", 0.0, 1.0).render(3.0),
+            ["   ", "ab ", "   "]
+        );
     }
 
     #[test]

@@ -638,6 +638,11 @@ impl CustomEditor {
         String::from_utf16_lossy(&self.inner.borrow().text())
     }
 
+    /// `getExpandedText()`: the text with paste markers replaced by what was pasted.
+    pub fn get_expanded_text(&self) -> String {
+        String::from_utf16_lossy(&self.inner.borrow().expanded_text())
+    }
+
     /// `setText(text)`.
     pub fn set_text(&self, text: &str) {
         let units: Vec<u16> = text.encode_utf16().collect();

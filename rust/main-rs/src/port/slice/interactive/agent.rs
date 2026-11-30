@@ -15,8 +15,8 @@
 //! read), ends the response as aborted and sends the rest of the run as usual. Batches already queued before the
 //! abort are still shown first, as the original had handled those events before its Escape.
 
-use std::sync::Arc;
 use std::sync::mpsc::{Receiver, Sender, channel};
+use std::sync::{Arc, Mutex};
 
 use serde_json::{Value, json};
 use tui_rs::runtime::{self, Io};
@@ -24,7 +24,7 @@ use tui_rs::runtime::{self, Io};
 use super::super::config::auth::RequestAuth;
 use super::super::config::{Context, Prepared, SessionTarget};
 use super::super::http::Abort;
-use super::super::session::{self, FooterStats, Observer, Unsupported};
+use super::super::session::{self, FooterStats, Observer, Queue, Unsupported, UserBashContext};
 
 /// What the UI asks of the session, in order.
 pub enum Request {
@@ -39,9 +39,22 @@ pub enum Request {
     /// `session.setThinkingLevel(level)` with a level the model supports: the agent's level and, when it changes,
     /// a `thinking_level_change` entry.
     ThinkingLevel(String),
-    /// `session.executeBash(command, onChunk, { excludeFromContext })`: `bash_chunk` messages while it runs, then
-    /// `bash_done` (the result and the footer's stats) or `bash_failed`.
-    Bash { command: String, exclude: bool },
+    /// `recordBashResult` of a `!` command that ended while the agent was idle: answered with a `stats` message.
+    RecordBash(Value),
+}
+
+/// The UI's side of the worker.
+pub struct Handle {
+    pub requests: Sender<Request>,
+    /// The session's `abort()`: the UI resets it before it sends a prompt and sets it to stop the run.
+    pub abort: Arc<Abort>,
+    /// `abortBash()`.
+    pub bash_abort: Arc<Abort>,
+    /// The agent's queues, filled while a run is active (`steer`, `followUp`).
+    pub queue: Arc<Mutex<Queue>>,
+    /// `session.executeBash(command, onChunk, { excludeFromContext })` on its own thread, so it runs while the agent
+    /// works: `bash_chunk` messages while it runs, then `bash_done` or `bash_failed`.
+    pub bash: Sender<(String, bool)>,
 }
 
 /// The session's subscriber on the worker: events are held until the run waits.
@@ -149,6 +162,7 @@ pub struct Checked {
     pub transcript: Vec<Value>,
     pub session_name: Option<String>,
     pub stats: FooterStats,
+    pub bash: UserBashContext,
 }
 
 /// What `interactive::prepare` checks before the terminal is touched: the session builds and its first request has
@@ -168,6 +182,7 @@ pub fn check(prepared: &Prepared, ctx: &Context) -> Result<Checked, Unsupported>
             .unwrap_or_default(),
         session_name: session.log.session_name(),
         stats: session.footer_stats(),
+        bash: session.user_bash_context(),
     })
 }
 
@@ -213,21 +228,96 @@ fn start<'a>(
     Ok(session)
 }
 
-/// Starts the worker; prompts sent on the returned channel run one after another. The returned signal is the
-/// session's `abort()`: the UI resets it before it sends a prompt and sets it to stop the run.
+/// Starts the worker, whose requests run one after another, and the thread of `!` commands.
 pub fn spawn(
     prepared: Prepared,
     ctx: Context,
     auth: RequestAuth,
-    header: Value,
-    file: Option<std::path::PathBuf>,
-) -> (Sender<Request>, Arc<Abort>, Arc<Abort>) {
+    (header, file): (Value, Option<std::path::PathBuf>),
+    bash: UserBashContext,
+) -> Handle {
     let (tx, rx) = channel::<Request>();
+    let (bash_tx, bash_rx) = channel::<(String, bool)>();
     let io = runtime::io_sender();
-    let (abort, bash_abort) = (Arc::new(Abort::default()), Arc::new(Abort::default()));
-    let signals = (abort.clone(), bash_abort.clone());
-    std::thread::spawn(move || work(&prepared, &ctx, auth, (header, file), &rx, io, signals));
-    (tx, abort, bash_abort)
+    let handle = Handle {
+        requests: tx,
+        abort: Arc::new(Abort::default()),
+        bash_abort: Arc::new(Abort::default()),
+        queue: Arc::default(),
+        bash: bash_tx,
+    };
+    let (worker_io, abort, queue) = (io.clone(), handle.abort.clone(), handle.queue.clone());
+    std::thread::spawn(move || {
+        work(
+            &prepared,
+            &ctx,
+            auth,
+            (header, file),
+            &rx,
+            worker_io,
+            (abort, queue),
+        )
+    });
+    let (requests, bash_abort, queue) = (
+        handle.requests.clone(),
+        handle.bash_abort.clone(),
+        handle.queue.clone(),
+    );
+    std::thread::spawn(move || run_bash(&bash, &bash_rx, &io, &bash_abort, &queue, &requests));
+    handle
+}
+
+/// `handleBashCommand`'s `session.executeBash`: one command at a time, its result recorded at once while the agent
+/// is idle, else held until the run ends (`recordBashResult`).
+fn run_bash(
+    bash: &UserBashContext,
+    commands: &Receiver<(String, bool)>,
+    io: &Sender<Io>,
+    abort: &Abort,
+    queue: &Mutex<Queue>,
+    requests: &Sender<Request>,
+) {
+    let send = |message: Value| {
+        let _ = io.send(Io::Message(message));
+    };
+    for (command, exclude) in commands {
+        let ctx = bash.context();
+        let mut on_chunk = |delta: &str| send(json!({"type": "bash_chunk", "delta": delta}));
+        let aborted = || abort.is_aborted();
+        match super::super::bash_executor::execute_bash(&command, &ctx, &aborted, &mut on_chunk) {
+            Ok(r) => {
+                // recordBashResult: undefined fields are left out, as JSON.stringify does.
+                let mut message = serde_json::Map::new();
+                message.insert("role".into(), json!("bashExecution"));
+                message.insert("command".into(), json!(command));
+                message.insert("output".into(), json!(r.output));
+                if let Some(code) = r.exit_code {
+                    message.insert("exitCode".into(), json!(code));
+                }
+                message.insert("cancelled".into(), json!(r.cancelled));
+                message.insert("truncated".into(), json!(r.truncated));
+                if let Some(path) = &r.full_output_path {
+                    message.insert("fullOutputPath".into(), json!(path));
+                }
+                if let Some(error) = &r.full_output_error {
+                    message.insert("fullOutputError".into(), json!(error));
+                }
+                message.insert("timestamp".into(), json!(super::super::ai::now_ms()));
+                message.insert("excludeFromContext".into(), json!(exclude));
+                let message = Value::Object(message);
+                {
+                    let mut queue = queue.lock().unwrap_or_else(|e| e.into_inner());
+                    if queue.streaming {
+                        queue.pending_bash.push(message.clone());
+                    } else {
+                        let _ = requests.send(Request::RecordBash(message.clone()));
+                    }
+                }
+                send(json!({"type": "bash_done", "message": message}));
+            }
+            Err(error) => send(json!({"type": "bash_failed", "error": error})),
+        }
+    }
 }
 
 fn work(
@@ -237,7 +327,7 @@ fn work(
     (header, file): (Value, Option<std::path::PathBuf>),
     prompts: &Receiver<Request>,
     io: Sender<Io>,
-    (abort, bash_abort): (Arc<Abort>, Arc<Abort>),
+    (abort, queue): (Arc<Abort>, Arc<Mutex<Queue>>),
 ) {
     let send = |message: Value| {
         let _ = io.send(Io::Message(message));
@@ -257,6 +347,7 @@ fn work(
         }
     };
     session.set_abort(abort.clone());
+    session.queue = Some(queue.clone());
     session.observer = Some(Box::new(Forward {
         io: io.clone(),
         batch: Vec::new(),
@@ -284,47 +375,8 @@ fn work(
                 }
                 continue;
             }
-            Request::Bash { command, exclude } => {
-                let ctx = session.user_bash_context();
-                let mut on_chunk =
-                    |delta: &str| send(json!({"type": "bash_chunk", "delta": delta}));
-                let aborted = || bash_abort.is_aborted();
-                match super::super::bash_executor::execute_bash(
-                    &command,
-                    &ctx,
-                    &aborted,
-                    &mut on_chunk,
-                ) {
-                    Ok(r) => {
-                        // recordBashResult: undefined fields are left out, as JSON.stringify does.
-                        let mut message = serde_json::Map::new();
-                        message.insert("role".into(), json!("bashExecution"));
-                        message.insert("command".into(), json!(command));
-                        message.insert("output".into(), json!(r.output));
-                        if let Some(code) = r.exit_code {
-                            message.insert("exitCode".into(), json!(code));
-                        }
-                        message.insert("cancelled".into(), json!(r.cancelled));
-                        message.insert("truncated".into(), json!(r.truncated));
-                        if let Some(path) = &r.full_output_path {
-                            message.insert("fullOutputPath".into(), json!(path));
-                        }
-                        if let Some(error) = &r.full_output_error {
-                            message.insert("fullOutputError".into(), json!(error));
-                        }
-                        message.insert("timestamp".into(), json!(super::super::ai::now_ms()));
-                        message.insert("excludeFromContext".into(), json!(exclude));
-                        let message = Value::Object(message);
-                        if let Err(e) = session.record_bash_result(message.clone()) {
-                            let why = format!("session file ({e})");
-                            send(json!({"type": "stopped", "why": why}));
-                            stopped = Some(why);
-                        }
-                        send(json!({"type": "bash_done", "message": message,
-                            "stats": stats_json(&session.footer_stats())}));
-                    }
-                    Err(error) => send(json!({"type": "bash_failed", "error": error})),
-                }
+            Request::RecordBash(message) => {
+                record_bash(&mut session, vec![message], &mut stopped, &send);
                 continue;
             }
             Request::Stats => {
@@ -343,6 +395,7 @@ fn work(
                 match next {
                     Ok(mut next) => {
                         next.set_abort(abort.clone());
+                        next.queue = Some(queue.clone());
                         next.observer = session.observer.take();
                         session = next;
                         stopped = None;
@@ -370,8 +423,18 @@ fn work(
         }
         // The UI keeps what it shows; the session's own copy of the events is not needed here.
         session.events.clear();
+        queue.lock().unwrap_or_else(|e| e.into_inner()).streaming = true;
         let result = session.prompt(&text);
         session.flush_events();
+        // _flushPendingBashMessages(), once the run is over.
+        let held = {
+            let mut queue = queue.lock().unwrap_or_else(|e| e.into_inner());
+            queue.streaming = false;
+            std::mem::take(&mut queue.pending_bash)
+        };
+        if !held.is_empty() {
+            record_bash(&mut session, held, &mut stopped, &send);
+        }
         if let Err(Unsupported(why)) = result {
             if session.events.is_empty() {
                 send(json!({"type": "declined", "text": text, "why": why}));
@@ -382,4 +445,21 @@ fn work(
         }
         send(json!({"type": "done"}));
     }
+}
+
+/// `recordBashResult` (or `_flushPendingBashMessages`): the messages in the session, then the footer's stats.
+fn record_bash(
+    session: &mut session::Session,
+    messages: Vec<Value>,
+    stopped: &mut Option<String>,
+    send: &dyn Fn(Value),
+) {
+    for message in messages {
+        if let Err(e) = session.record_bash_result(message) {
+            let why = format!("session file ({e})");
+            send(json!({"type": "stopped", "why": why}));
+            *stopped = Some(why);
+        }
+    }
+    send(json!({"type": "stats", "stats": stats_json(&session.footer_stats())}));
 }

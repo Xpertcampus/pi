@@ -38,7 +38,7 @@ use std::rc::{Rc, Weak};
 use std::time::Instant;
 
 use tui_rs::capabilities;
-use tui_rs::components::Spacer;
+use tui_rs::components::{Spacer, TruncatedText};
 use tui_rs::layout::{Basis, ScrollView, ScrollViewOptions, Scrollbar, StackEntry, VStack};
 use tui_rs::markdown::Markdown;
 use tui_rs::runtime::{self, Deferred};
@@ -48,8 +48,8 @@ use tui_rs::tui::{
 };
 
 use self::components::{
-    CustomEditor, DynamicBorder, ExpandableText, Footer, FooterData, ThemedText, key_hint,
-    key_text, pi_logo_lines, raw_key_hint,
+    CustomEditor, DynamicBorder, ExpandableText, Footer, FooterData, ThemedText, key_display_text,
+    key_hint, key_text, pi_logo_lines, raw_key_hint,
 };
 use self::messages::{AssistantMessage, StatusIndicator, StatusKind, UserMessage};
 use self::theme::ColorMode;
@@ -504,12 +504,13 @@ struct Mode {
     color_query: RefCell<Deferred<()>>,
     scheme_listener: Cell<Option<u64>>,
     // The agent session (slice 2)
-    /// The worker's prompt channel: `session.prompt(text)`.
-    agent: RefCell<Option<std::sync::mpsc::Sender<agent::Request>>>,
-    /// The worker session's abort signal (`session.abort()`).
-    agent_abort: RefCell<Option<std::sync::Arc<super::http::Abort>>>,
-    /// The worker's `abortBash()` signal.
-    bash_abort: RefCell<Option<std::sync::Arc<super::http::Abort>>>,
+    /// The worker: its requests, abort signals, queues and `!` commands.
+    agent: RefCell<Option<agent::Handle>>,
+    /// `session.getSteeringMessages()` and `getFollowUpMessages()`: the queued texts, until their `message_start`.
+    queued_messages: RefCell<(Vec<String>, Vec<String>)>,
+    /// `pendingBashComponents`: the rows of `!` commands run while the agent worked, in the pending area until the
+    /// next prompt.
+    pending_bash_components: RefCell<Vec<Rc<bash::BashExecution>>>,
     /// `bashComponent`: the `!` command that is running.
     bash_component: RefCell<Option<Rc<bash::BashExecution>>>,
     /// Every `!` command's row in the chat, for `setToolsExpanded`.
@@ -599,8 +600,8 @@ impl Mode {
             color_query: RefCell::new(Deferred::resolved(())),
             scheme_listener: Cell::new(None),
             agent: RefCell::new(None),
-            agent_abort: RefCell::new(None),
-            bash_abort: RefCell::new(None),
+            queued_messages: RefCell::new((Vec::new(), Vec::new())),
+            pending_bash_components: RefCell::new(Vec::new()),
             bash_component: RefCell::new(None),
             bash_rows: RefCell::new(Vec::new()),
             is_streaming: Cell::new(false),
@@ -1142,8 +1143,8 @@ impl Mode {
                 m.restore_queued_messages_to_editor_and_abort();
             } else if m.bash_component.borrow().is_some() {
                 // session.abortBash()
-                if let Some(abort) = m.bash_abort.borrow().as_ref() {
-                    abort.abort();
+                if let Some(agent) = m.agent.borrow().as_ref() {
+                    agent.bash_abort.abort();
                 }
             } else if m.is_bash_mode.get() {
                 m.editor.set_text("");
@@ -1170,6 +1171,18 @@ impl Mode {
                 m.set_tools_expanded(!m.tool_output_expanded.get());
             }
         });
+        let weak = self.weak();
+        self.editor.on_action("app.message.followUp", move || {
+            if let Some(m) = weak.upgrade() {
+                m.handle_follow_up();
+            }
+        });
+        let weak = self.weak();
+        self.editor.on_action("app.message.dequeue", move || {
+            if let Some(m) = weak.upgrade() {
+                m.handle_dequeue();
+            }
+        });
         // shortcut: the other app actions are consumed with no effect until their slices port them.
         for action in [
             "app.suspend",
@@ -1179,8 +1192,6 @@ impl Mode {
             "app.thinking.toggle",
             "app.editor.external",
             "app.message.copy",
-            "app.message.followUp",
-            "app.message.dequeue",
         ] {
             self.editor.on_action(action, || {});
         }
@@ -1200,7 +1211,8 @@ impl Mode {
         self.setup_editor_submit_handler();
     }
 
-    /// `setupEditorSubmitHandler()`: plain prompts go to the session; the rest is not ported yet.
+    /// `setupEditorSubmitHandler()`: plain prompts go to the session, or to its queue while the agent works; the rest
+    /// is not ported yet.
     fn setup_editor_submit_handler(&self) {
         let weak = self.weak();
         *self.editor.on_submit.borrow_mut() = Some(Rc::new(move |text: String| {
@@ -1247,7 +1259,7 @@ impl Mode {
                 }
             }
             // `!command` and `!!command` (excluded from the context).
-            if is_bash && !m.is_streaming.get() {
+            if is_bash {
                 if m.bash_component.borrow().is_some() {
                     let key = key_text("app.interrupt");
                     m.show_warning(&format!(
@@ -1265,24 +1277,30 @@ impl Mode {
                 m.update_editor_border_color();
                 return;
             }
-            // shortcut: the other commands (built-in, extension, templates, skills), commands and prompts while the
-            // agent works (steering) or a `!` command runs (the worker runs one request at a time) are later
-            // slices; keep the text and say so.
-            let busy = m.is_streaming.get() || m.bash_component.borrow().is_some();
-            if text.starts_with('/') || is_bash || busy {
+            // shortcut: the other commands (built-in, extension, templates, skills), and the ported ones while the
+            // agent works or a `!` command runs, are later slices; keep the text and say so.
+            if text.starts_with('/') {
                 m.not_ported(&text);
                 return;
             }
-            // flushPendingBashComponents(): none without bash; then onInputCallback(text) -> session.prompt(text).
-            // A new run gets a new AbortController, before an Escape can reach it.
-            if let Some(abort) = m.agent_abort.borrow().as_ref() {
-                abort.reset();
+            // If streaming, use prompt() with steer behavior
+            if m.is_streaming.get() {
+                m.editor.add_to_history(&text);
+                m.editor.set_text("");
+                m.queue_message(&text, false);
+                return;
             }
-            let sent = m
-                .agent
-                .borrow()
-                .as_ref()
-                .is_some_and(|a| a.send(agent::Request::Prompt(text.clone())).is_ok());
+            // Normal message submission: first, move any pending bash components to chat; then onInputCallback(text)
+            // -> session.prompt(text). A new run gets a new AbortController, before an Escape can reach it.
+            m.flush_pending_bash_components();
+            if let Some(agent) = m.agent.borrow().as_ref() {
+                agent.abort.reset();
+            }
+            let sent = m.agent.borrow().as_ref().is_some_and(|a| {
+                a.requests
+                    .send(agent::Request::Prompt(text.clone()))
+                    .is_ok()
+            });
             if !sent {
                 m.not_ported(&text);
                 return;
@@ -1295,7 +1313,7 @@ impl Mode {
     /// A request to the session's worker; a worker that is gone has already reported why.
     fn send_agent(&self, request: agent::Request) {
         if let Some(agent) = self.agent.borrow().as_ref() {
-            let _ = agent.send(request);
+            let _ = agent.requests.send(request);
         }
     }
 
@@ -1396,6 +1414,7 @@ impl Mode {
             m.tool_rows.borrow_mut().clear();
             m.bash_rows.borrow_mut().clear();
             m.pending_messages_container.clear();
+            m.pending_bash_components.borrow_mut().clear();
             *m.streaming_component.borrow_mut() = None;
             m.pending_tools.borrow_mut().clear();
             *m.footer.stats.borrow_mut() = Default::default();
@@ -1624,8 +1643,7 @@ impl Mode {
         self.ui().request_render(false);
     }
 
-    /// `restoreQueuedMessagesToEditor({ abort: true })`: nothing is queued (prompts while the agent works are not
-    /// ported), so the pending display is cleared and the run aborted.
+    /// Escape while the agent works: `restoreQueuedMessagesToEditor({ abort: true })`.
     fn restore_queued_messages_to_editor_and_abort(&self) {
         // shortcut: during a retry delay the original's Escape is `abortRetry()`, which is not ported; it does nothing.
         let retrying = self
@@ -1636,11 +1654,126 @@ impl Mode {
         if retrying {
             return;
         }
-        // updatePendingMessagesDisplay()
-        self.pending_messages_container.clear();
+        self.restore_queued_messages_to_editor(true);
+    }
+
+    /// `restoreQueuedMessagesToEditor({ abort })`: every queued message back in the editor, before its text.
+    fn restore_queued_messages_to_editor(&self, abort: bool) -> usize {
+        // clearAllQueues(): the session's texts and the agent's queues.
+        let (steering, follow_up) = std::mem::take(&mut *self.queued_messages.borrow_mut());
+        if let Some(agent) = self.agent.borrow().as_ref() {
+            let mut queue = agent.queue.lock().unwrap_or_else(|e| e.into_inner());
+            queue.steering.clear();
+            queue.follow_up.clear();
+        }
+        let all: Vec<String> = steering.into_iter().chain(follow_up).collect();
+        if !all.is_empty() {
+            let current = self.editor.get_expanded_text();
+            let queued = all.join("\n\n");
+            let combined: Vec<&str> = [queued.as_str(), current.as_str()]
+                .into_iter()
+                .filter(|t| !t.trim_matches(tui_rs::utils::is_js_space).is_empty())
+                .collect();
+            self.editor.set_text(&combined.join("\n\n"));
+        }
+        self.update_pending_messages_display();
         // `void this.session.abort()`: the worker sees the signal at its next wait and ends the run as aborted.
-        if let Some(abort) = self.agent_abort.borrow().as_ref() {
-            abort.abort();
+        if abort && let Some(agent) = self.agent.borrow().as_ref() {
+            agent.abort.abort();
+        }
+        all.len()
+    }
+
+    /// `session.prompt(text, { streamingBehavior })` while the agent works: `_queueSteer` or `_queueFollowUp`.
+    fn queue_message(&self, text: &str, follow_up: bool) {
+        {
+            let mut queued = self.queued_messages.borrow_mut();
+            let texts = if follow_up {
+                &mut queued.1
+            } else {
+                &mut queued.0
+            };
+            texts.push(text.to_string());
+        }
+        let message = serde_json::json!({"role": "user", "content": [{"type": "text", "text": text}],
+            "timestamp": super::ai::now_ms()});
+        if let Some(agent) = self.agent.borrow().as_ref() {
+            let mut queue = agent.queue.lock().unwrap_or_else(|e| e.into_inner());
+            let messages = if follow_up {
+                &mut queue.follow_up
+            } else {
+                &mut queue.steering
+            };
+            messages.push_back(message);
+        }
+        self.update_pending_messages_display();
+        self.ui().request_render(false);
+    }
+
+    /// `handleFollowUp()` (Alt+Enter): a follow-up while the agent works, else a submit.
+    fn handle_follow_up(&self) {
+        let text = self.editor.get_expanded_text();
+        let text = text.trim_matches(tui_rs::utils::is_js_space);
+        if text.is_empty() {
+            return;
+        }
+        if self.is_streaming.get() {
+            // shortcut: extension commands and prompt templates are not ported; keep the text and say so.
+            if text.starts_with('/') {
+                self.not_ported(text);
+                return;
+            }
+            self.editor.add_to_history(text);
+            self.editor.set_text("");
+            self.queue_message(text, true);
+            return;
+        }
+        let submit = self.editor.on_submit.borrow().clone();
+        if let Some(submit) = submit {
+            self.editor.set_text("");
+            submit(text.to_string());
+        }
+    }
+
+    /// `handleDequeue()` (Alt+Up).
+    fn handle_dequeue(&self) {
+        match self.restore_queued_messages_to_editor(false) {
+            0 => self.show_status("No queued messages to restore"),
+            1 => self.show_status("Restored 1 queued message to editor"),
+            n => self.show_status(&format!("Restored {n} queued messages to editor")),
+        }
+    }
+
+    /// `updatePendingMessagesDisplay()`: the pending `!` rows, then the queued messages.
+    fn update_pending_messages_display(&self) {
+        let container = &self.pending_messages_container;
+        container.clear();
+        for row in self.pending_bash_components.borrow().iter() {
+            container.add_child(row.clone());
+        }
+        let (steering, follow_up) = &*self.queued_messages.borrow();
+        if steering.is_empty() && follow_up.is_empty() {
+            return;
+        }
+        container.add_child(Rc::new(Spacer::new(1.0)));
+        let dim = |text: &str| theme::theme().fg("dim", text);
+        let lines = (steering.iter().map(|m| format!("Steering: {m}")))
+            .chain(follow_up.iter().map(|m| format!("Follow-up: {m}")))
+            .chain([format!(
+                "↳ {} to edit all queued messages",
+                key_display_text("app.message.dequeue")
+            )]);
+        for line in lines {
+            container.add_child(Rc::new(TruncatedText::new(&dim(&line), 1.0, 0.0)));
+        }
+    }
+
+    /// `flushPendingBashComponents()`: the pending `!` rows move to the chat.
+    fn flush_pending_bash_components(&self) {
+        for row in self.pending_bash_components.borrow_mut().drain(..) {
+            let row: ComponentRef = row;
+            self.pending_messages_container.remove_child(&row);
+            self.chat_container.add_child(row);
         }
     }
 
@@ -1685,6 +1818,9 @@ impl Mode {
                         text("fullOutputError"),
                     );
                 }
+                self.ui().request_render(false);
+            }
+            Some("stats") => {
                 *self.footer.stats.borrow_mut() = agent::stats_from_json(&message["stats"]);
                 self.ui().request_render(false);
             }
@@ -1700,6 +1836,8 @@ impl Mode {
             Some("declined") => {
                 self.is_streaming.set(false);
                 self.not_ported(message["text"].as_str().unwrap_or(""));
+                // The run never started: what was queued for it goes back in the editor too.
+                self.restore_queued_messages_to_editor(false);
             }
             Some("stopped") => {
                 let why = message["why"].as_str().unwrap_or("");
@@ -1731,9 +1869,18 @@ impl Mode {
                 self.ui().request_render(false);
             }
             Some("message_start") if role == Some("user") => {
+                // The session takes a delivered message off its queue display, steering first.
+                let text = user_text(message);
+                {
+                    let (steering, follow_up) = &mut *self.queued_messages.borrow_mut();
+                    if let Some(i) = steering.iter().position(|m| *m == text) {
+                        steering.remove(i);
+                    } else if let Some(i) = follow_up.iter().position(|m| *m == text) {
+                        follow_up.remove(i);
+                    }
+                }
                 self.add_user_message_to_chat(message);
-                // updatePendingMessagesDisplay(): nothing is queued.
-                self.pending_messages_container.clear();
+                self.update_pending_messages_display();
                 self.ui().request_render(false);
             }
             Some("message_start") if role == Some("assistant") => {
@@ -1853,7 +2000,11 @@ impl Mode {
                 self.pending_tools.borrow_mut().clear();
                 self.ui().request_render(false);
             }
-            Some("agent_settled") => self.ui().request_render(false),
+            Some("agent_settled") => {
+                // The session records deferred user bash results when the run settles; show them there too.
+                self.flush_pending_bash_components();
+                self.ui().request_render(false);
+            }
             Some("auto_retry_start") => {
                 // shortcut: Escape to cancel the retry (abortRetry) is not ported.
                 let n = |k: &str| event[k].as_f64().unwrap_or(0.0);
@@ -1930,20 +2081,23 @@ impl Mode {
         self.show_status(&format!("Thinking level: {level}"));
     }
 
-    /// `handleBashCommand(command, excludeFromContext)` while the agent is idle: the row in the chat, then the
-    /// command on the worker (`bash_chunk`, `bash_done`, `bash_failed`). No extensions intercept `user_bash`.
+    /// `handleBashCommand(command, excludeFromContext)`: the row in the chat, or in the pending area while the agent
+    /// works, then the command on the bash thread (`bash_chunk`, `bash_done`, `bash_failed`). No extensions
+    /// intercept `user_bash`.
     fn handle_bash_command(&self, command: &str, excluded: bool) {
         let row = self.new_bash_row(command, excluded);
-        self.chat_container.add_child(row.clone());
+        if self.is_streaming.get() {
+            self.pending_messages_container.add_child(row.clone());
+            self.pending_bash_components.borrow_mut().push(row.clone());
+        } else {
+            self.chat_container.add_child(row.clone());
+        }
         *self.bash_component.borrow_mut() = Some(row);
         self.ui().request_render(false);
-        if let Some(abort) = self.bash_abort.borrow().as_ref() {
-            abort.reset();
+        if let Some(agent) = self.agent.borrow().as_ref() {
+            agent.bash_abort.reset();
+            let _ = agent.bash.send((command.to_string(), excluded));
         }
-        self.send_agent(agent::Request::Bash {
-            command: command.to_string(),
-            exclude: excluded,
-        });
     }
 
     /// `new BashExecutionComponent(command, ui, excludeFromContext, outputPad)` with `setExpanded`.
@@ -2438,17 +2592,14 @@ pub fn run(plan: Plan, prepared: Prepared, ctx: Context) -> ! {
         runtime::exit(1);
     }
     let checked = &plan.session;
-    let (auth, header, file) = (
+    let (auth, session, bash) = (
         checked.auth.clone(),
-        checked.header.clone(),
-        checked.file.clone(),
+        (checked.header.clone(), checked.file.clone()),
+        checked.bash.clone(),
     );
     // Held here for the life of the process: the handlers only keep weak references, as nothing else owns it.
     let mode = Mode::new(plan);
-    let (prompts, abort, bash_abort) = agent::spawn(prepared, ctx, auth, header, file);
-    *mode.agent.borrow_mut() = Some(prompts);
-    *mode.agent_abort.borrow_mut() = Some(abort);
-    *mode.bash_abort.borrow_mut() = Some(bash_abort);
+    *mode.agent.borrow_mut() = Some(agent::spawn(prepared, ctx, auth, session, bash));
     let crashed = mode.weak();
     runtime::set_uncaught_handler(move |e| {
         if let Some(m) = crashed.upgrade() {
