@@ -55,6 +55,8 @@ pub enum Request {
     Fork(Option<String>),
     /// `getUserMessagesForForking()`: answered with `fork_messages`.
     ForkMessages,
+    /// The branch's messages as `rebuildChatFromMessages` draws them: answered with `reloaded`.
+    Reload,
     /// `runtimeHost.importFromJsonl(path)` of a resolved path (`shown` as typed, for the status): answered with
     /// `forked` (`import` set), `import_failed` (the original's error), or `import_declined` (not ported).
     Import { path: String, shown: String },
@@ -640,6 +642,10 @@ fn work(
                 if std::fs::write(&path, data).is_ok() {
                     send(json!({"type": "debug_written", "path": path}));
                 }
+                continue;
+            }
+            Request::Reload => {
+                send(json!({"type": "reloaded", "transcript": session.log.context().shown}));
                 continue;
             }
             Request::ForkMessages => {

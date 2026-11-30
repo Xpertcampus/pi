@@ -319,13 +319,15 @@ pub fn agent_dir(cwd: &Path, env: &HashMap<String, String>) -> Result<PathBuf, D
     })
 }
 
-/// Reads the agent dir (`models.json`, `auth.json`, `settings.json`), and declines for anything
-/// else that could change the startup: settings or credentials outside the ported ones, stored
-/// catalogs, extensions, sessions in the agent root, a project `.pi` folder, or `.agents/skills`
-/// folders that ask for project trust.
-pub fn load(cwd: &Path, env: &HashMap<String, String>) -> Result<Config, Decline> {
-    let agent_dir = agent_dir(cwd, env)?;
-    if let Ok(entries) = std::fs::read_dir(&agent_dir) {
+/// Declines agent dir content besides the config files, stored catalogs and sessions (and the `also` names), a
+/// project `.pi` folder, and `.agents/skills` folders that ask for project trust.
+pub fn check_resources(
+    agent_dir: &Path,
+    cwd: &Path,
+    home: &Path,
+    also: &[&str],
+) -> Result<(), Decline> {
+    if let Ok(entries) = std::fs::read_dir(agent_dir) {
         for entry in entries {
             let entry = entry.map_err(|_| Decline("agent dir unreadable"))?;
             let path = entry.path();
@@ -333,7 +335,8 @@ pub fn load(cwd: &Path, env: &HashMap<String, String>) -> Result<Config, Decline
                 Some("models.json" | "auth.json" | "settings.json") => true,
                 Some("models-store.json") => is_empty_object_file(&path),
                 Some("sessions") => path.is_dir(),
-                _ => false,
+                Some(name) => also.contains(&name),
+                None => false,
             };
             if !ok {
                 return Err(Decline("agent dir content"));
@@ -345,9 +348,8 @@ pub fn load(cwd: &Path, env: &HashMap<String, String>) -> Result<Config, Decline
     if cwd.join(".pi").exists() {
         return Err(Decline("project .pi folder"));
     }
-    let home = PathBuf::from(&env["HOME"]);
-    let user_skills = std::fs::canonicalize(&home)
-        .unwrap_or(home)
+    let user_skills = std::fs::canonicalize(home)
+        .unwrap_or(home.to_path_buf())
         .join(".agents/skills");
     let real_cwd = std::fs::canonicalize(cwd).map_err(|_| Decline("cwd"))?;
     if real_cwd
@@ -356,6 +358,16 @@ pub fn load(cwd: &Path, env: &HashMap<String, String>) -> Result<Config, Decline
     {
         return Err(Decline("project skills"));
     }
+    Ok(())
+}
+
+/// Reads the agent dir (`models.json`, `auth.json`, `settings.json`), and declines for anything
+/// else that could change the startup: settings or credentials outside the ported ones, stored
+/// catalogs, extensions, sessions in the agent root, a project `.pi` folder, or `.agents/skills`
+/// folders that ask for project trust.
+pub fn load(cwd: &Path, env: &HashMap<String, String>) -> Result<Config, Decline> {
+    let agent_dir = agent_dir(cwd, env)?;
+    check_resources(&agent_dir, cwd, Path::new(&env["HOME"]), &[])?;
     let models_json = models::load_models_json(&agent_dir.join("models.json"))?;
     let custom = |id: &str| models_json.providers.iter().any(|p| p.id == id);
     let credentials = auth::Credentials::load(
@@ -1007,6 +1019,23 @@ mod tests {
         fn drop(&mut self) {
             let _ = std::fs::remove_dir_all(&self.dir);
         }
+    }
+
+    #[test]
+    fn resources_allow_only_the_named_extra_agent_dir_files() {
+        let case = Case::new("resources", Some(FAKE));
+        let (agent, home) = (case.dir.join("agent"), case.dir.join("home"));
+        let check =
+            |also: &[&str]| check_resources(&agent, &case.dir, &home, also).map_err(|d| d.0);
+        assert_eq!(check(&[]), Ok(()));
+        std::fs::write(agent.join("trust.json"), "{}").unwrap();
+        assert_eq!(check(&[]), Err("agent dir content"));
+        assert_eq!(check(&["trust.json"]), Ok(()));
+        std::fs::create_dir_all(agent.join("extensions")).unwrap();
+        assert_eq!(check(&["trust.json"]), Err("agent dir content"));
+        std::fs::remove_dir_all(agent.join("extensions")).unwrap();
+        std::fs::create_dir_all(case.dir.join(".pi")).unwrap();
+        assert_eq!(check(&["trust.json"]), Err("project .pi folder"));
     }
 
     const NO_MODELS: &str = "Warning: No models available. Use /login to log into a provider via OAuth or API key. See:\n  /docs/providers.md\n  /docs/models.md\n";

@@ -370,6 +370,15 @@ case("cmd-settings", [STARTED, "type /settings", "send enter", "wait Type to sea
                       "type tui mode", r"wait → TUI mode", "send enter", "wait TUI mode: ", "quiet 300",
                       "snapshot switched", "send esc", "wait not Type to search", *EXIT], size="100x50")
 
+# /reload with nothing changed on disk: the chat drawn again from the session (the /session output is not in it), the
+# notice, and the next prompt; while a reply streams it waits.
+case("cmd-reload", [STARTED, "type say hi", "send enter", REPLY, "type /session", "send enter", "wait Cache Warming",
+                    "type /reload", "send enter", "wait Reloaded keybindings", "snapshot reloaded",
+                    "type and again", "send enter", r"wait (?s:Reloaded keybindings.*fake reply [0-9a-f]{12})",
+                    "snapshot reply", *EXIT], size="100x50")
+case("busy-reload", [STARTED, "type HOLD say hi", "send enter", "see fake reply", "type /reload", "send enter",
+                     "see Wait for the current response", "send esc", "wait not Working", "snapshot waited", *EXIT])
+
 def toml_value(v):
     if isinstance(v, bool):
         return "true" if v else "false"

@@ -159,6 +159,9 @@ pub struct Plan {
     fd_path: Option<String>,
     /// `setLastChangelogVersion(VERSION)` on a fresh install: the settings file and what it then holds.
     changelog_write: Option<(PathBuf, String)>,
+    /// The settings and `models.json` files as this run read (or wrote) them: `/reload` declines other content.
+    settings_text: Option<String>,
+    models_text: Option<String>,
     /// `getCapabilities().hyperlinks`, for Markdown links.
     hyperlinks: bool,
     /// `getTerminalColorMode()`.
@@ -390,13 +393,14 @@ pub fn prepare(prepared: &Prepared, ctx: &Context) -> Result<Plan, Unsupported> 
     let version = config::help::package_info(&ctx.docs_dir).map_err(|d| Unsupported(d.0.into()))?;
     let settings_path = prepared.config.agent_dir.join("settings.json");
     let mut changelog_write = None;
-    let settings: serde_json::Map<String, serde_json::Value> =
-        match std::fs::read_to_string(&settings_path) {
-            Ok(text) => serde_json::from_str(config::json::strip_bom(&text))
-                .map_err(|_| Unsupported("interactive: settings.json".into()))?,
-            Err(e) if e.kind() == std::io::ErrorKind::NotFound => serde_json::Map::new(),
-            Err(_) => return unsupported("settings.json unreadable"),
-        };
+    let read = std::fs::read_to_string(&settings_path);
+    let mut settings_text = read.as_ref().ok().cloned();
+    let settings: serde_json::Map<String, serde_json::Value> = match read {
+        Ok(text) => serde_json::from_str(config::json::strip_bom(&text))
+            .map_err(|_| Unsupported("interactive: settings.json".into()))?,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => serde_json::Map::new(),
+        Err(_) => return unsupported("settings.json unreadable"),
+    };
     if settings.contains_key("theme") {
         return unsupported("theme setting");
     }
@@ -421,6 +425,7 @@ pub fn prepare(prepared: &Prepared, ctx: &Context) -> Result<Plan, Unsupported> 
             );
             let text = serde_json::to_string_pretty(&serde_json::Value::Object(next))
                 .map_err(|e| Unsupported(e.to_string()))?;
+            settings_text = Some(text.clone());
             changelog_write = Some((settings_path, text));
         }
         Some(serde_json::Value::String(v)) if *v == version => {}
@@ -501,6 +506,8 @@ pub fn prepare(prepared: &Prepared, ctx: &Context) -> Result<Plan, Unsupported> 
         tool_warnings,
         fd_path,
         changelog_write,
+        settings_text,
+        models_text: std::fs::read_to_string(prepared.config.agent_dir.join("models.json")).ok(),
         hyperlinks: caps.hyperlinks,
         thinking_levels: Rc::new(RefCell::new(thinking_levels(model))),
         models: (prepared.config.registry.available().into_iter().cloned()).collect(),
@@ -583,6 +590,10 @@ struct Mode {
     /// `getDefaultThinkingLevel()`, which Ctrl+S in the thinking picker changes.
     default_thinking_level: RefCell<Option<String>>,
     pending_model: RefCell<Option<PendingModel>>,
+    /// The reload box's selector token while `/reload` waits for the session's messages (0 for none).
+    pending_reload: Cell<u64>,
+    /// The settings file as this run last read or wrote it.
+    settings_text: RefCell<Option<String>>,
     /// `mainScreenRenderState`: the regular renderer's state when it was left, for a switch back.
     main_screen_render_state: RefCell<Option<tui_rs::main_screen::MainScreen>>,
     active_status_indicator: RefCell<Option<Rc<StatusIndicator>>>,
@@ -612,6 +623,7 @@ impl Mode {
         let ui = TuiRef::new(renderer);
         ui.get().set_clear_on_shrink(false);
         let editor = CustomEditor::new(ui.clone(), 0.0, 5.0);
+        let settings_text = plan.settings_text.clone();
         let footer = Rc::new(Footer {
             stats: RefCell::new(plan.session.stats.clone()),
             data: FooterData {
@@ -678,6 +690,8 @@ impl Mode {
             selector_tokens: Cell::new(0),
             default_thinking_level,
             pending_model: RefCell::new(None),
+            pending_reload: Cell::new(0),
+            settings_text: RefCell::new(settings_text),
             main_screen_render_state: RefCell::new(None),
             active_status_indicator: RefCell::new(None),
             streaming_component: RefCell::new(None),
@@ -1121,7 +1135,7 @@ impl Mode {
         self.setup_key_handlers();
         self.ui().request_render(false);
         self.rebind_current_session().await;
-        self.render_initial_messages(&self.plan.session.transcript);
+        self.render_initial_messages(&self.plan.session.transcript, true);
         // onThemeChange(...): theme file changes re-render (no watched theme here, but late colour replies do).
         self.theme_change_callback.set(true);
         self.watch_git_branch();
@@ -1392,6 +1406,11 @@ impl Mode {
                 m.editor.set_text("");
                 return;
             }
+            if text == "/reload" {
+                m.editor.set_text("");
+                m.handle_reload_command();
+                return;
+            }
             // shortcut: these need the worker, which is busy with the run (a level or name it took would only apply
             // after the run); they warn while it works.
             if !m.is_streaming.get() && m.bash_component.borrow().is_none() {
@@ -1631,6 +1650,92 @@ impl Mode {
         });
     }
 
+    /// `handleReloadCommand()` when nothing new is on disk: the reload box until the worker sends the session's
+    /// messages back (`handle_reloaded`).
+    /// shortcut: a reload that would load something new (changed settings or `models.json`, context files, skills,
+    /// extensions, a project `.pi` folder) warns and keeps the session as it is; keybindings and credentials edited
+    /// outside this run are not read again. Port the resource loader to reload them.
+    fn handle_reload_command(&self) {
+        if self.is_streaming.get() {
+            self.show_warning("Wait for the current response to finish before reloading.");
+            return;
+        }
+        // shortcut: the worker answers after the `!` command ends; the original reloads while it runs.
+        if self.bash_component.borrow().is_some() || self.pending_reload.get() != 0 {
+            self.not_ported("/reload");
+            return;
+        }
+        if self.reload_loads_something_new() {
+            self.show_warning(
+                "Reloading changed settings or resources is not ported to the Rust TUI yet (unset PI_RUST_TUI to use pi).",
+            );
+            return;
+        }
+        self.dispose_runtime();
+        let reload_box = Container::new();
+        reload_box.add_child(Rc::new(DynamicBorder("border")));
+        reload_box.add_child(Rc::new(Spacer::new(1.0)));
+        reload_box.add_child(Rc::new(ThemedText::new(
+            || {
+                theme::theme().fg(
+                    "muted",
+                    "Reloading keybindings, extensions, skills, prompts, themes, and context files...",
+                )
+            },
+            1.0,
+            0.0,
+        )));
+        reload_box.add_child(Rc::new(Spacer::new(1.0)));
+        reload_box.add_child(Rc::new(DynamicBorder("border")));
+        let token = self.selector_tokens.get() + 1;
+        self.show_selector(token, reload_box.clone(), reload_box);
+        self.ui().request_render(true);
+        self.pending_reload.set(token);
+        self.send_agent(agent::Request::Reload);
+    }
+
+    /// Whether a reload would find what this run did not start with: the settings or `models.json` changed outside
+    /// it, agent dir content besides the config files, sessions and `trust.json`, project resources, context files,
+    /// or the user's skills.
+    fn reload_loads_something_new(&self) -> bool {
+        let agent_dir = &self.plan.agent_dir;
+        let read = |name: &str| std::fs::read_to_string(agent_dir.join(name)).ok();
+        let cwd = Path::new(&self.plan.cwd);
+        let home = PathBuf::from(self.plan.env.get("HOME").cloned().unwrap_or_default());
+        *self.settings_text.borrow() != read("settings.json")
+            || self.plan.models_text != read("models.json")
+            || config::check_resources(agent_dir, cwd, &home, &["trust.json"]).is_err()
+            || !super::session::load_context_files(cwd, agent_dir).is_ok_and(|f| f.is_empty())
+            || home.join(".agents/skills").exists()
+    }
+
+    /// The rest of `handleReloadCommand()`: the chat drawn again from the session (`rebuildChatFromMessages`), the
+    /// runtime settings and theme applied again, the autocomplete rebuilt, nothing loaded to list, the notice, and
+    /// the editor back.
+    fn handle_reloaded(&self, message: &serde_json::Value) {
+        let token = self.pending_reload.replace(0);
+        let transcript = message["transcript"]
+            .as_array()
+            .cloned()
+            .unwrap_or_default();
+        self.chat_container.clear();
+        self.tool_rows.borrow_mut().clear();
+        self.bash_rows.borrow_mut().clear();
+        self.render_initial_messages(&transcript, false);
+        // applyRuntimeSettings(): the settings are as this run left them; with clearOnShrink off the status goes.
+        if !self.ui().get_clear_on_shrink() && self.active_status_indicator.borrow().is_none() {
+            self.status_container.clear();
+        }
+        self.apply_from_settings();
+        self.setup_autocomplete_provider();
+        self.loaded_resources_container.clear();
+        self.show_status(
+            "Reloaded keybindings, extensions, skills, prompts, themes, and context files",
+        );
+        self.selector_done(token);
+        self.ui().request_render(false);
+    }
+
     /// `renderCurrentSessionState()`: the chat and pending rows cleared, then the session's messages.
     fn render_current_session_state(&self, transcript: &[serde_json::Value]) {
         self.loaded_resources_container.clear();
@@ -1641,7 +1746,7 @@ impl Mode {
         self.pending_bash_components.borrow_mut().clear();
         *self.streaming_component.borrow_mut() = None;
         self.pending_tools.borrow_mut().clear();
-        self.render_initial_messages(transcript);
+        self.render_initial_messages(transcript, true);
     }
 
     /// `handleCloneCommand()` once the worker forked (`runtimeHost.fork` and the rebind that draws the new session).
@@ -2176,8 +2281,10 @@ impl Mode {
         for (key, value) in fields {
             set_field(&mut settings, key, value.clone());
         }
-        if let Ok(text) = serde_json::to_string_pretty(&serde_json::Value::Object(settings)) {
-            let _ = std::fs::write(&path, text);
+        if let Ok(text) = serde_json::to_string_pretty(&serde_json::Value::Object(settings))
+            && std::fs::write(&path, &text).is_ok()
+        {
+            *self.settings_text.borrow_mut() = Some(text);
         }
     }
 
@@ -2998,6 +3105,7 @@ impl Mode {
                 self.ui().request_render(false);
             }
             Some("new_session") => self.handle_new_session(message),
+            Some("reloaded") => self.handle_reloaded(message),
             Some("forked") => self.handle_forked(message),
             Some("nothing_to_clone") => self.show_status("Nothing to clone yet"),
             Some("fork_messages") => self.show_user_message_selector(&message["messages"]),
@@ -3327,7 +3435,8 @@ impl Mode {
     /// `renderInitialMessages()`: a resumed session's branch as `renderSessionItems` adds it, with the footer
     /// updated and user messages in the editor's history. `prepare` declines what it would draw that is not
     /// ported; a session file holds no custom, usage or compaction entries (`SessionLog::open`).
-    fn render_initial_messages(&self, transcript: &[serde_json::Value]) {
+    /// `populate_history` adds the user messages to the editor's history.
+    fn render_initial_messages(&self, transcript: &[serde_json::Value], populate_history: bool) {
         self.pending_tools.borrow_mut().clear();
         self.footer.invalidate();
         self.update_editor_border_color();
@@ -3394,7 +3503,9 @@ impl Mode {
                     self.chat_container.add_child(row);
                 }
                 Some("user") => {
-                    if let Some(text) = self.add_user_message_to_chat(message) {
+                    if let Some(text) = self.add_user_message_to_chat(message)
+                        && populate_history
+                    {
                         self.editor.add_to_history(&text);
                     }
                 }
