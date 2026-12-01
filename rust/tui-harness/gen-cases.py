@@ -442,7 +442,37 @@ case("cmd-export-html", [STARTED, "type /export", "send enter", "wait Failed to 
 case("cmd-export-html-saved", [STARTED, "type say hi", "send enter", REPLY, "type /export", "send enter",
                                "wait Session exported to:", "snapshot exported", HTML_CHECK, "send enter",
                                "wait done-2", "snapshot check", *EXIT], session=(), size="140x50")
-case("busy-reload", [STARTED, "type HOLD say hi", "send enter", "see fake reply", "type /reload", "send enter",
+# /bug: cancelled at the description; Upload Report offline (the harness sets PI_OFFLINE); Export as Zip with the
+# transcript (a saved session) and without it (no summary). The check lists the archive's entries and prints the files
+# with ids, times, the runtime, the user agent and the opt-in variable removed (hashed).
+BUG_CHECK_PY = r'''import glob, hashlib, re, zipfile
+z = zipfile.ZipFile(glob.glob("pi-bug-report-*.zip")[0])
+print([(i.filename, i.compress_type, i.flag_bits) for i in z.infolist()])
+for name in z.namelist():
+    t = z.read(name).decode()
+    t = re.sub(r'"(id|parentId|leafId|sessionId|timestamp|createdAt|cwd|durationMs|runtime|userAgent)": ?("[^"]*"|[0-9.]+)', "", t)
+    t = re.sub(r'\s*"PI_RUST_TUI",', "", t)
+    print(name, len(t.splitlines()), hashlib.sha1(t.encode()).hexdigest()[:12])
+print("done-" + str(1 + 1))
+'''
+BUG_STEPS = ["type /bug", "send enter", "wait Report a bug"]
+case("cmd-bug", [STARTED, *BUG_STEPS, "snapshot form", "send esc", "wait Bug report cancelled", "snapshot cancelled",
+                 *EXIT], size="100x40")
+case("cmd-bug-offline", [STARTED, "type /bug it broke", "send enter", "wait Report a bug", "snapshot hint",
+                         "send enter", "wait Include the session transcript", "snapshot transcript", "send enter",
+                         "wait Upload Report", "snapshot delivery", "send enter", "wait requires online mode",
+                         "snapshot offline", *EXIT], size="100x40")
+case("cmd-bug-zip", [STARTED, "type say hi", "send enter", REPLY, *BUG_STEPS, "type wrong output", "send enter",
+                     "wait Include the session transcript", "send enter", "wait Upload Report", "send down enter",
+                     "wait Bug report exported to:", "snapshot exported", "type !python3 check.py", "send enter",
+                     "wait done-2", "snapshot check", *EXIT],
+     session=(), size="140x50", files={"check.py": BUG_CHECK_PY})
+case("cmd-bug-zip-plain", [STARTED, *BUG_STEPS, "send enter", "wait Include the session transcript", "send down enter",
+                           "wait Attach a summary", "snapshot summary", "send down enter", "wait Upload Report",
+                           "snapshot delivery", "send down enter", "wait Bug report exported to:", "snapshot exported",
+                           "type !python3 check.py", "send enter", "wait done-2", "snapshot check", *EXIT],
+     size="140x50", files={"check.py": BUG_CHECK_PY})
+case("busy-reload",[STARTED, "type HOLD say hi", "send enter", "see fake reply", "type /reload", "send enter",
                      "see Wait for the current response", "send esc", "wait not Working", "snapshot waited", *EXIT])
 
 def toml_value(v):

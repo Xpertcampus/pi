@@ -12,11 +12,12 @@ use serde_json::{Value, json};
 use tui_rs::autocomplete::fuzzy_filter;
 use tui_rs::components::{Spacer, Text, TruncatedText};
 use tui_rs::editor::{Field, List};
-use tui_rs::tui::{Component, ComponentRef};
+use tui_rs::tui::{Component, ComponentRef, TuiRef};
 
 use super::super::config::models::Model;
 use super::components::{
-    DynamicBorder, key_display_text, key_hint, key_matches, raw_key_hint, select_list_theme,
+    CustomEditor, DynamicBorder, key_display_text, key_hint, key_matches, raw_key_hint,
+    select_list_theme,
 };
 use super::theme;
 use super::trust::{TrustEntry, TrustOption};
@@ -591,6 +592,20 @@ impl ExtensionSelector {
         }
     }
 
+    /// `opts.description`: a text under the title.
+    pub fn with_description(mut self, description: &str) -> Self {
+        let t = theme::theme();
+        let at = self.header.len() - 1;
+        self.header.splice(
+            at..at,
+            [
+                Rc::new(Spacer::new(1.0)) as ComponentRef,
+                Rc::new(Text::new(&t.fg("text", description), 1.0, 0.0)),
+            ],
+        );
+        self
+    }
+
     /// `updateList()`: at most 10 rows, centered on the selection.
     fn list(&self) -> Vec<ComponentRef> {
         let t = theme::theme();
@@ -657,6 +672,95 @@ impl Component for ExtensionSelector {
             .chain(self.list())
             .chain(self.footer.iter().cloned())
             .collect()
+    }
+}
+
+/// `ExtensionEditorComponent` (`components/extension-editor.ts`): a multi-line editor under a title and an optional
+/// description; Enter submits, Escape cancels.
+/// shortcut: the external editor key does nothing, as in the main editor, so its status line never shows.
+pub struct ExtensionEditor {
+    children: Vec<ComponentRef>,
+    editor: Rc<CustomEditor>,
+    on_cancel: Rc<dyn Fn()>,
+}
+
+impl ExtensionEditor {
+    pub fn new(
+        ui: TuiRef,
+        title: &str,
+        prefill: Option<&str>,
+        description: Option<&str>,
+        on_submit: Pick,
+        on_cancel: Rc<dyn Fn()>,
+    ) -> Self {
+        let t = theme::theme();
+        let editor = CustomEditor::new(ui, 0.0, 5.0);
+        if let Some(prefill) = prefill.filter(|p| !p.is_empty()) {
+            editor.set_text(prefill);
+        }
+        *editor.on_submit.borrow_mut() = Some(on_submit);
+        let mut children: Vec<ComponentRef> = vec![
+            Rc::new(DynamicBorder("border")),
+            Rc::new(Spacer::new(1.0)),
+            Rc::new(Text::new(&t.fg("accent", title), 1.0, 0.0)),
+        ];
+        if let Some(description) = description {
+            children.push(Rc::new(Spacer::new(1.0)));
+            children.push(Rc::new(Text::new(&t.fg("text", description), 1.0, 0.0)));
+        }
+        let hint = key_hint("tui.input.submit", "submit")
+            + "  "
+            + &key_hint("tui.input.newLine", "newline")
+            + "  "
+            + &key_hint("tui.select.cancel", "cancel")
+            + "  "
+            + &key_hint("app.editor.external", "external editor");
+        children.extend([
+            Rc::new(Spacer::new(1.0)) as ComponentRef,
+            editor.clone(),
+            Rc::new(Spacer::new(1.0)),
+            Rc::new(Text::new(&hint, 1.0, 0.0)),
+            Rc::new(Spacer::new(1.0)),
+            Rc::new(DynamicBorder("border")),
+        ]);
+        ExtensionEditor {
+            children,
+            editor,
+            on_cancel,
+        }
+    }
+}
+
+impl Component for ExtensionEditor {
+    fn render(&self, width: f64) -> Vec<String> {
+        self.children.iter().flat_map(|c| c.render(width)).collect()
+    }
+
+    fn accepts_input(&self) -> bool {
+        true
+    }
+
+    fn set_focused(&self, focused: bool) {
+        self.editor.set_focused(focused);
+    }
+
+    fn handle_input(&self, data: &[u16]) {
+        let key = String::from_utf16_lossy(data);
+        if key_matches(&key, "tui.select.cancel") {
+            (self.on_cancel)();
+        } else if !key_matches(&key, "app.editor.external") {
+            self.editor.handle_input(data);
+        }
+    }
+
+    fn invalidate(&self) {
+        for child in &self.children {
+            child.invalidate();
+        }
+    }
+
+    fn children(&self) -> Vec<ComponentRef> {
+        self.children.clone()
     }
 }
 

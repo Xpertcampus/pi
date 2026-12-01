@@ -1,0 +1,180 @@
+\e[?2004h\e[>7u\e[?u\e]7501;?\e\\\e[c\e[?25l\e[?2031h\e]10;?\x07\e]11;?\x07\e]4;0;?\x07\e]4;1;?\x07\e]4;2;?\x07\e]4;3;?\x07\e]4;4;?\x07\e]4;5;?\x07\e]4;6;?\x07\e]4;7;?\x07\e]4;8;?\x07\e]4;9;?\x07\e]4;10;?\x07\e]4;11;?\x07\e]4;12;?\x07\e]4;13;?\x07\e]4;14;?\x07\e]4;15;?\x07\e[c\e[?2026h\e[0m\e]8;;\x07\x0d\x0a
+\e[39m\e[2m────────────────────────────────────────────────────────────────────────────────────────────────────\e[22;39m\e[0m\e]8;;\x07\x0d\x0a
+\e[7m \e[27m                                                                                                   \e[0m\e]8;;\x07\x0d\x0a
+\e[39m\e[2m────────────────────────────────────────────────────────────────────────────────────────────────────\e[22;39m\e[0m\e]8;;\x07\x0d\x0a
+\e[39m\e[2m~/proj\e[22;39m\e[0m\e]8;;\x07\x0d\x0a
+\e[39m\e[2m0.0%/128k (auto)\e[22;39m\e[39m\e[2m                                                                              fake-1\e[22;39m\e[0m\e]8;;\x07\e[?2026l
+\e[3A\e[1G\e[?25l\e]0;π - proj\x07\e[?2026h\e[1A\x0d\e[2K \e[38;5;174m\e[48;5;67m▀\e[0m\e[38;5;174m▀█\e[0m  \e[38;5;244mv<VERSION>\e[39m                                                                                        \e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;67m█▀\e[0m \e[38;5;179m█\e[0m \e[38;5;244mescape\e[39m\e[38;5;247m interrupt\e[39m\e[38;5;247m · \e[39m\e[38;5;244mctrl+c/ctrl+d\e[39m\e[38;5;247m clear/exit\e[39m\e[38;5;247m · \e[39m\e[38;5;244m/\e[39m\e[38;5;247m commands\e[39m\e[38;5;247m · \e[39m\e[38;5;244m!\e[39m\e[38;5;247m bash\e[39m\e[38;5;247m · \e[39m\e[38;5;244mctrl+o\e[39m\e[38;5;247m more\e[39m               \e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;244mPress ctrl+o to show full startup help and loaded resources.\e[39m                                       \e[0m\e]8;;\x07\x0d\x0a
+\e[2K                                                                                                    \e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;244mPi can explain its own features and look up its docs. Ask it how to use or extend Pi.\e[39m              \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;142mWarning: fd not found. Offline mode enabled, skipping download.\e[39m                                    \e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;142mWarning: ripgrep not found. Offline mode enabled, skipping download.\e[39m                               \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[7m \e[27m                                                                                                   \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m~/proj\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m0.0%/128k (auto)\e[39m\e[38;5;244m                                                                              fake-1\e[39m\e[0m\e]8;;\x07\e[?2026l
+\e[3A\e[1G\e[?25l\e[1G\e[?25l\e[?2026h\x0d\e[2K/\e[7m \e[27m                                                                                                  \e[0m\e]8;;\x07\e[?2026l
+\e[2G\e[?25l\e[?2026h\e[2B\x0d\e[2K\e[38;5;170m→ settings       Open settings menu\e[39m                                                                 \e[0m\e]8;;\x07\x0d\x0a
+\e[2K  model\e[38;5;247m          <provider/model> — Select model (opens selector UI)\e[39m                                \e[0m\e]8;;\x07\x0d\x0a
+\e[2K  tree\e[38;5;247m           Navigate session tree (switch branches)\e[39m                                            \e[0m\e]8;;\x07\x0d\x0a
+\e[2K  thinking\e[38;5;247m       <level> — Set thinking level\e[39m                                                       \e[0m\e]8;;\x07\x0d\x0a
+\e[2K  scoped-models\e[38;5;247m  Enable/disable models for Ctrl+P cycling\e[39m                                           \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;247m  (1/26)\e[39m                                                                                            \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m~/proj\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m0.0%/128k (auto)\e[39m\e[38;5;244m                                                                              fake-1\e[39m\e[0m\e]8;;\x07\e[?2026l
+\e[9A\e[2G\e[?25l\e[?2026h\x0d\e[2K/b\e[7m \e[27m                                                                                                 \e[0m\e]8;;\x07\e[?2026l
+\e[3G\e[?25l\e[?2026h\e[2B\x0d\e[2K\e[38;5;170m→ bug         <description> — Report a bug to the Pi developers\e[39m                                     \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m~/proj\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m0.0%/128k (auto)\e[39m\e[38;5;244m                                                                              fake-1\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\e[5A\e[?2026l
+\e[4A\e[3G\e[?25l\e[?2026h\x0d\e[2K/bu\e[7m \e[27m                                                                                                \e[0m\e]8;;\x07\e[?2026l
+\e[4G\e[?25l\e[4G\e[?25l\e[?2026h\x0d\e[2K/bug\e[7m \e[27m                                                                                               \e[0m\e]8;;\x07\e[?2026l
+\e[5G\e[?25l\e[5G\e[?25l\e[?2026h\x0d\e[2K/bug \e[7m \e[27m                                                                                              \e[0m\e]8;;\x07\e[?2026l
+\e[6G\e[?25l\e[?2026h\e[2B\x0d\e[2K\e[38;5;244m~/proj\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m0.0%/128k (auto)\e[39m\e[38;5;244m                                                                              fake-1\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[1A\e[?2026l
+\e[3A\e[6G\e[?25l\e[?2026h\x0d\e[2K/bug i\e[7m \e[27m                                                                                             \e[0m\e]8;;\x07\e[?2026l
+\e[7G\e[?25l\e[7G\e[?25l\e[?2026h\x0d\e[2K/bug it\e[7m \e[27m                                                                                            \e[0m\e]8;;\x07\e[?2026l
+\e[8G\e[?25l\e[8G\e[?25l\e[?2026h\x0d\e[2K/bug it \e[7m \e[27m                                                                                           \e[0m\e]8;;\x07\e[?2026l
+\e[9G\e[?25l\e[?2026h\x0d\e[2K/bug it b\e[7m \e[27m                                                                                          \e[0m\e]8;;\x07\e[?2026l
+\e[10G\e[?25l\e[10G\e[?25l\e[?2026h\x0d\e[2K/bug it br\e[7m \e[27m                                                                                         \e[0m\e]8;;\x07\e[?2026l
+\e[11G\e[?25l\e[11G\e[?25l\e[?2026h\x0d\e[2K/bug it bro\e[7m \e[27m                                                                                        \e[0m\e]8;;\x07\e[?2026l
+\e[12G\e[?25l\e[12G\e[?25l\e[?2026h\x0d\e[2K/bug it brok\e[7m \e[27m                                                                                       \e[0m\e]8;;\x07\e[?2026l
+\e[13G\e[?25l\e[13G\e[?25l\e[?2026h\x0d\e[2K/bug it broke\e[7m \e[27m                                                                                      \e[0m\e]8;;\x07\e[?2026l
+\e[14G\e[?25l\e[14G\e[?25l\e[?2026h\e[1A\x0d\e[2K\e[38;5;69m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;170mReport a bug\e[39m                                                                                       \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[39mThis report goes to the Pi developers (Earendil) and is not shared publicly. It includes your pi   \e[0m\e]8;;\x07\x0d\x0a
+\e[2K version, operating system, the current model and provider configuration (without API keys), loaded \e[0m\e]8;;\x07\x0d\x0a
+\e[2K extensions, settings, and provider error diagnostics from this session.                            \e[0m\e]8;;\x07\x0d\x0a
+\e[2K                                                                                                    \e[0m\e]8;;\x07\x0d\x0a
+\e[2K What went wrong? (optional)\e[39m                                                                        \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;243m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2Kit broke\e[7m \e[27m                                                                                           \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;243m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;244menter\e[39m\e[38;5;247m submit\e[39m  \e[38;5;244mshift+enter/ctrl+j\e[39m\e[38;5;247m newline\e[39m  \e[38;5;244mescape/ctrl+c\e[39m\e[38;5;247m cancel\e[39m  \e[38;5;244mctrl+g\e[39m\e[38;5;247m external editor\e[39m             \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;69m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m~/proj\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m0.0%/128k (auto)\e[39m\e[38;5;244m                                                                              fake-1\e[39m\e[0m\e]8;;\x07\e[?2026l
+\e[7A\e[9G\e[?25l
+# snapshot hint
+\e[?2026h\e[11A\x0d\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[7m \e[27m                                                                                                   \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m~/proj\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m0.0%/128k (auto)\e[39m\e[38;5;244m                                                                              fake-1\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\e[14A\e[?2026l
+\e[3A\e[1G\e[?25l\e[?2026h\e[1A\x0d\e[2K\e[38;5;69m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;170m\e[1mInclude the session transcript?\e[22m\e[39m                                                                    \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[39mThe transcript contains your messages, model output, tool calls and their results, including file  \e[0m\e]8;;\x07\x0d\x0a
+\e[2K contents and command output read during this session.\e[39m                                              \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;170m→ \e[39m\e[38;5;170mYes, include the transcript\e[39m                                                                      \e[0m\e]8;;\x07\x0d\x0a
+\e[2K   \e[39mNo\e[39m                                                                                               \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;244m↑↓\e[39m\e[38;5;247m navigate\e[39m  \e[38;5;244menter\e[39m\e[38;5;247m select\e[39m  \e[38;5;244mescape/ctrl+c\e[39m\e[38;5;247m cancel\e[39m                                                    \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;69m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m~/proj\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m0.0%/128k (auto)\e[39m\e[38;5;244m                                                                              fake-1\e[39m\e[0m\e]8;;\x07\e[?2026l
+\e[?25l
+# snapshot transcript
+\e[?2026h\e[14A\x0d\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[7m \e[27m                                                                                                   \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m~/proj\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m0.0%/128k (auto)\e[39m\e[38;5;244m                                                                              fake-1\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\e[10A\e[?2026l
+\e[3A\e[1G\e[?25l\e[?2026h\e[1A\x0d\e[2K\e[38;5;69m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;170m\e[1mBug report\e[22m\e[39m                                                                                         \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[39mDescription: it broke                                                                              \e[0m\e]8;;\x07\x0d\x0a
+\e[2K Transcript: included                                                                               \e[0m\e]8;;\x07\x0d\x0a
+\e[2K Summary: none                                                                                      \e[0m\e]8;;\x07\x0d\x0a
+\e[2K                                                                                                    \e[0m\e]8;;\x07\x0d\x0a
+\e[2K Upload sends the report to radius.pi.dev. Export writes a zip archive to the current directory     \e[0m\e]8;;\x07\x0d\x0a
+\e[2K instead.\e[39m                                                                                           \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;170m→ \e[39m\e[38;5;170mUpload Report\e[39m                                                                                    \e[0m\e]8;;\x07\x0d\x0a
+\e[2K   \e[39mExport as Zip\e[39m                                                                                    \e[0m\e]8;;\x07\x0d\x0a
+\e[2K   \e[39mCancel\e[39m                                                                                           \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;244m↑↓\e[39m\e[38;5;247m navigate\e[39m  \e[38;5;244menter\e[39m\e[38;5;247m select\e[39m  \e[38;5;244mescape/ctrl+c\e[39m\e[38;5;247m cancel\e[39m                                                    \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;69m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m~/proj\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m0.0%/128k (auto)\e[39m\e[38;5;244m                                                                              fake-1\e[39m\e[0m\e]8;;\x07\e[?2026l
+\e[?25l
+# snapshot delivery
+\e[?2026h\e[19A\x0d\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[7m \e[27m                                                                                                   \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m~/proj\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m0.0%/128k (auto)\e[39m\e[38;5;244m                                                                              fake-1\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\x0d\x0a
+\e[2K\e[15A\e[?2026l
+\e[3A\e[1G\e[?25l\e[?2026h\e[1A\x0d\e[2K \e[38;5;209mError: Uploading bug reports requires online mode. Use Export as Zip instead.\e[39m                      \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[7m \e[27m                                                                                                   \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m~/proj\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m0.0%/128k (auto)\e[39m\e[38;5;244m                                                                              fake-1\e[39m\e[0m\e]8;;\x07\e[?2026l
+\e[3A\e[1G\e[?25l
+# snapshot offline
+\e[1G\e[?25l\e[?2031l\e[<u\e[1G\e[?25l \e[4B\x0d\x0a
+\e[?25h\e[?2004l\e]0;π - proj\x07
+# snapshot exit
+# snapshot <end>

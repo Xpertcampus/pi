@@ -508,8 +508,9 @@ pub struct Registry {
     configured: RefCell<Vec<String>>,
     /// The providers whose auth is ported: id, built-in anthropic, `models.json` `apiKey`.
     providers: Vec<(String, bool, Option<String>)>,
-    /// Each of `providers`' display name (`Provider.name`).
+    /// Each of `providers`' display name (`Provider.name`) and `baseUrl`.
     names: Vec<String>,
+    base_urls: Vec<String>,
     credentials: Credentials,
     /// `Availability refresh: <error>` of `ModelRuntime.getError()`: a stored credential threw
     /// when read, so the availability snapshot stayed empty.
@@ -557,8 +558,15 @@ impl Registry {
             .and_then(|o| o.api_key.clone());
         let mut providers = vec![("anthropic".to_string(), true, anthropic_key)];
         let mut names = vec!["Anthropic".to_string()];
+        let anthropic_url = overrides
+            .iter()
+            .find(|o| o.id == "anthropic")
+            .and_then(|o| o.base_url.clone());
+        let mut base_urls =
+            vec![anthropic_url.unwrap_or_else(|| "https://api.anthropic.com".into())];
         for provider in custom {
             names.push(provider.name.clone());
+            base_urls.push(provider.base_url.clone());
             models.extend(provider.models.iter().cloned());
             providers.push((provider.id.clone(), false, Some(provider.api_key.clone())));
         }
@@ -567,6 +575,7 @@ impl Registry {
             configured: RefCell::default(),
             providers,
             names,
+            base_urls,
             credentials,
             availability_error: None,
         };
@@ -667,6 +676,50 @@ impl Registry {
     pub fn provider_name<'a>(&'a self, id: &'a str) -> &'a str {
         let index = self.providers.iter().position(|(p, ..)| p == id);
         index.map_or(id, |i| &self.names[i])
+    }
+
+    /// `describeProvider(modelRuntime, provider)` of the bug report, its `baseUrl` not yet redacted: `None` for a
+    /// provider whose auth is not ported.
+    /// shortcut: provider headers, OAuth credentials and extension providers are declined at startup, so their
+    /// names are empty and their flags false.
+    pub fn describe_provider(&self, id: &str, env: &HashMap<String, String>) -> Option<Value> {
+        let index = self.providers.iter().position(|(p, ..)| p == id)?;
+        let (_, anthropic, key) = &self.providers[index];
+        let env = Env(env);
+        // `getProviderAuthStatus(id)`.
+        let status = if self.credentials.has_runtime(id) {
+            json!({"configured": true, "source": "runtime"})
+        } else if self.credentials.has_stored(id) {
+            json!({"configured": self.has_configured_auth(id), "source": "stored"})
+        } else if let Some(key) = key {
+            let names = super::auth::env_names(key);
+            if is_command(key) {
+                json!({"configured": true, "source": "models_json_command"})
+            } else if names.is_empty() {
+                json!({"configured": true, "source": "models_json_key"})
+            } else if names.iter().all(|n| env.ctx(n).is_some()) {
+                json!({"configured": true, "source": "environment", "label": names.join(", ")})
+            } else {
+                json!({"configured": false})
+            }
+        } else {
+            match anthropic
+                .then(|| super::auth::anthropic_ambient_source(&env))
+                .flatten()
+            {
+                Some(label) => json!({"configured": true, "source": "environment", "label": label}),
+                None => json!({"configured": false}),
+            }
+        };
+        let auth_types: &[&str] = if *anthropic {
+            &["api_key", "oauth"]
+        } else {
+            &["api_key"]
+        };
+        Some(json!({"id": id, "name": self.names[index],
+            "baseUrl": self.base_urls[index],
+            "headerNames": [], "authTypes": auth_types, "authStatus": status, "usingOAuth": false,
+            "registeredByExtension": false}))
     }
 
     /// Whether the port computes auth for `provider` (others must have none).

@@ -1,0 +1,26 @@
+args = ["--model", "fake/fake-1", "--no-session"]
+size = "140x50"
+steps = [
+  "wait fake-1$",
+  "type /bug",
+  "send enter",
+  "wait Report a bug",
+  "send enter",
+  "wait Include the session transcript",
+  "send down enter",
+  "wait Attach a summary",
+  "snapshot summary",
+  "send down enter",
+  "wait Upload Report",
+  "snapshot delivery",
+  "send down enter",
+  "wait Bug report exported to:",
+  "snapshot exported",
+  "type !python3 check.py",
+  "send enter",
+  "wait done-2",
+  "snapshot check",
+  "send ctrl+c ctrl+c",
+  "expect-exit 0",
+  "snapshot exit",
+]

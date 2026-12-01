@@ -1574,22 +1574,41 @@ pub fn check_transport(
 pub(super) fn user_agent() -> String {
     // PI_AI_VERSION, compiled in as the TS compiles it in.
     const VERSION_TS: &str = include_str!("../../../../../packages/ai/src/utils/version.ts");
-    let version = VERSION_TS.split('"').nth(1).unwrap_or_default();
-    let platform = match std::env::consts::OS {
+    user_agent_for(VERSION_TS.split('"').nth(1).unwrap_or_default())
+}
+
+/// [`user_agent`] for another version (`getPiUserAgent(VERSION)`).
+pub(super) fn user_agent_for(version: &str) -> String {
+    format!(
+        "pi/{version} ({}; {}; {})",
+        node_platform(),
+        runtime(),
+        node_arch()
+    )
+}
+
+/// The runtime slot: this binary, not a Node version (ADR-011).
+pub(super) fn runtime() -> String {
+    format!("rust/{}", env!("CARGO_PKG_VERSION"))
+}
+
+/// `process.platform`.
+pub(super) fn node_platform() -> &'static str {
+    match std::env::consts::OS {
         "macos" => "darwin",
         "windows" => "win32",
         os => os,
-    };
-    let arch = match std::env::consts::ARCH {
+    }
+}
+
+/// `process.arch`.
+pub(super) fn node_arch() -> &'static str {
+    match std::env::consts::ARCH {
         "aarch64" => "arm64",
         "x86_64" => "x64",
         "x86" => "ia32",
         arch => arch,
-    };
-    format!(
-        "pi/{version} ({platform}; rust/{}; {arch})",
-        env!("CARGO_PKG_VERSION")
-    )
+    }
 }
 
 /// `APIError.makeMessage(status, error, message)` of the `openai` SDK.

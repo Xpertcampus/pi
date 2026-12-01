@@ -54,6 +54,13 @@ pub enum Request {
         path: Option<String>,
         colors: Vec<(String, String)>,
     },
+    /// `/bug`'s Export as Zip without a summary (`buildBundle`, `exportZip`): answered with `bug_exported` (the
+    /// archive's path and the report id) or `bug_failed` (the message the original shows).
+    BugReport {
+        hint: Option<String>,
+        include_session: bool,
+        version: String,
+    },
     /// `runtimeHost.fork(leafId, { position: "at" })` (`/clone`, `None`) or `fork(entryId)` (`/fork`: the new session
     /// ends before that user message). Answered with `forked` (the new session, its transcript and the message's
     /// text), `nothing_to_clone`, `fork_failed` (the original's error), or `fork_declined` (not ported; the session
@@ -368,13 +375,9 @@ fn export_html(
     if !file.exists() {
         return Err("Nothing to export yet - start a conversation first".into());
     }
-    let system = ai::current_system_message(&session.messages);
-    let tools: Vec<Value> = (session.tools.iter())
-        .map(|t| json!({"name": t["name"], "description": t["description"], "parameters": t["parameters"]}))
-        .collect();
+    let (system_prompt, tools) = system_prompt_and_tools(session);
     let data = json!({"header": session.log.header, "entries": session.log.entries(),
-        "leafId": session.log.leaf_id(), "systemPrompt": system.map_or(String::new(), |m| ai::system_message_text(&m)),
-        "tools": tools});
+        "leafId": session.log.leaf_id(), "systemPrompt": system_prompt, "tools": tools});
     let package_dir = ctx.docs_dir.parent().unwrap_or(Path::new("."));
     let html = super::export_html::generate_html(
         &super::export_html::template_dir(package_dir),
@@ -391,6 +394,84 @@ fn export_html(
     Ok(path)
 }
 
+/// `pi.share`'s data: `state.systemPrompt` and each active tool's name, description and parameters.
+fn system_prompt_and_tools(session: &session::Session) -> (String, Vec<Value>) {
+    let system = ai::current_system_message(&session.messages);
+    let tools = (session.tools.iter())
+        .map(|t| json!({"name": t["name"], "description": t["description"], "parameters": t["parameters"]}))
+        .collect();
+    (
+        system.map_or(String::new(), |m| ai::system_message_text(&m)),
+        tools,
+    )
+}
+
+/// `buildBundle` and `exportZip` of `/bug`: the archive written to the cwd, then the report recorded in the session
+/// (and the crash log cleared once attached). `Ok` holds the path and the report id.
+fn bug_report(
+    session: &mut session::Session,
+    prepared: &Prepared,
+    ctx: &Context,
+    (hint, include_session, version): (Option<&str>, bool, &str),
+) -> Result<(String, String), String> {
+    use super::bug_report as report;
+    let now = ai::now_ms();
+    let (id, created_at) = (session::uuid_v7(now), session::iso_timestamp(now));
+    let mut session_info = json!({"id": session.log.session_id(), "included": include_session,
+        "summaryIncluded": false, "messageCount": session.messages.len()});
+    if include_session {
+        session_info["cwd"] = session.log.header["cwd"].clone();
+    }
+    // shortcut: `getGlobalSettings()` read back from the file, which the Rust TUI writes on every change.
+    let settings_path = prepared.config.agent_dir.join("settings.json");
+    let global_settings = std::fs::read_to_string(&settings_path)
+        .ok()
+        .and_then(|t| serde_json::from_str(super::super::config::json::strip_bom(&t)).ok())
+        .unwrap_or(json!({}));
+    let metadata = report::Metadata {
+        id: id.clone(),
+        created_at: created_at.clone(),
+        hint: hint.map(String::from),
+        session: session_info,
+        model: session.model,
+        provider: (prepared.config.registry).describe_provider(&session.model.provider, &ctx.env),
+        thinking_level: &session.thinking_level,
+        global_settings,
+    }
+    .to_json(&ctx.env, version);
+    let crashes = report::read_crash_log(&prepared.config.agent_dir);
+    let crashed = !crashes.is_empty();
+    let diagnostics = report::diagnostics(session.log.entries(), session.log.session_id(), crashes);
+    let session_jsonl = include_session.then(|| {
+        let (system_prompt, tools) = system_prompt_and_tools(session);
+        session.log.serialize_branch(&|parent_id, timestamp| {
+            vec![
+                json!({"type": "custom", "customType": "pi.share", "id": session::short_random_id(),
+                "parentId": parent_id, "timestamp": timestamp,
+                "data": {"systemPrompt": system_prompt, "tools": tools}}),
+            ]
+        })
+    });
+    let files = report::files(&metadata, &diagnostics, session_jsonl);
+    let path = ctx.cwd.join(report::archive_file_name(&id));
+    std::fs::write(&path, report::zip(&files, now)).map_err(|e| {
+        let error = super::super::tools::path_utils::fs_error(&e, "open", path.to_str());
+        format!("Failed to write bug report: {error}")
+    })?;
+    let path = path.to_string_lossy().into_owned();
+    let data = json!({"id": id, "createdAt": created_at, "hint": metadata["hint"],
+        "sessionIncluded": include_session, "summaryIncluded": false, "delivery": "zip", "path": path});
+    // shortcut: a failed session write shows as a failed report, where the original throws out of the command.
+    session
+        .log
+        .append_custom(report::CUSTOM_ENTRY_TYPE, data)
+        .map_err(|e| format!("Failed to write bug report: {e}"))?;
+    if crashed {
+        report::clear_crash_log(&prepared.config.agent_dir);
+    }
+    Ok((path, id))
+}
+
 /// `exportSessionToJsonl(sessionManager, path)`: Node's message for a directory or file that cannot be written.
 fn export_jsonl(session: &session::Session, path: &str) -> Result<(), String> {
     use super::super::tools::path_utils::fs_error;
@@ -398,7 +479,7 @@ fn export_jsonl(session: &session::Session, path: &str) -> Result<(), String> {
     if !dir.exists() {
         std::fs::create_dir_all(dir).map_err(|e| fs_error(&e, "mkdir", dir.to_str()))?;
     }
-    std::fs::write(path, session.log.serialize_branch())
+    std::fs::write(path, session.log.serialize_branch(&|_, _| Vec::new()))
         .map_err(|e| fs_error(&e, "open", Some(path)))
 }
 
@@ -910,6 +991,18 @@ fn work(
                 send(match export_html(&session, ctx, path, &colors) {
                     Ok(path) => json!({"type": "exported", "path": path}),
                     Err(error) => json!({"type": "export_failed", "error": error}),
+                });
+                continue;
+            }
+            Request::BugReport {
+                hint,
+                include_session,
+                version,
+            } => {
+                let report = (hint.as_deref(), include_session, version.as_str());
+                send(match bug_report(&mut session, prepared, ctx, report) {
+                    Ok((path, id)) => json!({"type": "bug_exported", "path": path, "id": id}),
+                    Err(error) => json!({"type": "bug_failed", "error": error}),
                 });
                 continue;
             }

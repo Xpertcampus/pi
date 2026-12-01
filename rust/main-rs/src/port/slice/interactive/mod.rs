@@ -23,6 +23,7 @@
 
 mod agent;
 mod bash;
+mod bug_report;
 mod changelog;
 pub mod components;
 mod diff;
@@ -1508,6 +1509,13 @@ impl Mode {
                         path => m.handle_html_export(path),
                     }
                     m.editor.set_text("");
+                    return;
+                }
+                if text == "/bug" || text.starts_with("/bug ") {
+                    let hint = text["/bug".len()..].trim_matches(tui_rs::utils::is_js_space);
+                    let hint = (!hint.is_empty()).then(|| hint.to_string());
+                    m.editor.set_text("");
+                    m.handle_bug_command(hint);
                     return;
                 }
                 if text == "/fork" {
@@ -3502,9 +3510,22 @@ impl Mode {
         options: Vec<String>,
         done: Rc<dyn Fn(Option<String>)>,
     ) {
+        self.show_choice(title, None, options, true, done);
+    }
+
+    /// An `ExtensionSelectorComponent` in place of the editor, with a description; `toggle_tools` passes
+    /// `onToggleToolsExpanded` (the bug report's `choose` does not).
+    fn show_choice(
+        &self,
+        title: &str,
+        description: Option<&str>,
+        options: Vec<String>,
+        toggle_tools: bool,
+        done: Rc<dyn Fn(Option<String>)>,
+    ) {
         let token = self.selector_tokens.get() + 1;
         let (weak, weak2, weak3, done2) = (self.weak(), self.weak(), self.weak(), done.clone());
-        let selector = Rc::new(selectors::ExtensionSelector::new(
+        let selector = selectors::ExtensionSelector::new(
             title,
             options,
             Rc::new(move |option: String| {
@@ -3522,12 +3543,180 @@ impl Mode {
                 }
             }),
             Rc::new(move || {
-                if let Some(m) = weak3.upgrade() {
+                if let Some(m) = weak3.upgrade().filter(|_| toggle_tools) {
                     m.set_tools_expanded(!m.tool_output_expanded.get());
                 }
             }),
-        ));
+        );
+        let selector = Rc::new(match description {
+            Some(description) => selector.with_description(description),
+            None => selector,
+        });
         self.show_selector(token, selector.clone(), selector);
+    }
+
+    /// `reportBug(context, hint)`: the description, then whether to include the transcript (else a summary), then
+    /// the delivery. Export as Zip without a summary is the worker's; the summary and the upload are not ported.
+    fn handle_bug_command(&self, hint: Option<String>) {
+        let token = self.selector_tokens.get() + 1;
+        let (weak, weak2) = (self.weak(), self.weak());
+        let description = format!("{}\n\nWhat went wrong? (optional)", bug_report::DISCLAIMER);
+        let editor = Rc::new(selectors::ExtensionEditor::new(
+            self.ui.clone(),
+            "Report a bug",
+            hint.as_deref(),
+            Some(&description),
+            Rc::new(move |text: String| {
+                let Some(m) = weak.upgrade() else { return };
+                m.selector_done(token);
+                m.ui().request_render(false);
+                m.after_render(move |m| m.ask_bug_transcript(text));
+            }),
+            Rc::new(move || {
+                let Some(m) = weak2.upgrade() else { return };
+                m.selector_done(token);
+                m.ui().request_render(false);
+                m.after_render(|m| m.show_status("Bug report cancelled"));
+            }),
+        ));
+        self.show_selector(token, editor.clone(), editor);
+    }
+
+    /// `promptForOptions`: the transcript question.
+    fn ask_bug_transcript(&self, hint: String) {
+        let weak = self.weak();
+        let options = ["Yes, include the transcript", "No"].map(String::from);
+        self.show_choice(
+            "Include the session transcript?",
+            Some(bug_report::TRANSCRIPT_NOTE),
+            options.to_vec(),
+            false,
+            Rc::new(move |choice: Option<String>| {
+                let Some(m) = weak.upgrade() else { return };
+                let hint = hint.clone();
+                m.after_render(move |m| match choice.as_deref() {
+                    None => m.show_status("Bug report cancelled"),
+                    Some("No") => m.ask_bug_summary(hint),
+                    Some(_) => m.ask_bug_delivery(hint, true, false),
+                });
+            }),
+        );
+    }
+
+    /// The model's name as the bug report words it (`model?.name ?? "the current model"`).
+    fn bug_model_name(&self) -> String {
+        let model = self.plan.model.borrow();
+        model
+            .name
+            .clone()
+            .unwrap_or_else(|| "the current model".into())
+    }
+
+    /// `promptForOptions`: without the transcript, whether to attach a summary instead.
+    fn ask_bug_summary(&self, hint: String) {
+        let weak = self.weak();
+        let provider = self.plan.model.borrow().provider.clone();
+        let options = ["Yes, generate a summary", "No"].map(String::from);
+        self.show_choice(
+            &format!("Attach a summary written by {} instead?", self.bug_model_name()),
+            Some(&format!(
+                "The transcript is sent to {provider} with your credentials and tokens. Only the generated summary is attached; the transcript stays on your machine."
+            )),
+            options.to_vec(),
+            false,
+            Rc::new(move |choice: Option<String>| {
+                let Some(m) = weak.upgrade() else { return };
+                let hint = hint.clone();
+                m.after_render(move |m| match choice.as_deref() {
+                    None => m.show_status("Bug report cancelled"),
+                    Some(choice) => m.ask_bug_delivery(hint, false, choice != "No"),
+                });
+            }),
+        );
+    }
+
+    /// `promptForOptions`: the delivery, then `reportBug`'s offline check and the export.
+    fn ask_bug_delivery(&self, hint: String, include_session: bool, include_summary: bool) {
+        let description = hint.trim_matches(tui_rs::utils::is_js_space).to_string();
+        let summary = if include_summary {
+            format!("written by {}", self.bug_model_name())
+        } else {
+            "none".into()
+        };
+        let text = format!(
+            "Description: {}\nTranscript: {}\nSummary: {summary}\n\nUpload sends the report to {}. Export writes a zip archive to the current directory instead.",
+            if description.is_empty() {
+                "none"
+            } else {
+                &description
+            },
+            if include_session {
+                "included"
+            } else {
+                "not included"
+            },
+            bug_report::upload_host(&self.plan.env),
+        );
+        let weak = self.weak();
+        let options = ["Upload Report", "Export as Zip", "Cancel"].map(String::from);
+        self.show_choice(
+            "Bug report",
+            Some(&text),
+            options.to_vec(),
+            false,
+            Rc::new(move |choice: Option<String>| {
+                let Some(m) = weak.upgrade() else { return };
+                let description = description.clone();
+                m.after_render(move |m| {
+                    m.bug_delivered(choice, description, include_session, include_summary)
+                });
+            }),
+        );
+    }
+
+    /// `reportBug` after the delivery choice: the offline check, then the worker's export.
+    fn bug_delivered(
+        &self,
+        choice: Option<String>,
+        description: String,
+        include_session: bool,
+        include_summary: bool,
+    ) {
+        let upload = match choice.as_deref() {
+            None | Some("Cancel") => return self.show_status("Bug report cancelled"),
+            Some(choice) => choice == "Upload Report",
+        };
+        if upload
+            && self
+                .plan
+                .env
+                .get("PI_OFFLINE")
+                .is_some_and(|v| !v.is_empty())
+        {
+            return self.show_error(
+                "Uploading bug reports requires online mode. Use Export as Zip instead.",
+            );
+        }
+        if upload || include_summary {
+            return self.show_warning(NOT_PORTED);
+        }
+        self.send_agent(agent::Request::BugReport {
+            hint: Some(description).filter(|d| !d.is_empty()),
+            include_session,
+            version: self.plan.version.clone(),
+        });
+    }
+
+    /// The rest of an awaited dialog, as a promise continuation: after the `nextTick`s queued so far, such as the
+    /// render that follows input, so the restored editor is drawn first.
+    fn after_render(&self, f: impl FnOnce(&Mode) + 'static) {
+        let weak = self.weak();
+        runtime::spawn(async move {
+            runtime::yield_now().await;
+            if let Some(m) = weak.upgrade() {
+                f(&m);
+            }
+        });
     }
 
     // ---- the agent session's events ----
@@ -3550,6 +3739,15 @@ impl Mode {
                 let path = message["path"].as_str().unwrap_or("");
                 self.show_status(&format!("Session exported to: {path}"));
             }
+            Some("bug_exported") => {
+                let (path, id) = (message["path"].as_str(), message["id"].as_str());
+                self.show_status(&format!(
+                    "Bug report exported to: {}\nReport ID: {}",
+                    path.unwrap_or(""),
+                    id.unwrap_or("")
+                ));
+            }
+            Some("bug_failed") => self.show_error(message["error"].as_str().unwrap_or("")),
             Some("export_failed") => {
                 let error = message["error"].as_str().unwrap_or("Unknown error");
                 self.show_error(&format!("Failed to export session: {error}"));

@@ -310,6 +310,16 @@ impl Credentials {
         self.runtime = Some((provider.into(), key.into()));
     }
 
+    /// `hasRuntimeApiKey(provider)`.
+    pub fn has_runtime(&self, provider: &str) -> bool {
+        self.runtime.as_ref().is_some_and(|(p, _)| p == provider)
+    }
+
+    /// Whether `auth.json` holds a credential for the provider (`storedProviders`).
+    pub fn has_stored(&self, provider: &str) -> bool {
+        self.stored.borrow().contains_key(provider)
+    }
+
     /// `credentials.read(provider)`: `Ok(None)` when nothing is stored, `Ok(Some(key))` with the
     /// resolved key (`None` when it does not resolve), `Err` the read's TypeError.
     fn read(&self, provider: &str, env: &Env) -> Result<Option<Option<String>>, String> {
@@ -372,6 +382,17 @@ pub struct ProviderAuth<'a> {
     pub anthropic: bool,
     /// `models.json` `apiKey`.
     pub configured_key: Option<&'a str>,
+}
+
+/// The variable the anthropic resolver takes its ambient auth from (the auth check's `source`).
+pub fn anthropic_ambient_source(env: &Env) -> Option<&'static str> {
+    [
+        "ANTHROPIC_AUTH_TOKEN",
+        "ANTHROPIC_OAUTH_TOKEN",
+        "ANTHROPIC_API_KEY",
+    ]
+    .into_iter()
+    .find(|name| env.ctx(name).is_some())
 }
 
 /// The anthropic resolver without a stored key.

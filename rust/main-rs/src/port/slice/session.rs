@@ -525,15 +525,20 @@ impl SessionLog {
         }
     }
 
-    /// `serializeSessionBranch(sessionManager)`: a fresh header, then the branch linked as a chain, as JSON lines.
-    pub fn serialize_branch(&self) -> String {
+    /// `serializeSessionBranch(sessionManager, createTrailingEntries)`: a fresh header, then the branch linked as a
+    /// chain and the trailing entries (given the last id and the header's time), as JSON lines.
+    pub fn serialize_branch(&self, trailing: &dyn Fn(&Value, &str) -> Vec<Value>) -> String {
+        let timestamp = iso_timestamp(ai::now_ms());
         let header = json!({"type": "session", "version": 3, "id": self.session_id(),
-            "timestamp": iso_timestamp(ai::now_ms()), "cwd": self.header["cwd"]});
+            "timestamp": timestamp, "cwd": self.header["cwd"]});
         let mut out = ai::stringify(&header) + "\n";
         let mut parent_id = Value::Null;
         for entry in self.branch() {
             let mut entry = entry.clone();
             entry["parentId"] = std::mem::replace(&mut parent_id, entry["id"].clone());
+            out += &(ai::stringify(&entry) + "\n");
+        }
+        for entry in trailing(&parent_id, &timestamp) {
             out += &(ai::stringify(&entry) + "\n");
         }
         out
@@ -658,7 +663,19 @@ impl SessionLog {
         entry.insert("parentId".into(), json!(self.leaf));
         entry.insert("timestamp".into(), json!(iso_timestamp(now)));
         entry.extend(fields.as_object().cloned().unwrap_or_default());
-        let entry = Value::Object(entry);
+        self.push_entry(Value::Object(entry))
+    }
+
+    /// `appendCustomEntry(customType, data)`, keys in the original's order.
+    pub fn append_custom(&mut self, custom_type: &str, data: Value) -> std::io::Result<Value> {
+        let entry = json!({"type": "custom", "customType": custom_type, "data": data, "id": self.new_id(),
+            "parentId": self.leaf, "timestamp": iso_timestamp(ai::now_ms())});
+        self.push_entry(entry)
+    }
+
+    /// `_appendEntry(entry)`: a failed write leaves the log as it was.
+    fn push_entry(&mut self, entry: Value) -> std::io::Result<Value> {
+        let id = entry["id"].as_str().unwrap_or_default().to_string();
         self.entries.push(entry.clone());
         let previous = self.leaf.replace(id);
         if let Err(e) = self.persist(&entry) {
@@ -2024,8 +2041,13 @@ pub fn iso_timestamp(ms: u64) -> String {
     )
 }
 
+/// `crypto.randomUUID().slice(0, 8)`: eight random hex digits.
+pub fn short_random_id() -> String {
+    hex(&random_bytes::<4>())
+}
+
 /// `uuidv7()`: the millisecond timestamp, then random bits.
-fn uuid_v7(ms: u64) -> String {
+pub fn uuid_v7(ms: u64) -> String {
     let mut bytes = [0u8; 16];
     bytes[..6].copy_from_slice(&ms.to_be_bytes()[2..]);
     bytes[6..].copy_from_slice(&random_bytes::<10>());
@@ -2488,12 +2510,17 @@ mod tests {
         log.append_model_change("fake", "fake-1").unwrap();
         log.append_message(&json!({"role": "user", "content": "hi"}))
             .unwrap();
+        let trailing =
+            |parent: &Value, time: &str| vec![json!({"parentId": parent, "timestamp": time})];
         let lines: Vec<Value> = log
-            .serialize_branch()
+            .serialize_branch(&trailing)
             .lines()
             .map(|l| serde_json::from_str(l).unwrap())
             .collect();
-        assert_eq!(lines.len(), 3);
+        assert_eq!(lines.len(), 4);
+        // Trailing entries follow the last entry, at the header's time.
+        assert_eq!(lines[3]["parentId"], lines[2]["id"]);
+        assert_eq!(lines[3]["timestamp"], lines[0]["timestamp"]);
         assert_eq!(lines[0]["type"], "session");
         assert_eq!(lines[0]["id"], log.session_id());
         assert_eq!(lines[0]["cwd"], "/w");

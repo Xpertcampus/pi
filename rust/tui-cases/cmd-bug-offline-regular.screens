@@ -1,0 +1,309 @@
+# snapshot hint
+size 100x40
+active normal
+cursor 23 9 hidden
+modes bracketed-paste
+title π - proj
+text
+  1|
+  2| ▀▀█  v<VERSION>                                                                                        
+  3| █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more               
+  4| Press ctrl+o to show full startup help and loaded resources.                                       
+  5|                                                                                                    
+  6| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+  7|
+  8|
+  9| Warning: fd not found. Offline mode enabled, skipping download.                                    
+ 10| Warning: ripgrep not found. Offline mode enabled, skipping download.                               
+ 11|
+ 12|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 13|
+ 14| Report a bug                                                                                       
+ 15|
+ 16| This report goes to the Pi developers (Earendil) and is not shared publicly. It includes your pi   
+ 17| version, operating system, the current model and provider configuration (without API keys), loaded 
+ 18| extensions, settings, and provider error diagnostics from this session.                            
+ 19|                                                                                                    
+ 20| What went wrong? (optional)                                                                        
+ 21|
+ 22|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 23|it broke                                                                                            
+ 24|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 25|
+ 26| enter submit  shift+enter/ctrl+j newline  escape/ctrl+c cancel  ctrl+g external editor             
+ 27|
+ 28|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 29|~/proj
+ 30|0.0%/128k (auto)                                                                              fake-1
+ 31|
+ 32|
+ 33|
+ 34|
+ 35|
+ 36|
+ 37|
+ 38|
+ 39|
+ 40|
+attrs
+2: 1-1 fg=p174 bg=p67; 2-3 fg=p174; 6-11 fg=p244
+3: 1-2 fg=p67; 4-4 fg=p179; 6-11 fg=p244; 12-24 fg=p247; 25-37 fg=p244; 38-51 fg=p247; 52-52 fg=p244; 53-64 fg=p247; 65-65 fg=p244; 66-73 fg=p247; 74-79 fg=p244; 80-84 fg=p247
+4: 1-60 fg=p244
+6: 1-85 fg=p244
+9: 1-63 fg=p142
+10: 1-68 fg=p142
+12: 0-99 fg=p69
+14: 1-12 fg=p170
+22: 0-99 fg=p243
+23: 8-8 inverse
+24: 0-99 fg=p243
+26: 1-5 fg=p244; 6-12 fg=p247; 15-32 fg=p244; 33-40 fg=p247; 43-55 fg=p244; 56-62 fg=p247; 65-70 fg=p244; 71-86 fg=p247
+28: 0-99 fg=p69
+29: 0-5 fg=p244
+30: 0-99 fg=p244
+scrollback 0
+# snapshot transcript
+size 100x40
+active normal
+cursor 26 101 hidden
+modes bracketed-paste
+title π - proj
+text
+  1|
+  2| ▀▀█  v<VERSION>                                                                                        
+  3| █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more               
+  4| Press ctrl+o to show full startup help and loaded resources.                                       
+  5|                                                                                                    
+  6| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+  7|
+  8|
+  9| Warning: fd not found. Offline mode enabled, skipping download.                                    
+ 10| Warning: ripgrep not found. Offline mode enabled, skipping download.                               
+ 11|
+ 12|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 13|
+ 14| Include the session transcript?                                                                    
+ 15|
+ 16| The transcript contains your messages, model output, tool calls and their results, including file  
+ 17| contents and command output read during this session.                                              
+ 18|
+ 19| → Yes, include the transcript                                                                      
+ 20|   No                                                                                               
+ 21|
+ 22| ↑↓ navigate  enter select  escape/ctrl+c cancel                                                    
+ 23|
+ 24|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 25|~/proj
+ 26|0.0%/128k (auto)                                                                              fake-1
+ 27|
+ 28|
+ 29|
+ 30|
+ 31|
+ 32|
+ 33|
+ 34|
+ 35|
+ 36|
+ 37|
+ 38|
+ 39|
+ 40|
+attrs
+2: 1-1 fg=p174 bg=p67; 2-3 fg=p174; 6-11 fg=p244
+3: 1-2 fg=p67; 4-4 fg=p179; 6-11 fg=p244; 12-24 fg=p247; 25-37 fg=p244; 38-51 fg=p247; 52-52 fg=p244; 53-64 fg=p247; 65-65 fg=p244; 66-73 fg=p247; 74-79 fg=p244; 80-84 fg=p247
+4: 1-60 fg=p244
+6: 1-85 fg=p244
+9: 1-63 fg=p142
+10: 1-68 fg=p142
+12: 0-99 fg=p69
+14: 1-31 fg=p170 bold
+19: 1-29 fg=p170
+22: 1-2 fg=p244; 3-11 fg=p247; 14-18 fg=p244; 19-25 fg=p247; 28-40 fg=p244; 41-47 fg=p247
+24: 0-99 fg=p69
+25: 0-5 fg=p244
+26: 0-99 fg=p244
+scrollback 0
+# snapshot delivery
+size 100x40
+active normal
+cursor 31 101 hidden
+modes bracketed-paste
+title π - proj
+text
+  1|
+  2| ▀▀█  v<VERSION>                                                                                        
+  3| █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more               
+  4| Press ctrl+o to show full startup help and loaded resources.                                       
+  5|                                                                                                    
+  6| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+  7|
+  8|
+  9| Warning: fd not found. Offline mode enabled, skipping download.                                    
+ 10| Warning: ripgrep not found. Offline mode enabled, skipping download.                               
+ 11|
+ 12|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 13|
+ 14| Bug report                                                                                         
+ 15|
+ 16| Description: it broke                                                                              
+ 17| Transcript: included                                                                               
+ 18| Summary: none                                                                                      
+ 19|                                                                                                    
+ 20| Upload sends the report to radius.pi.dev. Export writes a zip archive to the current directory     
+ 21| instead.                                                                                           
+ 22|
+ 23| → Upload Report                                                                                    
+ 24|   Export as Zip                                                                                    
+ 25|   Cancel                                                                                           
+ 26|
+ 27| ↑↓ navigate  enter select  escape/ctrl+c cancel                                                    
+ 28|
+ 29|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 30|~/proj
+ 31|0.0%/128k (auto)                                                                              fake-1
+ 32|
+ 33|
+ 34|
+ 35|
+ 36|
+ 37|
+ 38|
+ 39|
+ 40|
+attrs
+2: 1-1 fg=p174 bg=p67; 2-3 fg=p174; 6-11 fg=p244
+3: 1-2 fg=p67; 4-4 fg=p179; 6-11 fg=p244; 12-24 fg=p247; 25-37 fg=p244; 38-51 fg=p247; 52-52 fg=p244; 53-64 fg=p247; 65-65 fg=p244; 66-73 fg=p247; 74-79 fg=p244; 80-84 fg=p247
+4: 1-60 fg=p244
+6: 1-85 fg=p244
+9: 1-63 fg=p142
+10: 1-68 fg=p142
+12: 0-99 fg=p69
+14: 1-10 fg=p170 bold
+23: 1-15 fg=p170
+27: 1-2 fg=p244; 3-11 fg=p247; 14-18 fg=p244; 19-25 fg=p247; 28-40 fg=p244; 41-47 fg=p247
+29: 0-99 fg=p69
+30: 0-5 fg=p244
+31: 0-99 fg=p244
+scrollback 0
+# snapshot offline
+size 100x40
+active normal
+cursor 15 1 hidden
+modes bracketed-paste
+title π - proj
+text
+  1|
+  2| ▀▀█  v<VERSION>                                                                                        
+  3| █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more               
+  4| Press ctrl+o to show full startup help and loaded resources.                                       
+  5|                                                                                                    
+  6| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+  7|
+  8|
+  9| Warning: fd not found. Offline mode enabled, skipping download.                                    
+ 10| Warning: ripgrep not found. Offline mode enabled, skipping download.                               
+ 11|
+ 12| Error: Uploading bug reports requires online mode. Use Export as Zip instead.                      
+ 13|
+ 14|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 15|                                                                                                    
+ 16|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 17|~/proj
+ 18|0.0%/128k (auto)                                                                              fake-1
+ 19|
+ 20|
+ 21|
+ 22|
+ 23|
+ 24|
+ 25|
+ 26|
+ 27|
+ 28|
+ 29|
+ 30|
+ 31|
+ 32|
+ 33|
+ 34|
+ 35|
+ 36|
+ 37|
+ 38|
+ 39|
+ 40|
+attrs
+2: 1-1 fg=p174 bg=p67; 2-3 fg=p174; 6-11 fg=p244
+3: 1-2 fg=p67; 4-4 fg=p179; 6-11 fg=p244; 12-24 fg=p247; 25-37 fg=p244; 38-51 fg=p247; 52-52 fg=p244; 53-64 fg=p247; 65-65 fg=p244; 66-73 fg=p247; 74-79 fg=p244; 80-84 fg=p247
+4: 1-60 fg=p244
+6: 1-85 fg=p244
+9: 1-63 fg=p142
+10: 1-68 fg=p142
+12: 1-77 fg=p209
+14: 0-99 fg=p242
+15: 0-0 inverse
+16: 0-99 fg=p242
+17: 0-5 fg=p244
+18: 0-99 fg=p244
+scrollback 0
+# snapshot exit
+size 100x40
+active normal
+cursor 20 1 visible
+modes 
+title π - proj
+text
+  1|
+  2| ▀▀█  v<VERSION>                                                                                        
+  3| █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more               
+  4| Press ctrl+o to show full startup help and loaded resources.                                       
+  5|                                                                                                    
+  6| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+  7|
+  8|
+  9| Warning: fd not found. Offline mode enabled, skipping download.                                    
+ 10| Warning: ripgrep not found. Offline mode enabled, skipping download.                               
+ 11|
+ 12| Error: Uploading bug reports requires online mode. Use Export as Zip instead.                      
+ 13|
+ 14|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 15|                                                                                                    
+ 16|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 17|~/proj
+ 18|0.0%/128k (auto)                                                                              fake-1
+ 19|
+ 20|
+ 21|
+ 22|
+ 23|
+ 24|
+ 25|
+ 26|
+ 27|
+ 28|
+ 29|
+ 30|
+ 31|
+ 32|
+ 33|
+ 34|
+ 35|
+ 36|
+ 37|
+ 38|
+ 39|
+ 40|
+attrs
+2: 1-1 fg=p174 bg=p67; 2-3 fg=p174; 6-11 fg=p244
+3: 1-2 fg=p67; 4-4 fg=p179; 6-11 fg=p244; 12-24 fg=p247; 25-37 fg=p244; 38-51 fg=p247; 52-52 fg=p244; 53-64 fg=p247; 65-65 fg=p244; 66-73 fg=p247; 74-79 fg=p244; 80-84 fg=p247
+4: 1-60 fg=p244
+6: 1-85 fg=p244
+9: 1-63 fg=p142
+10: 1-68 fg=p142
+12: 1-77 fg=p209
+14: 0-99 fg=p242
+16: 0-99 fg=p242
+17: 0-5 fg=p244
+18: 0-99 fg=p244
+scrollback 0

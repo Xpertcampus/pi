@@ -26,6 +26,8 @@ tokio-rustls = { version = "0.26", default-features = false, features = ["ring",
 webpki-roots = "1"
 regex = "1.13.2"
 mio = { version = "1", features = ["os-poll", "os-ext"] }
+url = "2"
+flate2 = "1"
 tui-rs = { path = "../tui-rs" }
 
 [build-dependencies]
