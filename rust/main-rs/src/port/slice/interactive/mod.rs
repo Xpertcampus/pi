@@ -625,6 +625,8 @@ struct Mode {
     compaction_rows: RefCell<Vec<Rc<messages::CompactionSummary>>>,
     /// The entry `/tree` selects when it opens again after a cancelled summary prompt.
     tree_reselect: RefCell<Option<String>>,
+    /// `/bug`'s summary loader in place of the editor, with its selector token.
+    bug_loader: RefCell<Option<(u64, Rc<selectors::BorderedLoader>)>>,
     /// The settings file as this run last read or wrote it.
     settings_text: RefCell<Option<String>>,
     /// `mainScreenRenderState`: the regular renderer's state when it was left, for a switch back.
@@ -729,6 +731,7 @@ impl Mode {
             is_compacting: Cell::new(false),
             compaction_rows: RefCell::new(Vec::new()),
             tree_reselect: RefCell::new(None),
+            bug_loader: RefCell::new(None),
             settings_text: RefCell::new(settings_text),
             main_screen_render_state: RefCell::new(None),
             active_status_indicator: RefCell::new(None),
@@ -3697,14 +3700,45 @@ impl Mode {
                 "Uploading bug reports requires online mode. Use Export as Zip instead.",
             );
         }
-        if upload || include_summary {
+        if upload {
             return self.show_warning(NOT_PORTED);
+        }
+        if include_summary {
+            // showLoader: Escape aborts the summary request.
+            let token = self.selector_tokens.get() + 1;
+            let weak = self.weak();
+            let message = format!("Writing summary with {}...", self.bug_model_name());
+            let loader = Rc::new(selectors::BorderedLoader::new(
+                self.ui.clone(),
+                &message,
+                Rc::new(move || {
+                    let Some(m) = weak.upgrade() else { return };
+                    if let Some(agent) = m.agent.borrow().as_ref() {
+                        agent.abort.abort();
+                    }
+                }),
+            ));
+            self.show_selector(token, loader.clone(), loader.clone());
+            *self.bug_loader.borrow_mut() = Some((token, loader));
+            if let Some(agent) = self.agent.borrow().as_ref() {
+                agent.abort.reset();
+            }
         }
         self.send_agent(agent::Request::BugReport {
             hint: Some(description).filter(|d| !d.is_empty()),
             include_session,
+            include_summary,
             version: self.plan.version.clone(),
         });
+    }
+
+    /// `restoreEditor(context, loader)` after the summary request, when there was one.
+    fn restore_bug_loader(&self) {
+        if let Some((token, loader)) = self.bug_loader.borrow_mut().take() {
+            loader.dispose();
+            self.selector_done(token);
+            self.ui().request_render(false);
+        }
     }
 
     /// The rest of an awaited dialog, as a promise continuation: after the `nextTick`s queued so far, such as the
@@ -3740,6 +3774,7 @@ impl Mode {
                 self.show_status(&format!("Session exported to: {path}"));
             }
             Some("bug_exported") => {
+                self.restore_bug_loader();
                 let (path, id) = (message["path"].as_str(), message["id"].as_str());
                 self.show_status(&format!(
                     "Bug report exported to: {}\nReport ID: {}",
@@ -3747,7 +3782,18 @@ impl Mode {
                     id.unwrap_or("")
                 ));
             }
-            Some("bug_failed") => self.show_error(message["error"].as_str().unwrap_or("")),
+            Some("bug_failed") => {
+                self.restore_bug_loader();
+                self.show_error(message["error"].as_str().unwrap_or(""));
+            }
+            Some("bug_cancelled") => {
+                self.restore_bug_loader();
+                self.show_status("Bug report cancelled");
+            }
+            Some("bug_declined") => {
+                self.restore_bug_loader();
+                self.show_warning(NOT_PORTED);
+            }
             Some("export_failed") => {
                 let error = message["error"].as_str().unwrap_or("Unknown error");
                 self.show_error(&format!("Failed to export session: {error}"));

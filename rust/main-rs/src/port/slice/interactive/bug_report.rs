@@ -1,6 +1,6 @@
 //! `/bug`'s report (`core/bug-report.ts`): the metadata with credentials redacted, the failed turns, and the zip
 //! archive Export as Zip writes (`utils/zip.ts`).
-//! shortcut: the summary (`generateBugReportSummary`) and the upload are not ported; the flow says so instead.
+//! shortcut: the upload is not ported; the flow says so instead.
 
 use std::collections::HashMap;
 use std::io::Write;
@@ -355,17 +355,22 @@ fn pretty(value: &Value) -> String {
     serde_json::to_string_pretty(value).unwrap_or_default() + "\n"
 }
 
-/// `bugReportFiles(bundle)` without the summary: the files the archive holds, in order.
+/// `bugReportFiles(bundle)`: the files the archive holds, in order; the summary ends with a newline.
 pub fn files(
     metadata: &Value,
     diagnostics: &Value,
     session_jsonl: Option<String>,
+    summary: Option<String>,
 ) -> Vec<(&'static str, String)> {
     let mut files = vec![
         ("report.json", pretty(metadata)),
         ("diagnostics.json", pretty(diagnostics)),
     ];
     files.extend(session_jsonl.map(|s| ("session.jsonl", s)));
+    files.extend(summary.map(|s| match s.ends_with('\n') {
+        true => ("summary.md", s),
+        false => ("summary.md", s + "\n"),
+    }));
     files
 }
 
@@ -502,6 +507,24 @@ mod tests {
             json!([{"entryId": "b", "timestamp": "t", "provider": "p", "stopReason": "error", "errorMessage": "boom",
                 "diagnostics": []}])
         );
+    }
+
+    #[test]
+    fn the_summary_is_the_last_file_and_ends_with_a_newline() {
+        let names = |summary: &str| {
+            let files = files(
+                &json!({}),
+                &json!({}),
+                Some("s".into()),
+                Some(summary.into()),
+            );
+            files
+                .into_iter()
+                .map(|(n, d)| format!("{n}:{d}"))
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(names("x")[2..], ["session.jsonl:s", "summary.md:x\n"]);
+        assert_eq!(names("x\n")[3], "summary.md:x\n");
     }
 
     #[test]

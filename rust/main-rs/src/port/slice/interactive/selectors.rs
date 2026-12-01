@@ -10,7 +10,7 @@ use std::rc::Rc;
 
 use serde_json::{Value, json};
 use tui_rs::autocomplete::fuzzy_filter;
-use tui_rs::components::{Spacer, Text, TruncatedText};
+use tui_rs::components::{Loader, Spacer, Text, TruncatedText};
 use tui_rs::editor::{Field, List};
 use tui_rs::tui::{Component, ComponentRef, TuiRef};
 
@@ -759,6 +759,72 @@ impl Component for ExtensionEditor {
         }
     }
 
+    fn children(&self) -> Vec<ComponentRef> {
+        self.children.clone()
+    }
+}
+
+/// `BorderedLoader(tui, theme, message)`, cancellable: a spinner between borders; Escape (`tui.select.cancel`) calls
+/// `on_abort` (`CancellableLoader`'s signal).
+pub struct BorderedLoader {
+    children: Vec<ComponentRef>,
+    loader: Rc<Loader>,
+    on_abort: Rc<dyn Fn()>,
+}
+
+impl BorderedLoader {
+    pub fn new(ui: TuiRef, message: &str, on_abort: Rc<dyn Fn()>) -> Self {
+        let loader = Rc::new(Loader::new(
+            Some(ui),
+            |s| theme::theme().fg("accent", s),
+            |s| theme::theme().fg("muted", s),
+            message,
+        ));
+        let children: Vec<ComponentRef> = vec![
+            Rc::new(DynamicBorder("border")),
+            loader.clone(),
+            Rc::new(Spacer::new(1.0)),
+            Rc::new(Text::new(
+                &key_hint("tui.select.cancel", "cancel"),
+                1.0,
+                0.0,
+            )),
+            Rc::new(Spacer::new(1.0)),
+            Rc::new(DynamicBorder("border")),
+        ];
+        BorderedLoader {
+            children,
+            loader,
+            on_abort,
+        }
+    }
+
+    /// `dispose()`: the spinner stops.
+    pub fn dispose(&self) {
+        self.loader.stop();
+    }
+}
+
+impl Component for BorderedLoader {
+    fn render(&self, width: f64) -> Vec<String> {
+        self.children.iter().flat_map(|c| c.render(width)).collect()
+    }
+
+    fn accepts_input(&self) -> bool {
+        true
+    }
+
+    fn handle_input(&self, data: &[u16]) {
+        if key_matches(&String::from_utf16_lossy(data), "tui.select.cancel") {
+            (self.on_abort)();
+        }
+    }
+
+    fn invalidate(&self) {
+        for child in &self.children {
+            child.invalidate();
+        }
+    }
     fn children(&self) -> Vec<ComponentRef> {
         self.children.clone()
     }

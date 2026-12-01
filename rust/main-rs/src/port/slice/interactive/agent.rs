@@ -54,11 +54,13 @@ pub enum Request {
         path: Option<String>,
         colors: Vec<(String, String)>,
     },
-    /// `/bug`'s Export as Zip without a summary (`buildBundle`, `exportZip`): answered with `bug_exported` (the
-    /// archive's path and the report id) or `bug_failed` (the message the original shows).
+    /// `/bug`'s Export as Zip (`summarizeForBugReport` when asked, `buildBundle`, `exportZip`): answered with
+    /// `bug_exported` (the archive's path and the report id), `bug_failed` (the message the original shows),
+    /// `bug_cancelled` (the summary was aborted) or `bug_declined` (a summary request that is not ported).
     BugReport {
         hint: Option<String>,
         include_session: bool,
+        include_summary: bool,
         version: String,
     },
     /// `runtimeHost.fork(leafId, { position: "at" })` (`/clone`, `None`) or `fork(entryId)` (`/fork`: the new session
@@ -413,12 +415,13 @@ fn bug_report(
     prepared: &Prepared,
     ctx: &Context,
     (hint, include_session, version): (Option<&str>, bool, &str),
+    summary: Option<String>,
 ) -> Result<(String, String), String> {
     use super::bug_report as report;
     let now = ai::now_ms();
     let (id, created_at) = (session::uuid_v7(now), session::iso_timestamp(now));
     let mut session_info = json!({"id": session.log.session_id(), "included": include_session,
-        "summaryIncluded": false, "messageCount": session.messages.len()});
+        "summaryIncluded": summary.is_some(), "messageCount": session.messages.len()});
     if include_session {
         session_info["cwd"] = session.log.header["cwd"].clone();
     }
@@ -452,7 +455,8 @@ fn bug_report(
             ]
         })
     });
-    let files = report::files(&metadata, &diagnostics, session_jsonl);
+    let summary_included = summary.is_some();
+    let files = report::files(&metadata, &diagnostics, session_jsonl, summary);
     let path = ctx.cwd.join(report::archive_file_name(&id));
     std::fs::write(&path, report::zip(&files, now)).map_err(|e| {
         let error = super::super::tools::path_utils::fs_error(&e, "open", path.to_str());
@@ -460,7 +464,7 @@ fn bug_report(
     })?;
     let path = path.to_string_lossy().into_owned();
     let data = json!({"id": id, "createdAt": created_at, "hint": metadata["hint"],
-        "sessionIncluded": include_session, "summaryIncluded": false, "delivery": "zip", "path": path});
+        "sessionIncluded": include_session, "summaryIncluded": summary_included, "delivery": "zip", "path": path});
     // shortcut: a failed session write shows as a failed report, where the original throws out of the command.
     session
         .log
@@ -997,13 +1001,36 @@ fn work(
             Request::BugReport {
                 hint,
                 include_session,
+                include_summary,
                 version,
             } => {
+                let summary = if include_summary {
+                    match session.summarize_for_bug_report(hint.as_deref()) {
+                        Ok(summary) => Some(summary),
+                        Err(session::CompactError::Cancelled) => {
+                            send(json!({"type": "bug_cancelled"}));
+                            continue;
+                        }
+                        Err(session::CompactError::Failed(e)) => {
+                            let error = format!("Failed to write bug report summary: {e}");
+                            send(json!({"type": "bug_failed", "error": error}));
+                            continue;
+                        }
+                        Err(session::CompactError::Unsupported(_)) => {
+                            send(json!({"type": "bug_declined"}));
+                            continue;
+                        }
+                    }
+                } else {
+                    None
+                };
                 let report = (hint.as_deref(), include_session, version.as_str());
-                send(match bug_report(&mut session, prepared, ctx, report) {
-                    Ok((path, id)) => json!({"type": "bug_exported", "path": path, "id": id}),
-                    Err(error) => json!({"type": "bug_failed", "error": error}),
-                });
+                send(
+                    match bug_report(&mut session, prepared, ctx, report, summary) {
+                        Ok((path, id)) => json!({"type": "bug_exported", "path": path, "id": id}),
+                        Err(error) => json!({"type": "bug_failed", "error": error}),
+                    },
+                );
                 continue;
             }
             Request::ExportJsonl(path) => {

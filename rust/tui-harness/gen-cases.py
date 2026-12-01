@@ -472,6 +472,15 @@ case("cmd-bug-zip-plain", [STARTED, *BUG_STEPS, "send enter", "wait Include the 
                            "snapshot delivery", "send down enter", "wait Bug report exported to:", "snapshot exported",
                            "type !python3 check.py", "send enter", "wait done-2", "snapshot check", *EXIT],
      size="140x50", files={"check.py": BUG_CHECK_PY})
+# /bug with a summary instead of the transcript: the summary request goes to the fake provider (its reply hashes the
+# request, so summary.md's hash covers the prompt). Escape during the summary is not recorded: the loader's spinner
+# never lets the output go quiet.
+case("cmd-bug-summary", [STARTED, "type say hi", "send enter", REPLY, *BUG_STEPS, "type wrong output", "send enter",
+                         "wait Include the session transcript", "send down enter", "wait Attach a summary",
+                         "send enter", "wait Upload Report", "snapshot delivery", "send down enter",
+                         "wait Bug report exported to:", "snapshot exported", "type !python3 check.py", "send enter",
+                         "wait done-2", "snapshot check", *EXIT],
+     size="140x50", files={"check.py": BUG_CHECK_PY})
 case("busy-reload",[STARTED, "type HOLD say hi", "send enter", "see fake reply", "type /reload", "send enter",
                      "see Wait for the current response", "send esc", "wait not Working", "snapshot waited", *EXIT])
 

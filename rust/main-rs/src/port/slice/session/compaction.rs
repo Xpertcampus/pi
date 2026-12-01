@@ -1,5 +1,6 @@
 //! Manual compaction (`AgentSession.compact`, `core/compaction/compaction.ts` and `utils.ts`): the cut point that
-//! keeps about `keepRecentTokens` of recent context, the summary request(s), and the `compaction` entry.
+//! keeps about `keepRecentTokens` of recent context, the summary request(s), and the `compaction` entry; also `/bug`'s
+//! summary (`generateBugReportSummary`), which shares the summary request.
 //! shortcut: the compaction settings are the defaults (startup declines `compaction` in settings), there are no
 //! `session_before_compact` hooks, summary requests are not retried, and Anthropic sessions decline (their summary
 //! request sets no cache retention); port those with automatic compaction.
@@ -8,7 +9,27 @@ use std::collections::BTreeSet;
 
 use serde_json::{Value, json};
 
-use super::{Session, Unsupported, ai, convert_to_llm, estimate_tokens, last_usage};
+use super::{Session, Unsupported, ai, config, convert_to_llm, estimate_tokens, last_usage};
+
+const BUG_SUMMARY_SYSTEM_PROMPT: &str = "You are helping a user file a bug report about pi, the coding agent they are talking to. You will be shown the conversation transcript. Write a report for the pi developers describing what the user was doing and what went wrong.
+
+Do NOT continue the conversation. Do NOT respond to any questions in the conversation. ONLY output the report.";
+
+const BUG_SUMMARY_INSTRUCTIONS: &str = "Write the bug report in Markdown with these sections:
+
+## What the user was doing
+One short paragraph.
+
+## What went wrong
+Concrete description of the failure: wrong output, errors, hangs, tool failures, unexpected behavior. Quote error messages and tool output verbatim where they exist.
+
+## Steps to reproduce
+Numbered list, as specific as the transcript allows.
+
+## Relevant details
+Tool calls involved, files touched, model behavior, anything else that helps a developer reproduce or locate the problem.
+
+Do not include file contents, secrets, or credentials from the transcript; refer to files by path only. Keep the report factual and concise.";
 
 /// `DEFAULT_COMPACTION_SETTINGS.keepRecentTokens`.
 const KEEP_RECENT_TOKENS: f64 = 20_000.0;
@@ -338,7 +359,12 @@ impl Session<'_> {
     }
 
     /// One summary request (`completeSummarization`): the text and usage, or the original's failure.
-    fn summarize(&mut self, prompt: String, label: &str) -> Result<(String, Value), CompactError> {
+    fn summarize(
+        &mut self,
+        (system, max_tokens): (&str, f64),
+        prompt: String,
+        label: &str,
+    ) -> Result<(String, Value), CompactError> {
         let ai::Provider::OpenAi(compat) = self.provider.clone() else {
             return Err(CompactError::Unsupported(Unsupported(
                 "compaction on Anthropic".into(),
@@ -352,22 +378,20 @@ impl Session<'_> {
         };
         let now = ai::now_ms();
         let transcript = [
-            json!({"role": "system", "content": SUMMARIZATION_SYSTEM_PROMPT, "timestamp": now}),
+            json!({"role": "system", "content": system, "timestamp": now}),
             json!({"role": "user", "content": [{"type": "text", "text": prompt}], "timestamp": now}),
         ];
-        let body = ai::build_request(self.model, &compat, &transcript, &self.thinking_level)
-            .map_err(|e| {
+        let model = config::Model {
+            max_tokens,
+            ..self.model.clone()
+        };
+        let body =
+            ai::build_request(&model, &compat, &transcript, &self.thinking_level).map_err(|e| {
                 CompactError::Unsupported(Unsupported(format!("summary request ({e:?})")))
             })?;
         let key = auth.api_key.clone().unwrap_or_default();
         let runtime = self.runtime.clone();
-        let response = runtime.block_on(ai::stream(
-            self.model,
-            &key,
-            &body,
-            &self.route,
-            &mut |_| {},
-        ));
+        let response = runtime.block_on(ai::stream(&model, &key, &body, &self.route, &mut |_| {}));
         if self.aborted() {
             return Err(CompactError::Cancelled);
         }
@@ -433,7 +457,8 @@ impl Session<'_> {
             if let Some(previous) = &prep.previous_summary {
                 prompt += &format!("<previous-summary>\n{previous}\n</previous-summary>\n\n");
             }
-            s.summarize(prompt + base + &focus, "Summarization")
+            let request = (SUMMARIZATION_SYSTEM_PROMPT, s.model.max_tokens);
+            s.summarize(request, prompt + base + &focus, "Summarization")
         };
         let (mut summary, usage) = if prep.split_turn && !prep.turn_prefix.is_empty() {
             let (text, usage) = if prep.to_summarize.is_empty() {
@@ -451,7 +476,9 @@ impl Session<'_> {
                 "# Conversation\n{}\n\n# Instructions\n{TURN_PREFIX_SUMMARIZATION_PROMPT}{focus}",
                 serialize_conversation(&prep.turn_prefix)
             );
-            let (prefix, prefix_usage) = self.summarize(prompt, "Turn prefix summarization")?;
+            let request = (SUMMARIZATION_SYSTEM_PROMPT, self.model.max_tokens);
+            let (prefix, prefix_usage) =
+                self.summarize(request, prompt, "Turn prefix summarization")?;
             let usage = usage.map_or(prefix_usage.clone(), |u| combine_usage(&u, &prefix_usage));
             (
                 format!("{text}\n\n---\n\n**Turn Context (split turn):**\n\n{prefix}"),
@@ -504,6 +531,52 @@ impl Session<'_> {
             summary,
             tokens_before: prep.tokens_before,
         })
+    }
+}
+
+impl Session<'_> {
+    /// `summarizeForBugReport({ hint })` (`generateBugReportSummary`): a report the model writes from the latest
+    /// messages that fit 60% of its context window, for a bug report without the transcript.
+    pub fn summarize_for_bug_report(&mut self, hint: Option<&str>) -> Result<String, CompactError> {
+        let window = Some(self.model.context_window).filter(|w| *w > 0.0);
+        let budget = (window.unwrap_or(128_000.0) * 0.6).floor();
+        let (mut selected, mut tokens) = (0, 0.0);
+        for message in self.messages.iter().rev() {
+            let next = estimate_tokens(message);
+            if selected > 0 && tokens + next > budget {
+                break;
+            }
+            selected += 1;
+            tokens += next;
+        }
+        let messages = &self.messages[self.messages.len() - selected..];
+        let mut parts = Vec::new();
+        if selected < self.messages.len() {
+            parts.push(format!(
+                "Note: only the last {selected} of {} messages are shown.",
+                self.messages.len()
+            ));
+        }
+        parts.push(format!(
+            "<conversation>\n{}\n</conversation>",
+            serialize_conversation(messages)
+        ));
+        let hint = hint.map(|h| h.trim_matches(tui_rs::utils::is_js_space));
+        if let Some(hint) = hint.filter(|h| !h.is_empty()) {
+            parts.push(format!("<user-report>\n{hint}\n</user-report>"));
+        }
+        parts.push(BUG_SUMMARY_INSTRUCTIONS.into());
+        let max_tokens = Some(self.model.max_tokens).filter(|m| *m > 0.0);
+        let request = (
+            BUG_SUMMARY_SYSTEM_PROMPT,
+            max_tokens.unwrap_or(4096.0).min(4096.0),
+        );
+        let (text, _) = self.summarize(request, parts.join("\n\n"), "Bug report summary")?;
+        let text = text.trim_matches(tui_rs::utils::is_js_space);
+        if text.is_empty() {
+            return Err(CompactError::Failed("Bug report summary was empty".into()));
+        }
+        Ok(text.to_string())
     }
 }
 
