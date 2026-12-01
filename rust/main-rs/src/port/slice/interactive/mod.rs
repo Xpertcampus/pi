@@ -521,7 +521,7 @@ pub fn prepare(prepared: &Prepared, ctx: &Context) -> Result<Plan, Unsupported> 
             reasoning: Cell::new(model.reasoning),
             thinking_level: RefCell::new(thinking),
             context_window: Cell::new(model.context_window),
-            auto_compact: true,
+            auto_compact: Cell::new(true),
             available_provider_count: Cell::new(agent::available_provider_count(prepared)),
             branch: RefCell::new(None),
             session_name: RefCell::new(session.session_name.clone()),
@@ -669,7 +669,7 @@ impl Mode {
                 reasoning: plan.footer.reasoning.clone(),
                 thinking_level: RefCell::new(plan.footer.thinking_level.borrow().clone()),
                 context_window: plan.footer.context_window.clone(),
-                auto_compact: plan.footer.auto_compact,
+                auto_compact: Cell::new(plan.footer.auto_compact.get()),
                 available_provider_count: Cell::new(plan.footer.available_provider_count.get()),
                 // getGitBranch() on the first render.
                 branch: RefCell::new(git::resolve_branch(plan.git.as_ref())),
@@ -2019,7 +2019,7 @@ impl Mode {
                 "autocompact",
                 "Auto-compact",
                 "Automatically compact context when it gets too large",
-                self.footer.data.auto_compact.to_string(),
+                self.footer.data.auto_compact.get().to_string(),
                 &bools,
             ),
             item(
@@ -2323,6 +2323,31 @@ impl Mode {
                 .into(),
             ),
             "tree-filter-mode" => write("treeFilterMode", value.into()),
+            "double-escape-action" => write("doubleEscapeAction", value.into()),
+            "autocompact" => {
+                // shortcut: automatic compaction is not ported, so only the setting and the footer change.
+                write("compaction.enabled", on.into());
+                self.footer.data.auto_compact.set(on);
+            }
+            "steering-mode" | "follow-up-mode" => {
+                let steering = id == "steering-mode";
+                write(
+                    if steering {
+                        "steeringMode"
+                    } else {
+                        "followUpMode"
+                    },
+                    value.into(),
+                );
+                if let Some(agent) = self.agent.borrow().as_ref() {
+                    let mut queue = agent.queue.lock().unwrap_or_else(|e| e.into_inner());
+                    *if steering {
+                        &mut queue.steering_all
+                    } else {
+                        &mut queue.follow_up_all
+                    } = value == "all";
+                }
+            }
             "show-hardware-cursor" => {
                 write("showHardwareCursor", on.into());
                 self.ui().set_show_hardware_cursor(on);

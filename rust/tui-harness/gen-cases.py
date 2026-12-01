@@ -370,6 +370,19 @@ case("cmd-settings", [STARTED, "type /settings", "send enter", "wait Type to sea
                       "type tui mode", r"wait → TUI mode", "send enter", "wait TUI mode: ", "quiet 300",
                       "snapshot switched", "send esc", "wait not Type to search", *EXIT], size="100x50")
 
+# /settings changes that act on the session: steering and follow-up mode "all" (both steering messages queued during
+# the sleep go in one turn), auto-compact off (the footer loses "(auto)"), and the double-Escape action; then the file.
+def SET(search, label, value):
+    return ["type /settings", "send enter", "wait Type to search", f"type {search}", f"wait → {label}", "send enter",
+            rf"wait → {label}\s+{value}", "send esc", "wait not Type to search"]
+case("cmd-settings-session", [STARTED, *SET("steering", "Steering mode", "all"),
+                              *SET("follow-up", "Follow-up mode", "all"), *SET("auto-compact", "Auto-compact", "false"),
+                              *SET("double", "Double-escape action", "fork"), "snapshot footer", *SLEEP,
+                              "type one", "send enter", "see Steering: one", "type two", "send enter",
+                              "see Steering: two", r"wait \n two(?s:.*)fake reply [0-9a-f]{12}", "quiet 300",
+                              "snapshot reply", SETTINGS_FILE, "send enter", "wait done-2", "snapshot settings",
+                              *EXIT], size="100x50")
+
 # /reload with nothing changed on disk: the chat drawn again from the session (the /session output is not in it), the
 # notice, and the next prompt; while a reply streams it waits.
 case("cmd-reload", [STARTED, "type say hi", "send enter", REPLY, "type /session", "send enter", "wait Cache Warming",

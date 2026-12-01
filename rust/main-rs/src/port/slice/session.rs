@@ -1082,12 +1082,16 @@ impl Session<'_> {
     }
 }
 
-/// `Agent`'s `steeringQueue` and `followUpQueue` (`PendingMessageQueue` in its default "one-at-a-time" mode: the
-/// settings that change it decline), and the user `!` results held while a run is active (`_pendingBashMessages`).
+/// `Agent`'s `steeringQueue` and `followUpQueue` (`PendingMessageQueue`: "one-at-a-time" unless `/settings` sets a
+/// mode to "all"; the settings that set it at startup decline), and the user `!` results held while a run is active
+/// (`_pendingBashMessages`).
 #[derive(Default)]
 pub struct Queue {
     pub steering: std::collections::VecDeque<Value>,
     pub follow_up: std::collections::VecDeque<Value>,
+    /// The queues' `mode === "all"`.
+    pub steering_all: bool,
+    pub follow_up_all: bool,
     /// `isStreaming`, as `recordBashResult` reads it.
     pub streaming: bool,
     pub pending_bash: Vec<Value>,
@@ -1739,18 +1743,20 @@ impl<'a> Session<'a> {
         self.emit(json!({"type": "agent_end", "messages": messages, "willRetry": will_retry}));
     }
 
-    /// `getSteeringMessages()` or `getFollowUpMessages()`: the queue's first message ("one-at-a-time").
+    /// `getSteeringMessages()` or `getFollowUpMessages()`: the queue's first message ("one-at-a-time"), or all of it.
     fn poll_queue(&self, steering: bool) -> Vec<Value> {
         let Some(queue) = &self.queue else {
             return Vec::new();
         };
-        let mut queue = queue.lock().unwrap_or_else(|e| e.into_inner());
-        let messages = if steering {
-            &mut queue.steering
+        let mut guard = queue.lock().unwrap_or_else(|e| e.into_inner());
+        let queue = &mut *guard;
+        let (messages, all) = if steering {
+            (&mut queue.steering, queue.steering_all)
         } else {
-            &mut queue.follow_up
+            (&mut queue.follow_up, queue.follow_up_all)
         };
-        messages.pop_front().into_iter().collect()
+        let count = if all { messages.len() } else { 1 };
+        messages.drain(..count.min(messages.len())).collect()
     }
 
     /// `runAgentLoop` with `prompts`, `runAgentLoopContinue` without, through `runLoop`; `skip_initial_poll` is
@@ -2740,6 +2746,27 @@ mod tests {
         assert_eq!(kinds.iter().filter(|t| *t == "agent_end").count(), 1);
         let queue = s.queue.as_ref().unwrap().lock().unwrap();
         assert!(queue.steering.is_empty() && queue.follow_up.is_empty());
+    }
+
+    #[test]
+    fn a_queue_in_all_mode_sends_every_message_in_one_turn() {
+        let dir = temp_dir("queue-all");
+        let reply =
+            |text: &str| chunk(json!({"content": text}), json!("stop")) + "data: [DONE]\n\n";
+        let (url, server) = serve(vec![reply("done"), reply("both")]);
+        let model = test_model(&url);
+        let mut s = session(&model, &dir, &[]);
+        let user = |text: &str| json!({"role": "user", "content": [{"type": "text", "text": text}], "timestamp": 1});
+        let queue = Queue {
+            follow_up: [user("first"), user("second")].into(),
+            follow_up_all: true,
+            ..Queue::default()
+        };
+        s.queue = Some(std::sync::Arc::new(std::sync::Mutex::new(queue)));
+        s.prompt("go").unwrap();
+        let bodies = server.join().unwrap();
+        assert_eq!(bodies.len(), 2);
+        assert!(bodies[1].contains("first") && bodies[1].contains("second"));
     }
 
     #[test]

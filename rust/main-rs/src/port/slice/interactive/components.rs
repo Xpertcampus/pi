@@ -284,7 +284,8 @@ pub struct FooterData {
     /// The agent's thinking level; Shift+Tab changes it.
     pub thinking_level: RefCell<String>,
     pub context_window: Cell<f64>,
-    pub auto_compact: bool,
+    /// `session.autoCompactionEnabled`; `/settings` changes it.
+    pub auto_compact: Cell<bool>,
     pub available_provider_count: Cell<usize>,
     /// `footerData.getGitBranch()`: None outside a repo.
     pub branch: RefCell<Option<String>>,
@@ -371,7 +372,7 @@ impl Component for Footer {
         if stats.cost != 0.0 {
             stats_parts.push(format!("${}", to_fixed(stats.cost, 3)));
         }
-        let auto = if d.auto_compact { " (auto)" } else { "" };
+        let auto = if d.auto_compact.get() { " (auto)" } else { "" };
         let display = if stats.context_tokens.is_nan() && context_window > 0.0 {
             format!("?/{}{auto}", format_tokens(context_window))
         } else {
@@ -901,7 +902,7 @@ mod tests {
                 reasoning: Cell::new(false),
                 thinking_level: RefCell::new("off".into()),
                 context_window: Cell::new(128000.0),
-                auto_compact: true,
+                auto_compact: Cell::new(true),
                 available_provider_count: Cell::new(1),
                 branch: RefCell::new(Some("main".into())),
                 session_name: RefCell::new(Some("demo".into())),
