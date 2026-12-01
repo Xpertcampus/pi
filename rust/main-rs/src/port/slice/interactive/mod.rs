@@ -26,6 +26,7 @@ mod bash;
 mod changelog;
 pub mod components;
 mod diff;
+mod export_html;
 mod git;
 pub mod messages;
 mod selectors;
@@ -1501,11 +1502,11 @@ impl Mode {
                     m.editor.set_text("");
                     return;
                 }
-                // shortcut: the HTML export (`exportToHtml`: its template, theme colors and tool renderers) is not
-                // ported; `/export` without a `.jsonl` path keeps the text and says so.
-                let export = get_path_command_argument(&text, "/export");
-                if let Some(path) = export.filter(|p| p.ends_with(".jsonl")) {
-                    m.handle_export_command(&path);
+                if text == "/export" || text.starts_with("/export ") {
+                    match get_path_command_argument(&text, "/export") {
+                        Some(path) if path.ends_with(".jsonl") => m.handle_export_command(&path),
+                        path => m.handle_html_export(path),
+                    }
                     m.editor.set_text("");
                     return;
                 }
@@ -3434,6 +3435,22 @@ impl Mode {
     /// shortcut: a `file://` path is taken as a relative path; the original converts it.
     fn handle_export_command(&self, output_path: &str) {
         self.send_agent(agent::Request::ExportJsonl(self.resolve_path(output_path)));
+    }
+
+    /// `exportToHtml(outputPath, { themeName })`: the system theme's colours go with the request.
+    fn handle_html_export(&self, path: Option<String>) {
+        let home = self.plan.env.get("HOME").map_or("", String::as_str);
+        let path = path.map(|p| super::tools::path_utils::expand_tilde(&p, home));
+        match theme::export_colors() {
+            Ok(colors) => {
+                let colors = colors
+                    .into_iter()
+                    .map(|(k, v)| (k.to_string(), v))
+                    .collect();
+                self.send_agent(agent::Request::ExportHtml { path, colors });
+            }
+            Err(e) => self.show_error(&format!("Failed to export session: {e}")),
+        }
     }
 
     /// `resolvePath(input)`: `~` expanded, then against the cwd.

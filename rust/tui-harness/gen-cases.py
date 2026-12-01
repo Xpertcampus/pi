@@ -428,6 +428,20 @@ case("cmd-compact", [STARTED, "type /compact", "send enter", "wait Nothing to co
                      "wait ↑200 ", "type /compact", "send enter",
                      r"wait \[compaction\]", "quiet 300", "snapshot compacted", "type and again", "send enter",
                      r"wait (?s:and again.*fake reply [0-9a-f]{12})", "snapshot reply", *EXIT], size="100x50")
+# /export to HTML: in memory it cannot; a saved session is written next to the cwd as pi-session-<file>.html. The
+# check prints the page without its session data (hashed), the session data's keys, and the data with ids, times and
+# the reply's duration removed (hashed; the duration's length varies, so the file size is not compared).
+HTML_CHECK = ("type !f=$(ls pi-session-*.html); grep -v 'id=\"session-data\"' $f | shasum | "
+              "cut -c1-12; grep -o 'application/json\">[^<]*' $f | cut -d'>' -f2 | base64 -d > d.json; "
+              "python3 -c 'import json; d=json.load(open(\"d.json\")); print(list(d), len(d[\"entries\"]), "
+              "[t[\"name\"] for t in d.get(\"tools\") or []], len(d.get(\"systemPrompt\") or \"\"))'; "
+              "sed -E 's/\"(id|parentId|leafId|timestamp|cwd|durationMs)\":(\"[^\"]*\"|[0-9]+)//g' d.json | shasum | "
+              "cut -c1-12; echo done-$((1+1))")
+case("cmd-export-html", [STARTED, "type /export", "send enter", "wait Failed to export", "snapshot memory",
+                         *EXIT], size="100x50")
+case("cmd-export-html-saved", [STARTED, "type say hi", "send enter", REPLY, "type /export", "send enter",
+                               "wait Session exported to:", "snapshot exported", HTML_CHECK, "send enter",
+                               "wait done-2", "snapshot check", *EXIT], session=(), size="140x50")
 case("busy-reload", [STARTED, "type HOLD say hi", "send enter", "see fake reply", "type /reload", "send enter",
                      "see Wait for the current response", "send esc", "wait not Working", "snapshot waited", *EXIT])
 

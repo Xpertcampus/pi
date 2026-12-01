@@ -1483,6 +1483,68 @@ pub fn get_terminal_theme() -> R<&'static str> {
     .unwrap_or(Ok("dark"))
 }
 
+/// `getResolvedThemeColors()` of the system theme: every token as hex, the concrete colours first, then the tokens
+/// that use the terminal's default colours (reported, else guessed from the appearance), faint tokens mixed 40% toward
+/// the background.
+pub fn export_colors() -> R<Vec<(&'static str, String)>> {
+    let (terminal, pending) =
+        with_state(|s| (s.terminal_colors.clone(), s.pending)).unwrap_or_default();
+    let generated = generate_system_theme_colors(&terminal, if pending { 0.0 } else { 1.0 })?;
+    let dark = match terminal.background {
+        Some(bg) => terminal_appearance(bg, terminal.foreground)? == Appearance::Dark,
+        None => get_terminal_theme()? == "dark",
+    };
+    let (guess_fg, guess_bg) = if dark {
+        ("#e5e5e7", "#000000")
+    } else {
+        ("#000000", "#ffffff")
+    };
+    let rgb = |c: Option<Rgb>, guess: &str| -> R<Value> {
+        match c {
+            Some(c) => colors::rgb_color(c.r, c.g, c.b),
+            None => colors::parse_color(json!(guess)),
+        }
+    };
+    let (foreground, background) = (
+        rgb(terminal.foreground, guess_fg)?,
+        rgb(terminal.background, guess_bg)?,
+    );
+    let mut resolved: Vec<(&'static str, Value)> = Vec::new();
+    let mut defaults: Vec<(&'static str, Value)> = Vec::new();
+    // Foreground tokens, then background tokens, as `splitThemeColors` orders them.
+    for wanted_bg in [false, true] {
+        for (token, value) in generated
+            .colors
+            .iter()
+            .filter(|(t, _)| is_background(t) == wanted_bg)
+        {
+            match value {
+                ColorValue::Default => defaults.push((
+                    token,
+                    if wanted_bg {
+                        background.clone()
+                    } else {
+                        foreground.clone()
+                    },
+                )),
+                ColorValue::Hex(h) => resolved.push((token, colors::parse_color(json!(h))?)),
+                ColorValue::Index(i) => resolved.push((token, colors::parse_color(json!(i))?)),
+            }
+        }
+    }
+    resolved.extend(defaults);
+    (resolved.into_iter())
+        .map(|(token, color)| {
+            let color = if generated.dim.contains(&token) {
+                colors::mix_colors(color, background.clone(), 0.4, None)?
+            } else {
+                color
+            };
+            Ok((token, colors::color_to_hex(color)?))
+        })
+        .collect()
+}
+
 /// `setTheme("system")`/`initTheme("system")`: the system theme from the colours reported so far.
 pub fn set_system_theme() -> R<()> {
     let built = with_state(|s| Theme::system(&s.terminal_colors, s.pending, s.mode))

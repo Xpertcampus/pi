@@ -48,6 +48,12 @@ pub enum Request {
     Debug { path: String, head: String },
     /// `exportToJsonl(path)` with a resolved path: answered with `exported` or `export_failed`.
     ExportJsonl(String),
+    /// `exportToHtml(path)` with the path as typed (`~` expanded) and the theme's resolved colours: answered with
+    /// `exported` or `export_failed`.
+    ExportHtml {
+        path: Option<String>,
+        colors: Vec<(String, String)>,
+    },
     /// `runtimeHost.fork(leafId, { position: "at" })` (`/clone`, `None`) or `fork(entryId)` (`/fork`: the new session
     /// ends before that user message). Answered with `forked` (the new session, its transcript and the message's
     /// text), `nothing_to_clone`, `fork_failed` (the original's error), or `fork_declined` (not ported; the session
@@ -348,6 +354,41 @@ fn adopt<'a>(
     next.set_abort(abort.clone());
     next.queue = Some(queue.clone());
     next.observer = previous.observer.take();
+}
+
+/// `exportSessionToHtml(sessionManager, agent.state, { outputPath })`: the written path, relative to the cwd when
+/// given so (`pi-session-<file>.html` by default).
+fn export_html(
+    session: &session::Session,
+    ctx: &Context,
+    path: Option<String>,
+    colors: &[(String, String)],
+) -> Result<String, String> {
+    let file = (session.log.file.as_ref()).ok_or("Cannot export in-memory session to HTML")?;
+    if !file.exists() {
+        return Err("Nothing to export yet - start a conversation first".into());
+    }
+    let system = ai::current_system_message(&session.messages);
+    let tools: Vec<Value> = (session.tools.iter())
+        .map(|t| json!({"name": t["name"], "description": t["description"], "parameters": t["parameters"]}))
+        .collect();
+    let data = json!({"header": session.log.header, "entries": session.log.entries(),
+        "leafId": session.log.leaf_id(), "systemPrompt": system.map_or(String::new(), |m| ai::system_message_text(&m)),
+        "tools": tools});
+    let package_dir = ctx.docs_dir.parent().unwrap_or(Path::new("."));
+    let html = super::export_html::generate_html(
+        &super::export_html::template_dir(package_dir),
+        colors,
+        &data,
+    )?;
+    let path = path.unwrap_or_else(|| {
+        let stem = file.file_stem().unwrap_or_default().to_string_lossy();
+        format!("{}-session-{stem}.html", super::APP_NAME)
+    });
+    let target = ctx.cwd.join(&path);
+    std::fs::write(&target, html)
+        .map_err(|e| super::super::tools::path_utils::fs_error(&e, "open", target.to_str()))?;
+    Ok(path)
 }
 
 /// `exportSessionToJsonl(sessionManager, path)`: Node's message for a directory or file that cannot be written.
@@ -863,6 +904,13 @@ fn work(
                         Err(error) => json!({"type": "logout_failed", "error": error}),
                     },
                 );
+                continue;
+            }
+            Request::ExportHtml { path, colors } => {
+                send(match export_html(&session, ctx, path, &colors) {
+                    Ok(path) => json!({"type": "exported", "path": path}),
+                    Err(error) => json!({"type": "export_failed", "error": error}),
+                });
                 continue;
             }
             Request::ExportJsonl(path) => {
