@@ -38,6 +38,25 @@ pub fn app_keys(id: &str) -> &'static [&'static str] {
         "app.models.toggleProvider" => &["ctrl+p"],
         "app.models.reorderUp" => &["alt+up"],
         "app.models.reorderDown" => &["alt+down"],
+        "app.tree.foldOrUp" if cfg!(target_os = "macos") => &["alt+left", "ctrl+left"],
+        "app.tree.foldOrUp" => &["ctrl+left", "alt+left"],
+        "app.tree.unfoldOrDown" if cfg!(target_os = "macos") => &["alt+right", "ctrl+right"],
+        "app.tree.unfoldOrDown" => &["ctrl+right", "alt+right"],
+        "app.tree.editLabel" => &["shift+l"],
+        "app.tree.toggleLabelTimestamp" => &["shift+t"],
+        "app.tree.filter.default" => &["ctrl+d"],
+        "app.tree.filter.noTools" => &["ctrl+t"],
+        "app.tree.filter.userOnly" => &["ctrl+u"],
+        "app.tree.filter.labeledOnly" => &["ctrl+l"],
+        "app.tree.filter.all" => &["ctrl+a"],
+        "app.tree.filter.cycleForward" => &["ctrl+o"],
+        "app.tree.filter.cycleBackward" => &["shift+ctrl+o"],
+        "app.session.toggleNamedFilter" => &["ctrl+n"],
+        "app.session.togglePath" => &["ctrl+p"],
+        "app.session.toggleSort" => &["ctrl+s"],
+        "app.session.rename" => &["ctrl+r"],
+        "app.session.delete" => &["ctrl+d"],
+        "app.session.deleteNoninvasive" => &["ctrl+backspace"],
         "app.tools.expand" => &["ctrl+o"],
         "app.thinking.toggle" => &["ctrl+t"],
         "app.editor.external" => &["ctrl+g"],
@@ -88,6 +107,11 @@ fn format_key_text_with(key: &str, capitalize: bool) -> String {
         })
         .collect::<Vec<_>>()
         .join("/")
+}
+
+/// `getKeybindings().getKeys(keybinding)[0]`.
+pub fn first_key(id: &str) -> Option<&'static str> {
+    keys_of(id).first().copied()
 }
 
 /// `keyText(keybinding)`: an app or editor keybinding's keys.

@@ -388,6 +388,38 @@ case("cmd-scoped-models", [STARTED, "send ctrl+p", "wait Switched to Fake Two", 
                            "send tab", "quiet 300", "snapshot model-all", "send esc", "wait not Scope:",
                            "send ctrl+p", "wait Only one model in scope", "snapshot one",
                            SETTINGS_FILE, "send enter", "wait done-2", "snapshot settings", *EXIT], size="100x50")
+# /resume: a named session and a second one; the list (newest first, the current one marked), the named filter, the
+# sort modes, a search, all folders, delete refused for the current session and cancelled for another (nothing is
+# deleted: `trash` would reach the real Trash), a rename, then the named session resumed and a prompt in it.
+case("cmd-resume", [STARTED, "type say hi", "send enter", REPLY, "type /name first chat", "send enter",
+                    "wait Session name set", "type /new", "send enter", "wait New session started", "type second",
+                    "send enter", REPLY, "type /resume", "send enter", r"wait Resume Session \(Current Folder\)",
+                    "wait first chat", "quiet 300", "snapshot list", "send ctrl+n", "wait Name: Named", "snapshot named",
+                    "send ctrl+n", "send ctrl+s", "wait Sort: Recent", "send ctrl+s", "wait Sort: Fuzzy",
+                    "type hi", "wait (?m)^› first chat", "snapshot search", "send backspace backspace", "send ctrl+s",
+                    "wait Sort: Threaded", "send tab", "wait Resume Session \\(All\\)", "quiet 300", "snapshot all",
+                    "send tab", "wait Current Folder\\)", "send ctrl+d", "wait Cannot delete", "snapshot current",
+                    "send down", "send ctrl+d", "wait Delete session\\?", "snapshot confirm", "send esc",
+                    "wait not Delete session", "send ctrl+r", "wait Rename Session", "snapshot rename", "type !",
+                    "send enter", "wait !first chat", "snapshot renamed", "send enter", "wait Resumed session",
+                    "snapshot resumed", "type and again", "send enter",
+                    r"wait (?s:Resumed session.*fake reply [0-9a-f]{12})", "snapshot reply", *EXIT],
+     session=(), size="120x50")
+# /tree: the entries with the path to the leaf marked; Enter on the leaf, then on the second prompt (Escape at the
+# summary question reopens the tree on it; "No summary" moves there and puts its text in the editor), a prompt that
+# starts a branch, then a label, the labelled-only and user-only filters and a search.
+case("cmd-tree", [STARTED, "type first", "send enter", REPLY, "type second", "send enter", SECOND,
+                  "type /tree", "send enter", "wait Session Tree", "quiet 300", "snapshot tree", "send enter",
+                  "wait Already at this point", "type /tree", "send enter", "wait Session Tree", "send up",
+                  "send enter", "wait Summarize branch", "snapshot prompt", "send esc", "wait Session Tree",
+                  "quiet 300", "snapshot reselected", "send enter", "wait Summarize branch", "send enter",
+                  "wait Navigated to selected point", "snapshot navigated", "send ctrl+c", "type branch two",
+                  "send enter", r"wait (?s:branch two.*fake reply [0-9a-f]{12})", "snapshot reply",
+                  "type /tree", "send enter", "wait Session Tree", "quiet 300", "snapshot branched",
+                  "type L", r"wait Label \(empty", "type mark", "send enter", r"wait \[mark\]",
+                  "snapshot labeled", "send ctrl+l", r"wait \[labeled\]", "snapshot labeled-only", "send ctrl+u",
+                  r"wait \[user\]", "type second", "wait Type to search: second", "snapshot search", "send esc",
+                  "wait not search: second", "send esc", "wait not Session Tree", *EXIT], size="100x50")
 case("busy-reload", [STARTED, "type HOLD say hi", "send enter", "see fake reply", "type /reload", "send enter",
                      "see Wait for the current response", "send esc", "wait not Working", "snapshot waited", *EXIT])
 

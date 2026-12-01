@@ -29,8 +29,11 @@ mod diff;
 mod git;
 pub mod messages;
 mod selectors;
+mod session_list;
+mod session_selector;
 pub mod theme;
 pub mod tools;
+mod tree_selector;
 mod trust;
 
 use std::cell::{Cell, RefCell};
@@ -614,6 +617,8 @@ struct Mode {
     saved_enabled_models: RefCell<Option<Vec<String>>>,
     /// The reload box's selector token while `/reload` waits for the session's messages (0 for none).
     pending_reload: Cell<u64>,
+    /// The entry `/tree` selects when it opens again after a cancelled summary prompt.
+    tree_reselect: RefCell<Option<String>>,
     /// The settings file as this run last read or wrote it.
     settings_text: RefCell<Option<String>>,
     /// `mainScreenRenderState`: the regular renderer's state when it was left, for a switch back.
@@ -715,6 +720,7 @@ impl Mode {
             scoped_models: RefCell::new(Vec::new()),
             saved_enabled_models: RefCell::new(None),
             pending_reload: Cell::new(0),
+            tree_reselect: RefCell::new(None),
             settings_text: RefCell::new(settings_text),
             main_screen_render_state: RefCell::new(None),
             active_status_indicator: RefCell::new(None),
@@ -1506,6 +1512,16 @@ impl Mode {
                     m.handle_import_command(&text);
                     return;
                 }
+                if text == "/tree" {
+                    m.editor.set_text("");
+                    m.send_agent(agent::Request::Tree);
+                    return;
+                }
+                if text == "/resume" {
+                    m.editor.set_text("");
+                    m.show_session_selector();
+                    return;
+                }
                 if text == "/logout" {
                     m.editor.set_text("");
                     m.send_agent(agent::Request::Credentials);
@@ -1818,6 +1834,8 @@ impl Mode {
             m.apply_from_settings();
             if let Some(path) = message["import"].as_str() {
                 m.show_status(&format!("Session imported from: {path}"));
+            } else if message["resume"] == true {
+                m.show_status("Resumed session");
             } else if message["clone"] == true {
                 m.editor.set_text("");
                 m.show_status("Cloned to new session");
@@ -2695,6 +2713,151 @@ impl Mode {
         self.show_selector(token, selector.clone(), selector);
     }
 
+    /// `showTreeSelector(initialSelectedId)` over the worker's entries; the entry to select again comes from a
+    /// summary prompt that was cancelled.
+    fn show_tree_selector(&self, message: &serde_json::Value) {
+        let entries = message["entries"].as_array().cloned().unwrap_or_default();
+        let leaf = message["leaf"].as_str().map(String::from);
+        let initial = self.tree_reselect.borrow_mut().take();
+        if entries.is_empty() {
+            return self.show_status("No entries in session");
+        }
+        let settings = std::fs::read_to_string(self.plan.agent_dir.join("settings.json")).ok();
+        let settings: serde_json::Value = settings
+            .and_then(|t| serde_json::from_str(config::json::strip_bom(&t)).ok())
+            .unwrap_or_default();
+        let mode = tree_selector::FilterMode::parse(settings["treeFilterMode"].as_str());
+        let token = self.selector_tokens.get() + 1;
+        let (weak, weak2, weak3, weak4) = (self.weak(), self.weak(), self.weak(), self.weak());
+        let current = leaf.clone();
+        let selector = tree_selector::TreeSelector::new(
+            entries,
+            leaf,
+            self.ui().terminal.rows(),
+            initial,
+            mode,
+            self.plan.footer.home.clone().unwrap_or_default(),
+            Rc::new(move |id: String| {
+                let Some(m) = weak.upgrade() else { return };
+                m.selector_done(token);
+                if current.as_deref() == Some(id.as_str()) {
+                    return m.show_status("Already at this point");
+                }
+                m.ask_branch_summary(id);
+            }),
+            Rc::new(move || {
+                if let Some(m) = weak2.upgrade() {
+                    m.selector_done(token);
+                    m.ui().request_render(false);
+                }
+            }),
+            Rc::new(move |id: String, label: Option<String>| {
+                if let Some(m) = weak3.upgrade() {
+                    m.send_agent(agent::Request::Label { id, label });
+                    m.ui().request_render(false);
+                }
+            }),
+            // shortcut: the copy writes the system clipboard (`copyToClipboard`), which is not ported.
+            Rc::new(move |text: Option<String>| {
+                if let Some(m) = weak4.upgrade() {
+                    match text {
+                        None => m.show_error("Selected entry has no text to copy"),
+                        Some(_) => m.show_warning(NOT_PORTED),
+                    }
+                }
+            }),
+        );
+        self.show_selector(token, selector.clone(), selector);
+    }
+
+    /// The rest of `showTreeSelector`'s `onSelect`: whether to summarize the branch left, then the navigation.
+    /// shortcut: a summary (`generateBranchSummary` and its `branch_summary` entry) is not ported and warns; the
+    /// `branchSummary.skipPrompt` setting declines at startup.
+    fn ask_branch_summary(&self, id: String) {
+        let weak = self.weak();
+        let options = ["No summary", "Summarize", "Summarize with custom prompt"]
+            .map(String::from)
+            .to_vec();
+        self.show_extension_selector(
+            "Summarize branch?",
+            options,
+            Rc::new(move |choice: Option<String>| {
+                let Some(m) = weak.upgrade() else { return };
+                match choice.as_deref() {
+                    None => {
+                        *m.tree_reselect.borrow_mut() = Some(id.clone());
+                        m.send_agent(agent::Request::Tree);
+                    }
+                    Some("No summary") => m.send_agent(agent::Request::Navigate(id.clone())),
+                    Some(_) => m.show_warning(
+                        "Branch summaries are not ported to the Rust TUI yet (unset PI_RUST_TUI to use pi).",
+                    ),
+                }
+            }),
+        );
+    }
+
+    /// The end of a tree navigation: the chat drawn again from the new branch, a re-edited user message in an empty
+    /// editor, and the notice.
+    fn handle_navigated(&self, message: &serde_json::Value) {
+        let transcript = message["transcript"]
+            .as_array()
+            .cloned()
+            .unwrap_or_default();
+        self.chat_container.clear();
+        self.tool_rows.borrow_mut().clear();
+        self.bash_rows.borrow_mut().clear();
+        self.render_initial_messages(&transcript, true);
+        if let Some(text) = message["editorText"].as_str()
+            && self
+                .editor
+                .get_text()
+                .trim_matches(tui_rs::utils::is_js_space)
+                .is_empty()
+        {
+            self.editor.set_text(text);
+        }
+        self.show_status("Navigated to selected point");
+    }
+
+    /// `showSessionSelector()`: the sessions of this folder's session dir (or of all folders); the chosen one is
+    /// resumed (`handleResumeSession`) by the worker.
+    fn show_session_selector(&self) {
+        let token = self.selector_tokens.get() + 1;
+        let file =
+            (self.plan.resume.borrow().as_ref()).map(|r| r.file.to_string_lossy().into_owned());
+        let current = config::default_session_dir(&self.plan.agent_dir, Path::new(&self.plan.cwd));
+        let dirs = session_selector::SessionDirs {
+            current: current.unwrap_or_default(),
+            all: file.is_some().then(|| self.plan.agent_dir.join("sessions")),
+        };
+        let (weak, weak2, weak3) = (self.weak(), self.weak(), self.weak());
+        let selector = session_selector::SessionSelector::new(
+            dirs,
+            self.plan.footer.home.clone().unwrap_or_default(),
+            file,
+            Rc::new(move |path: String| {
+                if let Some(m) = weak.upgrade() {
+                    m.selector_done(token);
+                    m.clear_status_indicator(None);
+                    m.send_agent(agent::Request::Resume(path));
+                }
+            }),
+            Rc::new(move || {
+                if let Some(m) = weak2.upgrade() {
+                    m.selector_done(token);
+                    m.ui().request_render(false);
+                }
+            }),
+            Rc::new(move || {
+                if let Some(m) = weak3.upgrade() {
+                    m.ui().request_render(false);
+                }
+            }),
+        );
+        self.show_selector(token, selector.clone(), selector);
+    }
+
     /// `updateSessionModels(enabledIds)`: a selection with an available model, short of all of them, is the scope.
     fn set_scope(&self, enabled: Option<&[String]>, available: &[String]) {
         let enabled = enabled.filter(|e| {
@@ -3239,23 +3402,39 @@ impl Mode {
     /// `showExtensionConfirm(title, message)`: Yes or No; a cancel is No.
     /// shortcut: no `blocked` program status while it is open; only `idle` is reported to the terminal.
     fn show_extension_confirm(&self, title: &str, message: &str, done: Rc<dyn Fn(bool)>) {
+        let options = vec!["Yes".into(), "No".into()];
+        let title = format!("{title}\n{message}");
+        self.show_extension_selector(
+            &title,
+            options,
+            Rc::new(move |o| done(o.as_deref() == Some("Yes"))),
+        );
+    }
+
+    /// `showExtensionSelector(title, options)`: the chosen option, or none when cancelled.
+    fn show_extension_selector(
+        &self,
+        title: &str,
+        options: Vec<String>,
+        done: Rc<dyn Fn(Option<String>)>,
+    ) {
         let token = self.selector_tokens.get() + 1;
         let (weak, weak2, weak3, done2) = (self.weak(), self.weak(), self.weak(), done.clone());
         let selector = Rc::new(selectors::ExtensionSelector::new(
-            &format!("{title}\n{message}"),
-            vec!["Yes".into(), "No".into()],
+            title,
+            options,
             Rc::new(move |option: String| {
                 if let Some(m) = weak.upgrade() {
                     m.selector_done(token);
                     m.ui().request_render(false);
-                    done(option == "Yes");
+                    done(Some(option));
                 }
             }),
             Rc::new(move || {
                 if let Some(m) = weak2.upgrade() {
                     m.selector_done(token);
                     m.ui().request_render(false);
-                    done2(false);
+                    done2(None);
                 }
             }),
             Rc::new(move || {
@@ -3335,6 +3514,10 @@ impl Mode {
                 "Failed to import session: {}",
                 message["error"].as_str().unwrap_or("")
             )),
+            Some("resume_declined") => self.not_ported("/resume"),
+            Some("tree") => self.show_tree_selector(message),
+            Some("navigated") => self.handle_navigated(message),
+            Some("navigate_failed") => self.show_error(message["error"].as_str().unwrap_or("")),
             Some("import_declined") => self.not_ported(&format!(
                 "/import {}",
                 message["shown"].as_str().unwrap_or("")

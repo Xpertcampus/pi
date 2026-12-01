@@ -101,7 +101,7 @@ fn swapped(query: &str) -> String {
 }
 
 /// `fuzzyMatch(query, text)`: the score when it matches.
-fn fuzzy_score(query: &str, text: &str) -> Option<f64> {
+pub fn fuzzy_score(query: &str, text: &str) -> Option<f64> {
     let query_lower = query.to_lowercase();
     let text_lower = utf16::units(&text.to_lowercase());
     let primary = match_query(&utf16::units(&query_lower), &text_lower);

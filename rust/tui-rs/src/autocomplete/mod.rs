@@ -10,7 +10,7 @@ use std::time::Duration;
 use serde_json::{Map, Value, json};
 
 mod fuzzy;
-pub use fuzzy::fuzzy_filter;
+pub use fuzzy::{fuzzy_filter, fuzzy_score as fuzzy_match};
 mod text;
 
 use self::text::{

@@ -501,7 +501,7 @@ fn arg<'a>(args: &'a Value, key: &str) -> Option<&'a Value> {
 }
 
 /// `shortenPath(path)`: the home dir as `~`.
-fn shorten_path(path: &str, home: &str) -> String {
+pub(super) fn shorten_path(path: &str, home: &str) -> String {
     if home.is_empty() || !path.starts_with('/') {
         return path.to_string();
     }
@@ -591,7 +591,7 @@ fn js_number(text: &str) -> f64 {
 }
 
 /// `formatReadLineRange(offset, limit)`.
-fn format_read_line_range(offset: Option<&Value>, limit: Option<&Value>) -> String {
+pub(super) fn format_read_line_range(offset: Option<&Value>, limit: Option<&Value>) -> String {
     if offset.is_none() && limit.is_none() {
         return String::new();
     }

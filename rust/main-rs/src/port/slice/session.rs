@@ -684,6 +684,20 @@ impl SessionLog {
             .map(drop)
     }
 
+    /// `appendLabelChange(targetId, label)`: `None` clears the label.
+    pub fn append_label(&mut self, target_id: &str, label: Option<&str>) -> std::io::Result<()> {
+        let mut fields = json!({ "targetId": target_id });
+        if let Some(label) = label {
+            fields["label"] = json!(label);
+        }
+        self.append("label", fields).map(drop)
+    }
+
+    /// `branch(id)`, or `resetLeaf()` for `None`: the next entry continues from there.
+    pub fn set_leaf(&mut self, leaf: Option<String>) {
+        self.leaf = leaf;
+    }
+
     /// `appendSessionInfo`: line breaks become spaces.
     pub fn append_session_info(&mut self, name: &str) -> std::io::Result<()> {
         self.append(
@@ -967,6 +981,16 @@ pub struct Session<'a> {
     pub resumed: Option<SessionContext>,
     /// The agent's steering and follow-up queues, which the interactive UI fills while a run is active.
     pub queue: Option<std::sync::Arc<std::sync::Mutex<Queue>>>,
+}
+
+impl Session<'_> {
+    /// The leaf moved (`navigateTree` without a summary), and the agent's messages taken from that branch
+    /// (`_refreshFinalizedContext`).
+    pub fn navigate(&mut self, leaf: Option<String>) {
+        self.log.set_leaf(leaf);
+        self.messages = self.log.context().messages;
+        self.edit_mark = None;
+    }
 }
 
 /// `Agent`'s `steeringQueue` and `followUpQueue` (`PendingMessageQueue` in its default "one-at-a-time" mode: the

@@ -15,7 +15,7 @@
 //! read), ends the response as aborted and sends the rest of the run as usual. Batches already queued before the
 //! abort are still shown first, as the original had handled those events before its Escape.
 
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::sync::mpsc::{Receiver, Sender, channel};
 use std::sync::{Arc, Mutex};
 
@@ -57,9 +57,19 @@ pub enum Request {
     ForkMessages,
     /// The branch's messages as `rebuildChatFromMessages` draws them: answered with `reloaded`.
     Reload,
+    /// `getTree()`'s entries and `getLeafId()`: answered with `tree`.
+    Tree,
+    /// `navigateTree(id)` without a summary: answered with `navigated` (the branch's transcript, and a user message's
+    /// text for the editor) or `navigate_failed`.
+    Navigate(String),
+    /// `appendLabelChange(id, label)`; nothing is answered.
+    Label { id: String, label: Option<String> },
     /// `runtimeHost.importFromJsonl(path)` of a resolved path (`shown` as typed, for the status): answered with
     /// `forked` (`import` set), `import_failed` (the original's error), or `import_declined` (not ported).
     Import { path: String, shown: String },
+    /// `runtimeHost.switchSession(path)` (`/resume`): answered with `forked` (`resume` set) or `resume_declined` (not
+    /// ported; the session stays as it was).
+    Resume(String),
     /// `session.setModel(model)` with the thinking level the UI chose for it (`_getThinkingLevelForModelSwitch`, clamped):
     /// answered with `model_set`, `model_failed` (the original's error), or `model_declined` (not ported; the session
     /// keeps its model).
@@ -286,25 +296,33 @@ fn import<'a>(
         }
         std::fs::copy(path, &destination).map_err(|e| declined(&e.to_string()))?;
     }
+    open_in_cwd(prepared, ctx, auth, &destination, dir).map_err(|Unsupported(why)| {
+        if !stored {
+            let _ = std::fs::remove_file(&destination);
+        }
+        declined(&why)
+    })
+}
+
+/// A session file opened as the next runtime's session, which runs in the session's cwd: the original asks for
+/// another one when that is gone, which is not ported, so a session from another cwd is declined.
+fn open_in_cwd<'a>(
+    prepared: &'a Prepared,
+    ctx: &'a Context,
+    auth: &RequestAuth,
+    file: &Path,
+    dir: PathBuf,
+) -> Result<session::Session<'a>, Unsupported> {
     let cwd = super::super::config::resolve_path(&ctx.cwd, Path::new("."));
     let target = SessionTarget::Open {
-        file: destination.clone(),
+        file: file.to_path_buf(),
         dir,
     };
-    session::build_session_for(prepared, ctx, &target)
-        .and_then(|s| {
-            // The original's next runtime runs in the session's cwd (or asks for one when it is gone).
-            if s.log.header["cwd"].as_str() != cwd.to_str() {
-                return Err(Unsupported("imported session from another cwd".into()));
-            }
-            start(prepared, ctx, Some(auth.clone()), s, false)
-        })
-        .map_err(|Unsupported(why)| {
-            if !stored {
-                let _ = std::fs::remove_file(&destination);
-            }
-            declined(&why)
-        })
+    let s = session::build_session_for(prepared, ctx, &target)?;
+    if s.log.header["cwd"].as_str() != cwd.to_str() {
+        return Err(Unsupported("session from another cwd".into()));
+    }
+    start(prepared, ctx, Some(auth.clone()), s, false)
 }
 
 /// What the UI redraws after a session switch (`forked`): the new session, its transcript and footer state.
@@ -646,6 +664,58 @@ fn work(
             }
             Request::Reload => {
                 send(json!({"type": "reloaded", "transcript": session.log.context().shown}));
+                continue;
+            }
+            Request::Resume(path) => {
+                let path = PathBuf::from(path);
+                let dir = (prepared.session.session_dir())
+                    .or_else(|| path.parent().map(Path::to_path_buf))
+                    .unwrap_or_default();
+                send(match open_in_cwd(prepared, ctx, &auth, &path, dir) {
+                    Ok(mut next) => {
+                        adopt(&mut next, &mut session, &abort, &queue);
+                        session = next;
+                        stopped = None;
+                        let mut reply = switched(&session);
+                        reply["resume"] = json!(true);
+                        reply
+                    }
+                    Err(Unsupported(why)) => json!({"type": "resume_declined", "why": why}),
+                });
+                continue;
+            }
+            Request::Tree => {
+                let leaf = session.log.leaf_id().map(String::from);
+                send(json!({"type": "tree", "entries": session.log.entries(), "leaf": leaf}));
+                continue;
+            }
+            Request::Navigate(target) => {
+                let entry = (session.log.entries().iter())
+                    .find(|e| e["id"] == target.as_str())
+                    .cloned();
+                let Some(entry) = entry else {
+                    send(
+                        json!({"type": "navigate_failed", "error": format!("Entry {target} not found")}),
+                    );
+                    continue;
+                };
+                // A user message is edited again: the leaf goes to its parent and its text to the editor.
+                let user = entry["type"] == "message" && entry["message"]["role"] == "user";
+                let (leaf, editor_text) = if user {
+                    let text = session::user_message_text(&entry["message"]);
+                    (entry["parentId"].as_str().map(String::from), Some(text))
+                } else {
+                    (Some(target), None)
+                };
+                session.navigate(leaf);
+                send(
+                    json!({"type": "navigated", "transcript": session.log.context().shown,
+                    "editorText": editor_text}),
+                );
+                continue;
+            }
+            Request::Label { id, label } => {
+                let _ = session.log.append_label(&id, label.as_deref());
                 continue;
             }
             Request::ForkMessages => {
