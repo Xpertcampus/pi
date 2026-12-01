@@ -225,6 +225,20 @@ pub fn unsupported_model(
     Ok(())
 }
 
+/// `getNextCycleIndex(currentIndex, length, direction)`: none when there is nothing else to go to.
+fn next_cycle_index(current: Option<usize>, len: usize, forward: bool) -> Option<usize> {
+    match (current, len) {
+        (_, 0) => None,
+        (None, n) => Some(if forward { 0 } else { n - 1 }),
+        (Some(_), 1) => None,
+        (Some(i), n) => Some(if forward {
+            (i + 1) % n
+        } else {
+            (i + n - 1) % n
+        }),
+    }
+}
+
 /// `getAvailableThinkingLevels()` of a model.
 fn thinking_levels(model: &Model) -> Vec<String> {
     (super::ai::supported_thinking_levels(model).into_iter())
@@ -232,13 +246,16 @@ fn thinking_levels(model: &Model) -> Vec<String> {
         .collect()
 }
 
-/// A settings field by its dotted key, making the objects on the way.
+/// A settings field by its dotted key, making the objects on the way; `null` removes it (as `undefined` is dropped).
 fn set_field(
     target: &mut serde_json::Map<String, serde_json::Value>,
     key: &str,
     value: serde_json::Value,
 ) {
     match key.split_once('.') {
+        None if value.is_null() => {
+            target.remove(key);
+        }
         None => {
             target.insert(key.to_string(), value);
         }
@@ -254,13 +271,14 @@ fn set_field(
     }
 }
 
-/// A model switch the worker has yet to answer: the picker it closes (0 for none) and the command that asked.
+/// A model switch the worker has yet to answer: the picker it closes (0 for none) and the command that asked (none
+/// for Ctrl+P).
 struct PendingModel {
     model: Model,
     thinking: String,
     persist: bool,
     token: u64,
-    text: String,
+    text: Option<String>,
 }
 
 /// Whether `name` runs from `PATH` (`spawnSync(name, ["--version"])` without ENOENT).
@@ -590,6 +608,10 @@ struct Mode {
     /// `getDefaultThinkingLevel()`, which Ctrl+S in the thinking picker changes.
     default_thinking_level: RefCell<Option<String>>,
     pending_model: RefCell<Option<PendingModel>>,
+    /// `session.scopedModels` (`/scoped-models`), which Ctrl+P cycles through and `/model` opens on.
+    scoped_models: RefCell<Vec<Model>>,
+    /// `settings.enabledModels` as this run saved it (startup declines the setting).
+    saved_enabled_models: RefCell<Option<Vec<String>>>,
     /// The reload box's selector token while `/reload` waits for the session's messages (0 for none).
     pending_reload: Cell<u64>,
     /// The settings file as this run last read or wrote it.
@@ -690,6 +712,8 @@ impl Mode {
             selector_tokens: Cell::new(0),
             default_thinking_level,
             pending_model: RefCell::new(None),
+            scoped_models: RefCell::new(Vec::new()),
+            saved_enabled_models: RefCell::new(None),
             pending_reload: Cell::new(0),
             settings_text: RefCell::new(settings_text),
             main_screen_render_state: RefCell::new(None),
@@ -1341,10 +1365,19 @@ impl Mode {
             }
         });
         // shortcut: the other app actions are consumed with no effect until their slices port them.
+        for (action, forward) in [
+            ("app.model.cycleForward", true),
+            ("app.model.cycleBackward", false),
+        ] {
+            let weak = self.weak();
+            self.editor.on_action(action, move || {
+                if let Some(m) = weak.upgrade() {
+                    m.cycle_model(forward);
+                }
+            });
+        }
         for action in [
             "app.suspend",
-            "app.model.cycleForward",
-            "app.model.cycleBackward",
             "app.thinking.toggle",
             "app.editor.external",
             "app.message.copy",
@@ -1404,6 +1437,11 @@ impl Mode {
             if text == "/settings" {
                 m.show_settings_selector();
                 m.editor.set_text("");
+                return;
+            }
+            if text == "/scoped-models" {
+                m.editor.set_text("");
+                m.show_scoped_models_selector();
                 return;
             }
             if text == "/reload" {
@@ -1637,6 +1675,7 @@ impl Mode {
             // The new runtime takes the CLI's model and (or the settings') thinking level again.
             let initial = m.plan.footer.thinking_level.borrow().clone();
             m.show_model(&m.plan.initial_model, &initial);
+            m.reset_scope();
             m.ui().request_render(false);
             m.rebind_current_session().await;
             m.apply_from_settings();
@@ -1769,6 +1808,7 @@ impl Mode {
             let level = message["thinkingLevel"].as_str().map(String::from);
             let level = level.unwrap_or_else(|| m.footer.data.thinking_level.borrow().clone());
             m.show_model(&m.plan.initial_model, &level);
+            m.reset_scope();
             let transcript = message["transcript"]
                 .as_array()
                 .cloned()
@@ -2389,7 +2429,7 @@ impl Mode {
         let models: Vec<&Model> = self.plan.models.iter().collect();
         match resolve_model_reference(&request, &models, &|_| true) {
             Ok(ReferenceResult::Resolved { model, .. }) => {
-                self.select_model(model.clone(), false, 0, text)
+                self.select_model(model.clone(), false, 0, Some(text))
             }
             Ok(_) => {
                 // The refresh finds nothing new here (see `ModelSelector`).
@@ -2407,12 +2447,13 @@ impl Mode {
         let current = self.plan.model.borrow().clone();
         let selector = selectors::ModelSelector::new(
             self.plan.models.clone(),
+            self.scoped_models.borrow().clone(),
             (current.provider, current.id),
             self.plan.default_model.borrow().clone(),
             search,
             Rc::new(move |model: &Model, persist: bool| {
                 if let Some(m) = weak.upgrade() {
-                    m.select_model(model.clone(), persist, token, &text);
+                    m.select_model(model.clone(), persist, token, Some(&text));
                 }
             }),
             Rc::new(move || {
@@ -2427,7 +2468,7 @@ impl Mode {
 
     /// `session.setModel(model, { persist })` on the worker, with `_getThinkingLevelForModelSwitch`'s level: the
     /// model's own setting, else the default, else the current level, clamped to the model.
-    fn select_model(&self, model: Model, persist: bool, token: u64, text: &str) {
+    fn select_model(&self, model: Model, persist: bool, token: u64, text: Option<&str>) {
         let per_model = self
             .plan
             .model_thinking_levels
@@ -2445,7 +2486,7 @@ impl Mode {
             thinking: thinking.clone(),
             persist,
             token,
-            text: text.to_string(),
+            text: text.map(String::from),
         });
         self.send_agent(agent::Request::SetModel {
             provider,
@@ -2474,14 +2515,194 @@ impl Mode {
                         ("defaultProvider", model.provider.clone().into()),
                         ("defaultModel", model.id.clone().into()),
                     ]);
+                    self.add_persisted_default_to_scope(&model);
                     self.show_status(&format!("Default model: {}/{}", model.provider, model.id));
-                } else {
+                } else if pending.text.is_some() {
                     self.show_status(&format!("Model: {}", model.id));
+                } else {
+                    let thinking = if model.reasoning && pending.thinking != "off" {
+                        format!(" (thinking: {})", pending.thinking)
+                    } else {
+                        String::new()
+                    };
+                    let name = model.name.clone().filter(|n| !n.is_empty());
+                    let name = name.unwrap_or_else(|| model.id.clone());
+                    self.show_status(&format!("Switched to {name}{thinking}"));
                 }
             }
             Some("model_failed") => self.show_error(message["error"].as_str().unwrap_or("")),
-            _ => self.not_ported(&pending.text),
+            _ => match &pending.text {
+                Some(text) => self.not_ported(text),
+                None => self.show_warning(NOT_PORTED),
+            },
         }
+    }
+
+    /// `cycleModel(direction)`: the next model of the session's scope, or of the available models.
+    /// shortcut: while the agent works or a `!` command runs the worker is busy, and the keys do nothing.
+    fn cycle_model(&self, forward: bool) {
+        if self.is_streaming.get()
+            || self.bash_component.borrow().is_some()
+            || self.pending_model.borrow().is_some()
+        {
+            return;
+        }
+        let scoped = self.scoped_models.borrow().clone();
+        let in_scope = !scoped.is_empty();
+        let models = if in_scope {
+            scoped
+        } else {
+            self.plan.models.clone()
+        };
+        let current = self.plan.model.borrow().clone();
+        let index =
+            (models.iter()).position(|m| m.provider == current.provider && m.id == current.id);
+        let Some(next) = next_cycle_index(index, models.len(), forward) else {
+            return self.show_status(if in_scope {
+                "Only one model in scope"
+            } else {
+                "Only one model available"
+            });
+        };
+        self.select_model(models[next].clone(), false, 0, None);
+    }
+
+    /// `updateAvailableProviderCount()`: the providers of the scope, or of the available models.
+    /// shortcut: the available models are those at startup (after `/logout` the worker's count is replaced here).
+    fn update_available_provider_count(&self) {
+        let scoped = self.scoped_models.borrow();
+        let models = if scoped.is_empty() {
+            &self.plan.models
+        } else {
+            &*scoped
+        };
+        let mut providers: Vec<&str> = models.iter().map(|m| m.provider.as_str()).collect();
+        providers.sort_unstable();
+        providers.dedup();
+        self.footer
+            .data
+            .available_provider_count
+            .set(providers.len());
+        self.footer.invalidate();
+    }
+
+    /// The available models of `provider/id`s, in their order.
+    fn models_of(&self, ids: &[String]) -> Vec<Model> {
+        let mut models: Vec<Model> = Vec::new();
+        for id in ids {
+            let model =
+                (self.plan.models.iter()).find(|m| format!("{}/{}", m.provider, m.id) == *id);
+            if let Some(model) = model.filter(|m| !models.contains(m)) {
+                models.push(model.clone());
+            }
+        }
+        models
+    }
+
+    /// A new session's scoped models: the saved `enabledModels` again (the runtime factory resolves them).
+    fn reset_scope(&self) {
+        let saved = self
+            .saved_enabled_models
+            .borrow()
+            .clone()
+            .unwrap_or_default();
+        *self.scoped_models.borrow_mut() = self.models_of(&saved);
+        self.update_available_provider_count();
+    }
+
+    /// `_addPersistedDefaultToNonEmptyScope(model)`: a saved default joins a scope, and the saved one too.
+    fn add_persisted_default_to_scope(&self, model: &Model) {
+        let mut scoped = self.scoped_models.borrow_mut();
+        if scoped.is_empty() || scoped.contains(model) {
+            return;
+        }
+        scoped.push(model.clone());
+        drop(scoped);
+        let reference = format!("{}/{}", model.provider, model.id);
+        let saved = self
+            .saved_enabled_models
+            .borrow()
+            .clone()
+            .unwrap_or_default();
+        if saved.is_empty()
+            || saved
+                .iter()
+                .any(|p| p.to_lowercase() == reference.to_lowercase())
+        {
+            return;
+        }
+        let saved = [saved, vec![reference]].concat();
+        self.write_settings(&[("enabledModels", saved.clone().into())]);
+        *self.saved_enabled_models.borrow_mut() = Some(saved);
+    }
+
+    /// `showModelsSelector()`: the session's scope, else the saved `enabledModels` (none: all enabled). Each change
+    /// sets the session's scoped models; Ctrl+S saves the selection.
+    /// shortcut: saved models that are not available are left out (no `[unavailable]` rows).
+    fn show_scoped_models_selector(&self) {
+        let token = self.selector_tokens.get() + 1;
+        let all = self.plan.models.clone();
+        let ids = |models: &[Model]| -> Vec<String> {
+            models
+                .iter()
+                .map(|m| format!("{}/{}", m.provider, m.id))
+                .collect()
+        };
+        let available = ids(&all);
+        let scoped = ids(&self.scoped_models.borrow());
+        let saved = self
+            .saved_enabled_models
+            .borrow()
+            .clone()
+            .filter(|s| !s.is_empty());
+        let enabled = if scoped.is_empty() {
+            saved.map(|s| s.into_iter().filter(|id| available.contains(id)).collect())
+        } else {
+            Some(scoped)
+        };
+        // The refresh that follows applies a configured selection to the session.
+        if let Some(enabled) = &enabled {
+            self.set_scope(Some(enabled), &available);
+        }
+        let (weak, weak2, weak3) = (self.weak(), self.weak(), self.weak());
+        let available2 = available.clone();
+        let selector = selectors::ScopedModelsSelector::new(
+            all,
+            enabled,
+            Rc::new(move |enabled: selectors::EnabledIds| {
+                if let Some(m) = weak.upgrade() {
+                    m.set_scope(enabled.as_deref(), &available);
+                }
+            }),
+            Rc::new(move |enabled: selectors::EnabledIds| {
+                let Some(m) = weak2.upgrade() else { return };
+                let all_enabled = enabled.as_ref().is_some_and(|e| {
+                    e.len() == available2.len() && e.iter().all(|id| available2.contains(id))
+                });
+                let patterns = enabled.filter(|_| !all_enabled);
+                let value = patterns.clone().map_or(serde_json::Value::Null, Into::into);
+                m.write_settings(&[("enabledModels", value)]);
+                *m.saved_enabled_models.borrow_mut() = patterns;
+                m.show_status("Model selection saved to settings");
+            }),
+            Rc::new(move || {
+                if let Some(m) = weak3.upgrade() {
+                    m.selector_done(token);
+                    m.ui().request_render(false);
+                }
+            }),
+        );
+        self.show_selector(token, selector.clone(), selector);
+    }
+
+    /// `updateSessionModels(enabledIds)`: a selection with an available model, short of all of them, is the scope.
+    fn set_scope(&self, enabled: Option<&[String]>, available: &[String]) {
+        let enabled = enabled.filter(|e| {
+            e.iter().any(|id| available.contains(id)) && !available.iter().all(|id| e.contains(id))
+        });
+        *self.scoped_models.borrow_mut() = enabled.map_or(Vec::new(), |e| self.models_of(e));
+        self.update_available_provider_count();
+        self.ui().request_render(false);
     }
 
     /// The footer, thinking levels and editor border for the session's model and thinking level.
@@ -3942,6 +4163,15 @@ pub fn run(plan: Plan, prepared: Prepared, ctx: Context) -> ! {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn cycling_wraps_and_stops_at_one_model() {
+        assert_eq!(next_cycle_index(Some(1), 2, true), Some(0));
+        assert_eq!(next_cycle_index(Some(0), 3, false), Some(2));
+        assert_eq!(next_cycle_index(None, 3, false), Some(2));
+        assert_eq!(next_cycle_index(Some(0), 1, true), None);
+        assert_eq!(next_cycle_index(None, 0, true), None);
+    }
 
     #[test]
     fn settings_fields_keep_order_and_nest() {

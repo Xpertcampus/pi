@@ -711,14 +711,18 @@ fn same_model(a: &Model, b: &(String, String)) -> bool {
 const MAX_VISIBLE_MODELS: usize = 10;
 
 /// `ModelSelectorComponent` over the available models: the current model first, then the default, then by provider.
-/// shortcut: no scoped models (`--models`, Tab), and no catalog refresh: this port runs only with an empty catalog
-/// store, so the list is what an offline refresh finds and the status says the catalogs were refreshed.
+/// With scoped models (`/scoped-models`) it opens on them, in their order, and Tab switches to all.
+/// shortcut: no catalog refresh: this port runs only with an empty catalog store, so the list is what an offline
+/// refresh finds and the status says the catalogs were refreshed.
 pub struct ModelSelector {
     this: std::rc::Weak<ModelSelector>,
     header: Vec<ComponentRef>,
     footer: Vec<ComponentRef>,
     search: Rc<Field>,
-    models: Vec<Model>,
+    /// All models (sorted), then the scoped ones; `scope` indexes the shown list.
+    lists: [Vec<Model>; 2],
+    scope: Cell<usize>,
+    scope_text: Rc<Text>,
     filtered: RefCell<Vec<usize>>,
     selected: Cell<usize>,
     current: (String, String),
@@ -731,6 +735,7 @@ pub struct ModelSelector {
 impl ModelSelector {
     pub fn new(
         mut models: Vec<Model>,
+        scoped: Vec<Model>,
         current: (String, String),
         default: Option<(String, String)>,
         initial_search: Option<&str>,
@@ -749,14 +754,22 @@ impl ModelSelector {
         });
         let search = Field::new();
         let hint = "Only showing models from configured providers. Use /login to add providers.";
-        let header: Vec<ComponentRef> = vec![
-            Rc::new(DynamicBorder("border")),
-            Rc::new(Spacer::new(1.0)),
-            Rc::new(Text::new(&t.fg("warning", hint), 0.0, 0.0)),
-            Rc::new(Spacer::new(1.0)),
+        let scope = usize::from(!scoped.is_empty());
+        let scope_text = Rc::new(Text::new(&scope_line(scope), 0.0, 0.0));
+        let mut header: Vec<ComponentRef> =
+            vec![Rc::new(DynamicBorder("border")), Rc::new(Spacer::new(1.0))];
+        if scoped.is_empty() {
+            header.push(Rc::new(Text::new(&t.fg("warning", hint), 0.0, 0.0)));
+        } else {
+            let tab = key_hint("tui.input.tab", "scope") + &t.fg("muted", " (all/scoped)");
+            header.push(scope_text.clone());
+            header.push(Rc::new(Text::new(&tab, 0.0, 0.0)));
+        }
+        header.extend([
+            Rc::new(Spacer::new(1.0)) as ComponentRef,
             search.clone(),
             Rc::new(Spacer::new(1.0)),
-        ];
+        ]);
         let keys = format!(
             "  {} to select · {} to set as default · {} to cancel",
             key_display_text("tui.select.confirm"),
@@ -768,7 +781,8 @@ impl ModelSelector {
             Rc::new(Text::new(&t.fg("dim", &keys), 0.0, 0.0)),
             Rc::new(DynamicBorder("border")),
         ];
-        let selected = models
+        let lists = [models, scoped];
+        let selected = lists[scope]
             .iter()
             .position(|m| same_model(m, &current))
             .unwrap_or(0);
@@ -777,8 +791,10 @@ impl ModelSelector {
             header,
             footer,
             search,
-            filtered: RefCell::new((0..models.len()).collect()),
-            models,
+            filtered: RefCell::new((0..lists[scope].len()).collect()),
+            lists,
+            scope: Cell::new(scope),
+            scope_text,
             selected: Cell::new(selected),
             current,
             default,
@@ -798,6 +814,23 @@ impl ModelSelector {
         selector
     }
 
+    fn models(&self) -> &[Model] {
+        &self.lists[self.scope.get()]
+    }
+
+    /// `setScope(scope)`: the current model selected in the other list, and the search applied to it.
+    fn toggle_scope(&self) {
+        let scope = 1 - self.scope.get();
+        self.scope.set(scope);
+        let current = self
+            .models()
+            .iter()
+            .position(|m| same_model(m, &self.current));
+        self.selected.set(current.unwrap_or(0));
+        self.filter(&self.search.get_value());
+        self.scope_text.set_text(&scope_line(scope));
+    }
+
     fn is_default(&self, model: &Model) -> bool {
         self.default.as_ref().is_some_and(|d| same_model(model, d))
     }
@@ -805,16 +838,16 @@ impl ModelSelector {
     fn select(&self, persist: bool) {
         let index = self.filtered.borrow().get(self.selected.get()).copied();
         if let Some(i) = index {
-            (self.on_select)(&self.models[i], persist);
+            (self.on_select)(&self.models()[i], persist);
         }
     }
 
     /// `filterModels(query)`: a "default" prefix lists the default model first.
     fn filter(&self, query: &str) {
         let filtered: Vec<usize> = if query.is_empty() {
-            (0..self.models.len()).collect()
+            (0..self.models().len()).collect()
         } else {
-            let texts: Vec<String> = (self.models.iter())
+            let texts: Vec<String> = (self.models().iter())
                 .map(|m| {
                     let default = if self.is_default(m) { " default" } else { "" };
                     model_selector_search_text(m) + default
@@ -826,10 +859,11 @@ impl ModelSelector {
                 .trim_matches(tui_rs::utils::is_js_space)
                 .to_lowercase();
             if !normalized.is_empty() && "default".starts_with(&normalized) {
-                let defaults = (0..self.models.len()).filter(|&i| self.is_default(&self.models[i]));
+                let defaults =
+                    (0..self.models().len()).filter(|&i| self.is_default(&self.models()[i]));
                 let rest = matched
                     .into_iter()
-                    .filter(|&i| !self.is_default(&self.models[i]));
+                    .filter(|&i| !self.is_default(&self.models()[i]));
                 defaults.chain(rest).collect()
             } else {
                 matched
@@ -856,7 +890,7 @@ impl ModelSelector {
         let text = |line: String| Rc::new(Text::new(&line, 0.0, 0.0)) as ComponentRef;
         let mut rows: Vec<ComponentRef> = (start..end)
             .map(|i| {
-                let model = &self.models[filtered[i]];
+                let model = &self.models()[filtered[i]];
                 let is_selected = i == selected;
                 let cursor = if is_selected {
                     t.fg("accent", "→ ")
@@ -892,7 +926,7 @@ impl ModelSelector {
         match filtered.get(selected) {
             None => rows.push(text(t.fg("muted", "  No matching models"))),
             Some(&i) => {
-                let name = self.models[i].name.as_deref().unwrap_or("");
+                let name = self.models()[i].name.as_deref().unwrap_or("");
                 rows.push(Rc::new(Spacer::new(1.0)));
                 rows.push(text(t.fg("muted", &format!("  Model Name: {name}"))));
             }
@@ -927,6 +961,9 @@ impl Component for ModelSelector {
             (selected as i64 + direction * MAX_VISIBLE_MODELS as i64).clamp(0, last as i64) as usize
         };
         let moved = if key_matches(&key, "tui.input.tab") {
+            if !self.lists[1].is_empty() {
+                self.toggle_scope();
+            }
             return;
         } else if key_matches(&key, "tui.select.up") {
             Some(if selected == 0 { last } else { selected - 1 })
@@ -961,6 +998,7 @@ impl Component for ModelSelector {
     }
 
     fn invalidate(&self) {
+        self.scope_text.set_text(&scope_line(self.scope.get()));
         for child in self.header.iter().chain(&self.footer) {
             child.invalidate();
         }
@@ -974,6 +1012,415 @@ impl Component for ModelSelector {
         (self.header.iter().cloned())
             .chain(self.list())
             .chain(self.footer.iter().cloned())
+            .collect()
+    }
+}
+
+/// `getScopeText()`: the shown list of the model picker (0 all, 1 scoped) in the accent colour.
+fn scope_line(scope: usize) -> String {
+    let t = theme::theme();
+    let (all, scoped) = if scope == 0 {
+        ("accent", "muted")
+    } else {
+        ("muted", "accent")
+    };
+    t.fg("muted", "Scope: ") + &t.fg(all, "all") + &t.fg("muted", " | ") + &t.fg(scoped, "scoped")
+}
+
+/// The enabled models of `/scoped-models` as `provider/id`, in order; `None` enables all.
+pub type EnabledIds = Option<Vec<String>>;
+
+/// `normalizeEnabled(result, allIds)`: an explicit list that covers every model is all of them.
+fn normalize_enabled(result: Vec<String>, all: &[String]) -> EnabledIds {
+    (result.len() != all.len() || !result.iter().all(|id| all.contains(id))).then_some(result)
+}
+
+/// `toggle(enabledIds, allIds, id)`.
+fn toggle_enabled(enabled: &EnabledIds, all: &[String], id: &str) -> EnabledIds {
+    let Some(list) = enabled else {
+        return Some(all.iter().filter(|m| *m != id).cloned().collect());
+    };
+    if list.iter().any(|m| m == id) {
+        return Some(list.iter().filter(|m| *m != id).cloned().collect());
+    }
+    normalize_enabled([&list[..], &[id.to_string()]].concat(), all)
+}
+
+/// `enableAll(enabledIds, allIds, targetIds)`.
+fn enable_all(enabled: &EnabledIds, all: &[String], targets: Option<&[String]>) -> EnabledIds {
+    let mut result = enabled.clone()?;
+    for id in targets.unwrap_or(all) {
+        if !result.contains(id) {
+            result.push(id.clone());
+        }
+    }
+    normalize_enabled(result, all)
+}
+
+/// `clearAll(enabledIds, allIds, targetIds)`.
+fn clear_all(enabled: &EnabledIds, all: &[String], targets: Option<&[String]>) -> EnabledIds {
+    Some(match (enabled, targets) {
+        (None, Some(targets)) => all
+            .iter()
+            .filter(|id| !targets.contains(id))
+            .cloned()
+            .collect(),
+        (None, None) => Vec::new(),
+        (Some(list), Some(targets)) => list
+            .iter()
+            .filter(|id| !targets.contains(id))
+            .cloned()
+            .collect(),
+        (Some(_), None) => Vec::new(),
+    })
+}
+
+/// `getSortedIds(enabledIds, allIds)`: the enabled models in order, then the rest.
+fn sorted_ids(enabled: &EnabledIds, all: &[String]) -> Vec<String> {
+    match enabled {
+        None => all.to_vec(),
+        Some(list) => (list.iter().cloned())
+            .chain(all.iter().filter(|id| !list.contains(id)).cloned())
+            .collect(),
+    }
+}
+
+/// Max models visible in `/scoped-models`.
+const MAX_VISIBLE_SCOPED: usize = 8;
+
+/// `ScopedModelsSelectorComponent`: which models Ctrl+P cycles through, for the session until Ctrl+S saves them.
+/// shortcut: every listed model is available (no `[unavailable]` rows: startup declines `enabledModels` patterns),
+/// and no catalog refresh, as in [`ModelSelector`].
+pub struct ScopedModelsSelector {
+    header: Vec<ComponentRef>,
+    footer_text: Rc<Text>,
+    search: Rc<Field>,
+    models: Vec<Model>,
+    all: Vec<String>,
+    enabled: RefCell<EnabledIds>,
+    /// The listed `provider/id`s.
+    items: RefCell<Vec<String>>,
+    selected: Cell<usize>,
+    dirty: Cell<bool>,
+    on_change: Rc<dyn Fn(EnabledIds)>,
+    on_persist: Rc<dyn Fn(EnabledIds)>,
+    on_cancel: Rc<dyn Fn()>,
+}
+
+impl ScopedModelsSelector {
+    pub fn new(
+        models: Vec<Model>,
+        enabled: EnabledIds,
+        on_change: Rc<dyn Fn(EnabledIds)>,
+        on_persist: Rc<dyn Fn(EnabledIds)>,
+        on_cancel: Rc<dyn Fn()>,
+    ) -> Rc<ScopedModelsSelector> {
+        let t = theme::theme();
+        let search = Field::new();
+        let save = key_display_text("app.models.save");
+        let header: Vec<ComponentRef> = vec![
+            Rc::new(DynamicBorder("border")),
+            Rc::new(Spacer::new(1.0)),
+            Rc::new(Text::new(
+                &t.fg("accent", &t.bold("Model Configuration")),
+                0.0,
+                0.0,
+            )),
+            Rc::new(Text::new(
+                &t.fg(
+                    "muted",
+                    &format!("Session-only. {save} to save to settings."),
+                ),
+                0.0,
+                0.0,
+            )),
+            Rc::new(Spacer::new(1.0)),
+            search.clone(),
+            Rc::new(Spacer::new(1.0)),
+        ];
+        let all: Vec<String> = (models.iter())
+            .map(|m| format!("{}/{}", m.provider, m.id))
+            .collect();
+        let selector = Rc::new(ScopedModelsSelector {
+            header,
+            footer_text: Rc::new(Text::new("", 0.0, 0.0)),
+            search,
+            items: RefCell::new(sorted_ids(&enabled, &all)),
+            models,
+            all,
+            enabled: RefCell::new(enabled),
+            selected: Cell::new(0),
+            dirty: Cell::new(false),
+            on_change,
+            on_persist,
+            on_cancel,
+        });
+        selector.footer_text.set_text(&selector.footer());
+        selector
+    }
+
+    fn model(&self, id: &str) -> Option<&Model> {
+        (self.all.iter().position(|m| m == id)).map(|i| &self.models[i])
+    }
+
+    /// `getFooterText()`.
+    fn footer(&self) -> String {
+        let t = theme::theme();
+        let count = match &*self.enabled.borrow() {
+            None => "all enabled".to_string(),
+            Some(list) => format!("{}/{} enabled", list.len(), self.all.len()),
+        };
+        let parts = [
+            format!("{} toggle", key_display_text("tui.select.confirm")),
+            format!("{} all", key_display_text("app.models.enableAll")),
+            format!("{} clear", key_display_text("app.models.clearAll")),
+            format!("{} provider", key_display_text("app.models.toggleProvider")),
+            format!(
+                "{}/{} reorder",
+                key_display_text("app.models.reorderUp"),
+                key_display_text("app.models.reorderDown")
+            ),
+            format!("{} save", key_display_text("app.models.save")),
+            count,
+        ];
+        if self.dirty.get() {
+            t.fg("dim", &format!("  {} ", parts.join(" · "))) + &t.fg("warning", "(unsaved)")
+        } else {
+            t.fg("dim", &format!("  {}", parts.join(" · ")))
+        }
+    }
+
+    /// `refresh()`: the list sorted and filtered again, the selection kept in range.
+    fn refresh(&self) {
+        let query = self.search.get_value();
+        let items = sorted_ids(&self.enabled.borrow(), &self.all);
+        let items = if query.is_empty() {
+            items
+        } else {
+            let texts: Vec<String> = (items.iter())
+                .map(|id| self.model(id).map_or(id.clone(), model_search_text))
+                .collect();
+            let matched = fuzzy_filter(
+                &texts.iter().map(String::as_str).collect::<Vec<_>>(),
+                &query,
+            );
+            matched.into_iter().map(|i| items[i].clone()).collect()
+        };
+        self.selected
+            .set(self.selected.get().min(items.len().saturating_sub(1)));
+        *self.items.borrow_mut() = items;
+        self.footer_text.set_text(&self.footer());
+    }
+
+    /// A change to the enabled models: marked unsaved, listed again, and given to the session.
+    fn change(&self, enabled: EnabledIds) {
+        *self.enabled.borrow_mut() = enabled.clone();
+        self.dirty.set(true);
+        self.refresh();
+        (self.on_change)(enabled);
+    }
+
+    /// The listed ids when a search is active (`enableAll`/`clearAll` then act on them only).
+    fn targets(&self) -> Option<Vec<String>> {
+        (!self.search.get_value().is_empty()).then(|| self.items.borrow().clone())
+    }
+
+    /// `updateList()`.
+    fn list(&self) -> Vec<ComponentRef> {
+        let t = theme::theme();
+        let items = self.items.borrow();
+        let enabled = self.enabled.borrow();
+        let (selected, count) = (self.selected.get(), items.len());
+        let text = |line: String| Rc::new(Text::new(&line, 0.0, 0.0)) as ComponentRef;
+        if count == 0 {
+            return vec![text(t.fg("muted", "  No matching models"))];
+        }
+        let start = (selected as i64 - (MAX_VISIBLE_SCOPED / 2) as i64)
+            .min(count as i64 - MAX_VISIBLE_SCOPED as i64)
+            .max(0) as usize;
+        let end = (start + MAX_VISIBLE_SCOPED).min(count);
+        let mut rows: Vec<ComponentRef> = (start..end)
+            .map(|i| {
+                let id = &items[i];
+                let model = self.model(id);
+                let is_selected = i == selected;
+                let prefix = if is_selected {
+                    t.fg("accent", "→ ")
+                } else {
+                    "  ".into()
+                };
+                let shown = model.map_or(id.as_str(), |m| m.id.as_str());
+                let shown = if is_selected {
+                    t.fg("accent", shown)
+                } else {
+                    shown.to_string()
+                };
+                let name = (model.and_then(distinct_model_name))
+                    .map_or(String::new(), |n| t.fg("muted", &format!(" ({n})")));
+                let provider = model.map_or(String::new(), |m| m.provider.clone());
+                let badge = t.fg("muted", &format!(" [{provider}]"));
+                let on = enabled.as_ref().is_none_or(|list| list.contains(id));
+                let status = if on {
+                    t.fg("accent", "✓ ")
+                } else {
+                    "  ".into()
+                };
+                text(format!("{prefix}{status}{shown}{name}{badge}"))
+            })
+            .collect();
+        if start > 0 || end < count {
+            rows.push(text(
+                t.fg("muted", &format!("  ({}/{count})", selected + 1)),
+            ));
+        }
+        let name = self
+            .model(&items[selected])
+            .and_then(|m| m.name.clone())
+            .unwrap_or_default();
+        rows.push(Rc::new(Spacer::new(1.0)));
+        rows.push(text(t.fg("muted", &format!("  Model Name: {name}"))));
+        rows
+    }
+}
+
+impl Component for ScopedModelsSelector {
+    fn render(&self, width: f64) -> Vec<String> {
+        self.children()
+            .iter()
+            .flat_map(|c| c.render(width))
+            .collect()
+    }
+
+    fn accepts_input(&self) -> bool {
+        true
+    }
+
+    fn captures_viewport_input(&self) -> bool {
+        true
+    }
+
+    fn handle_input(&self, data: &[u16]) {
+        let key = String::from_utf16_lossy(data);
+        let (selected, count) = (self.selected.get(), self.items.borrow().len());
+        let last = count.saturating_sub(1);
+        let page = |direction: i64| {
+            (selected as i64 + direction * MAX_VISIBLE_SCOPED as i64).clamp(0, last as i64) as usize
+        };
+        let moved = if key_matches(&key, "tui.select.up") {
+            Some(if selected == 0 { last } else { selected - 1 })
+        } else if key_matches(&key, "tui.select.down") {
+            Some(if selected == last { 0 } else { selected + 1 })
+        } else if key_matches(&key, "tui.select.pageUp") {
+            Some(page(-1))
+        } else if key_matches(&key, "tui.select.pageDown") {
+            Some(page(1))
+        } else {
+            None
+        };
+        if let Some(index) = moved {
+            if count > 0 {
+                self.selected.set(index);
+            }
+            return;
+        }
+        let item = self.items.borrow().get(selected).cloned();
+        let enabled = self.enabled.borrow().clone();
+        let up = key_matches(&key, "app.models.reorderUp");
+        if up || key_matches(&key, "app.models.reorderDown") {
+            // Only an enabled model of an explicit list moves, and only within it.
+            let (Some(item), Some(mut list)) = (item, enabled) else {
+                return;
+            };
+            let Some(index) = list.iter().position(|m| *m == item) else {
+                return;
+            };
+            let Some(next) = (if up {
+                index.checked_sub(1)
+            } else {
+                Some(index + 1)
+            }) else {
+                return;
+            };
+            if next < list.len() {
+                list.swap(index, next);
+                self.selected
+                    .set(if up { selected - 1 } else { selected + 1 });
+                self.change(Some(list));
+            }
+        } else if key_matches(&key, "tui.select.confirm") {
+            if let Some(item) = item {
+                self.change(toggle_enabled(&enabled, &self.all, &item));
+            }
+        } else if key_matches(&key, "app.models.enableAll") {
+            self.change(enable_all(&enabled, &self.all, self.targets().as_deref()));
+        } else if key_matches(&key, "app.models.clearAll") {
+            self.change(clear_all(&enabled, &self.all, self.targets().as_deref()));
+        } else if key_matches(&key, "app.models.toggleProvider") {
+            let Some(provider) = item.and_then(|i| self.model(&i).map(|m| m.provider.clone()))
+            else {
+                return;
+            };
+            let ids: Vec<String> = (self.all.iter())
+                .filter(|id| self.model(id).is_some_and(|m| m.provider == provider))
+                .cloned()
+                .collect();
+            let all_on = ids
+                .iter()
+                .all(|id| enabled.as_ref().is_none_or(|l| l.contains(id)));
+            self.change(if all_on {
+                clear_all(&enabled, &self.all, Some(&ids))
+            } else {
+                enable_all(&enabled, &self.all, Some(&ids))
+            });
+        } else if key_matches(&key, "app.models.save") {
+            (self.on_persist)(enabled);
+            self.dirty.set(false);
+            self.footer_text.set_text(&self.footer());
+        } else if tui_rs::keys::matches_key(&key, "ctrl+c") {
+            if self.search.get_value().is_empty() {
+                (self.on_cancel)();
+            } else {
+                self.search.set_value("");
+                self.refresh();
+            }
+        } else if tui_rs::keys::matches_key(&key, "escape") {
+            (self.on_cancel)();
+        } else {
+            // A new query moves the selection to the top row; cursor keys leave the query and the selection.
+            let previous = self.search.get_value();
+            self.search.handle_input(data);
+            let query = self.search.get_value();
+            if query != previous {
+                if !query.is_empty() {
+                    self.selected.set(0);
+                }
+                self.refresh();
+            }
+        }
+    }
+
+    fn invalidate(&self) {
+        for child in &self.header {
+            child.invalidate();
+        }
+        self.footer_text.invalidate();
+    }
+
+    fn set_focused(&self, focused: bool) {
+        self.search.set_focused(focused);
+    }
+
+    fn children(&self) -> Vec<ComponentRef> {
+        let t = theme::theme();
+        let status = t.fg("success", "  Model catalogs refreshed.");
+        (self.header.iter().cloned())
+            .chain(self.list())
+            .chain([
+                Rc::new(Spacer::new(1.0)) as ComponentRef,
+                Rc::new(Text::new(&status, 0.0, 0.0)),
+                self.footer_text.clone(),
+                Rc::new(DynamicBorder("border")),
+            ])
             .collect()
     }
 }
@@ -1509,13 +1956,14 @@ mod tests {
                 model("a", "two", "Two"),
                 model("c", "three", "Three"),
             ],
+            Vec::new(),
             ("c".into(), "three".into()),
             Some(("b".into(), "one".into())),
             None,
             Rc::new(move |m: &Model, persist| p.borrow_mut().push((m.id.clone(), persist))),
             Rc::new(|| {}),
         );
-        let ids: Vec<&str> = selector.models.iter().map(|m| m.id.as_str()).collect();
+        let ids: Vec<&str> = selector.models().iter().map(|m| m.id.as_str()).collect();
         assert_eq!(ids, ["three", "one", "two"]);
         // "def" lists the default first; Ctrl+S picks it to save.
         for c in "def".encode_utf16() {
@@ -1526,11 +1974,94 @@ mod tests {
         selector.handle_input(&[0x1b, 0x5b, 0x41]);
         selector.handle_input(&[0x0d]);
         let last = selector.filtered.borrow().len() - 1;
-        let wrapped = selector.models[selector.filtered.borrow()[last]].id.clone();
+        let wrapped = selector.models()[selector.filtered.borrow()[last]]
+            .id
+            .clone();
         assert_eq!(
             *picked.borrow(),
             [("one".to_string(), true), (wrapped, false)]
         );
+    }
+
+    #[test]
+    fn model_selector_opens_on_the_scope_and_tab_shows_all() {
+        let (one, two) = (model("p", "one", "One"), model("p", "two", "Two"));
+        let selector = ModelSelector::new(
+            vec![one.clone(), two.clone()],
+            vec![two],
+            ("p".into(), "two".into()),
+            None,
+            None,
+            Rc::new(|_: &Model, _| {}),
+            Rc::new(|| {}),
+        );
+        let ids = |s: &ModelSelector| -> Vec<String> {
+            let filtered = s.filtered.borrow();
+            filtered.iter().map(|&i| s.models()[i].id.clone()).collect()
+        };
+        assert_eq!(ids(&selector), ["two"]);
+        selector.handle_input(&[0x09]);
+        assert_eq!(ids(&selector), ["two", "one"]);
+        assert_eq!(selector.selected.get(), 0);
+    }
+
+    #[test]
+    fn enabled_ids_toggle_clear_enable_and_collapse_to_all() {
+        let all: Vec<String> = ["a", "b", "c"].map(String::from).to_vec();
+        let ids = |v: &[&str]| Some(v.iter().map(|s| s.to_string()).collect::<Vec<_>>());
+        assert_eq!(toggle_enabled(&None, &all, "b"), ids(&["a", "c"]));
+        assert_eq!(toggle_enabled(&ids(&["a", "c"]), &all, "b"), None);
+        assert_eq!(toggle_enabled(&ids(&["c"]), &all, "a"), ids(&["c", "a"]));
+        let targets = ["b".to_string()];
+        assert_eq!(clear_all(&None, &all, Some(&targets)), ids(&["a", "c"]));
+        assert_eq!(clear_all(&ids(&["c", "b"]), &all, None), ids(&[]));
+        assert_eq!(
+            enable_all(&ids(&["c"]), &all, Some(&targets)),
+            ids(&["c", "b"])
+        );
+        assert_eq!(enable_all(&ids(&["c"]), &all, None), None);
+        assert_eq!(sorted_ids(&ids(&["c", "a"]), &all), ["c", "a", "b"]);
+    }
+
+    #[test]
+    fn scoped_models_selector_reorders_saves_and_cancels() {
+        let changes = Rc::new(RefCell::new(Vec::new()));
+        let (c, p) = (changes.clone(), changes.clone());
+        let cancelled = Rc::new(Cell::new(false));
+        let x = cancelled.clone();
+        let selector = ScopedModelsSelector::new(
+            vec![
+                model("p", "one", "One"),
+                model("p", "two", "Two"),
+                model("q", "three", "Three"),
+            ],
+            Some(vec!["p/one".into(), "q/three".into()]),
+            Rc::new(move |e: EnabledIds| c.borrow_mut().push(format!("change {e:?}"))),
+            Rc::new(move |e: EnabledIds| p.borrow_mut().push(format!("save {e:?}"))),
+            Rc::new(move || x.set(true)),
+        );
+        // Alt+Down moves the selected enabled model down, the selection with it.
+        selector.handle_input(&"\x1b[1;3B".encode_utf16().collect::<Vec<_>>());
+        assert_eq!(selector.selected.get(), 1);
+        assert!(selector.footer().contains("(unsaved)"));
+        // Ctrl+P on p/one: p/two is off, so the provider is enabled, which covers every model.
+        selector.handle_input(&[0x10]);
+        selector.handle_input(&[0x13]);
+        assert!(!selector.footer().contains("(unsaved)"));
+        assert_eq!(
+            *changes.borrow(),
+            [
+                r#"change Some(["q/three", "p/one"])"#,
+                "change None",
+                "save None"
+            ]
+        );
+        // Ctrl+C clears a search first, then cancels.
+        selector.handle_input(&[u16::from(b'x')]);
+        selector.handle_input(&[0x03]);
+        assert!(!cancelled.get());
+        selector.handle_input(&[0x03]);
+        assert!(cancelled.get());
     }
 
     #[test]

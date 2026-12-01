@@ -376,6 +376,18 @@ case("cmd-reload", [STARTED, "type say hi", "send enter", REPLY, "type /session"
                     "type /reload", "send enter", "wait Reloaded keybindings", "snapshot reloaded",
                     "type and again", "send enter", r"wait (?s:Reloaded keybindings.*fake reply [0-9a-f]{12})",
                     "snapshot reply", *EXIT], size="100x50")
+# Ctrl+P cycles the available models; /scoped-models: a toggle (the unsaved mark), Ctrl+S saving the selection, clear,
+# the provider toggle, a scope of one model; /model then opens on that scope (Tab shows all), and Ctrl+P stays in it.
+case("cmd-scoped-models", [STARTED, "send ctrl+p", "wait Switched to Fake Two", "snapshot cycled", "send ctrl+p",
+                           "wait Switched to Fake 1", "type /scoped-models", "send enter", "wait Model Configuration",
+                           "quiet 300", "snapshot picker", "send down", "send enter", "wait 1/2 enabled",
+                           "snapshot toggled", "send ctrl+s", "wait Model selection saved", "snapshot saved",
+                           "send ctrl+x", "wait 0/2 enabled", "send ctrl+p", "wait all enabled", "snapshot provider",
+                           "send enter", "wait 1/2 enabled", "send esc", "wait not Model Configuration",
+                           "type /model", "send enter", "wait Scope:", "quiet 300", "snapshot model-scoped",
+                           "send tab", "quiet 300", "snapshot model-all", "send esc", "wait not Scope:",
+                           "send ctrl+p", "wait Only one model in scope", "snapshot one",
+                           SETTINGS_FILE, "send enter", "wait done-2", "snapshot settings", *EXIT], size="100x50")
 case("busy-reload", [STARTED, "type HOLD say hi", "send enter", "see fake reply", "type /reload", "send enter",
                      "see Wait for the current response", "send esc", "wait not Working", "snapshot waited", *EXIT])
 
