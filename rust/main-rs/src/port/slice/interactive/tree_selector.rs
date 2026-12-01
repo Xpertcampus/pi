@@ -67,7 +67,7 @@ pub fn build_tree(entries: Vec<Value>) -> (Vec<TreeNode>, Vec<usize>) {
     }
     let time = |n: &TreeNode| {
         let ts = n.entry["timestamp"].as_str();
-        ts.and_then(super::session_list::parse_iso_ms)
+        ts.and_then(super::super::session::parse_iso_ms)
             .unwrap_or(f64::NAN)
     };
     let times: Vec<f64> = nodes.iter().map(time).collect();
@@ -949,7 +949,7 @@ impl TreeSelector {
     /// `formatLabelTimestamp(timestamp)`: the time today, else the date too.
     /// shortcut: in UTC (the original uses the local time zone); port a time zone lookup when labels are recorded.
     fn label_time(timestamp: &str) -> String {
-        let Some(ms) = super::session_list::parse_iso_ms(timestamp) else {
+        let Some(ms) = super::super::session::parse_iso_ms(timestamp) else {
             return String::new();
         };
         let now = super::super::ai::now_ms();

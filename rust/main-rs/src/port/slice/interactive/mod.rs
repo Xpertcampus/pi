@@ -617,6 +617,10 @@ struct Mode {
     saved_enabled_models: RefCell<Option<Vec<String>>>,
     /// The reload box's selector token while `/reload` waits for the session's messages (0 for none).
     pending_reload: Cell<u64>,
+    /// A `/compact` runs on the worker; Escape aborts it.
+    is_compacting: Cell<bool>,
+    /// The compaction summary rows in the chat, for `setToolsExpanded`.
+    compaction_rows: RefCell<Vec<Rc<messages::CompactionSummary>>>,
     /// The entry `/tree` selects when it opens again after a cancelled summary prompt.
     tree_reselect: RefCell<Option<String>>,
     /// The settings file as this run last read or wrote it.
@@ -720,6 +724,8 @@ impl Mode {
             scoped_models: RefCell::new(Vec::new()),
             saved_enabled_models: RefCell::new(None),
             pending_reload: Cell::new(0),
+            is_compacting: Cell::new(false),
+            compaction_rows: RefCell::new(Vec::new()),
             tree_reselect: RefCell::new(None),
             settings_text: RefCell::new(settings_text),
             main_screen_render_state: RefCell::new(None),
@@ -1305,7 +1311,12 @@ impl Mode {
         let weak = self.weak();
         *self.editor.on_escape.borrow_mut() = Some(Rc::new(move || {
             let Some(m) = weak.upgrade() else { return };
-            if m.is_streaming.get() {
+            if m.is_compacting.get() {
+                // session.abortCompaction()
+                if let Some(agent) = m.agent.borrow().as_ref() {
+                    agent.abort.abort();
+                }
+            } else if m.is_streaming.get() {
                 m.restore_queued_messages_to_editor_and_abort();
             } else if m.bash_component.borrow().is_some() {
                 // session.abortBash()
@@ -1510,6 +1521,19 @@ impl Mode {
                 }
                 if text == "/import" || text.starts_with("/import ") {
                     m.handle_import_command(&text);
+                    return;
+                }
+                if text == "/compact" || text.starts_with("/compact ") {
+                    let custom = text
+                        .strip_prefix("/compact ")
+                        .map(|c| c.trim_matches(tui_rs::utils::is_js_space));
+                    let custom = custom.filter(|c| !c.is_empty()).map(String::from);
+                    m.editor.set_text("");
+                    m.clear_status_indicator(None);
+                    if let Some(agent) = m.agent.borrow().as_ref() {
+                        agent.abort.reset();
+                    }
+                    m.send_agent(agent::Request::Compact(custom));
                     return;
                 }
                 if text == "/tree" {
@@ -2713,6 +2737,49 @@ impl Mode {
         self.show_selector(token, selector.clone(), selector);
     }
 
+    /// `compaction_start`: the indicator in the editor border; Escape aborts the summary request.
+    fn handle_compaction_start(&self) {
+        self.is_compacting.set(true);
+        let editor = Rc::downgrade(&self.editor);
+        let color: Rc<dyn Fn(&str) -> String> = Rc::new(move |text| {
+            editor
+                .upgrade()
+                .map_or_else(|| text.to_string(), |e| e.border_color(text))
+        });
+        self.show_status_indicator(StatusIndicator::compaction(self.ui.clone(), color));
+        self.ui().request_render(false);
+    }
+
+    /// `compaction_end`: the chat drawn again from the kept entries with the summary below them, or the error.
+    fn handle_compaction_end(&self, message: &serde_json::Value) {
+        self.is_compacting.set(false);
+        self.clear_status_indicator(Some(StatusKind::Compaction));
+        if message["aborted"] == true {
+            self.show_error("Compaction cancelled");
+        } else if let Some(summary) = message["summary"].as_str() {
+            let transcript = message["transcript"]
+                .as_array()
+                .cloned()
+                .unwrap_or_default();
+            self.chat_container.clear();
+            self.tool_rows.borrow_mut().clear();
+            self.bash_rows.borrow_mut().clear();
+            self.render_initial_messages(&transcript, false);
+            let tokens = group_digits(message["tokensBefore"].as_f64().unwrap_or(0.0));
+            let expanded = self.tool_output_expanded.get();
+            let row =
+                messages::CompactionSummary::new(summary, tokens, self.plan.hyperlinks, expanded);
+            self.compaction_rows.borrow_mut().push(row.clone());
+            self.chat_container.add_child(Rc::new(Spacer::new(1.0)));
+            self.chat_container.add_child(row);
+            *self.footer.stats.borrow_mut() = agent::stats_from_json(&message["stats"]);
+            self.footer.invalidate();
+        } else if let Some(error) = message["error"].as_str() {
+            self.show_error(error);
+        }
+        self.ui().request_render(false);
+    }
+
     /// `showTreeSelector(initialSelectedId)` over the worker's entries; the entry to select again comes from a
     /// summary prompt that was cancelled.
     fn show_tree_selector(&self, message: &serde_json::Value) {
@@ -3516,6 +3583,12 @@ impl Mode {
             )),
             Some("resume_declined") => self.not_ported("/resume"),
             Some("tree") => self.show_tree_selector(message),
+            Some("compaction_start") => self.handle_compaction_start(),
+            Some("compaction_end") => self.handle_compaction_end(message),
+            Some("compaction_declined") => {
+                self.handle_compaction_end(&serde_json::json!({}));
+                self.not_ported("/compact");
+            }
             Some("navigated") => self.handle_navigated(message),
             Some("navigate_failed") => self.show_error(message["error"].as_str().unwrap_or("")),
             Some("import_declined") => self.not_ported(&format!(
@@ -3832,6 +3905,9 @@ impl Mode {
         for row in self.bash_rows.borrow().iter() {
             row.set_expanded(expanded);
         }
+        for row in self.compaction_rows.borrow().iter() {
+            row.set_expanded(expanded);
+        }
         let state = if expanded { "expanded" } else { "collapsed" };
         self.show_status(&format!("Tool output: {state}"));
     }
@@ -3904,6 +3980,20 @@ impl Mode {
                         text("fullOutputPath"),
                         text("fullOutputError"),
                     );
+                    self.chat_container.add_child(row);
+                }
+                Some("compactionSummary") => {
+                    let tokens = group_digits(message["tokensBefore"].as_f64().unwrap_or(0.0));
+                    let summary = message["summary"].as_str().unwrap_or("");
+                    let expanded = self.tool_output_expanded.get();
+                    let row = messages::CompactionSummary::new(
+                        summary,
+                        tokens,
+                        self.plan.hyperlinks,
+                        expanded,
+                    );
+                    self.compaction_rows.borrow_mut().push(row.clone());
+                    self.chat_container.add_child(Rc::new(Spacer::new(1.0)));
                     self.chat_container.add_child(row);
                 }
                 Some("user") => {

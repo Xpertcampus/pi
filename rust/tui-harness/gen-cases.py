@@ -420,6 +420,14 @@ case("cmd-tree", [STARTED, "type first", "send enter", REPLY, "type second", "se
                   "snapshot labeled", "send ctrl+l", r"wait \[labeled\]", "snapshot labeled-only", "send ctrl+u",
                   r"wait \[user\]", "type second", "wait Type to search: second", "snapshot search", "send esc",
                   "wait not search: second", "send esc", "wait not Session Tree", *EXIT], size="100x50")
+# /compact: too small first, then "say hi" and a pasted message of about 20k tokens (`keepRecentTokens`), so the first
+# turn is summarized (one summary request) and the paste kept; the summary row, the billed notice, and a prompt after.
+BIG = " ".join(f"word{i % 100:02d}" for i in range(13700))
+case("cmd-compact", [STARTED, "type /compact", "send enter", "wait Nothing to compact", "snapshot small",
+                     "type say hi", "send enter", REPLY, "paste " + BIG, r"wait \[paste #", "send enter",
+                     "wait ↑200 ", "type /compact", "send enter",
+                     r"wait \[compaction\]", "quiet 300", "snapshot compacted", "type and again", "send enter",
+                     r"wait (?s:and again.*fake reply [0-9a-f]{12})", "snapshot reply", *EXIT], size="100x50")
 case("busy-reload", [STARTED, "type HOLD say hi", "send enter", "see fake reply", "type /reload", "send enter",
                      "see Wait for the current response", "send esc", "wait not Working", "snapshot waited", *EXIT])
 

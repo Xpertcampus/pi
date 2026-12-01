@@ -78,6 +78,9 @@ use super::config::{self, AppMode, Context, Model, Prepared, SessionTarget};
 use super::http;
 use super::tools;
 
+mod compaction;
+pub use compaction::{CompactError, Compacted};
+
 /// The run needs behavior this port does not have; run the original instead.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Unsupported(pub String);
@@ -536,20 +539,58 @@ impl SessionLog {
         out
     }
 
-    /// `buildSessionContext()` with no compaction (`open` declines it): the model-visible messages after context
-    /// edits, the thinking level and model the branch ends with, and whether it has a thinking level entry.
-    pub fn context(&self) -> SessionContext {
+    /// `buildContextEntries()`: the branch, or from its latest compaction that entry, the kept entries from
+    /// `firstKeptEntryId` (system messages left out) and every entry after the compaction.
+    pub fn context_entries(&self) -> Vec<&Value> {
         let path = self.branch();
+        let Some(c) = path.iter().rposition(|e| e["type"] == "compaction") else {
+            return path;
+        };
+        let first_kept = &path[c]["firstKeptEntryId"];
+        let mut entries = vec![path[c]];
+        let mut found = false;
+        for e in &path[..c] {
+            found |= e["id"] == *first_kept;
+            if found && !(e["type"] == "message" && e["message"]["role"] == "system") {
+                entries.push(e);
+            }
+        }
+        entries.extend(&path[c + 1..]);
+        entries
+    }
+
+    /// `buildSessionProjection()`: each context entry with the messages the model gets from it (none from an older
+    /// compaction, or from an entry a context edit omits).
+    pub fn projection(&self) -> Vec<(&Value, Vec<Value>)> {
+        let entries = self.context_entries();
+        let removed: Vec<&str> = (entries.iter())
+            .filter(|e| e["type"] == "context_edit")
+            .filter_map(|e| e["targetId"].as_str())
+            .collect();
+        (entries.iter().enumerate())
+            .map(|(i, e)| {
+                let omitted = (e["type"] == "compaction" && i > 0)
+                    || e["id"].as_str().is_some_and(|id| removed.contains(&id));
+                (
+                    *e,
+                    if omitted {
+                        Vec::new()
+                    } else {
+                        entry_messages(e)
+                    },
+                )
+            })
+            .collect()
+    }
+
+    /// `buildSessionContext()`: the model-visible messages after compaction and context edits, the thinking level
+    /// and model the branch ends with, and whether it has a thinking level entry.
+    pub fn context(&self) -> SessionContext {
         let mut context = SessionContext {
             thinking_level: "off".into(),
             ..SessionContext::default()
         };
-        let removed: Vec<&str> = path
-            .iter()
-            .filter(|e| e["type"] == "context_edit")
-            .filter_map(|e| e["targetId"].as_str())
-            .collect();
-        for entry in &path {
+        for entry in self.branch() {
             match entry["type"].as_str() {
                 Some("thinking_level_change") => {
                     context.thinking_level = entry["thinkingLevel"].as_str().unwrap_or("").into();
@@ -570,12 +611,13 @@ impl SessionLog {
                 }
                 _ => {}
             }
-            let messages = entry_messages(entry);
-            context.shown.extend(messages.iter().cloned());
-            if !entry["id"].as_str().is_some_and(|id| removed.contains(&id)) {
-                context.messages.extend(messages);
-            }
         }
+        context.shown = self
+            .context_entries()
+            .into_iter()
+            .flat_map(entry_messages)
+            .collect();
+        context.messages = self.projection().into_iter().flat_map(|(_, m)| m).collect();
         context
     }
 
@@ -604,12 +646,17 @@ impl SessionLog {
     /// `_appendEntry` of a `{type, id, parentId, timestamp, ...fields}` entry; a failed write
     /// leaves the log as it was.
     fn append(&mut self, kind: &str, fields: Value) -> std::io::Result<Value> {
+        self.append_at(kind, fields, ai::now_ms())
+    }
+
+    /// [`SessionLog::append`] with the entry's time given.
+    fn append_at(&mut self, kind: &str, fields: Value, now: u64) -> std::io::Result<Value> {
         let id = self.new_id();
         let mut entry = Map::new();
         entry.insert("type".into(), json!(kind));
         entry.insert("id".into(), json!(id));
         entry.insert("parentId".into(), json!(self.leaf));
-        entry.insert("timestamp".into(), json!(iso_timestamp(ai::now_ms())));
+        entry.insert("timestamp".into(), json!(iso_timestamp(now)));
         entry.extend(fields.as_object().cloned().unwrap_or_default());
         let entry = Value::Object(entry);
         self.entries.push(entry.clone());
@@ -723,6 +770,17 @@ impl SessionLog {
 /// `sessionEntryToContextMessages(entry)` of the entries `SessionLog::open` takes: a message entry's message, with
 /// missing content as the original fills it in.
 fn entry_messages(entry: &Value) -> Vec<Value> {
+    if entry["type"] == "compaction" {
+        let timestamp = entry["timestamp"].as_str().and_then(parse_iso_ms);
+        let summary = json!({"role": "compactionSummary", "summary": entry["summary"],
+            "tokensBefore": entry["tokensBefore"], "timestamp": timestamp});
+        return entry
+            .get("systemMessage")
+            .cloned()
+            .into_iter()
+            .chain([summary])
+            .collect();
+    }
     if entry["type"] != "message" {
         return Vec::new();
     }
@@ -817,10 +875,19 @@ pub fn bash_truncation_note(msg: &Value) -> String {
 /// `convertToLlm` for the roles the provider code does not take as they are: a `bashExecution` becomes a user
 /// message, or nothing for `!!`. Every other message passes unchanged.
 fn convert_to_llm(messages: &[Value]) -> std::borrow::Cow<'_, [Value]> {
-    if !messages.iter().any(|m| m["role"] == "bashExecution") {
+    if !messages.iter().any(|m| {
+        matches!(
+            m["role"].as_str(),
+            Some("bashExecution" | "compactionSummary")
+        )
+    }) {
         return std::borrow::Cow::Borrowed(messages);
     }
     let converted = messages.iter().filter_map(|m| {
+        if m["role"] == "compactionSummary" {
+            let text = format!("{COMPACTION_SUMMARY_PREFIX}{}{COMPACTION_SUMMARY_SUFFIX}", m["summary"].as_str().unwrap_or(""));
+            return Some(json!({"role": "user", "content": [{"type": "text", "text": text}], "timestamp": m["timestamp"]}));
+        }
         if m["role"] != "bashExecution" {
             return Some(m.clone());
         }
@@ -831,6 +898,10 @@ fn convert_to_llm(messages: &[Value]) -> std::borrow::Cow<'_, [Value]> {
     });
     std::borrow::Cow::Owned(converted.collect())
 }
+
+/// `COMPACTION_SUMMARY_PREFIX` and `COMPACTION_SUMMARY_SUFFIX` of `core/messages.ts`.
+const COMPACTION_SUMMARY_PREFIX: &str = "The conversation history before this point was compacted into the following summary:\n\n<summary>\n";
+const COMPACTION_SUMMARY_SUFFIX: &str = "\n</summary>";
 
 /// `estimateTokens` of `core/compaction/compaction.ts`: characters (UTF-16 units) / 4.
 fn estimate_tokens(message: &Value) -> f64 {
@@ -861,6 +932,7 @@ fn estimate_tokens(message: &Value) -> f64 {
         // `!!` output is excluded from the model context.
         Some("bashExecution") if message["excludeFromContext"] == true => 0.0,
         Some("bashExecution") => len(&message["command"]) + len(&message["output"]),
+        Some("branchSummary" | "compactionSummary") => len(&message["summary"]),
         Some("assistant") => message["content"]
             .as_array()
             .into_iter()
@@ -1128,8 +1200,30 @@ impl<'a> Session<'a> {
             context_tokens: self.projected_tokens(),
             ..FooterStats::default()
         };
+        // `getContextUsage()`: unknown after a compaction until a response after it.
+        let branch = self.log.branch();
+        if let Some(c) = branch.iter().rposition(|e| e["type"] == "compaction")
+            && !branch[c + 1..].iter().any(|e| {
+                e["type"] == "message" && last_usage(std::slice::from_ref(&e["message"])).is_some()
+            })
+        {
+            stats.context_tokens = f64::NAN;
+        }
         let num = |u: &Value, k: &str| u[k].as_f64().unwrap_or(0.0);
         for entry in &self.log.entries {
+            if matches!(
+                entry["type"].as_str(),
+                Some("compaction" | "branch_summary")
+            ) && entry["usage"].is_object()
+            {
+                let usage = &entry["usage"];
+                stats.input += num(usage, "input");
+                stats.output += num(usage, "output");
+                stats.cache_read += num(usage, "cacheRead");
+                stats.cache_write += num(usage, "cacheWrite");
+                stats.cost += num(&usage["cost"], "total");
+                continue;
+            }
             let message = &entry["message"];
             let role = message["role"].as_str();
             let usage = &message["usage"];
@@ -1885,6 +1979,29 @@ fn prompts(prepared: &Prepared, cwd: &Path) -> Result<Vec<String>, Unsupported> 
 }
 
 /// `new Date(ms).toISOString()`.
+/// `new Date(iso).getTime()` for the `YYYY-MM-DDTHH:MM:SS(.sss)Z` timestamps pi writes.
+/// shortcut: other `Date.parse` formats give `None` (the original then gets NaN).
+pub fn parse_iso_ms(text: &str) -> Option<f64> {
+    let b = text.as_bytes();
+    let num = |r: std::ops::Range<usize>| -> Option<i64> { text.get(r)?.parse().ok() };
+    if b.len() < 20 || b[4] != b'-' || b[7] != b'-' || b[10] != b'T' || !text.ends_with('Z') {
+        return None;
+    }
+    let (y, m, d) = (num(0..4)?, num(5..7)?, num(8..10)?);
+    let (h, min, s) = (num(11..13)?, num(14..16)?, num(17..19)?);
+    let ms = match &text[19..text.len() - 1] {
+        "" => 0,
+        frac => frac.strip_prefix('.')?.get(..3)?.parse().ok()?,
+    };
+    // Howard Hinnant's days_from_civil.
+    let y = if m <= 2 { y - 1 } else { y };
+    let era = y.div_euclid(400);
+    let yoe = y - era * 400;
+    let doy = (153 * (if m > 2 { m - 3 } else { m + 9 }) + 2) / 5 + d - 1;
+    let days = era * 146_097 + yoe * 365 + yoe / 4 - yoe / 100 + doy - 719_468;
+    Some((((days * 24 + h) * 60 + min) * 60 + s) as f64 * 1000.0 + ms as f64)
+}
+
 pub fn iso_timestamp(ms: u64) -> String {
     let days = (ms / 86_400_000) as i64;
     let rem = ms % 86_400_000;

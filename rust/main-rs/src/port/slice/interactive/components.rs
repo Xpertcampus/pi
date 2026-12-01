@@ -345,7 +345,7 @@ impl Component for Footer {
         let stats = self.stats.borrow();
         // getContextUsage(): no usage for a model without a context window.
         let context_window = d.context_window.get();
-        let context_percent_value = if context_window > 0.0 {
+        let context_percent_value = if context_window > 0.0 && !stats.context_tokens.is_nan() {
             stats.context_tokens / context_window * 100.0
         } else {
             0.0
@@ -372,11 +372,15 @@ impl Component for Footer {
             stats_parts.push(format!("${}", to_fixed(stats.cost, 3)));
         }
         let auto = if d.auto_compact { " (auto)" } else { "" };
-        let display = format!(
-            "{}%/{}{auto}",
-            to_fixed(context_percent_value, 1),
-            format_tokens(context_window)
-        );
+        let display = if stats.context_tokens.is_nan() && context_window > 0.0 {
+            format!("?/{}{auto}", format_tokens(context_window))
+        } else {
+            format!(
+                "{}%/{}{auto}",
+                to_fixed(context_percent_value, 1),
+                format_tokens(context_window)
+            )
+        };
         stats_parts.push(if context_percent_value > 90.0 {
             t.fg("error", &display)
         } else if context_percent_value > 70.0 {

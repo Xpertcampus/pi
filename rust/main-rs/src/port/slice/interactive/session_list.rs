@@ -23,28 +23,7 @@ pub struct SessionInfo {
     pub all_messages_text: String,
 }
 
-/// `new Date(iso).getTime()` for the `YYYY-MM-DDTHH:MM:SS(.sss)Z` timestamps pi writes.
-/// shortcut: other `Date.parse` formats give `None` (the original then falls back as for an invalid date).
-pub(super) fn parse_iso_ms(text: &str) -> Option<f64> {
-    let b = text.as_bytes();
-    let num = |r: std::ops::Range<usize>| -> Option<i64> { text.get(r)?.parse().ok() };
-    if b.len() < 20 || b[4] != b'-' || b[7] != b'-' || b[10] != b'T' || !text.ends_with('Z') {
-        return None;
-    }
-    let (y, m, d) = (num(0..4)?, num(5..7)?, num(8..10)?);
-    let (h, min, s) = (num(11..13)?, num(14..16)?, num(17..19)?);
-    let ms = match &text[19..text.len() - 1] {
-        "" => 0,
-        frac => frac.strip_prefix('.')?.get(..3)?.parse().ok()?,
-    };
-    // Howard Hinnant's days_from_civil.
-    let y = if m <= 2 { y - 1 } else { y };
-    let era = y.div_euclid(400);
-    let yoe = y - era * 400;
-    let doy = (153 * (if m > 2 { m - 3 } else { m + 9 }) + 2) / 5 + d - 1;
-    let days = era * 146_097 + yoe * 365 + yoe / 4 - yoe / 100 + doy - 719_468;
-    Some((((days * 24 + h) * 60 + min) * 60 + s) as f64 * 1000.0 + ms as f64)
-}
+use super::super::session::parse_iso_ms;
 
 /// `extractTextContent(message)`: a string, or the text blocks joined with spaces.
 fn text_content(content: &Value) -> String {

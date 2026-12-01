@@ -57,6 +57,9 @@ pub enum Request {
     ForkMessages,
     /// The branch's messages as `rebuildChatFromMessages` draws them: answered with `reloaded`.
     Reload,
+    /// `compact(customInstructions)`: `compaction_start`, then `compaction_end` (the result with the kept transcript, an
+    /// `error`, or `aborted`) or `compaction_declined` (not ported; nothing was sent).
+    Compact(Option<String>),
     /// `getTree()`'s entries and `getLeafId()`: answered with `tree`.
     Tree,
     /// `navigateTree(id)` without a summary: answered with `navigated` (the branch's transcript, and a user message's
@@ -142,7 +145,8 @@ pub fn stats_from_json(v: &Value) -> FooterStats {
         cache_write: n("cacheWrite"),
         cost: n("cost"),
         latest_cache_hit_rate: v["latestCacheHitRate"].as_f64(),
-        context_tokens: n("contextTokens"),
+        // NaN (unknown, after a compaction) arrives as null.
+        context_tokens: v["contextTokens"].as_f64().unwrap_or(f64::NAN),
     }
 }
 
@@ -681,6 +685,31 @@ fn work(
                         reply
                     }
                     Err(Unsupported(why)) => json!({"type": "resume_declined", "why": why}),
+                });
+                continue;
+            }
+            Request::Compact(custom) => {
+                send(json!({"type": "compaction_start"}));
+                send(match session.compact(custom.as_deref()) {
+                    Ok(done) => {
+                        // The context entries after the compaction entry, as the UI draws them above the summary.
+                        let shown = session.log.context().shown;
+                        let at = shown
+                            .iter()
+                            .position(|m| m["role"] == "compactionSummary")
+                            .map_or(0, |i| i + 1);
+                        json!({"type": "compaction_end", "summary": done.summary, "tokensBefore": done.tokens_before,
+                            "transcript": shown[at..], "stats": stats_json(&session.footer_stats())})
+                    }
+                    Err(session::CompactError::Cancelled) => {
+                        json!({"type": "compaction_end", "aborted": true})
+                    }
+                    Err(session::CompactError::Failed(e)) => {
+                        json!({"type": "compaction_end", "error": format!("Compaction failed: {e}")})
+                    }
+                    Err(session::CompactError::Unsupported(Unsupported(why))) => {
+                        json!({"type": "compaction_declined", "why": why})
+                    }
                 });
                 continue;
             }

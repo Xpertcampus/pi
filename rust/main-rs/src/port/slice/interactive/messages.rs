@@ -3,11 +3,11 @@
 //! (`components/status-indicator.ts`, `components/countdown-timer.ts`) and the Markdown theme
 //! (`theme/theme.ts` `getMarkdownTheme`, `highlightCode`).
 
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
 use serde_json::Value;
-use tui_rs::components::{Loader, Spacer, Text};
+use tui_rs::components::{BgBox, Loader, Spacer, Text};
 use tui_rs::markdown::{self as md, Markdown};
 use tui_rs::runtime::{self, Interval};
 use tui_rs::tui::{Component, ComponentRef, Container, TuiRef};
@@ -166,6 +166,86 @@ impl Component for UserMessage {
 
     fn invalidate(&self) {
         self.container.invalidate();
+    }
+}
+
+// ---- CompactionSummaryMessageComponent ----
+
+/// `CompactionSummaryMessageComponent`: on the custom message background, how many tokens the summary replaced,
+/// and with Ctrl+O the summary itself.
+/// shortcut: no markdown transformers, and no click that expands it (`MouseRegion`).
+pub struct CompactionSummary {
+    boxed: BgBox,
+    summary: String,
+    /// `tokensBefore.toLocaleString()`.
+    tokens: String,
+    hyperlinks: bool,
+    expanded: Cell<bool>,
+}
+
+impl CompactionSummary {
+    pub fn new(
+        summary: &str,
+        tokens: String,
+        hyperlinks: bool,
+        expanded: bool,
+    ) -> Rc<CompactionSummary> {
+        let bg: tui_rs::components::BgFn =
+            Rc::new(|t: &str| theme::theme().bg("customMessageBg", t));
+        let component = Rc::new(CompactionSummary {
+            boxed: BgBox::new(OUTPUT_PAD, 1.0, Some(bg)),
+            summary: summary.to_string(),
+            tokens,
+            hyperlinks,
+            expanded: Cell::new(expanded),
+        });
+        component.update();
+        component
+    }
+
+    pub fn set_expanded(&self, expanded: bool) {
+        self.expanded.set(expanded);
+        self.update();
+    }
+
+    fn update(&self) {
+        let t = theme::theme();
+        self.boxed.clear();
+        let label = t.fg("customMessageLabel", "\x1b[1m[compaction]\x1b[22m");
+        self.boxed.add_child(Rc::new(Text::new(&label, 0.0, 0.0)));
+        self.boxed.add_child(Rc::new(Spacer::new(1.0)));
+        let tokens = &self.tokens;
+        if self.expanded.get() {
+            let style = md::TextStyle {
+                color: fg("customMessageText"),
+                ..md::TextStyle::default()
+            };
+            self.boxed.add_child(Rc::new(Markdown::new(
+                &format!("**Compacted from {tokens} tokens**\n\n{}", self.summary),
+                0.0,
+                0.0,
+                markdown_theme(),
+                Some(style),
+                markdown_options(false, self.hyperlinks),
+            )));
+        } else {
+            let text = t.fg(
+                "customMessageText",
+                &format!("Compacted from {tokens} tokens ("),
+            ) + &t.fg("dim", &key_text("app.tools.expand"))
+                + &t.fg("customMessageText", " to expand)");
+            self.boxed.add_child(Rc::new(Text::new(&text, 0.0, 0.0)));
+        }
+    }
+}
+
+impl Component for CompactionSummary {
+    fn render(&self, width: f64) -> Vec<String> {
+        self.boxed.render(width)
+    }
+
+    fn invalidate(&self) {
+        self.update();
     }
 }
 
@@ -330,6 +410,7 @@ impl Component for AssistantMessage {
 pub enum StatusKind {
     Working,
     Retry,
+    Compaction,
 }
 
 /// `StatusIndicator`: a `Loader` of a kind, drawn in the editor's top border.
@@ -350,6 +431,20 @@ impl StatusIndicator {
         Rc::new(StatusIndicator {
             kind: StatusKind::Working,
             loader: Loader::new(Some(ui), move |t| spinner(t), move |t| color(t), message),
+            countdown: RefCell::new(None),
+        })
+    }
+
+    /// `CompactionStatusIndicator(ui, "manual", colorFn)`.
+    pub fn compaction(ui: TuiRef, color: Rc<dyn Fn(&str) -> String>) -> Rc<StatusIndicator> {
+        let spinner = color.clone();
+        let message = format!(
+            "Compacting context... ({} to cancel)",
+            key_text("app.interrupt")
+        );
+        Rc::new(StatusIndicator {
+            kind: StatusKind::Compaction,
+            loader: Loader::new(Some(ui), move |t| spinner(t), move |t| color(t), &message),
             countdown: RefCell::new(None),
         })
     }
