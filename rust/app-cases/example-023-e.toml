@@ -1,0 +1,4 @@
+bin.name = "pi"
+args = ["-e", "~/.pi/agent/extensions/gondolin"]
+status.code = 1
+fs.sandbox = true

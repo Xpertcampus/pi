@@ -1,0 +1,4 @@
+bin.name = "pi"
+args = ["install", "👨‍👩‍👧 family"]
+status.code = 1
+fs.sandbox = true

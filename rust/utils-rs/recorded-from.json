@@ -1,0 +1,19 @@
+{
+  "unit": "packages/tui/src/utils.ts",
+  "files": 1,
+  "fingerprint": "f99bb91f50e0d389",
+  "cases": 19279,
+  "cases_hash": "0c1c0d7afdfc6e71",
+  "coverage": {
+    "lines": 1409,
+    "reached": 1375,
+    "files": [
+      {
+        "file": "packages/tui/src/utils.ts",
+        "lines": 1409,
+        "reached": 1375,
+        "missed": "11-12, 18-19, 77-78, 414-415, 871-885, 1249-1252, 1254-1257, 1346-1348"
+      }
+    ]
+  }
+}

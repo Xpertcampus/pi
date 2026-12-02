@@ -1,0 +1,7 @@
+bin.name = "pi"
+args = ["-p", "--no-session", "--model", "héllo wörld", "hi"]
+env.add.MY_KEY = "sk-ant-my-key"
+env.add.PI_CODING_AGENT_DIR = "agent"
+status.code = 1
+fs.sandbox = true
+fs.base = "trap-105-p.in"

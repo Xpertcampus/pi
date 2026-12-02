@@ -1,0 +1,61 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/ramakrishna/Developer/pi",
+  "unit": "packages/mcp/src/naming.ts",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "naming-rs",
+  "exports": [
+    {
+      "name": "mcpNamespace",
+      "file": "packages/mcp/src/naming.ts",
+      "line": 33,
+      "params": [
+        {
+          "name": "server",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "mcpServerSummary",
+      "file": "packages/mcp/src/naming.ts",
+      "line": 41,
+      "params": [
+        {
+          "name": "description",
+          "ts_type": "string | undefined",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "instructions",
+          "ts_type": "string | undefined",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "createMcpToolName",
+      "file": "packages/mcp/src/naming.ts",
+      "line": 18,
+      "reason": "takes or returns a function"
+    }
+  ]
+}

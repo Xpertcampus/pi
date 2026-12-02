@@ -1,0 +1,26 @@
+args = [
+  "--model",
+  "fake/fake-1",
+  "--no-session",
+  "--tui-mode",
+  "regular",
+]
+size = "100x50"
+steps = [
+  "wait fake-1$",
+  "type TOOL:bash {\"command\": \"sleep 2\"}",
+  "send enter",
+  "see \\$ sleep 2",
+  "type !echo meanwhile",
+  "send enter",
+  "see \\$ echo meanwhile",
+  "wait tool said \\d+ chars",
+  "snapshot pending",
+  "type what ran",
+  "send enter",
+  "wait what ran(?s:.*)fake reply [0-9a-f]{12}",
+  "snapshot reply",
+  "send ctrl+c ctrl+c",
+  "expect-exit 0",
+  "snapshot exit",
+]

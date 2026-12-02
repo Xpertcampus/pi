@@ -1,0 +1,4 @@
+bin.name = "pi"
+args = ["--mode", "日本語", "--no-session"]
+status.code = 1
+fs.sandbox = true

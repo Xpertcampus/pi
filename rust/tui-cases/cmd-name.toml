@@ -1,0 +1,23 @@
+args = ["--model", "fake/fake-1", "--no-session"]
+steps = [
+  "wait fake-1$",
+  "type /name",
+  "send enter",
+  "wait Usage: /name",
+  "snapshot usage",
+  "type /name   my work  ",
+  "send enter",
+  "wait Session name set: my work",
+  "snapshot set",
+  "type /name",
+  "send enter",
+  "wait Session name: my work",
+  "snapshot shown",
+  "paste /name first\nsecond",
+  "send enter",
+  "wait Session name set: first second",
+  "snapshot normalized",
+  "send ctrl+c ctrl+c",
+  "expect-exit 0",
+  "snapshot exit",
+]

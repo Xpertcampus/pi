@@ -1,0 +1,315 @@
+# snapshot delivery
+size 140x50
+active normal
+cursor 36 141 hidden
+modes bracketed-paste
+title π - proj
+text
+  1|
+  2| ▀▀█  v<VERSION>                                                                                                                                
+  3| █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more                                                       
+  4| Press ctrl+o to show full startup help and loaded resources.                                                                               
+  5|                                                                                                                                            
+  6| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.                                                      
+  7|
+  8|
+  9| Warning: fd not found. Offline mode enabled, skipping download.                                                                            
+ 10| Warning: ripgrep not found. Offline mode enabled, skipping download.                                                                       
+ 11|
+ 12|                                                                                                                                            
+ 13| say hi                                                                                                                                     
+ 14|                                                                                                                                            
+ 15|
+ 16| fake reply 31eb78404125                                                                                                                    
+ 17|
+ 18|────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 19|
+ 20| Bug report                                                                                                                                 
+ 21|
+ 22| Description: wrong output                                                                                                                  
+ 23| Transcript: not included                                                                                                                   
+ 24| Summary: written by Fake 1                                                                                                                 
+ 25|                                                                                                                                            
+ 26| Upload sends the report to radius.pi.dev. Export writes a zip archive to the current directory instead.                                    
+ 27|
+ 28| → Upload Report                                                                                                                            
+ 29|   Export as Zip                                                                                                                            
+ 30|   Cancel                                                                                                                                   
+ 31|
+ 32| ↑↓ navigate  enter select  escape/ctrl+c cancel                                                                                            
+ 33|
+ 34|────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 35|~/proj
+ 36|↑100 ↓5 0.1%/128k (auto)                                                                                                              fake-1
+ 37|
+ 38|
+ 39|
+ 40|
+ 41|
+ 42|
+ 43|
+ 44|
+ 45|
+ 46|
+ 47|
+ 48|
+ 49|
+ 50|
+attrs
+2: 1-1 fg=p174 bg=p67; 2-3 fg=p174; 6-11 fg=p244
+3: 1-2 fg=p67; 4-4 fg=p179; 6-11 fg=p244; 12-24 fg=p247; 25-37 fg=p244; 38-51 fg=p247; 52-52 fg=p244; 53-64 fg=p247; 65-65 fg=p244; 66-73 fg=p247; 74-79 fg=p244; 80-84 fg=p247
+4: 1-60 fg=p244
+6: 1-85 fg=p244
+9: 1-63 fg=p142
+10: 1-68 fg=p142
+12: 0-139 bg=p17
+13: 0-139 bg=p17
+14: 0-139 bg=p17
+18: 0-139 fg=p69
+20: 1-10 fg=p170 bold
+28: 1-15 fg=p170
+32: 1-2 fg=p244; 3-11 fg=p247; 14-18 fg=p244; 19-25 fg=p247; 28-40 fg=p244; 41-47 fg=p247
+34: 0-139 fg=p69
+35: 0-5 fg=p244
+36: 0-139 fg=p244
+scrollback 0
+# snapshot exported
+size 140x50
+active normal
+cursor 22 1 hidden
+modes bracketed-paste
+title π - proj
+text
+  1|
+  2| ▀▀█  v<VERSION>                                                                                                                                
+  3| █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more                                                       
+  4| Press ctrl+o to show full startup help and loaded resources.                                                                               
+  5|                                                                                                                                            
+  6| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.                                                      
+  7|
+  8|
+  9| Warning: fd not found. Offline mode enabled, skipping download.                                                                            
+ 10| Warning: ripgrep not found. Offline mode enabled, skipping download.                                                                       
+ 11|
+ 12|                                                                                                                                            
+ 13| say hi                                                                                                                                     
+ 14|                                                                                                                                            
+ 15|
+ 16| fake reply 31eb78404125                                                                                                                    
+ 17|
+ 18| Bug report exported to: <RUN>/home/proj/pi-bug-report-<UUID>.zip                               
+ 19| Report ID: <UUID>                                                                                            
+ 20|
+ 21|────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 22|                                                                                                                                            
+ 23|────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 24|~/proj
+ 25|↑100 ↓5 0.1%/128k (auto)                                                                                                              fake-1
+ 26|
+ 27|
+ 28|
+ 29|
+ 30|
+ 31|
+ 32|
+ 33|
+ 34|
+ 35|
+ 36|
+ 37|
+ 38|
+ 39|
+ 40|
+ 41|
+ 42|
+ 43|
+ 44|
+ 45|
+ 46|
+ 47|
+ 48|
+ 49|
+ 50|
+attrs
+2: 1-1 fg=p174 bg=p67; 2-3 fg=p174; 6-11 fg=p244
+3: 1-2 fg=p67; 4-4 fg=p179; 6-11 fg=p244; 12-24 fg=p247; 25-37 fg=p244; 38-51 fg=p247; 52-52 fg=p244; 53-64 fg=p247; 65-65 fg=p244; 66-73 fg=p247; 74-79 fg=p244; 80-84 fg=p247
+4: 1-60 fg=p244
+6: 1-85 fg=p244
+9: 1-63 fg=p142
+10: 1-68 fg=p142
+12: 0-139 bg=p17
+13: 0-139 bg=p17
+14: 0-139 bg=p17
+18: 1-139 fg=p244
+19: 1-47 fg=p244
+21: 0-139 fg=p242
+22: 0-0 inverse
+23: 0-139 fg=p242
+24: 0-5 fg=p244
+25: 0-139 fg=p244
+scrollback 0
+# snapshot check
+size 140x50
+active normal
+cursor 33 1 hidden
+modes bracketed-paste
+title π - proj
+text
+  1|
+  2| ▀▀█  v<VERSION>                                                                                                                                
+  3| █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more                                                       
+  4| Press ctrl+o to show full startup help and loaded resources.                                                                               
+  5|                                                                                                                                            
+  6| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.                                                      
+  7|
+  8|
+  9| Warning: fd not found. Offline mode enabled, skipping download.                                                                            
+ 10| Warning: ripgrep not found. Offline mode enabled, skipping download.                                                                       
+ 11|
+ 12|                                                                                                                                            
+ 13| say hi                                                                                                                                     
+ 14|                                                                                                                                            
+ 15|
+ 16| fake reply 31eb78404125                                                                                                                    
+ 17|
+ 18| Bug report exported to: <RUN>/home/proj/pi-bug-report-<UUID>.zip                               
+ 19| Report ID: <UUID>                                                                                            
+ 20|
+ 21|────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 22| $ python3 check.py                                                                                                                         
+ 23|                                                                                                                                            
+ 24| [('report.json', 8, 2048), ('diagnostics.json', 8, 2048), ('summary.md', 8, 2048)]                                                         
+ 25| report.json 108 8ca384bb6df1                                                                                                               
+ 26| diagnostics.json 8 f9c5685cb6ae                                                                                                            
+ 27| summary.md 1 3ec41ebffc51                                                                                                                  
+ 28| done-2                                                                                                                                     
+ 29|                                                                                                                                            
+ 30|────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 31|
+ 32|────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 33|                                                                                                                                            
+ 34|────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 35|~/proj
+ 36|↑100 ↓5 0.1%/128k (auto)                                                                                                              fake-1
+ 37|
+ 38|
+ 39|
+ 40|
+ 41|
+ 42|
+ 43|
+ 44|
+ 45|
+ 46|
+ 47|
+ 48|
+ 49|
+ 50|
+attrs
+2: 1-1 fg=p174 bg=p67; 2-3 fg=p174; 6-11 fg=p244
+3: 1-2 fg=p67; 4-4 fg=p179; 6-11 fg=p244; 12-24 fg=p247; 25-37 fg=p244; 38-51 fg=p247; 52-52 fg=p244; 53-64 fg=p247; 65-65 fg=p244; 66-73 fg=p247; 74-79 fg=p244; 80-84 fg=p247
+4: 1-60 fg=p244
+6: 1-85 fg=p244
+9: 1-63 fg=p142
+10: 1-68 fg=p142
+12: 0-139 bg=p17
+13: 0-139 bg=p17
+14: 0-139 bg=p17
+18: 1-139 fg=p244
+19: 1-47 fg=p244
+21: 0-139 fg=p34
+22: 1-18 fg=p34 bold
+24: 1-82 fg=p247
+25: 1-28 fg=p247
+26: 1-31 fg=p247
+27: 1-25 fg=p247
+28: 1-6 fg=p247
+30: 0-139 fg=p34
+32: 0-139 fg=p242
+33: 0-0 inverse
+34: 0-139 fg=p242
+35: 0-5 fg=p244
+36: 0-139 fg=p244
+scrollback 0
+# snapshot exit
+size 140x50
+active normal
+cursor 38 1 visible
+modes 
+title π - proj
+text
+  1|
+  2| ▀▀█  v<VERSION>                                                                                                                                
+  3| █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more                                                       
+  4| Press ctrl+o to show full startup help and loaded resources.                                                                               
+  5|                                                                                                                                            
+  6| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.                                                      
+  7|
+  8|
+  9| Warning: fd not found. Offline mode enabled, skipping download.                                                                            
+ 10| Warning: ripgrep not found. Offline mode enabled, skipping download.                                                                       
+ 11|
+ 12|                                                                                                                                            
+ 13| say hi                                                                                                                                     
+ 14|                                                                                                                                            
+ 15|
+ 16| fake reply 31eb78404125                                                                                                                    
+ 17|
+ 18| Bug report exported to: <RUN>/home/proj/pi-bug-report-<UUID>.zip                               
+ 19| Report ID: <UUID>                                                                                            
+ 20|
+ 21|────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 22| $ python3 check.py                                                                                                                         
+ 23|                                                                                                                                            
+ 24| [('report.json', 8, 2048), ('diagnostics.json', 8, 2048), ('summary.md', 8, 2048)]                                                         
+ 25| report.json 108 8ca384bb6df1                                                                                                               
+ 26| diagnostics.json 8 f9c5685cb6ae                                                                                                            
+ 27| summary.md 1 3ec41ebffc51                                                                                                                  
+ 28| done-2                                                                                                                                     
+ 29|                                                                                                                                            
+ 30|────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 31|
+ 32|────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 33|                                                                                                                                            
+ 34|────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 35|~/proj
+ 36|↑100 ↓5 0.1%/128k (auto)                                                                                                              fake-1
+ 37|
+ 38|
+ 39|
+ 40|
+ 41|
+ 42|
+ 43|
+ 44|
+ 45|
+ 46|
+ 47|
+ 48|
+ 49|
+ 50|
+attrs
+2: 1-1 fg=p174 bg=p67; 2-3 fg=p174; 6-11 fg=p244
+3: 1-2 fg=p67; 4-4 fg=p179; 6-11 fg=p244; 12-24 fg=p247; 25-37 fg=p244; 38-51 fg=p247; 52-52 fg=p244; 53-64 fg=p247; 65-65 fg=p244; 66-73 fg=p247; 74-79 fg=p244; 80-84 fg=p247
+4: 1-60 fg=p244
+6: 1-85 fg=p244
+9: 1-63 fg=p142
+10: 1-68 fg=p142
+12: 0-139 bg=p17
+13: 0-139 bg=p17
+14: 0-139 bg=p17
+18: 1-139 fg=p244
+19: 1-47 fg=p244
+21: 0-139 fg=p34
+22: 1-18 fg=p34 bold
+24: 1-82 fg=p247
+25: 1-28 fg=p247
+26: 1-31 fg=p247
+27: 1-25 fg=p247
+28: 1-6 fg=p247
+30: 0-139 fg=p34
+32: 0-139 fg=p242
+34: 0-139 fg=p242
+35: 0-5 fg=p244
+36: 0-139 fg=p244
+scrollback 0

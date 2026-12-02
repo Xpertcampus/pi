@@ -1,0 +1,36 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/ramakrishna/Developer/pi",
+  "unit": "rust/autocomplete-wrap/wrap.ts",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "autocomplete-rs",
+  "exports": [
+    {
+      "name": "autocomplete",
+      "file": "rust/autocomplete-wrap/wrap.ts",
+      "line": 79,
+      "params": [
+        {
+          "name": "setup",
+          "ts_type": "Setup",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "ops",
+          "ts_type": "(| {\n\t\t\treadonly op: \"getSuggestions\";\n\t\t\treadonly lines: string[];\n\t\t\treadonly line: number;\n\t\t\treadonly col: number;\n\t\t\treadonly force?: boolean;\n\t\t\treadonly abort?: \"before\" | number;\n\t  }\n\t| {\n\t\t\treadonly op: \"applyCompletion\";\n\t\t\treadonly lines: string[];\n\t\t\treadonly line: number;\n\t\t\treadonly col: number;\n\t\t\treadonly item: AutocompleteItem;\n\t\t\treadonly prefix: string;\n\t  }\n\t| { readonly op: \"shouldTriggerFileCompletion\"; readonly lines: string[]; readonly line: number; readonly col: number })[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "Promise<unknown[][]>",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

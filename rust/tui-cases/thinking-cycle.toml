@@ -1,0 +1,26 @@
+args = [
+  "--model",
+  "fake/fake-1",
+  "--no-session",
+  "--model",
+  "fake/fake-2",
+]
+steps = [
+  "wait fake-2",
+  "snapshot startup",
+  "send shift+tab",
+  "wait Thinking level:",
+  "snapshot first",
+  "send shift+tab",
+  "quiet 300",
+  "send shift+tab",
+  "quiet 300",
+  "snapshot third",
+  "type say hi",
+  "send enter",
+  "wait fake reply [0-9a-f]{12}",
+  "snapshot reply",
+  "send ctrl+c ctrl+c",
+  "expect-exit 0",
+  "snapshot exit",
+]

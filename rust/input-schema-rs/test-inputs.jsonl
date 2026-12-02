@@ -1,0 +1,4 @@
+{"fn":"normalizeMcpInputSchema","args":[{}]}
+{"fn":"normalizeMcpInputSchema","args":[{"type":"object"}]}
+{"fn":"normalizeMcpInputSchema","args":[{"type":"object","properties":{"query":{"type":"string"}},"required":["query"],"additionalProperties":false}]}
+{"fn":"normalizeMcpInputSchema","args":[{"properties":{"a":{}},"$defs":{"x":{}}}]}

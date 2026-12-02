@@ -1,0 +1,800 @@
+# snapshot tree
+size 100x50
+active alternate
+cursor 38 19 hidden
+modes bracketed-paste mouse=any mouse-encoding=SGR focus-events no-autowrap
+title π - proj
+text
+  1|
+  2| ▀▀█  v<VERSION>                                                                                        
+  3| █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more               
+  4| Press ctrl+o to show full startup help and loaded resources.                                       
+  5|                                                                                                    
+  6| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+  7|
+  8|
+  9| Warning: fd not found. Offline mode enabled, skipping download.                                    
+ 10| Warning: ripgrep not found. Offline mode enabled, skipping download.                               
+ 11|
+ 12|                                                                                                    
+ 13| first                                                                                              
+ 14|                                                                                                    
+ 15|
+ 16| fake reply e4bc44a422aa                                                                            
+ 17|
+ 18|                                                                                                    
+ 19| second                                                                                             
+ 20|                                                                                                    
+ 21|
+ 22| fake reply 373ded859632                                                                            
+ 23|
+ 24|
+ 25|
+ 26|
+ 27|
+ 28|
+ 29|
+ 30|
+ 31|
+ 32|
+ 33|
+ 34|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 35|   Session Tree                                                                                     
+ 36|  ↑/↓ move · ←/→ page · option+←/→ branch · ctrl+x copy · shift+l label · shift+t label time
+ 37|  filters ctrl+d/t/u/l/a · cycle ctrl+o/shift+ctrl+o
+ 38|  Type to search:  
+ 39|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 40|
+ 41|  • [system]
+ 42|  • user: first
+ 43|  • assistant: fake reply e4bc44a422aa
+ 44|  • user: second
+ 45|› • assistant: fake reply 373ded859632
+ 46|  (5/5)
+ 47|
+ 48|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 49|~/proj
+ 50|↑200 ↓10 0.1%/128k (auto)                                                                     fake-1
+attrs
+2: 1-1 fg=p174 bg=p67; 2-3 fg=p174; 6-11 fg=p244
+3: 1-2 fg=p67; 4-4 fg=p179; 6-11 fg=p244; 12-24 fg=p247; 25-37 fg=p244; 38-51 fg=p247; 52-52 fg=p244; 53-64 fg=p247; 65-65 fg=p244; 66-73 fg=p247; 74-79 fg=p244; 80-84 fg=p247
+4: 1-60 fg=p244
+6: 1-85 fg=p244
+9: 1-63 fg=p142
+10: 1-68 fg=p142
+12: 0-99 bg=p17
+13: 0-99 bg=p17
+14: 0-99 bg=p17
+18: 0-99 bg=p17
+19: 0-99 bg=p17
+20: 0-99 bg=p17
+34: 0-99 fg=p69
+35: 1-14 bold
+36: 0-91 fg=p247
+37: 0-51 fg=p247
+38: 2-16 fg=p247; 18-18 inverse
+39: 0-99 fg=p69
+41: 2-3 fg=p170; 4-11 fg=p244
+42: 2-9 fg=p170
+43: 2-3 fg=p170; 4-14 fg=p34
+44: 2-9 fg=p170
+45: 0-3 fg=p170 bg=p17; 4-14 fg=p34 bg=p17 bold; 15-37 bg=p17 bold
+46: 0-6 fg=p247
+48: 0-99 fg=p69
+49: 0-5 fg=p244
+50: 0-99 fg=p244
+# snapshot prompt
+size 100x50
+active alternate
+cursor 46 101 hidden
+modes bracketed-paste mouse=any mouse-encoding=SGR focus-events no-autowrap
+title π - proj
+text
+  1|
+  2| ▀▀█  v<VERSION>                                                                                        
+  3| █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more               
+  4| Press ctrl+o to show full startup help and loaded resources.                                       
+  5|                                                                                                    
+  6| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+  7|
+  8|
+  9| Warning: fd not found. Offline mode enabled, skipping download.                                    
+ 10| Warning: ripgrep not found. Offline mode enabled, skipping download.                               
+ 11|
+ 12|                                                                                                    
+ 13| first                                                                                              
+ 14|                                                                                                    
+ 15|
+ 16| fake reply e4bc44a422aa                                                                            
+ 17|
+ 18|                                                                                                    
+ 19| second                                                                                             
+ 20|                                                                                                    
+ 21|
+ 22| fake reply 373ded859632                                                                            
+ 23|
+ 24| Already at this point                                                                              
+ 25|
+ 26|
+ 27|
+ 28|
+ 29|
+ 30|
+ 31|
+ 32|
+ 33|
+ 34|
+ 35|
+ 36|
+ 37|
+ 38|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 39|
+ 40| Summarize branch?                                                                                  
+ 41|
+ 42| → No summary                                                                                       
+ 43|   Summarize                                                                                        
+ 44|   Summarize with custom prompt                                                                     
+ 45|
+ 46| ↑↓ navigate  enter select  escape/ctrl+c cancel                                                    
+ 47|
+ 48|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 49|~/proj
+ 50|↑200 ↓10 0.1%/128k (auto)                                                                     fake-1
+attrs
+2: 1-1 fg=p174 bg=p67; 2-3 fg=p174; 6-11 fg=p244
+3: 1-2 fg=p67; 4-4 fg=p179; 6-11 fg=p244; 12-24 fg=p247; 25-37 fg=p244; 38-51 fg=p247; 52-52 fg=p244; 53-64 fg=p247; 65-65 fg=p244; 66-73 fg=p247; 74-79 fg=p244; 80-84 fg=p247
+4: 1-60 fg=p244
+6: 1-85 fg=p244
+9: 1-63 fg=p142
+10: 1-68 fg=p142
+12: 0-99 bg=p17
+13: 0-99 bg=p17
+14: 0-99 bg=p17
+18: 0-99 bg=p17
+19: 0-99 bg=p17
+20: 0-99 bg=p17
+24: 1-21 fg=p244
+38: 0-99 fg=p69
+40: 1-17 fg=p170 bold
+42: 1-12 fg=p170
+46: 1-2 fg=p244; 3-11 fg=p247; 14-18 fg=p244; 19-25 fg=p247; 28-40 fg=p244; 41-47 fg=p247
+48: 0-99 fg=p69
+49: 0-5 fg=p244
+50: 0-99 fg=p244
+# snapshot reselected
+size 100x50
+active alternate
+cursor 38 19 hidden
+modes bracketed-paste mouse=any mouse-encoding=SGR focus-events no-autowrap
+title π - proj
+text
+  1|
+  2| ▀▀█  v<VERSION>                                                                                        
+  3| █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more               
+  4| Press ctrl+o to show full startup help and loaded resources.                                       
+  5|                                                                                                    
+  6| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+  7|
+  8|
+  9| Warning: fd not found. Offline mode enabled, skipping download.                                    
+ 10| Warning: ripgrep not found. Offline mode enabled, skipping download.                               
+ 11|
+ 12|                                                                                                    
+ 13| first                                                                                              
+ 14|                                                                                                    
+ 15|
+ 16| fake reply e4bc44a422aa                                                                            
+ 17|
+ 18|                                                                                                    
+ 19| second                                                                                             
+ 20|                                                                                                    
+ 21|
+ 22| fake reply 373ded859632                                                                            
+ 23|
+ 24| Already at this point                                                                              
+ 25|
+ 26|
+ 27|
+ 28|
+ 29|
+ 30|
+ 31|
+ 32|
+ 33|
+ 34|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 35|   Session Tree                                                                                     
+ 36|  ↑/↓ move · ←/→ page · option+←/→ branch · ctrl+x copy · shift+l label · shift+t label time
+ 37|  filters ctrl+d/t/u/l/a · cycle ctrl+o/shift+ctrl+o
+ 38|  Type to search:  
+ 39|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 40|
+ 41|  • [system]
+ 42|  • user: first
+ 43|  • assistant: fake reply e4bc44a422aa
+ 44|› • user: second
+ 45|  • assistant: fake reply 373ded859632
+ 46|  (4/5)
+ 47|
+ 48|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 49|~/proj
+ 50|↑200 ↓10 0.1%/128k (auto)                                                                     fake-1
+attrs
+2: 1-1 fg=p174 bg=p67; 2-3 fg=p174; 6-11 fg=p244
+3: 1-2 fg=p67; 4-4 fg=p179; 6-11 fg=p244; 12-24 fg=p247; 25-37 fg=p244; 38-51 fg=p247; 52-52 fg=p244; 53-64 fg=p247; 65-65 fg=p244; 66-73 fg=p247; 74-79 fg=p244; 80-84 fg=p247
+4: 1-60 fg=p244
+6: 1-85 fg=p244
+9: 1-63 fg=p142
+10: 1-68 fg=p142
+12: 0-99 bg=p17
+13: 0-99 bg=p17
+14: 0-99 bg=p17
+18: 0-99 bg=p17
+19: 0-99 bg=p17
+20: 0-99 bg=p17
+24: 1-21 fg=p244
+34: 0-99 fg=p69
+35: 1-14 bold
+36: 0-91 fg=p247
+37: 0-51 fg=p247
+38: 2-16 fg=p247; 18-18 inverse
+39: 0-99 fg=p69
+41: 2-3 fg=p170; 4-11 fg=p244
+42: 2-9 fg=p170
+43: 2-3 fg=p170; 4-14 fg=p34
+44: 0-3 fg=p170 bg=p17; 4-9 fg=p170 bg=p17 bold; 10-15 bg=p17 bold
+45: 2-3 fg=p170; 4-14 fg=p34
+46: 0-6 fg=p247
+48: 0-99 fg=p69
+49: 0-5 fg=p244
+50: 0-99 fg=p244
+# snapshot navigated
+size 100x50
+active alternate
+cursor 47 7 hidden
+modes bracketed-paste mouse=any mouse-encoding=SGR focus-events no-autowrap
+title π - proj
+text
+  1|
+  2| ▀▀█  v<VERSION>                                                                                        
+  3| █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more               
+  4| Press ctrl+o to show full startup help and loaded resources.                                       
+  5|                                                                                                    
+  6| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+  7|
+  8|                                                                                                    
+  9| first                                                                                              
+ 10|                                                                                                    
+ 11|
+ 12| fake reply e4bc44a422aa                                                                            
+ 13|
+ 14| Navigated to selected point                                                                        
+ 15|
+ 16|
+ 17|
+ 18|
+ 19|
+ 20|
+ 21|
+ 22|
+ 23|
+ 24|
+ 25|
+ 26|
+ 27|
+ 28|
+ 29|
+ 30|
+ 31|
+ 32|
+ 33|
+ 34|
+ 35|
+ 36|
+ 37|
+ 38|
+ 39|
+ 40|
+ 41|
+ 42|
+ 43|
+ 44|
+ 45|
+ 46|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 47|second                                                                                              
+ 48|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 49|~/proj
+ 50|↑200 ↓10 0.1%/128k (auto)                                                                     fake-1
+attrs
+2: 1-1 fg=p174 bg=p67; 2-3 fg=p174; 6-11 fg=p244
+3: 1-2 fg=p67; 4-4 fg=p179; 6-11 fg=p244; 12-24 fg=p247; 25-37 fg=p244; 38-51 fg=p247; 52-52 fg=p244; 53-64 fg=p247; 65-65 fg=p244; 66-73 fg=p247; 74-79 fg=p244; 80-84 fg=p247
+4: 1-60 fg=p244
+6: 1-85 fg=p244
+8: 0-99 bg=p17
+9: 0-99 bg=p17
+10: 0-99 bg=p17
+14: 1-27 fg=p244
+46: 0-99 fg=p242
+47: 6-6 inverse
+48: 0-99 fg=p242
+49: 0-5 fg=p244
+50: 0-99 fg=p244
+# snapshot reply
+size 100x50
+active alternate
+cursor 47 1 hidden
+modes bracketed-paste mouse=any mouse-encoding=SGR focus-events no-autowrap
+title π - proj
+text
+  1|
+  2| ▀▀█  v<VERSION>                                                                                        
+  3| █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more               
+  4| Press ctrl+o to show full startup help and loaded resources.                                       
+  5|                                                                                                    
+  6| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+  7|
+  8|                                                                                                    
+  9| first                                                                                              
+ 10|                                                                                                    
+ 11|
+ 12| fake reply e4bc44a422aa                                                                            
+ 13|
+ 14| Navigated to selected point                                                                        
+ 15|
+ 16|                                                                                                    
+ 17| branch two                                                                                         
+ 18|                                                                                                    
+ 19|
+ 20| fake reply 9dd3afdc8a67                                                                            
+ 21|
+ 22|
+ 23|
+ 24|
+ 25|
+ 26|
+ 27|
+ 28|
+ 29|
+ 30|
+ 31|
+ 32|
+ 33|
+ 34|
+ 35|
+ 36|
+ 37|
+ 38|
+ 39|
+ 40|
+ 41|
+ 42|
+ 43|
+ 44|
+ 45|
+ 46|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 47|                                                                                                    
+ 48|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 49|~/proj
+ 50|↑300 ↓15 0.1%/128k (auto)                                                                     fake-1
+attrs
+2: 1-1 fg=p174 bg=p67; 2-3 fg=p174; 6-11 fg=p244
+3: 1-2 fg=p67; 4-4 fg=p179; 6-11 fg=p244; 12-24 fg=p247; 25-37 fg=p244; 38-51 fg=p247; 52-52 fg=p244; 53-64 fg=p247; 65-65 fg=p244; 66-73 fg=p247; 74-79 fg=p244; 80-84 fg=p247
+4: 1-60 fg=p244
+6: 1-85 fg=p244
+8: 0-99 bg=p17
+9: 0-99 bg=p17
+10: 0-99 bg=p17
+14: 1-27 fg=p244
+16: 0-99 bg=p17
+17: 0-99 bg=p17
+18: 0-99 bg=p17
+46: 0-99 fg=p242
+47: 0-0 inverse
+48: 0-99 fg=p242
+49: 0-5 fg=p244
+50: 0-99 fg=p244
+# snapshot branched
+size 100x50
+active alternate
+cursor 36 19 hidden
+modes bracketed-paste mouse=any mouse-encoding=SGR focus-events no-autowrap
+title π - proj
+text
+  1|
+  2| ▀▀█  v<VERSION>                                                                                        
+  3| █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more               
+  4| Press ctrl+o to show full startup help and loaded resources.                                       
+  5|                                                                                                    
+  6| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+  7|
+  8|                                                                                                    
+  9| first                                                                                              
+ 10|                                                                                                    
+ 11|
+ 12| fake reply e4bc44a422aa                                                                            
+ 13|
+ 14| Navigated to selected point                                                                        
+ 15|
+ 16|                                                                                                    
+ 17| branch two                                                                                         
+ 18|                                                                                                    
+ 19|
+ 20| fake reply 9dd3afdc8a67                                                                            
+ 21|
+ 22|
+ 23|
+ 24|
+ 25|
+ 26|
+ 27|
+ 28|
+ 29|
+ 30|
+ 31|
+ 32|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 33|   Session Tree                                                                                     
+ 34|  ↑/↓ move · ←/→ page · option+←/→ branch · ctrl+x copy · shift+l label · shift+t label time
+ 35|  filters ctrl+d/t/u/l/a · cycle ctrl+o/shift+ctrl+o
+ 36|  Type to search:  
+ 37|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 38|
+ 39|  • [system]
+ 40|  • user: first
+ 41|  • assistant: fake reply e4bc44a422aa
+ 42|  ├⊟ • user: branch two
+ 43|› │     • assistant: fake reply 9dd3afdc8a67
+ 44|  └⊟ user: second
+ 45|        assistant: fake reply 373ded859632
+ 46|  (5/7)
+ 47|
+ 48|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 49|~/proj
+ 50|↑300 ↓15 0.1%/128k (auto)                                                                     fake-1
+attrs
+2: 1-1 fg=p174 bg=p67; 2-3 fg=p174; 6-11 fg=p244
+3: 1-2 fg=p67; 4-4 fg=p179; 6-11 fg=p244; 12-24 fg=p247; 25-37 fg=p244; 38-51 fg=p247; 52-52 fg=p244; 53-64 fg=p247; 65-65 fg=p244; 66-73 fg=p247; 74-79 fg=p244; 80-84 fg=p247
+4: 1-60 fg=p244
+6: 1-85 fg=p244
+8: 0-99 bg=p17
+9: 0-99 bg=p17
+10: 0-99 bg=p17
+14: 1-27 fg=p244
+16: 0-99 bg=p17
+17: 0-99 bg=p17
+18: 0-99 bg=p17
+32: 0-99 fg=p69
+33: 1-14 bold
+34: 0-91 fg=p247
+35: 0-51 fg=p247
+36: 2-16 fg=p247; 18-18 inverse
+37: 0-99 fg=p69
+39: 2-3 fg=p170; 4-11 fg=p244
+40: 2-9 fg=p170
+41: 2-3 fg=p170; 4-14 fg=p34
+42: 2-4 fg=p244; 5-12 fg=p170
+43: 0-1 fg=p170 bg=p17; 2-7 fg=p244 bg=p17; 8-9 fg=p170 bg=p17; 10-20 fg=p34 bg=p17 bold; 21-43 bg=p17 bold
+44: 2-4 fg=p244; 5-10 fg=p170
+45: 2-7 fg=p244; 8-18 fg=p34
+46: 0-6 fg=p247
+48: 0-99 fg=p69
+49: 0-5 fg=p244
+50: 0-99 fg=p244
+# snapshot labeled
+size 100x50
+active alternate
+cursor 36 19 hidden
+modes bracketed-paste mouse=any mouse-encoding=SGR focus-events no-autowrap
+title π - proj
+text
+  1|
+  2| ▀▀█  v<VERSION>                                                                                        
+  3| █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more               
+  4| Press ctrl+o to show full startup help and loaded resources.                                       
+  5|                                                                                                    
+  6| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+  7|
+  8|                                                                                                    
+  9| first                                                                                              
+ 10|                                                                                                    
+ 11|
+ 12| fake reply e4bc44a422aa                                                                            
+ 13|
+ 14| Navigated to selected point                                                                        
+ 15|
+ 16|                                                                                                    
+ 17| branch two                                                                                         
+ 18|                                                                                                    
+ 19|
+ 20| fake reply 9dd3afdc8a67                                                                            
+ 21|
+ 22|
+ 23|
+ 24|
+ 25|
+ 26|
+ 27|
+ 28|
+ 29|
+ 30|
+ 31|
+ 32|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 33|   Session Tree                                                                                     
+ 34|  ↑/↓ move · ←/→ page · option+←/→ branch · ctrl+x copy · shift+l label · shift+t label time
+ 35|  filters ctrl+d/t/u/l/a · cycle ctrl+o/shift+ctrl+o
+ 36|  Type to search:  
+ 37|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 38|
+ 39|  • [system]
+ 40|  • user: first
+ 41|  • assistant: fake reply e4bc44a422aa
+ 42|  ├⊟ • user: branch two
+ 43|› │     • [mark] assistant: fake reply 9dd3afdc8a67
+ 44|  └⊟ user: second
+ 45|        assistant: fake reply 373ded859632
+ 46|  (5/7)
+ 47|
+ 48|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 49|~/proj
+ 50|↑300 ↓15 0.1%/128k (auto)                                                                     fake-1
+attrs
+2: 1-1 fg=p174 bg=p67; 2-3 fg=p174; 6-11 fg=p244
+3: 1-2 fg=p67; 4-4 fg=p179; 6-11 fg=p244; 12-24 fg=p247; 25-37 fg=p244; 38-51 fg=p247; 52-52 fg=p244; 53-64 fg=p247; 65-65 fg=p244; 66-73 fg=p247; 74-79 fg=p244; 80-84 fg=p247
+4: 1-60 fg=p244
+6: 1-85 fg=p244
+8: 0-99 bg=p17
+9: 0-99 bg=p17
+10: 0-99 bg=p17
+14: 1-27 fg=p244
+16: 0-99 bg=p17
+17: 0-99 bg=p17
+18: 0-99 bg=p17
+32: 0-99 fg=p69
+33: 1-14 bold
+34: 0-91 fg=p247
+35: 0-51 fg=p247
+36: 2-16 fg=p247; 18-18 inverse
+37: 0-99 fg=p69
+39: 2-3 fg=p170; 4-11 fg=p244
+40: 2-9 fg=p170
+41: 2-3 fg=p170; 4-14 fg=p34
+42: 2-4 fg=p244; 5-12 fg=p170
+43: 0-1 fg=p170 bg=p17; 2-7 fg=p244 bg=p17; 8-9 fg=p170 bg=p17; 10-16 fg=p142 bg=p17; 17-27 fg=p34 bg=p17 bold; 28-50 bg=p17 bold
+44: 2-4 fg=p244; 5-10 fg=p170
+45: 2-7 fg=p244; 8-18 fg=p34
+46: 0-6 fg=p247
+48: 0-99 fg=p69
+49: 0-5 fg=p244
+50: 0-99 fg=p244
+# snapshot labeled-only
+size 100x50
+active alternate
+cursor 42 19 hidden
+modes bracketed-paste mouse=any mouse-encoding=SGR focus-events no-autowrap
+title π - proj
+text
+  1|
+  2| ▀▀█  v<VERSION>                                                                                        
+  3| █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more               
+  4| Press ctrl+o to show full startup help and loaded resources.                                       
+  5|                                                                                                    
+  6| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+  7|
+  8|                                                                                                    
+  9| first                                                                                              
+ 10|                                                                                                    
+ 11|
+ 12| fake reply e4bc44a422aa                                                                            
+ 13|
+ 14| Navigated to selected point                                                                        
+ 15|
+ 16|                                                                                                    
+ 17| branch two                                                                                         
+ 18|                                                                                                    
+ 19|
+ 20| fake reply 9dd3afdc8a67                                                                            
+ 21|
+ 22|
+ 23|
+ 24|
+ 25|
+ 26|
+ 27|
+ 28|
+ 29|
+ 30|
+ 31|
+ 32|
+ 33|
+ 34|
+ 35|
+ 36|
+ 37|
+ 38|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 39|   Session Tree                                                                                     
+ 40|  ↑/↓ move · ←/→ page · option+←/→ branch · ctrl+x copy · shift+l label · shift+t label time
+ 41|  filters ctrl+d/t/u/l/a · cycle ctrl+o/shift+ctrl+o
+ 42|  Type to search:  
+ 43|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 44|
+ 45|› • [mark] assistant: fake reply 9dd3afdc8a67
+ 46|  (1/1) [labeled]
+ 47|
+ 48|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 49|~/proj
+ 50|↑300 ↓15 0.1%/128k (auto)                                                                     fake-1
+attrs
+2: 1-1 fg=p174 bg=p67; 2-3 fg=p174; 6-11 fg=p244
+3: 1-2 fg=p67; 4-4 fg=p179; 6-11 fg=p244; 12-24 fg=p247; 25-37 fg=p244; 38-51 fg=p247; 52-52 fg=p244; 53-64 fg=p247; 65-65 fg=p244; 66-73 fg=p247; 74-79 fg=p244; 80-84 fg=p247
+4: 1-60 fg=p244
+6: 1-85 fg=p244
+8: 0-99 bg=p17
+9: 0-99 bg=p17
+10: 0-99 bg=p17
+14: 1-27 fg=p244
+16: 0-99 bg=p17
+17: 0-99 bg=p17
+18: 0-99 bg=p17
+38: 0-99 fg=p69
+39: 1-14 bold
+40: 0-91 fg=p247
+41: 0-51 fg=p247
+42: 2-16 fg=p247; 18-18 inverse
+43: 0-99 fg=p69
+45: 0-3 fg=p170 bg=p17; 4-10 fg=p142 bg=p17; 11-21 fg=p34 bg=p17 bold; 22-44 bg=p17 bold
+46: 0-16 fg=p247
+48: 0-99 fg=p69
+49: 0-5 fg=p244
+50: 0-99 fg=p244
+# snapshot search
+size 100x50
+active alternate
+cursor 42 25 hidden
+modes bracketed-paste mouse=any mouse-encoding=SGR focus-events no-autowrap
+title π - proj
+text
+  1|
+  2| ▀▀█  v<VERSION>                                                                                        
+  3| █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more               
+  4| Press ctrl+o to show full startup help and loaded resources.                                       
+  5|                                                                                                    
+  6| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+  7|
+  8|                                                                                                    
+  9| first                                                                                              
+ 10|                                                                                                    
+ 11|
+ 12| fake reply e4bc44a422aa                                                                            
+ 13|
+ 14| Navigated to selected point                                                                        
+ 15|
+ 16|                                                                                                    
+ 17| branch two                                                                                         
+ 18|                                                                                                    
+ 19|
+ 20| fake reply 9dd3afdc8a67                                                                            
+ 21|
+ 22|
+ 23|
+ 24|
+ 25|
+ 26|
+ 27|
+ 28|
+ 29|
+ 30|
+ 31|
+ 32|
+ 33|
+ 34|
+ 35|
+ 36|
+ 37|
+ 38|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 39|   Session Tree                                                                                     
+ 40|  ↑/↓ move · ←/→ page · option+←/→ branch · ctrl+x copy · shift+l label · shift+t label time
+ 41|  filters ctrl+d/t/u/l/a · cycle ctrl+o/shift+ctrl+o
+ 42|  Type to search: second 
+ 43|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 44|
+ 45|› user: second
+ 46|  (1/1) [user]
+ 47|
+ 48|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 49|~/proj
+ 50|↑300 ↓15 0.1%/128k (auto)                                                                     fake-1
+attrs
+2: 1-1 fg=p174 bg=p67; 2-3 fg=p174; 6-11 fg=p244
+3: 1-2 fg=p67; 4-4 fg=p179; 6-11 fg=p244; 12-24 fg=p247; 25-37 fg=p244; 38-51 fg=p247; 52-52 fg=p244; 53-64 fg=p247; 65-65 fg=p244; 66-73 fg=p247; 74-79 fg=p244; 80-84 fg=p247
+4: 1-60 fg=p244
+6: 1-85 fg=p244
+8: 0-99 bg=p17
+9: 0-99 bg=p17
+10: 0-99 bg=p17
+14: 1-27 fg=p244
+16: 0-99 bg=p17
+17: 0-99 bg=p17
+18: 0-99 bg=p17
+38: 0-99 fg=p69
+39: 1-14 bold
+40: 0-91 fg=p247
+41: 0-51 fg=p247
+42: 2-16 fg=p247; 18-23 fg=p170; 24-24 inverse
+43: 0-99 fg=p69
+45: 0-1 fg=p170 bg=p17; 2-7 fg=p170 bg=p17 bold; 8-13 bg=p17 bold
+46: 0-13 fg=p247
+48: 0-99 fg=p69
+49: 0-5 fg=p244
+50: 0-99 fg=p244
+# snapshot exit
+size 100x50
+active normal
+cursor 28 1 visible
+modes 
+title π - proj
+text
+  1|
+  2| ▀▀█  v<VERSION>                                                                                        
+  3| █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more               
+  4| Press ctrl+o to show full startup help and loaded resources.                                       
+  5|                                                                                                    
+  6| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+  7|
+  8|                                                                                                    
+  9| first                                                                                              
+ 10|                                                                                                    
+ 11|
+ 12| fake reply e4bc44a422aa                                                                            
+ 13|
+ 14| Navigated to selected point                                                                        
+ 15|
+ 16|                                                                                                    
+ 17| branch two                                                                                         
+ 18|                                                                                                    
+ 19|
+ 20| fake reply 9dd3afdc8a67                                                                            
+ 21|
+ 22|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 23|                                                                                                    
+ 24|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 25|~/proj
+ 26|↑300 ↓15 0.1%/128k (auto)                                                                     fake-1
+ 27|
+ 28|
+ 29|
+ 30|
+ 31|
+ 32|
+ 33|
+ 34|
+ 35|
+ 36|
+ 37|
+ 38|
+ 39|
+ 40|
+ 41|
+ 42|
+ 43|
+ 44|
+ 45|
+ 46|
+ 47|
+ 48|
+ 49|
+ 50|
+attrs
+2: 1-1 fg=p174 bg=p67; 2-3 fg=p174; 6-11 fg=p244
+3: 1-2 fg=p67; 4-4 fg=p179; 6-11 fg=p244; 12-24 fg=p247; 25-37 fg=p244; 38-51 fg=p247; 52-52 fg=p244; 53-64 fg=p247; 65-65 fg=p244; 66-73 fg=p247; 74-79 fg=p244; 80-84 fg=p247
+4: 1-60 fg=p244
+6: 1-85 fg=p244
+8: 0-99 bg=p17
+9: 0-99 bg=p17
+10: 0-99 bg=p17
+14: 1-27 fg=p244
+16: 0-99 bg=p17
+17: 0-99 bg=p17
+18: 0-99 bg=p17
+22: 0-99 fg=p242
+24: 0-99 fg=p242
+25: 0-5 fg=p244
+26: 0-99 fg=p244
+scrollback 0

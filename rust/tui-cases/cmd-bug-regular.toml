@@ -1,0 +1,21 @@
+args = [
+  "--model",
+  "fake/fake-1",
+  "--no-session",
+  "--tui-mode",
+  "regular",
+]
+size = "100x40"
+steps = [
+  "wait fake-1$",
+  "type /bug",
+  "send enter",
+  "wait Report a bug",
+  "snapshot form",
+  "send esc",
+  "wait Bug report cancelled",
+  "snapshot cancelled",
+  "send ctrl+c ctrl+c",
+  "expect-exit 0",
+  "snapshot exit",
+]

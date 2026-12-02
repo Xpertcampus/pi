@@ -1,0 +1,26 @@
+args = [
+  "--model",
+  "fake/fake-1",
+  "--session-id",
+  "tui-new-saved",
+]
+size = "160x60"
+steps = [
+  "wait fake-1$",
+  "type say hi",
+  "send enter",
+  "wait fake reply [0-9a-f]{12}",
+  "type /new",
+  "send enter",
+  "wait New session started",
+  "type and again",
+  "send enter",
+  "wait and again(?s:.*)fake reply [0-9a-f]{12}",
+  "type /session",
+  "send enter",
+  "wait Assistant: 1",
+  "snapshot session",
+  "send ctrl+c ctrl+c",
+  "expect-exit 0",
+  "snapshot exit",
+]

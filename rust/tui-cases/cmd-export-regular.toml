@@ -1,0 +1,29 @@
+args = [
+  "--model",
+  "fake/fake-1",
+  "--no-session",
+  "--tui-mode",
+  "regular",
+]
+size = "100x40"
+steps = [
+  "wait fake-1$",
+  "type say hi",
+  "send enter",
+  "wait fake reply [0-9a-f]{12}",
+  "type /export out/s.jsonl",
+  "send enter",
+  "wait Session exported to",
+  "snapshot exported",
+  "type !grep -o '\"type\":\"[a-zA-Z_]*\"' out/s.jsonl | tr '\\n' ' '",
+  "send enter",
+  "wait \"type\":\"session\" \"type\"",
+  "snapshot types",
+  "type /export 'a b.jsonl' extra",
+  "send enter",
+  "wait exported to: .*a b\\.jsonl",
+  "snapshot quoted",
+  "send ctrl+c ctrl+c",
+  "expect-exit 0",
+  "snapshot exit",
+]

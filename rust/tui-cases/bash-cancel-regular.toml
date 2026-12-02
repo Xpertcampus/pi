@@ -1,0 +1,19 @@
+args = [
+  "--model",
+  "fake/fake-1",
+  "--no-session",
+  "--tui-mode",
+  "regular",
+]
+steps = [
+  "wait fake-1$",
+  "type !sleep 10",
+  "send enter",
+  "see Running\\.\\.\\.",
+  "send esc",
+  "wait \\(cancelled\\)",
+  "snapshot cancelled",
+  "send ctrl+c ctrl+c",
+  "expect-exit 0",
+  "snapshot exit",
+]

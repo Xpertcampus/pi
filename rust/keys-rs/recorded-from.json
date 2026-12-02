@@ -1,0 +1,19 @@
+{
+  "unit": "packages/tui/src/keys.ts",
+  "files": 1,
+  "fingerprint": "fb5bf0cb1e5fd840",
+  "cases": 43812,
+  "cases_hash": "ad676920e05087fe",
+  "coverage": {
+    "lines": 1390,
+    "reached": 1390,
+    "files": [
+      {
+        "file": "packages/tui/src/keys.ts",
+        "lines": 1390,
+        "reached": 1390,
+        "missed": ""
+      }
+    ]
+  }
+}

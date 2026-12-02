@@ -1,0 +1,4 @@
+bin.name = "pi"
+args = ["--mode", "json", "Review this repository"]
+status.code = 1
+fs.sandbox = true

@@ -1,0 +1,6 @@
+bin.name = "pi"
+args = ["-p", "--no-session", "--model", "fake/fake-2:high", "hi"]
+env.add.PI_CODING_AGENT_DIR = "agent"
+status.code = 0
+fs.sandbox = true
+fs.base = "print-thinking.in"

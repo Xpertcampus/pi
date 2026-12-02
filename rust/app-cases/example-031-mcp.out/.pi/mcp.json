@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "tools": {
+      "command": "uvx",
+      "args": [
+        "tools-mcp"
+      ],
+      "env": {
+        "API_KEY": "${TOOLS_KEY}"
+      }
+    }
+  }
+}

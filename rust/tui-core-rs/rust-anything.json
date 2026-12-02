@@ -1,0 +1,42 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/ramakrishna/Developer/pi",
+  "unit": "rust/tui-core-wrap/wrap.ts",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "tui-core-rs",
+  "exports": [
+    {
+      "name": "tui",
+      "file": "rust/tui-core-wrap/wrap.ts",
+      "line": 174,
+      "params": [
+        {
+          "name": "setup",
+          "ts_type": "Setup",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "roots",
+          "ts_type": "Spec[]",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "ops",
+          "ts_type": "Op[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown[][]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

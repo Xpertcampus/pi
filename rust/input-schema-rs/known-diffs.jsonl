@@ -1,0 +1,1 @@
+{"fn": "normalizeMcpInputSchema", "args": [{"__proto__": {"x": 1}, "properties": {}}], "actual": {"ok": {"properties": {}, "type": "object"}}, "reason": "Generated JS wire reader assigns o[\"__proto__\"], which sets the prototype instead of an own key; port.rs keeps the key like the original. Bindings are deleted at the lift (user approved 2026-11-27)."}

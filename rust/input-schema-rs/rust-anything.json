@@ -1,0 +1,30 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/ramakrishna/Developer/pi",
+  "unit": "packages/mcp/src/input-schema.ts",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "input-schema-rs",
+  "exports": [
+    {
+      "name": "normalizeMcpInputSchema",
+      "file": "packages/mcp/src/input-schema.ts",
+      "line": 7,
+      "params": [
+        {
+          "name": "schema",
+          "ts_type": "Record<string, unknown>",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "Record<string, unknown>",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

@@ -1,0 +1,10 @@
+args = ["--model", "fake/fake-1", "--no-session"]
+steps = [
+  "wait fake-1$",
+  "send shift+tab",
+  "wait does not support thinking",
+  "snapshot status",
+  "send ctrl+c ctrl+c",
+  "expect-exit 0",
+  "snapshot exit",
+]

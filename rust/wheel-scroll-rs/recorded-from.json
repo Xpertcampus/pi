@@ -1,0 +1,19 @@
+{
+  "unit": "packages/tui/src/wheel-scroll.ts",
+  "files": 1,
+  "fingerprint": "8623647c484af825",
+  "cases": 234,
+  "cases_hash": "8c6094310295ffe9",
+  "coverage": {
+    "lines": 73,
+    "reached": 73,
+    "files": [
+      {
+        "file": "packages/tui/src/wheel-scroll.ts",
+        "lines": 73,
+        "reached": 73,
+        "missed": ""
+      }
+    ]
+  }
+}

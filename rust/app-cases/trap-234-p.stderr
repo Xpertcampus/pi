@@ -1,0 +1,5 @@
+No API key found for anthropic.
+
+Use /login to log into a provider via OAuth or API key. See:
+  /Users/ramakrishna/Developer/pi/packages/coding-agent/docs/providers.md
+  /Users/ramakrishna/Developer/pi/packages/coding-agent/docs/models.md

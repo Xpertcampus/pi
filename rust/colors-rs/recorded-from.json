@@ -1,0 +1,25 @@
+{
+  "unit": "packages/tui/src/colors.ts",
+  "files": 1,
+  "fingerprint": "6f9eb320363039c9",
+  "cases": 3531,
+  "cases_hash": "456659f65c3f734b",
+  "coverage": {
+    "lines": 538,
+    "reached": 538,
+    "files": [
+      {
+        "file": "packages/tui/src/colors.ts",
+        "lines": 325,
+        "reached": 325,
+        "missed": ""
+      },
+      {
+        "file": "packages/tui/src/oklab.ts",
+        "lines": 213,
+        "reached": 213,
+        "missed": ""
+      }
+    ]
+  }
+}

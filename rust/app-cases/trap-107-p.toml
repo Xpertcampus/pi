@@ -1,0 +1,7 @@
+bin.name = "pi"
+args = ["-p", "--no-session", "--model", "héllo wörld", "hi"]
+env.add.ANTHROPIC_AUTH_TOKEN = "fake-auth-token"
+env.add.PI_CODING_AGENT_DIR = "agent"
+status.code = 1
+fs.sandbox = true
+fs.base = "trap-107-p.in"

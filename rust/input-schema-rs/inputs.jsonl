@@ -1,0 +1,22 @@
+{"fn": "normalizeMcpInputSchema", "args": [{}]}
+{"fn": "normalizeMcpInputSchema", "args": [{"type": "object", "properties": {"path": {"type": "string", "description": "File path"}}, "required": ["path"]}]}
+{"fn": "normalizeMcpInputSchema", "args": [{"properties": {"query": {"type": "string"}, "limit": {"type": "integer", "minimum": 1}}}]}
+{"fn": "normalizeMcpInputSchema", "args": [{"type": null}]}
+{"fn": "normalizeMcpInputSchema", "args": [{"type": "object", "properties": null}]}
+{"fn": "normalizeMcpInputSchema", "args": [{"$schema": "http://json-schema.org/draft-07/schema#", "type": "object", "additionalProperties": false}]}
+{"fn": "normalizeMcpInputSchema", "args": [{"type": ["object", "null"]}]}
+{"fn": "normalizeMcpInputSchema", "args": [{"type": "string"}]}
+{"fn": "normalizeMcpInputSchema", "args": [{"anyOf": [{"type": "object"}], "$defs": {"x": {"type": "string"}}}]}
+{"fn": "normalizeMcpInputSchema", "args": [{"2": "b", "1": "a", "z": 1, "type": "object"}]}
+{"fn": "normalizeMcpInputSchema", "args": [{"__proto__": {"x": 1}, "properties": {}}]}
+{"fn": "normalizeMcpInputSchema", "args": [{"properties": {"\u65e5\u672c\u8a9e": {"type": "string"}}, "title": "Tool \ud83d\ude00"}]}
+{"fn": "normalizeMcpInputSchema", "args": [{"type": "", "properties": {}}]}
+{"fn": "normalizeMcpInputSchema", "args": [{"type": 0}]}
+{"fn": "normalizeMcpInputSchema", "args": [{"type": false}]}
+{"fn": "normalizeMcpInputSchema", "args": [null]}
+{"fn": "normalizeMcpInputSchema", "args": ["abc"]}
+{"fn": "normalizeMcpInputSchema", "args": [[1, 2]]}
+{"fn": "normalizeMcpInputSchema", "args": [5]}
+{"fn": "normalizeMcpInputSchema", "args": [true]}
+{"fn": "normalizeMcpInputSchema", "args": [{"type": "object", "properties": {"$undefined": true}}]}
+{"fn": "normalizeMcpInputSchema", "args": [{"type": {"$undefined": true}}]}

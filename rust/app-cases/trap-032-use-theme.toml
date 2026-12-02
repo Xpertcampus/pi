@@ -1,0 +1,4 @@
+bin.name = "pi"
+args = ["--use-theme", "héllo wörld"]
+status.code = 0
+fs.sandbox = true

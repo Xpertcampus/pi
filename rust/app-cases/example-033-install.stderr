@@ -1,0 +1,3 @@
+Cloning into '[CWD]/.pi-agent/git/github.com/example/pi-tools'...
+fatal: unable to access 'https://github.com/example/pi-tools/': Failed to connect to 127.0.0.1 port 9 after 0 ms: Couldn't connect to server
+Error: git clone https://github.com/example/pi-tools [CWD]/.pi-agent/git/github.com/example/pi-tools failed with code 128

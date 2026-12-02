@@ -1,0 +1,14 @@
+args = [
+  "--model",
+  "fake/fake-1",
+  "--no-session",
+  "--name",
+  "quick demo",
+]
+steps = [
+  "wait quick demo",
+  "snapshot startup",
+  "send ctrl+c ctrl+c",
+  "expect-exit 0",
+  "snapshot exit",
+]

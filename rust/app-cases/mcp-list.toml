@@ -1,0 +1,6 @@
+bin.name = "pi"
+args = ["mcp", "list"]
+env.add.PI_CODING_AGENT_DIR = "agent"
+status.code = 0
+fs.sandbox = true
+fs.base = "mcp-list.in"

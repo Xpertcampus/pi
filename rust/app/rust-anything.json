@@ -1,0 +1,33 @@
+{
+  "schema": "rust-anything/front-door@1",
+  "name": "pi",
+  "commands": [
+    "auth",
+    "config",
+    "install",
+    "list",
+    "mcp",
+    "remove",
+    "uninstall",
+    "update"
+  ],
+  "units": [
+    {
+      "name": "main",
+      "crate": "main-rs",
+      "path": "../main-rs",
+      "commands": [
+        "pi",
+        "auth",
+        "config",
+        "install",
+        "list",
+        "mcp",
+        "remove",
+        "uninstall",
+        "update"
+      ],
+      "switch": "RUST_ANYTHING_UNIT_MAIN"
+    }
+  ]
+}

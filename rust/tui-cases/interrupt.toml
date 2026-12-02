@@ -1,0 +1,13 @@
+args = ["--model", "fake/fake-1", "--no-session"]
+steps = [
+  "wait fake-1$",
+  "type HOLD say hi",
+  "send enter",
+  "type and some more words while it streams",
+  "send esc",
+  "wait Operation aborted",
+  "snapshot aborted",
+  "send ctrl+c ctrl+c",
+  "expect-exit 0",
+  "snapshot exit",
+]

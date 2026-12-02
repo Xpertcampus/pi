@@ -1,0 +1,187 @@
+{"fn": "ALWAYS", "args": []}
+{"fn": "NEVER", "args": []}
+{"fn": "IS_ARRAY", "args": [null]}
+{"fn": "IS_OBJECT", "args": [null]}
+{"fn": "IS_ARRAY", "args": [true]}
+{"fn": "IS_OBJECT", "args": [true]}
+{"fn": "IS_ARRAY", "args": [false]}
+{"fn": "IS_OBJECT", "args": [false]}
+{"fn": "IS_ARRAY", "args": [0]}
+{"fn": "IS_OBJECT", "args": [0]}
+{"fn": "IS_ARRAY", "args": [-1]}
+{"fn": "IS_OBJECT", "args": [-1]}
+{"fn": "IS_ARRAY", "args": [1.5]}
+{"fn": "IS_OBJECT", "args": [1.5]}
+{"fn": "IS_ARRAY", "args": [""]}
+{"fn": "IS_OBJECT", "args": [""]}
+{"fn": "IS_ARRAY", "args": ["s"]}
+{"fn": "IS_OBJECT", "args": ["s"]}
+{"fn": "IS_ARRAY", "args": [[]]}
+{"fn": "IS_OBJECT", "args": [[]]}
+{"fn": "IS_ARRAY", "args": [[1]]}
+{"fn": "IS_OBJECT", "args": [[1]]}
+{"fn": "IS_ARRAY", "args": [{}]}
+{"fn": "IS_OBJECT", "args": [{}]}
+{"fn": "IS_ARRAY", "args": [{"a": 1}]}
+{"fn": "IS_OBJECT", "args": [{"a": 1}]}
+{"fn": "IS_ARRAY", "args": [{"$undefined": true}]}
+{"fn": "IS_OBJECT", "args": [{"$undefined": true}]}
+{"fn": "IS_ARRAY", "args": [{"$num": "NaN"}]}
+{"fn": "IS_OBJECT", "args": [{"$num": "NaN"}]}
+{"fn": "IS_ARRAY", "args": [{"$num": "Infinity"}]}
+{"fn": "IS_OBJECT", "args": [{"$num": "Infinity"}]}
+{"fn": "IS_ARRAY", "args": [{"$num": "-0"}]}
+{"fn": "IS_OBJECT", "args": [{"$num": "-0"}]}
+{"fn": "IS_ARRAY", "args": [{"$bigint": "5"}]}
+{"fn": "IS_OBJECT", "args": [{"$bigint": "5"}]}
+{"fn": "IS_ARRAY", "args": [{"$bytes": [1, 2]}]}
+{"fn": "IS_OBJECT", "args": [{"$bytes": [1, 2]}]}
+{"fn": "IS_ARRAY", "args": [{"$buffer": [1]}]}
+{"fn": "IS_OBJECT", "args": [{"$buffer": [1]}]}
+{"fn": "IS_ARRAY", "args": [{"$map": [[1, 2]]}]}
+{"fn": "IS_OBJECT", "args": [{"$map": [[1, 2]]}]}
+{"fn": "IS_ARRAY", "args": [{"$set": [1]}]}
+{"fn": "IS_OBJECT", "args": [{"$set": [1]}]}
+{"fn": "IS_ARRAY", "args": [{"$date": "2020-01-01T00:00:00.000Z"}]}
+{"fn": "IS_OBJECT", "args": [{"$date": "2020-01-01T00:00:00.000Z"}]}
+{"fn": "IS_ARRAY", "args": [{"$utf16": [55296]}]}
+{"fn": "IS_OBJECT", "args": [{"$utf16": [55296]}]}
+{"fn": "IS_ARRAY", "args": [{"type": "object", "properties": {"path": {"type": "string", "description": "File to read"}, "offset": {"type": "integer", "minimum": 1}}, "required": ["path"], "additionalProperties": false}]}
+{"fn": "IS_OBJECT", "args": [{"type": "object", "properties": {"path": {"type": "string", "description": "File to read"}, "offset": {"type": "integer", "minimum": 1}}, "required": ["path"], "additionalProperties": false}]}
+{"fn": "typeMask", "args": [[]]}
+{"fn": "typeMask", "args": [["string"]]}
+{"fn": "typeMask", "args": [["number", "integer"]]}
+{"fn": "typeMask", "args": [["null", "string", "object"]]}
+{"fn": "typeMask", "args": [["array", "object", "bytes", "bigint", "undefined", "boolean"]]}
+{"fn": "typeMask", "args": [["nope", 5, null, "string", "string"]]}
+{"fn": "typeMask", "args": [["String"]]}
+{"fn": "typeMask", "args": [[["string"]]]}
+{"fn": "typeMask", "args": [["__proto__", "constructor", "toString"]]}
+{"fn": "codePoints", "args": [""]}
+{"fn": "codePoints", "args": ["a"]}
+{"fn": "codePoints", "args": ["héllo"]}
+{"fn": "codePoints", "args": ["😀"]}
+{"fn": "codePoints", "args": ["a😀b"]}
+{"fn": "codePoints", "args": ["日本語"]}
+{"fn": "codePoints", "args": ["é"]}
+{"fn": "codePoints", "args": ["👨‍👩‍👧"]}
+{"fn": "codePoints", "args": [{"$utf16": [55296]}]}
+{"fn": "codePoints", "args": [{"$utf16": [55296, 97]}]}
+{"fn": "codePoints", "args": [{"$utf16": [56320, 55296]}]}
+{"fn": "codePoints", "args": [{"$utf16": [55357, 56832, 55296]}]}
+{"fn": "codePoints", "args": ["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]}
+{"fn": "isMultiple", "args": [10, 2]}
+{"fn": "isMultiple", "args": [10, 3]}
+{"fn": "isMultiple", "args": [0.0075, 0.0001]}
+{"fn": "isMultiple", "args": [0.3, 0.1]}
+{"fn": "isMultiple", "args": [4.5, 1.5]}
+{"fn": "isMultiple", "args": [1, 0.01]}
+{"fn": "isMultiple", "args": [19.99, 0.01]}
+{"fn": "isMultiple", "args": [0.07, 0.01]}
+{"fn": "isMultiple", "args": [1e-07, 1e-08]}
+{"fn": "isMultiple", "args": [1e-07, 3e-08]}
+{"fn": "isMultiple", "args": [5e-324, 1e-10]}
+{"fn": "isMultiple", "args": [1e+308, 1e-308]}
+{"fn": "isMultiple", "args": [1e+308, 3]}
+{"fn": "isMultiple", "args": [1.5e+300, 0.5]}
+{"fn": "isMultiple", "args": [-12, 4]}
+{"fn": "isMultiple", "args": [-0.0075, 0.0025]}
+{"fn": "isMultiple", "args": [0, 5]}
+{"fn": "isMultiple", "args": [5, 0]}
+{"fn": "isMultiple", "args": [0, 0]}
+{"fn": "isMultiple", "args": [{"$num": "NaN"}, 1]}
+{"fn": "isMultiple", "args": [{"$num": "Infinity"}, 1]}
+{"fn": "isMultiple", "args": [1, {"$num": "Infinity"}]}
+{"fn": "isMultiple", "args": [{"$num": "-0"}, 2]}
+{"fn": "isMultiple", "args": [1.23456789012e-05, 1e-17]}
+{"fn": "isMultiple", "args": [9007199254740993, 3]}
+{"fn": "isMultiple", "args": [9007199254740992, 2]}
+{"fn": "isMultiple", "args": [123456.789, 0.001]}
+{"fn": "isMultiple", "args": [0.30000000000000004, 0.1]}
+{"fn": "isMultiple", "args": [1e+21, 7]}
+{"fn": "isMultiple", "args": [1e+21, 1e-05]}
+{"fn": "isMultiple", "args": [3.3e-10, 1.1e-10]}
+{"fn": "isMultiple", "args": [100, 1e-300]}
+{"fn": "isMultiple", "args": [2.5e-300, 5e-301]}
+{"fn": "isMultiple", "args": [{"$bigint": "10"}, {"$bigint": "5"}]}
+{"fn": "isMultiple", "args": [{"$bigint": "10"}, {"$bigint": "3"}]}
+{"fn": "isMultiple", "args": [{"$bigint": "-9"}, {"$bigint": "3"}]}
+{"fn": "isMultiple", "args": [{"$bigint": "10"}, 5]}
+{"fn": "isMultiple", "args": [10, {"$bigint": "5"}]}
+{"fn": "isMultiple", "args": [{"$bigint": "10"}, 0.5]}
+{"fn": "isMultiple", "args": [0.5, {"$bigint": "1"}]}
+{"fn": "isMultiple", "args": [{"$bigint": "10"}, {"$bigint": "0"}]}
+{"fn": "isMultiple", "args": [{"$bigint": "10"}, 0]}
+{"fn": "isMultiple", "args": [{"$bigint": "123456789012345678901234567890"}, {"$bigint": "3"}]}
+{"fn": "isMultiple", "args": [1e+21, {"$bigint": "7"}]}
+{"fn": "isMultiple", "args": [{"$num": "NaN"}, {"$bigint": "1"}]}
+{"fn": "isMultiple", "args": [{"$bigint": "1"}, {"$num": "Infinity"}]}
+{"fn": "isMultiple", "args": [{"$bigint": "0"}, {"$bigint": "7"}]}
+{"fn": "isMultiple", "args": ["6", 3]}
+{"fn": "isMultiple", "args": ["6", {"$bigint": "3"}]}
+{"fn": "isMultiple", "args": [true, 1]}
+{"fn": "isMultiple", "args": [null, 5]}
+{"fn": "uniqueCheck", "args": [[]]}
+{"fn": "uniqueCheck", "args": [[1]]}
+{"fn": "uniqueCheck", "args": [[1, 1]]}
+{"fn": "uniqueCheck", "args": [[1, "1"]]}
+{"fn": "uniqueCheck", "args": [[0, {"$num": "-0"}]]}
+{"fn": "uniqueCheck", "args": [[{"$num": "NaN"}, {"$num": "NaN"}]]}
+{"fn": "uniqueCheck", "args": [[{"a": 1, "b": 2}, {"b": 2, "a": 1}]]}
+{"fn": "uniqueCheck", "args": [[[1, 2], [2, 1]]]}
+{"fn": "uniqueCheck", "args": [[[1, 2], [1, 2]]]}
+{"fn": "uniqueCheck", "args": [[null, false, 0, ""]]}
+{"fn": "uniqueCheck", "args": [[{"$undefined": true}, {"$undefined": true}]]}
+{"fn": "uniqueCheck", "args": [[{"$undefined": true}, null]]}
+{"fn": "uniqueCheck", "args": [[{"a": {"$undefined": true}}, {}]]}
+{"fn": "uniqueCheck", "args": [[{"a": {"$undefined": true}}, {"b": {"$undefined": true}}]]}
+{"fn": "uniqueCheck", "args": [[{"$bigint": "1"}, {"$bigint": "1"}]]}
+{"fn": "uniqueCheck", "args": [[{"$bigint": "1"}, 1]]}
+{"fn": "uniqueCheck", "args": [[{"$map": [[1, 2]]}, {"$set": [3]}]]}
+{"fn": "uniqueCheck", "args": [[{"$bytes": [1]}, {"$bytes": [1]}]]}
+{"fn": "uniqueCheck", "args": [[{"$bytes": [1]}, {"0": 1}]]}
+{"fn": "uniqueCheck", "args": [[{"$bytes": [1]}, [1]]]}
+{"fn": "uniqueCheck", "args": ["abca"]}
+{"fn": "uniqueCheck", "args": ["abc"]}
+{"fn": "uniqueCheck", "args": [5]}
+{"fn": "uniqueCheck", "args": [null]}
+{"fn": "uniqueCheck", "args": [{"$undefined": true}]}
+{"fn": "uniqueCheck", "args": [{"length": 2, "0": 1, "1": 1}]}
+{"fn": "uniqueCheck", "args": [{}]}
+{"fn": "uniqueCheck", "args": [[{"$date": "2020-01-01T00:00:00.000Z"}, {}]]}
+{"fn": "uniqueCheck", "args": [[{"$utf16": [55296]}, {"$utf16": [55296]}]]}
+{"fn": "uniqueCheck", "args": [[{"type": "string"}, {"type": "string", "minLength": 1}]]}
+{"fn": "uniqueCheck", "args": [[{"name": "read", "args": {"path": "a"}}, {"args": {"path": "a"}, "name": "read"}]]}
+{"fn": "deepEqual", "args": [1, 1]}
+{"fn": "deepEqual", "args": [1, 1.0]}
+{"fn": "deepEqual", "args": [0, {"$num": "-0"}]}
+{"fn": "deepEqual", "args": [{"$num": "NaN"}, {"$num": "NaN"}]}
+{"fn": "deepEqual", "args": ["a", "a"]}
+{"fn": "deepEqual", "args": ["a", "b"]}
+{"fn": "deepEqual", "args": [null, null]}
+{"fn": "deepEqual", "args": [null, {"$undefined": true}]}
+{"fn": "deepEqual", "args": [{"$undefined": true}, {"$undefined": true}]}
+{"fn": "deepEqual", "args": [null, {}]}
+{"fn": "deepEqual", "args": [[], {}]}
+{"fn": "deepEqual", "args": [{}, []]}
+{"fn": "deepEqual", "args": [[1, [2, {"x": 3}]], [1, [2, {"x": 3}]]]}
+{"fn": "deepEqual", "args": [[1, 2], [1, 2, 3]]}
+{"fn": "deepEqual", "args": [{"a": 1, "b": [1]}, {"b": [1], "a": 1}]}
+{"fn": "deepEqual", "args": [{"a": 1}, {"a": 1, "b": 2}]}
+{"fn": "deepEqual", "args": [{"a": {"$undefined": true}}, {"b": {"$undefined": true}}]}
+{"fn": "deepEqual", "args": [{"a": {"$undefined": true}}, {"a": {"$undefined": true}}]}
+{"fn": "deepEqual", "args": [{"a": null}, {"a": {"$undefined": true}}]}
+{"fn": "deepEqual", "args": [{"$bigint": "5"}, {"$bigint": "5"}]}
+{"fn": "deepEqual", "args": [{"$bigint": "5"}, 5]}
+{"fn": "deepEqual", "args": [{"$map": [[1, 2]]}, {"$map": [[3, 4]]}]}
+{"fn": "deepEqual", "args": [{"$set": [1]}, {}]}
+{"fn": "deepEqual", "args": [{"$date": "2020-01-01T00:00:00.000Z"}, {"$date": "2021-01-01T00:00:00.000Z"}]}
+{"fn": "deepEqual", "args": [{"$bytes": [1, 2]}, {"$bytes": [1, 2]}]}
+{"fn": "deepEqual", "args": [{"$bytes": [1, 2]}, {"$bytes": [1, 3]}]}
+{"fn": "deepEqual", "args": [{"$bytes": [1]}, {"0": 1}]}
+{"fn": "deepEqual", "args": [{"$bytes": [1]}, [1]]}
+{"fn": "deepEqual", "args": [{"$utf16": [55296]}, {"$utf16": [55296]}]}
+{"fn": "deepEqual", "args": [true, 1]}
+{"fn": "deepEqual", "args": ["1", 1]}
+{"fn": "deepEqual", "args": [{"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]}, {"required": ["path"], "type": "object", "properties": {"path": {"type": "string"}}}]}
+{"fn": "deepEqual", "args": [{"1": "a", "2": "b"}, {"2": "b", "1": "a"}]}

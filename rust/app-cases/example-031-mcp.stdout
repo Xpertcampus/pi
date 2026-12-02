@@ -1,0 +1,3 @@
+Added project MCP server "tools" in [CWD]/.pi/mcp.json.
+The project is not trusted, so [CWD]/.pi/mcp.json is ignored until you start pi in the project and trust it.
+Check it with: pi mcp list

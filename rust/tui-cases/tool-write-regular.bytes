@@ -1,0 +1,138 @@
+\e[?2004h\e[>7u\e[?u\e]7501;?\e\\\e[c\e[?25l\e[?2031h\e]10;?\x07\e]11;?\x07\e]4;0;?\x07\e]4;1;?\x07\e]4;2;?\x07\e]4;3;?\x07\e]4;4;?\x07\e]4;5;?\x07\e]4;6;?\x07\e]4;7;?\x07\e]4;8;?\x07\e]4;9;?\x07\e]4;10;?\x07\e]4;11;?\x07\e]4;12;?\x07\e]4;13;?\x07\e]4;14;?\x07\e]4;15;?\x07\e[c\e[?2026h\e[0m\e]8;;\x07\x0d\x0a
+\e[39m\e[2m────────────────────────────────────────────────────────────────────────────────────────────────────\e[22;39m\e[0m\e]8;;\x07\x0d\x0a
+\e[7m \e[27m                                                                                                   \e[0m\e]8;;\x07\x0d\x0a
+\e[39m\e[2m────────────────────────────────────────────────────────────────────────────────────────────────────\e[22;39m\e[0m\e]8;;\x07\x0d\x0a
+\e[39m\e[2m~/proj\e[22;39m\e[0m\e]8;;\x07\x0d\x0a
+\e[39m\e[2m0.0%/128k (auto)\e[22;39m\e[39m\e[2m                                                                              fake-1\e[22;39m\e[0m\e]8;;\x07\e[?2026l
+\e[3A\e[1G\e[?25l\e]0;π - proj\x07\e[?2026h\e[1A\x0d\e[2K \e[38;5;174m\e[48;5;67m▀\e[0m\e[38;5;174m▀█\e[0m  \e[38;5;244mv<VERSION>\e[39m                                                                                        \e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;67m█▀\e[0m \e[38;5;179m█\e[0m \e[38;5;244mescape\e[39m\e[38;5;247m interrupt\e[39m\e[38;5;247m · \e[39m\e[38;5;244mctrl+c/ctrl+d\e[39m\e[38;5;247m clear/exit\e[39m\e[38;5;247m · \e[39m\e[38;5;244m/\e[39m\e[38;5;247m commands\e[39m\e[38;5;247m · \e[39m\e[38;5;244m!\e[39m\e[38;5;247m bash\e[39m\e[38;5;247m · \e[39m\e[38;5;244mctrl+o\e[39m\e[38;5;247m more\e[39m               \e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;244mPress ctrl+o to show full startup help and loaded resources.\e[39m                                       \e[0m\e]8;;\x07\x0d\x0a
+\e[2K                                                                                                    \e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;244mPi can explain its own features and look up its docs. Ask it how to use or extend Pi.\e[39m              \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;142mWarning: fd not found. Offline mode enabled, skipping download.\e[39m                                    \e[0m\e]8;;\x07\x0d\x0a
+\e[2K \e[38;5;142mWarning: ripgrep not found. Offline mode enabled, skipping download.\e[39m                               \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[7m \e[27m                                                                                                   \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m~/proj\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m0.0%/128k (auto)\e[39m\e[38;5;244m                                                                              fake-1\e[39m\e[0m\e]8;;\x07\e[?2026l
+\e[3A\e[1G\e[?25l\e[1G\e[?25l\e[?2026h\x0d\e[2KT\e[7m \e[27m                                                                                                  \e[0m\e]8;;\x07\e[?2026l
+\e[2G\e[?25l\e[?2026h\x0d\e[2KTO\e[7m \e[27m                                                                                                 \e[0m\e]8;;\x07\e[?2026l
+\e[3G\e[?25l\e[?2026h\x0d\e[2KTOO\e[7m \e[27m                                                                                                \e[0m\e]8;;\x07\e[?2026l
+\e[4G\e[?25l\e[?2026h\x0d\e[2KTOOL\e[7m \e[27m                                                                                               \e[0m\e]8;;\x07\e[?2026l
+\e[5G\e[?25l\e[?2026h\x0d\e[2KTOOL:\e[7m \e[27m                                                                                              \e[0m\e]8;;\x07\e[?2026l
+\e[6G\e[?25l\e[?2026h\x0d\e[2KTOOL:w\e[7m \e[27m                                                                                             \e[0m\e]8;;\x07\e[?2026l
+\e[7G\e[?25l\e[?2026h\x0d\e[2KTOOL:wr\e[7m \e[27m                                                                                            \e[0m\e]8;;\x07\e[?2026l
+\e[8G\e[?25l\e[?2026h\x0d\e[2KTOOL:wri\e[7m \e[27m                                                                                           \e[0m\e]8;;\x07\e[?2026l
+\e[9G\e[?25l\e[?2026h\x0d\e[2KTOOL:writ\e[7m \e[27m                                                                                          \e[0m\e]8;;\x07\e[?2026l
+\e[10G\e[?25l\e[?2026h\x0d\e[2KTOOL:write\e[7m \e[27m                                                                                         \e[0m\e]8;;\x07\e[?2026l
+\e[11G\e[?25l\e[?2026h\x0d\e[2KTOOL:write \e[7m \e[27m                                                                                        \e[0m\e]8;;\x07\e[?2026l
+\e[12G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {\e[7m \e[27m                                                                                       \e[0m\e]8;;\x07\e[?2026l
+\e[13G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"\e[7m \e[27m                                                                                      \e[0m\e]8;;\x07\e[?2026l
+\e[14G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"p\e[7m \e[27m                                                                                     \e[0m\e]8;;\x07\e[?2026l
+\e[15G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"pa\e[7m \e[27m                                                                                    \e[0m\e]8;;\x07\e[?2026l
+\e[16G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"pat\e[7m \e[27m                                                                                   \e[0m\e]8;;\x07\e[?2026l
+\e[17G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path\e[7m \e[27m                                                                                  \e[0m\e]8;;\x07\e[?2026l
+\e[18G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path"\e[7m \e[27m                                                                                 \e[0m\e]8;;\x07\e[?2026l
+\e[19G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path":\e[7m \e[27m                                                                                \e[0m\e]8;;\x07\e[?2026l
+\e[20G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": \e[7m \e[27m                                                                               \e[0m\e]8;;\x07\e[?2026l
+\e[21G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "\e[7m \e[27m                                                                              \e[0m\e]8;;\x07\e[?2026l
+\e[22G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "o\e[7m \e[27m                                                                             \e[0m\e]8;;\x07\e[?2026l
+\e[23G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "ou\e[7m \e[27m                                                                            \e[0m\e]8;;\x07\e[?2026l
+\e[24G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out\e[7m \e[27m                                                                           \e[0m\e]8;;\x07\e[?2026l
+\e[25G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.\e[7m \e[27m                                                                          \e[0m\e]8;;\x07\e[?2026l
+\e[26G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.r\e[7m \e[27m                                                                         \e[0m\e]8;;\x07\e[?2026l
+\e[27G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs\e[7m \e[27m                                                                        \e[0m\e]8;;\x07\e[?2026l
+\e[28G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs"\e[7m \e[27m                                                                       \e[0m\e]8;;\x07\e[?2026l
+\e[29G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs",\e[7m \e[27m                                                                      \e[0m\e]8;;\x07\e[?2026l
+\e[30G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", \e[7m \e[27m                                                                     \e[0m\e]8;;\x07\e[?2026l
+\e[31G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "\e[7m \e[27m                                                                    \e[0m\e]8;;\x07\e[?2026l
+\e[32G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "c\e[7m \e[27m                                                                   \e[0m\e]8;;\x07\e[?2026l
+\e[33G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "co\e[7m \e[27m                                                                  \e[0m\e]8;;\x07\e[?2026l
+\e[34G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "con\e[7m \e[27m                                                                 \e[0m\e]8;;\x07\e[?2026l
+\e[35G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "cont\e[7m \e[27m                                                                \e[0m\e]8;;\x07\e[?2026l
+\e[36G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "conte\e[7m \e[27m                                                               \e[0m\e]8;;\x07\e[?2026l
+\e[37G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "conten\e[7m \e[27m                                                              \e[0m\e]8;;\x07\e[?2026l
+\e[38G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "content\e[7m \e[27m                                                             \e[0m\e]8;;\x07\e[?2026l
+\e[39G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "content"\e[7m \e[27m                                                            \e[0m\e]8;;\x07\e[?2026l
+\e[40G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "content":\e[7m \e[27m                                                           \e[0m\e]8;;\x07\e[?2026l
+\e[41G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "content": \e[7m \e[27m                                                          \e[0m\e]8;;\x07\e[?2026l
+\e[42G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "content": "\e[7m \e[27m                                                         \e[0m\e]8;;\x07\e[?2026l
+\e[43G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "content": "f\e[7m \e[27m                                                        \e[0m\e]8;;\x07\e[?2026l
+\e[44G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "content": "fn\e[7m \e[27m                                                       \e[0m\e]8;;\x07\e[?2026l
+\e[45G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "content": "fn \e[7m \e[27m                                                      \e[0m\e]8;;\x07\e[?2026l
+\e[46G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "content": "fn m\e[7m \e[27m                                                     \e[0m\e]8;;\x07\e[?2026l
+\e[47G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "content": "fn ma\e[7m \e[27m                                                    \e[0m\e]8;;\x07\e[?2026l
+\e[48G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "content": "fn mai\e[7m \e[27m                                                   \e[0m\e]8;;\x07\e[?2026l
+\e[49G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "content": "fn main\e[7m \e[27m                                                  \e[0m\e]8;;\x07\e[?2026l
+\e[50G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "content": "fn main(\e[7m \e[27m                                                 \e[0m\e]8;;\x07\e[?2026l
+\e[51G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "content": "fn main()\e[7m \e[27m                                                \e[0m\e]8;;\x07\e[?2026l
+\e[52G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "content": "fn main() \e[7m \e[27m                                               \e[0m\e]8;;\x07\e[?2026l
+\e[53G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "content": "fn main() {\e[7m \e[27m                                              \e[0m\e]8;;\x07\e[?2026l
+\e[54G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "content": "fn main() {\\\e[7m \e[27m                                             \e[0m\e]8;;\x07\e[?2026l
+\e[55G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "content": "fn main() {\\n\e[7m \e[27m                                            \e[0m\e]8;;\x07\e[?2026l
+\e[56G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "content": "fn main() {\\n \e[7m \e[27m                                           \e[0m\e]8;;\x07\e[?2026l
+\e[57G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "content": "fn main() {\\n  \e[7m \e[27m                                          \e[0m\e]8;;\x07\e[?2026l
+\e[58G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "content": "fn main() {\\n   \e[7m \e[27m                                         \e[0m\e]8;;\x07\e[?2026l
+\e[59G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "content": "fn main() {\\n    \e[7m \e[27m                                        \e[0m\e]8;;\x07\e[?2026l
+\e[60G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "content": "fn main() {\\n    l\e[7m \e[27m                                       \e[0m\e]8;;\x07\e[?2026l
+\e[61G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "content": "fn main() {\\n    le\e[7m \e[27m                                      \e[0m\e]8;;\x07\e[?2026l
+\e[62G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "content": "fn main() {\\n    let\e[7m \e[27m                                     \e[0m\e]8;;\x07\e[?2026l
+\e[63G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "content": "fn main() {\\n    let \e[7m \e[27m                                    \e[0m\e]8;;\x07\e[?2026l
+\e[64G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "content": "fn main() {\\n    let x\e[7m \e[27m                                   \e[0m\e]8;;\x07\e[?2026l
+\e[65G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "content": "fn main() {\\n    let x \e[7m \e[27m                                  \e[0m\e]8;;\x07\e[?2026l
+\e[66G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "content": "fn main() {\\n    let x =\e[7m \e[27m                                 \e[0m\e]8;;\x07\e[?2026l
+\e[67G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "content": "fn main() {\\n    let x = \e[7m \e[27m                                \e[0m\e]8;;\x07\e[?2026l
+\e[68G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "content": "fn main() {\\n    let x = \\\e[7m \e[27m                               \e[0m\e]8;;\x07\e[?2026l
+\e[69G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "content": "fn main() {\\n    let x = \\"\e[7m \e[27m                              \e[0m\e]8;;\x07\e[?2026l
+\e[70G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "content": "fn main() {\\n    let x = \\"h\e[7m \e[27m                             \e[0m\e]8;;\x07\e[?2026l
+\e[71G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "content": "fn main() {\\n    let x = \\"hi\e[7m \e[27m                            \e[0m\e]8;;\x07\e[?2026l
+\e[72G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "content": "fn main() {\\n    let x = \\"hi\\\e[7m \e[27m                           \e[0m\e]8;;\x07\e[?2026l
+\e[73G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "content": "fn main() {\\n    let x = \\"hi\\"\e[7m \e[27m                          \e[0m\e]8;;\x07\e[?2026l
+\e[74G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "content": "fn main() {\\n    let x = \\"hi\\";\e[7m \e[27m                         \e[0m\e]8;;\x07\e[?2026l
+\e[75G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "content": "fn main() {\\n    let x = \\"hi\\";\\\e[7m \e[27m                        \e[0m\e]8;;\x07\e[?2026l
+\e[76G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "content": "fn main() {\\n    let x = \\"hi\\";\\n\e[7m \e[27m                       \e[0m\e]8;;\x07\e[?2026l
+\e[77G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "content": "fn main() {\\n    let x = \\"hi\\";\\n}\e[7m \e[27m                      \e[0m\e]8;;\x07\e[?2026l
+\e[78G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "content": "fn main() {\\n    let x = \\"hi\\";\\n}\\\e[7m \e[27m                     \e[0m\e]8;;\x07\e[?2026l
+\e[79G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "content": "fn main() {\\n    let x = \\"hi\\";\\n}\\n\e[7m \e[27m                    \e[0m\e]8;;\x07\e[?2026l
+\e[80G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "content": "fn main() {\\n    let x = \\"hi\\";\\n}\\n"\e[7m \e[27m                   \e[0m\e]8;;\x07\e[?2026l
+\e[81G\e[?25l\e[?2026h\x0d\e[2KTOOL:write {"path": "out.rs", "content": "fn main() {\\n    let x = \\"hi\\";\\n}\\n"}\e[7m \e[27m                  \e[0m\e]8;;\x07\e[?2026l
+\e[82G\e[?25l\e[?2026h\x0d\e[2K\e[7m \e[27m                                                                                                   \e[0m\e]8;;\x07\e[?2026l
+\e[1G\e[?25l\e[?2026h\e[1A\x0d\e[2K\e[48;5;17m                                                                                                    \e[49m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[48;5;17m \e[39mTOOL:write {"path": "out.rs", "content": "fn main() {\\n    let x = \e[39m\e[39m\\"\e[39m\e[39mhi\e[39m\e[39m\\"\e[39m\e[39m;\\n}\\n"}                  \e[49m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[48;5;17m                                                                                                    \e[49m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;242m── \e[39m\e[38;5;242m⠋\e[39m \e[38;5;242mWorking\e[39m\e[38;5;242m ───────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[7m \e[27m                                                                                                   \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m~/proj\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m1.0%/128k (auto)\e[39m\e[38;5;244m                                                                              fake-1\e[39m\e[0m\e]8;;\x07\e[?2026l
+\e[3A\e[1G\e[?25l\e[?2026h\e[1A\x0d\e[2K\e[48;5;22m                                                                                                    \e[49m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[48;5;22m \e[39m\e[1mwrite\e[22m\e[39m \e[38;5;170mout.rs\e[39m                                                                                       \e[49m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[48;5;22m                                                                                                    \e[49m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[48;5;22m \e[38;5;69mfn\e[39m\e[38;5;142m \e[39m\e[38;5;142mmain\e[39m\e[39m() {\e[39m                                                                                        \e[49m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[48;5;22m \e[39m    \e[39m\e[38;5;69mlet\e[39m\e[39m x = \e[39m\e[38;5;34m"hi"\e[39m\e[39m;\e[39m                                                                                  \e[49m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[48;5;22m \e[39m}\e[39m                                                                                                  \e[49m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[48;5;22m                                                                                                    \e[49m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;242m── \e[39m\e[38;5;242m⠋\e[39m \e[38;5;242mWorking\e[39m\e[38;5;242m ───────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[7m \e[27m                                                                                                   \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m~/proj\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m↑100 ↓5 0.1%/128k (auto)\e[39m\e[38;5;244m                                                                      fake-1\e[39m\e[0m\e]8;;\x07\e[?2026l
+\e[3A\e[1G\e[?25l\e[?2026h\e[1A\x0d\e[2K tool said 28 chars. fake reply 207a1a31291f                                                        \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[7m \e[27m                                                                                                   \e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;242m────────────────────────────────────────────────────────────────────────────────────────────────────\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m~/proj\e[39m\e[0m\e]8;;\x07\x0d\x0a
+\e[2K\e[38;5;244m↑200 ↓10 0.1%/128k (auto)\e[39m\e[38;5;244m                                                                     fake-1\e[39m\e[0m\e]8;;\x07\e[?2026l
+\e[3A\e[1G\e[?25l
+# snapshot reply
+\e[1G\e[?25l\e[?2031l\e[<u\e[1G\e[?25l \e[4B\x0d\x0a
+\e[?25h\e[?2004l\e]0;π - proj\x07
+# snapshot exit
+# snapshot <end>

@@ -1,0 +1,24 @@
+args = [
+  "--model",
+  "fake/fake-1",
+  "--tui-mode",
+  "regular",
+]
+size = "140x50"
+steps = [
+  "wait fake-1$",
+  "type say hi",
+  "send enter",
+  "wait fake reply [0-9a-f]{12}",
+  "type /export",
+  "send enter",
+  "wait Session exported to:",
+  "snapshot exported",
+  "type !f=$(ls pi-session-*.html); grep -v 'id=\"session-data\"' $f | shasum | cut -c1-12; grep -o 'application/json\">[^<]*' $f | cut -d'>' -f2 | base64 -d > d.json; python3 -c 'import json; d=json.load(open(\"d.json\")); print(list(d), len(d[\"entries\"]), [t[\"name\"] for t in d.get(\"tools\") or []], len(d.get(\"systemPrompt\") or \"\"))'; sed -E 's/\"(id|parentId|leafId|timestamp|cwd|durationMs)\":(\"[^\"]*\"|[0-9]+)//g' d.json | shasum | cut -c1-12; echo done-$((1+1))",
+  "send enter",
+  "wait done-2",
+  "snapshot check",
+  "send ctrl+c ctrl+c",
+  "expect-exit 0",
+  "snapshot exit",
+]

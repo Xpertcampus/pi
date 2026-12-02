@@ -1,0 +1,7 @@
+{"fn":"mcpNamespace","args":["docs"]}
+{"fn":"mcpNamespace","args":["my-server"]}
+{"fn":"mcpNamespace","args":["my_server"]}
+{"fn":"mcpServerSummary","args":[" Docs search.\nMore. ","Ignored."]}
+{"fn":"mcpServerSummary","args":[{"$undefined":true},"\n  Web search for current information.\nDetails."]}
+{"fn":"mcpServerSummary","args":["  ","From instructions."]}
+{"fn":"mcpServerSummary","args":[{"$undefined":true},{"$undefined":true}]}

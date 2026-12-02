@@ -1,0 +1,11 @@
+args = ["--model", "fake/fake-1", "--no-session"]
+steps = [
+  "wait fake-1$",
+  "type !echo oops; exit 3",
+  "send enter",
+  "wait \\(exit 3\\)",
+  "snapshot done",
+  "send ctrl+c ctrl+c",
+  "expect-exit 0",
+  "snapshot exit",
+]

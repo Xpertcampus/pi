@@ -1,0 +1,19 @@
+{
+  "unit": "packages/tui/src/oklab.ts",
+  "files": 1,
+  "fingerprint": "2bb8102df9f9782e",
+  "cases": 2447,
+  "cases_hash": "deec23b03ef416bc",
+  "coverage": {
+    "lines": 213,
+    "reached": 213,
+    "files": [
+      {
+        "file": "packages/tui/src/oklab.ts",
+        "lines": 213,
+        "reached": 213,
+        "missed": ""
+      }
+    ]
+  }
+}

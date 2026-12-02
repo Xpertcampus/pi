@@ -1,0 +1,14 @@
+args = ["--model", "fake/fake-1", "--no-session"]
+size = "100x40"
+timeout = 60
+steps = [
+  "wait fake-1$",
+  "type /changelog",
+  "send enter",
+  "wait ^─{50}.*\\n\\n─{50}",
+  "quiet 300",
+  "snapshot changelog",
+  "send ctrl+c ctrl+c",
+  "expect-exit 0",
+  "snapshot exit",
+]

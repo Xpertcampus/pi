@@ -1,0 +1,16 @@
+args = ["--model", "fake/fake-1", "--no-session"]
+size = "100x40"
+steps = [
+  "wait fake-1$",
+  "type !!echo secret",
+  "send enter",
+  "wait (?s:\\$ .*─{50}.*─{50}.*─{50})",
+  "snapshot done",
+  "type say hi",
+  "send enter",
+  "wait fake reply [0-9a-f]{12}",
+  "snapshot reply",
+  "send ctrl+c ctrl+c",
+  "expect-exit 0",
+  "snapshot exit",
+]

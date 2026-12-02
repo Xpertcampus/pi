@@ -1,0 +1,4 @@
+bin.name = "pi"
+args = ["--mode", "👍🏽 thumbs", "Review this repository"]
+status.code = 1
+fs.sandbox = true

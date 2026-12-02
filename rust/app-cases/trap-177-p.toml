@@ -1,0 +1,5 @@
+bin.name = "pi"
+args = ["-p", "--no-session", "👍🏽 thumbs"]
+env.add.PI_CODING_AGENT_DIR = "agent"
+status.code = 1
+fs.sandbox = true

@@ -1,0 +1,25 @@
+{
+  "unit": "packages/mcp/src/protocol/",
+  "files": 3,
+  "fingerprint": "4ce2d91f7b2a2b7a",
+  "cases": 830,
+  "cases_hash": "b2d0fc94bb733082",
+  "coverage": {
+    "lines": 206,
+    "reached": 191,
+    "files": [
+      {
+        "file": "packages/mcp/src/protocol/content.ts",
+        "lines": 106,
+        "reached": 106,
+        "missed": ""
+      },
+      {
+        "file": "packages/mcp/src/protocol/jsonrpc.ts",
+        "lines": 100,
+        "reached": 85,
+        "missed": "66-69, 75-79, 83-86, 94-95"
+      }
+    ]
+  }
+}

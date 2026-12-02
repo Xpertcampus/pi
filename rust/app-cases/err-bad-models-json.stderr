@@ -1,0 +1,7 @@
+Warning: models.json error: Failed to parse models.json: Expected property name or '}' in JSON at position 1 (line 1 column 2)
+
+File: [CWD]/agent/models.json
+Error: Model "fake/fake-1" not found. Use --list-models to see available models.
+Warning: No models available. Use /login to log into a provider via OAuth or API key. See:
+  /Users/ramakrishna/Developer/pi/packages/coding-agent/docs/providers.md
+  /Users/ramakrishna/Developer/pi/packages/coding-agent/docs/models.md

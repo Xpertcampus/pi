@@ -1,0 +1,21 @@
+{"fn":"parseCodemodeSource","args":["text('hi')"]}
+{"fn":"parseCodemodeSource","args":["// just a comment\nreturn 1"]}
+{"fn":"parseCodemodeSource","args":["// @options: {\"timeout_ms\": 10}\nconst a = 1;\ntext(a)"]}
+{"fn":"parseCodemodeSource","args":["  // @options:{\"max_output_tokens\":0,\"timeout_ms\":1500}\r\ntext(1)"]}
+{"fn":"parseCodemodeSource","args":["// @options: {}\ntext(1)"]}
+{"fn":"parseCodemodeSource","args":["// @optionsx {}\ntext(1)"]}
+{"fn":"parseCodemodeSource","args":["text(\"// @options: {}\")"]}
+{"fn":"parseCodemodeSource","args":["// count things\n// @options: {\"timeout_ms\": 1000}\nwhile (true) {}"]}
+{"fn":"parseCodemodeSource","args":["\n  // @options: {\"timeout_ms\": 1000}\nwhile (true) {}"]}
+{"fn":"parseCodemodeSource","args":["text(1)\r\n// @options: {\"timeout_ms\": 1}"]}
+{"fn":"parseCodemodeSource","args":["// @options: {\"timeout_ms\": 1}\ntext(1)\n// @options: {\"timeout_ms\": 2}"]}
+{"fn":"parseCodemodeSource","args":[""]}
+{"fn":"parseCodemodeSource","args":["  \n"]}
+{"fn":"parseCodemodeSource","args":["// @options:\ntext(1)"]}
+{"fn":"parseCodemodeSource","args":["// @options: {timeout_ms: 1}\ntext(1)"]}
+{"fn":"parseCodemodeSource","args":["// @options: [1]\ntext(1)"]}
+{"fn":"parseCodemodeSource","args":["// @options: {\"yield\": 1}\ntext(1)"]}
+{"fn":"parseCodemodeSource","args":["// @options: {\"max_output_tokens\": 1.5}\ntext(1)"]}
+{"fn":"parseCodemodeSource","args":["// @options: {\"timeout_ms\": 0}\ntext(1)"]}
+{"fn":"parseCodemodeSource","args":["// @options: {\"timeout_ms\": 1}"]}
+{"fn":"parseCodemodeSource","args":["// @options: {\"timeout_ms\": 1}\n  \n"]}

@@ -1,0 +1,6 @@
+bin.name = "pi"
+args = ["-p", "--no-session", "--model", "anthropic/claude-sonnet-4-5", "hi"]
+env.add.PI_CODING_AGENT_DIR = "agent"
+status.code = 0
+fs.sandbox = true
+fs.base = "anth-key-auth-json.in"

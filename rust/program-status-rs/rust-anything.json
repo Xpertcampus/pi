@@ -1,0 +1,48 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/ramakrishna/Developer/pi",
+  "unit": "packages/tui/src/program-status.ts",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "program-status-rs",
+  "exports": [
+    {
+      "name": "isProgramStatusReply",
+      "file": "packages/tui/src/program-status.ts",
+      "line": 25,
+      "params": [
+        {
+          "name": "sequence",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "formatProgramStatus",
+      "file": "packages/tui/src/program-status.ts",
+      "line": 47,
+      "params": [
+        {
+          "name": "status",
+          "ts_type": "ProgramStatus",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

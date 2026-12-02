@@ -1,0 +1,14 @@
+args = ["--model", "fake/fake-1", "--no-session"]
+size = "100x40"
+steps = [
+  "wait fake-1$",
+  "send ctrl+o",
+  "wait Tool output: expanded",
+  "type TOOL:bash {\"command\": \"printf 'l1\\\\nl2\\\\nl3\\\\nl4\\\\nl5\\\\nl6\\\\nl7\\\\n'\"}",
+  "send enter",
+  "wait tool said \\d+ chars",
+  "snapshot reply",
+  "send ctrl+c ctrl+c",
+  "expect-exit 0",
+  "snapshot exit",
+]

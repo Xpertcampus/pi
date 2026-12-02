@@ -1,0 +1,18 @@
+args = [
+  "--model",
+  "fake/fake-1",
+  "--no-session",
+  "--tui-mode",
+  "regular",
+]
+size = "100x40"
+steps = [
+  "wait fake-1$",
+  "type TOOL:write {\"path\": \"notes.txt\", \"content\": \"line 1\\tend\\nline 2\\tend\\nline 3\\tend\\nline 4\\tend\\nline 5\\tend\\nline 6\\tend\\nline 7\\tend\\nline 8\\tend\\nline 9\\tend\\nline 10\\tend\\nline 11\\tend\\nline 12\\tend\\n\\n\"}",
+  "send enter",
+  "wait tool said \\d+ chars",
+  "snapshot reply",
+  "send ctrl+c ctrl+c",
+  "expect-exit 0",
+  "snapshot exit",
+]

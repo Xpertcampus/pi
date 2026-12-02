@@ -1,0 +1,25 @@
+args = [
+  "--model",
+  "fake/fake-1",
+  "--no-session",
+  "--model",
+  "fake/fake-2",
+]
+steps = [
+  "wait fake-2",
+  "type /thinking HI",
+  "wait → high",
+  "snapshot completions",
+  "send enter",
+  "wait /thinking high",
+  "send enter",
+  "wait Thinking level: high",
+  "type /thinking huge",
+  "send esc",
+  "send enter",
+  "wait Unknown thinking level",
+  "snapshot named",
+  "send ctrl+c ctrl+c",
+  "expect-exit 0",
+  "snapshot exit",
+]

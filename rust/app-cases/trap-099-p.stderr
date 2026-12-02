@@ -1,0 +1,5 @@
+Warning: models.json error: Availability refresh: Credential store read failed for anthropic: config.startsWith is not a function
+Error: Model "héllo wörld" not found. Use --list-models to see available models.
+Warning: No models available. Use /login to log into a provider via OAuth or API key. See:
+  /Users/ramakrishna/Developer/pi/packages/coding-agent/docs/providers.md
+  /Users/ramakrishna/Developer/pi/packages/coding-agent/docs/models.md

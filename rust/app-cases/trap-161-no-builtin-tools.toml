@@ -1,0 +1,4 @@
+bin.name = "pi"
+args = ["--no-builtin-tools", "-e", "👍🏽 thumbs"]
+status.code = 1
+fs.sandbox = true

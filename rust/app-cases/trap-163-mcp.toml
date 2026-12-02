@@ -1,0 +1,4 @@
+bin.name = "pi"
+args = ["mcp", "add", "héllo wörld", "--", "npx", "-y", "@modelcontextprotocol/server-filesystem", "."]
+status.code = 1
+fs.sandbox = true

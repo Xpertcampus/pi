@@ -1,0 +1,81 @@
+{"fn": "fuzzyMatch", "args": ["opus", "openrouter openrouter/anthropic/claude-opus-4.1"]}
+{"fn": "fuzzyMatch", "args": ["opus", "openrouter openrouter/anthropic/claude-sonnet-4.5"]}
+{"fn": "fuzzyMatch", "args": ["son45", "claude-sonnet-4-5"]}
+{"fn": "fuzzyMatch", "args": ["45son", "claude-sonnet-4-5"]}
+{"fn": "fuzzyMatch", "args": ["gpt4", "openai/gpt-4o"]}
+{"fn": "fuzzyMatch", "args": ["4o", "gpt-4o-mini"]}
+{"fn": "fuzzyMatch", "args": ["o4", "gpt-4o"]}
+{"fn": "fuzzyMatch", "args": ["sonnet", "anthropic/claude-sonnet-4-5-20250929"]}
+{"fn": "fuzzyMatch", "args": ["haiku", "claude-3-5-haiku-latest"]}
+{"fn": "fuzzyMatch", "args": ["gem", "google/gemini-2.5-pro"]}
+{"fn": "fuzzyMatch", "args": ["flash", "gemini-2.0-flash-exp"]}
+{"fn": "fuzzyMatch", "args": ["ds", "deepseek/deepseek-chat-v3"]}
+{"fn": "fuzzyMatch", "args": ["llama", "meta-llama/llama-3.3-70b-instruct"]}
+{"fn": "fuzzyMatch", "args": ["src", "packages/tui/src/fuzzy.ts"]}
+{"fn": "fuzzyMatch", "args": ["fz", "packages/tui/src/fuzzy.ts"]}
+{"fn": "fuzzyMatch", "args": ["tsx", "apps/web/components/Button.tsx"]}
+{"fn": "fuzzyMatch", "args": ["readme", "README.md"]}
+{"fn": "fuzzyMatch", "args": ["README", "readme.md"]}
+{"fn": "fuzzyMatch", "args": ["model", "/model"]}
+{"fn": "fuzzyMatch", "args": ["comp", "/compact"]}
+{"fn": "fuzzyMatch", "args": ["ses", "/session"]}
+{"fn": "fuzzyMatch", "args": ["set", "settings.json"]}
+{"fn": "fuzzyMatch", "args": ["res", "/resume"]}
+{"fn": "fuzzyMatch", "args": ["exp", "/export"]}
+{"fn": "fuzzyMatch", "args": ["cl", "/clear"]}
+{"fn": "fuzzyMatch", "args": ["hot", "/hotkeys"]}
+{"fn": "fuzzyMatch", "args": ["e", "e"]}
+{"fn": "fuzzyMatch", "args": ["ab", "ab"]}
+{"fn": "fuzzyMatch", "args": ["abc", "abc"]}
+{"fn": "fuzzyMatch", "args": ["aa", "aaa"]}
+{"fn": "fuzzyMatch", "args": ["aaa", "aaaa aaa"]}
+{"fn": "fuzzyMatch", "args": ["a", "bbbbbbbbbba"]}
+{"fn": "fuzzyMatch", "args": ["xyz", "x y z"]}
+{"fn": "fuzzyMatch", "args": ["x.y", "x.y"]}
+{"fn": "fuzzyMatch", "args": ["a:b", "a:b:c"]}
+{"fn": "fuzzyMatch", "args": ["\u00fc", "\u00dcber"]}
+{"fn": "fuzzyMatch", "args": ["\u00fcber", "\u00dcBER-cli"]}
+{"fn": "fuzzyMatch", "args": ["stra\u00dfe", "STRASSE"]}
+{"fn": "fuzzyMatch", "args": ["\u00df", "\u1e9e"]}
+{"fn": "fuzzyMatch", "args": ["i", "\u0130stanbul"]}
+{"fn": "fuzzyMatch", "args": ["istanbul", "\u0130stanbul"]}
+{"fn": "fuzzyMatch", "args": ["\u03c3", "\u039f\u0394\u039f\u03a3"]}
+{"fn": "fuzzyMatch", "args": ["\u03c2", "\u039f\u0394\u039f\u03a3"]}
+{"fn": "fuzzyMatch", "args": ["\u65e5\u672c", "\u65e5\u672c\u8a9e\u306e\u30d5\u30a1\u30a4\u30eb.txt"]}
+{"fn": "fuzzyMatch", "args": ["\u30d5\u30a1\u30a4\u30eb", "\u65e5\u672c\u8a9e\u306e\u30d5\u30a1\u30a4\u30eb.txt"]}
+{"fn": "fuzzyMatch", "args": ["\ud83d\ude80", "rocket \ud83d\ude80 launch"]}
+{"fn": "fuzzyMatch", "args": ["\ud83d\ude00", "\ud83d\ude00\ud83d\ude01"]}
+{"fn": "fuzzyMatch", "args": ["\u00e9", "caf\u00e9"]}
+{"fn": "fuzzyMatch", "args": ["cafe", "caf\u00e9"]}
+{"fn": "fuzzyMatch", "args": ["tab", "a\tb tab"]}
+{"fn": "fuzzyMatch", "args": ["nb", "x\u00a0nb"]}
+{"fn": "fuzzyMatch", "args": ["ideo", "x\u3000ideo"]}
+{"fn": "fuzzyMatch", "args": ["bom", "\ufeffbom"]}
+{"fn": "fuzzyMatch", "args": ["ls", "line\u2028ls"]}
+{"fn": "fuzzyMatch", "args": ["", ""]}
+{"fn": "fuzzyMatch", "args": ["", "x"]}
+{"fn": "fuzzyMatch", "args": ["x", ""]}
+{"fn": "fuzzyMatch", "args": ["123", "model-123"]}
+{"fn": "fuzzyMatch", "args": ["abc123", "123abc"]}
+{"fn": "fuzzyMatch", "args": ["123abc", "abc-123"]}
+{"fn": "fuzzyMatch", "args": ["a1", "1a"]}
+{"fn": "fuzzyMatch", "args": ["A1", "1-a"]}
+{"fn": "fuzzyMatch", "args": ["claude4", "claude-opus-4"]}
+{"fn": "fuzzyMatch", "args": ["4claude", "claude-opus-4"]}
+{"fn": "fuzzyMatch", "args": ["gpt5", "gpt-5-codex"]}
+{"fn": "fuzzyMatch", "args": ["q", "qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq"]}
+{"fn": "fuzzyMatch", "args": ["ext", "~/.pi/agent/extensions/my-ext/index.ts"]}
+{"fn": "fuzzyMatch", "args": ["skill", "/skill:commit"]}
+{"fn": "fuzzyMatch", "args": ["commit", "/skill:commit"]}
+{"fn": "fuzzyMatch", "args": ["Kelvin", "\u212aelvin"]}
+{"fn": "fuzzyMatch", "args": ["k", "\u212a"]}
+{"fn": "fuzzyMatch", "args": ["dz", "\u01c5"]}
+{"fn": "fuzzyMatch", "args": ["\u01c6", "\u01c4"]}
+{"fn": "fuzzyMatch", "args": ["\ufb03", "office"]}
+{"fn": "fuzzyMatch", "args": ["i\u0307", "\u0130"]}
+{"fn": "fuzzyMatch", "args": ["5gpt","gpt-5"]}
+{"fn": "fuzzyMatch", "args": ["4o","o4-mini"]}
+{"fn": "fuzzyMatch", "args": ["12ab","ab12"]}
+{"fn": "fuzzyMatch", "args": ["mini4","4-mini"]}
+{"fn": "fuzzyMatch", "args": ["3claude","claude-3"]}
+{"fn": "fuzzyMatch", "args": ["v3","3v"]}

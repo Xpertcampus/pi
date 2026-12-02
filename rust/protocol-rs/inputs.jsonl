@@ -1,0 +1,289 @@
+{"fn": "isObject", "args": [{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-11-25", "capabilities": {"roots": {"listChanged": true}}, "clientInfo": {"name": "pi", "version": "1.7.0"}}}]}
+{"fn": "isObject", "args": [{"jsonrpc": "2.0", "id": 1, "result": {"protocolVersion": "2025-06-18", "capabilities": {"tools": {"listChanged": true}}, "serverInfo": {"name": "docs", "version": "0.1.0"}, "instructions": "Search the docs."}}]}
+{"fn": "isObject", "args": [{"jsonrpc": "2.0", "method": "notifications/initialized"}]}
+{"fn": "isObject", "args": [{"jsonrpc": "2.0", "id": "2", "method": "tools/list", "params": {"cursor": "abc"}}]}
+{"fn": "isObject", "args": [{"jsonrpc": "2.0", "id": 2, "result": {"tools": [{"name": "search", "inputSchema": {"type": "object"}}], "nextCursor": "n"}}]}
+{"fn": "isObject", "args": [{"jsonrpc": "2.0", "id": 3, "error": {"code": -32601, "message": "Method not found"}}]}
+{"fn": "isObject", "args": [{"jsonrpc": "2.0", "id": 3, "error": {"code": -32602, "message": "Invalid params", "data": {"field": "path"}}}]}
+{"fn": "isObject", "args": [{"jsonrpc": "2.0", "id": 3, "error": {"code": "-32601", "message": "x"}}]}
+{"fn": "isObject", "args": [{"jsonrpc": "2.0", "id": 3, "error": {"code": 1}}]}
+{"fn": "isObject", "args": [{"jsonrpc": "2.0", "id": 3, "error": "boom"}]}
+{"fn": "isObject", "args": [{"jsonrpc": "2.0", "id": 3, "error": null}]}
+{"fn": "isObject", "args": [{"jsonrpc": "2.0", "id": 3, "result": null, "error": {"code": 1, "message": "m"}}]}
+{"fn": "isObject", "args": [{"jsonrpc": "2.0", "id": 3}]}
+{"fn": "isObject", "args": [{"jsonrpc": "2.0", "id": 3, "result": {"$undefined": true}}]}
+{"fn": "isObject", "args": [{"jsonrpc": "2.0", "id": null, "error": {"code": -32700, "message": "Parse error"}}]}
+{"fn": "isObject", "args": [{"jsonrpc": "2.0", "method": "notifications/progress", "params": {"progressToken": "7", "progress": 50, "total": 100, "message": "Halfway"}}]}
+{"fn": "isObject", "args": [{"jsonrpc": "2.0", "method": "notifications/cancelled", "params": {"requestId": 4, "reason": "user"}}]}
+{"fn": "isObject", "args": [{"jsonrpc": "2.0", "id": {"$undefined": true}, "method": "ping"}]}
+{"fn": "isObject", "args": [{"jsonrpc": "2.0", "id": 5.5, "method": "ping"}]}
+{"fn": "isObject", "args": [{"jsonrpc": "2.0", "id": {"$num": "NaN"}, "method": "ping"}]}
+{"fn": "isObject", "args": [{"jsonrpc": "2.0", "id": {"$num": "Infinity"}, "method": "ping"}]}
+{"fn": "isObject", "args": [{"jsonrpc": "2.0", "id": -1, "method": "ping"}]}
+{"fn": "isObject", "args": [{"jsonrpc": "2.0", "id": "", "method": "ping"}]}
+{"fn": "isObject", "args": [{"jsonrpc": "2.0", "id": true, "method": "ping"}]}
+{"fn": "isObject", "args": [{"jsonrpc": "2.0", "id": [1], "method": "ping"}]}
+{"fn": "isObject", "args": [{"jsonrpc": "2.0", "method": 5}]}
+{"fn": "isObject", "args": [{"jsonrpc": "1.0", "id": 1, "method": "ping"}]}
+{"fn": "isObject", "args": [{"jsonrpc": 2.0, "id": 1, "method": "ping"}]}
+{"fn": "isObject", "args": [{"id": 1, "method": "ping"}]}
+{"fn": "isObject", "args": [{"jsonrpc": "2.0", "id": 1, "method": "\u65e5\u672c\u8a9e/\u30e1\u30bd\u30c3\u30c9\ud83d\ude00"}]}
+{"fn": "isObject", "args": [{"jsonrpc": "2.0", "id": "req-\u00fcn\u00ef", "method": "tools/call", "params": {"name": "mcp__docs__search", "arguments": {"q": "x"}}}]}
+{"fn": "isObject", "args": [[{"jsonrpc": "2.0", "id": 1, "method": "ping"}]]}
+{"fn": "isObject", "args": [null]}
+{"fn": "isObject", "args": ["string"]}
+{"fn": "isObject", "args": [42]}
+{"fn": "isObject", "args": [true]}
+{"fn": "isObject", "args": [{}]}
+{"fn": "isJsonRpcId", "args": [{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-11-25", "capabilities": {"roots": {"listChanged": true}}, "clientInfo": {"name": "pi", "version": "1.7.0"}}}]}
+{"fn": "isJsonRpcId", "args": [{"jsonrpc": "2.0", "id": 1, "result": {"protocolVersion": "2025-06-18", "capabilities": {"tools": {"listChanged": true}}, "serverInfo": {"name": "docs", "version": "0.1.0"}, "instructions": "Search the docs."}}]}
+{"fn": "isJsonRpcId", "args": [{"jsonrpc": "2.0", "method": "notifications/initialized"}]}
+{"fn": "isJsonRpcId", "args": [{"jsonrpc": "2.0", "id": "2", "method": "tools/list", "params": {"cursor": "abc"}}]}
+{"fn": "isJsonRpcId", "args": [{"jsonrpc": "2.0", "id": 2, "result": {"tools": [{"name": "search", "inputSchema": {"type": "object"}}], "nextCursor": "n"}}]}
+{"fn": "isJsonRpcId", "args": [{"jsonrpc": "2.0", "id": 3, "error": {"code": -32601, "message": "Method not found"}}]}
+{"fn": "isJsonRpcId", "args": [{"jsonrpc": "2.0", "id": 3, "error": {"code": -32602, "message": "Invalid params", "data": {"field": "path"}}}]}
+{"fn": "isJsonRpcId", "args": [{"jsonrpc": "2.0", "id": 3, "error": {"code": "-32601", "message": "x"}}]}
+{"fn": "isJsonRpcId", "args": [{"jsonrpc": "2.0", "id": 3, "error": {"code": 1}}]}
+{"fn": "isJsonRpcId", "args": [{"jsonrpc": "2.0", "id": 3, "error": "boom"}]}
+{"fn": "isJsonRpcId", "args": [{"jsonrpc": "2.0", "id": 3, "error": null}]}
+{"fn": "isJsonRpcId", "args": [{"jsonrpc": "2.0", "id": 3, "result": null, "error": {"code": 1, "message": "m"}}]}
+{"fn": "isJsonRpcId", "args": [{"jsonrpc": "2.0", "id": 3}]}
+{"fn": "isJsonRpcId", "args": [{"jsonrpc": "2.0", "id": 3, "result": {"$undefined": true}}]}
+{"fn": "isJsonRpcId", "args": [{"jsonrpc": "2.0", "id": null, "error": {"code": -32700, "message": "Parse error"}}]}
+{"fn": "isJsonRpcId", "args": [{"jsonrpc": "2.0", "method": "notifications/progress", "params": {"progressToken": "7", "progress": 50, "total": 100, "message": "Halfway"}}]}
+{"fn": "isJsonRpcId", "args": [{"jsonrpc": "2.0", "method": "notifications/cancelled", "params": {"requestId": 4, "reason": "user"}}]}
+{"fn": "isJsonRpcId", "args": [{"jsonrpc": "2.0", "id": {"$undefined": true}, "method": "ping"}]}
+{"fn": "isJsonRpcId", "args": [{"jsonrpc": "2.0", "id": 5.5, "method": "ping"}]}
+{"fn": "isJsonRpcId", "args": [{"jsonrpc": "2.0", "id": {"$num": "NaN"}, "method": "ping"}]}
+{"fn": "isJsonRpcId", "args": [{"jsonrpc": "2.0", "id": {"$num": "Infinity"}, "method": "ping"}]}
+{"fn": "isJsonRpcId", "args": [{"jsonrpc": "2.0", "id": -1, "method": "ping"}]}
+{"fn": "isJsonRpcId", "args": [{"jsonrpc": "2.0", "id": "", "method": "ping"}]}
+{"fn": "isJsonRpcId", "args": [{"jsonrpc": "2.0", "id": true, "method": "ping"}]}
+{"fn": "isJsonRpcId", "args": [{"jsonrpc": "2.0", "id": [1], "method": "ping"}]}
+{"fn": "isJsonRpcId", "args": [{"jsonrpc": "2.0", "method": 5}]}
+{"fn": "isJsonRpcId", "args": [{"jsonrpc": "1.0", "id": 1, "method": "ping"}]}
+{"fn": "isJsonRpcId", "args": [{"jsonrpc": 2.0, "id": 1, "method": "ping"}]}
+{"fn": "isJsonRpcId", "args": [{"id": 1, "method": "ping"}]}
+{"fn": "isJsonRpcId", "args": [{"jsonrpc": "2.0", "id": 1, "method": "\u65e5\u672c\u8a9e/\u30e1\u30bd\u30c3\u30c9\ud83d\ude00"}]}
+{"fn": "isJsonRpcId", "args": [{"jsonrpc": "2.0", "id": "req-\u00fcn\u00ef", "method": "tools/call", "params": {"name": "mcp__docs__search", "arguments": {"q": "x"}}}]}
+{"fn": "isJsonRpcId", "args": [[{"jsonrpc": "2.0", "id": 1, "method": "ping"}]]}
+{"fn": "isJsonRpcId", "args": [null]}
+{"fn": "isJsonRpcId", "args": ["string"]}
+{"fn": "isJsonRpcId", "args": [42]}
+{"fn": "isJsonRpcId", "args": [true]}
+{"fn": "isJsonRpcId", "args": [{}]}
+{"fn": "isJsonRpcRequest", "args": [{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-11-25", "capabilities": {"roots": {"listChanged": true}}, "clientInfo": {"name": "pi", "version": "1.7.0"}}}]}
+{"fn": "isJsonRpcRequest", "args": [{"jsonrpc": "2.0", "id": 1, "result": {"protocolVersion": "2025-06-18", "capabilities": {"tools": {"listChanged": true}}, "serverInfo": {"name": "docs", "version": "0.1.0"}, "instructions": "Search the docs."}}]}
+{"fn": "isJsonRpcRequest", "args": [{"jsonrpc": "2.0", "method": "notifications/initialized"}]}
+{"fn": "isJsonRpcRequest", "args": [{"jsonrpc": "2.0", "id": "2", "method": "tools/list", "params": {"cursor": "abc"}}]}
+{"fn": "isJsonRpcRequest", "args": [{"jsonrpc": "2.0", "id": 2, "result": {"tools": [{"name": "search", "inputSchema": {"type": "object"}}], "nextCursor": "n"}}]}
+{"fn": "isJsonRpcRequest", "args": [{"jsonrpc": "2.0", "id": 3, "error": {"code": -32601, "message": "Method not found"}}]}
+{"fn": "isJsonRpcRequest", "args": [{"jsonrpc": "2.0", "id": 3, "error": {"code": -32602, "message": "Invalid params", "data": {"field": "path"}}}]}
+{"fn": "isJsonRpcRequest", "args": [{"jsonrpc": "2.0", "id": 3, "error": {"code": "-32601", "message": "x"}}]}
+{"fn": "isJsonRpcRequest", "args": [{"jsonrpc": "2.0", "id": 3, "error": {"code": 1}}]}
+{"fn": "isJsonRpcRequest", "args": [{"jsonrpc": "2.0", "id": 3, "error": "boom"}]}
+{"fn": "isJsonRpcRequest", "args": [{"jsonrpc": "2.0", "id": 3, "error": null}]}
+{"fn": "isJsonRpcRequest", "args": [{"jsonrpc": "2.0", "id": 3, "result": null, "error": {"code": 1, "message": "m"}}]}
+{"fn": "isJsonRpcRequest", "args": [{"jsonrpc": "2.0", "id": 3}]}
+{"fn": "isJsonRpcRequest", "args": [{"jsonrpc": "2.0", "id": 3, "result": {"$undefined": true}}]}
+{"fn": "isJsonRpcRequest", "args": [{"jsonrpc": "2.0", "id": null, "error": {"code": -32700, "message": "Parse error"}}]}
+{"fn": "isJsonRpcRequest", "args": [{"jsonrpc": "2.0", "method": "notifications/progress", "params": {"progressToken": "7", "progress": 50, "total": 100, "message": "Halfway"}}]}
+{"fn": "isJsonRpcRequest", "args": [{"jsonrpc": "2.0", "method": "notifications/cancelled", "params": {"requestId": 4, "reason": "user"}}]}
+{"fn": "isJsonRpcRequest", "args": [{"jsonrpc": "2.0", "id": {"$undefined": true}, "method": "ping"}]}
+{"fn": "isJsonRpcRequest", "args": [{"jsonrpc": "2.0", "id": 5.5, "method": "ping"}]}
+{"fn": "isJsonRpcRequest", "args": [{"jsonrpc": "2.0", "id": {"$num": "NaN"}, "method": "ping"}]}
+{"fn": "isJsonRpcRequest", "args": [{"jsonrpc": "2.0", "id": {"$num": "Infinity"}, "method": "ping"}]}
+{"fn": "isJsonRpcRequest", "args": [{"jsonrpc": "2.0", "id": -1, "method": "ping"}]}
+{"fn": "isJsonRpcRequest", "args": [{"jsonrpc": "2.0", "id": "", "method": "ping"}]}
+{"fn": "isJsonRpcRequest", "args": [{"jsonrpc": "2.0", "id": true, "method": "ping"}]}
+{"fn": "isJsonRpcRequest", "args": [{"jsonrpc": "2.0", "id": [1], "method": "ping"}]}
+{"fn": "isJsonRpcRequest", "args": [{"jsonrpc": "2.0", "method": 5}]}
+{"fn": "isJsonRpcRequest", "args": [{"jsonrpc": "1.0", "id": 1, "method": "ping"}]}
+{"fn": "isJsonRpcRequest", "args": [{"jsonrpc": 2.0, "id": 1, "method": "ping"}]}
+{"fn": "isJsonRpcRequest", "args": [{"id": 1, "method": "ping"}]}
+{"fn": "isJsonRpcRequest", "args": [{"jsonrpc": "2.0", "id": 1, "method": "\u65e5\u672c\u8a9e/\u30e1\u30bd\u30c3\u30c9\ud83d\ude00"}]}
+{"fn": "isJsonRpcRequest", "args": [{"jsonrpc": "2.0", "id": "req-\u00fcn\u00ef", "method": "tools/call", "params": {"name": "mcp__docs__search", "arguments": {"q": "x"}}}]}
+{"fn": "isJsonRpcRequest", "args": [[{"jsonrpc": "2.0", "id": 1, "method": "ping"}]]}
+{"fn": "isJsonRpcRequest", "args": [null]}
+{"fn": "isJsonRpcRequest", "args": ["string"]}
+{"fn": "isJsonRpcRequest", "args": [42]}
+{"fn": "isJsonRpcRequest", "args": [true]}
+{"fn": "isJsonRpcRequest", "args": [{}]}
+{"fn": "isJsonRpcNotification", "args": [{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-11-25", "capabilities": {"roots": {"listChanged": true}}, "clientInfo": {"name": "pi", "version": "1.7.0"}}}]}
+{"fn": "isJsonRpcNotification", "args": [{"jsonrpc": "2.0", "id": 1, "result": {"protocolVersion": "2025-06-18", "capabilities": {"tools": {"listChanged": true}}, "serverInfo": {"name": "docs", "version": "0.1.0"}, "instructions": "Search the docs."}}]}
+{"fn": "isJsonRpcNotification", "args": [{"jsonrpc": "2.0", "method": "notifications/initialized"}]}
+{"fn": "isJsonRpcNotification", "args": [{"jsonrpc": "2.0", "id": "2", "method": "tools/list", "params": {"cursor": "abc"}}]}
+{"fn": "isJsonRpcNotification", "args": [{"jsonrpc": "2.0", "id": 2, "result": {"tools": [{"name": "search", "inputSchema": {"type": "object"}}], "nextCursor": "n"}}]}
+{"fn": "isJsonRpcNotification", "args": [{"jsonrpc": "2.0", "id": 3, "error": {"code": -32601, "message": "Method not found"}}]}
+{"fn": "isJsonRpcNotification", "args": [{"jsonrpc": "2.0", "id": 3, "error": {"code": -32602, "message": "Invalid params", "data": {"field": "path"}}}]}
+{"fn": "isJsonRpcNotification", "args": [{"jsonrpc": "2.0", "id": 3, "error": {"code": "-32601", "message": "x"}}]}
+{"fn": "isJsonRpcNotification", "args": [{"jsonrpc": "2.0", "id": 3, "error": {"code": 1}}]}
+{"fn": "isJsonRpcNotification", "args": [{"jsonrpc": "2.0", "id": 3, "error": "boom"}]}
+{"fn": "isJsonRpcNotification", "args": [{"jsonrpc": "2.0", "id": 3, "error": null}]}
+{"fn": "isJsonRpcNotification", "args": [{"jsonrpc": "2.0", "id": 3, "result": null, "error": {"code": 1, "message": "m"}}]}
+{"fn": "isJsonRpcNotification", "args": [{"jsonrpc": "2.0", "id": 3}]}
+{"fn": "isJsonRpcNotification", "args": [{"jsonrpc": "2.0", "id": 3, "result": {"$undefined": true}}]}
+{"fn": "isJsonRpcNotification", "args": [{"jsonrpc": "2.0", "id": null, "error": {"code": -32700, "message": "Parse error"}}]}
+{"fn": "isJsonRpcNotification", "args": [{"jsonrpc": "2.0", "method": "notifications/progress", "params": {"progressToken": "7", "progress": 50, "total": 100, "message": "Halfway"}}]}
+{"fn": "isJsonRpcNotification", "args": [{"jsonrpc": "2.0", "method": "notifications/cancelled", "params": {"requestId": 4, "reason": "user"}}]}
+{"fn": "isJsonRpcNotification", "args": [{"jsonrpc": "2.0", "id": {"$undefined": true}, "method": "ping"}]}
+{"fn": "isJsonRpcNotification", "args": [{"jsonrpc": "2.0", "id": 5.5, "method": "ping"}]}
+{"fn": "isJsonRpcNotification", "args": [{"jsonrpc": "2.0", "id": {"$num": "NaN"}, "method": "ping"}]}
+{"fn": "isJsonRpcNotification", "args": [{"jsonrpc": "2.0", "id": {"$num": "Infinity"}, "method": "ping"}]}
+{"fn": "isJsonRpcNotification", "args": [{"jsonrpc": "2.0", "id": -1, "method": "ping"}]}
+{"fn": "isJsonRpcNotification", "args": [{"jsonrpc": "2.0", "id": "", "method": "ping"}]}
+{"fn": "isJsonRpcNotification", "args": [{"jsonrpc": "2.0", "id": true, "method": "ping"}]}
+{"fn": "isJsonRpcNotification", "args": [{"jsonrpc": "2.0", "id": [1], "method": "ping"}]}
+{"fn": "isJsonRpcNotification", "args": [{"jsonrpc": "2.0", "method": 5}]}
+{"fn": "isJsonRpcNotification", "args": [{"jsonrpc": "1.0", "id": 1, "method": "ping"}]}
+{"fn": "isJsonRpcNotification", "args": [{"jsonrpc": 2.0, "id": 1, "method": "ping"}]}
+{"fn": "isJsonRpcNotification", "args": [{"id": 1, "method": "ping"}]}
+{"fn": "isJsonRpcNotification", "args": [{"jsonrpc": "2.0", "id": 1, "method": "\u65e5\u672c\u8a9e/\u30e1\u30bd\u30c3\u30c9\ud83d\ude00"}]}
+{"fn": "isJsonRpcNotification", "args": [{"jsonrpc": "2.0", "id": "req-\u00fcn\u00ef", "method": "tools/call", "params": {"name": "mcp__docs__search", "arguments": {"q": "x"}}}]}
+{"fn": "isJsonRpcNotification", "args": [[{"jsonrpc": "2.0", "id": 1, "method": "ping"}]]}
+{"fn": "isJsonRpcNotification", "args": [null]}
+{"fn": "isJsonRpcNotification", "args": ["string"]}
+{"fn": "isJsonRpcNotification", "args": [42]}
+{"fn": "isJsonRpcNotification", "args": [true]}
+{"fn": "isJsonRpcNotification", "args": [{}]}
+{"fn": "isJsonRpcResponse", "args": [{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-11-25", "capabilities": {"roots": {"listChanged": true}}, "clientInfo": {"name": "pi", "version": "1.7.0"}}}]}
+{"fn": "isJsonRpcResponse", "args": [{"jsonrpc": "2.0", "id": 1, "result": {"protocolVersion": "2025-06-18", "capabilities": {"tools": {"listChanged": true}}, "serverInfo": {"name": "docs", "version": "0.1.0"}, "instructions": "Search the docs."}}]}
+{"fn": "isJsonRpcResponse", "args": [{"jsonrpc": "2.0", "method": "notifications/initialized"}]}
+{"fn": "isJsonRpcResponse", "args": [{"jsonrpc": "2.0", "id": "2", "method": "tools/list", "params": {"cursor": "abc"}}]}
+{"fn": "isJsonRpcResponse", "args": [{"jsonrpc": "2.0", "id": 2, "result": {"tools": [{"name": "search", "inputSchema": {"type": "object"}}], "nextCursor": "n"}}]}
+{"fn": "isJsonRpcResponse", "args": [{"jsonrpc": "2.0", "id": 3, "error": {"code": -32601, "message": "Method not found"}}]}
+{"fn": "isJsonRpcResponse", "args": [{"jsonrpc": "2.0", "id": 3, "error": {"code": -32602, "message": "Invalid params", "data": {"field": "path"}}}]}
+{"fn": "isJsonRpcResponse", "args": [{"jsonrpc": "2.0", "id": 3, "error": {"code": "-32601", "message": "x"}}]}
+{"fn": "isJsonRpcResponse", "args": [{"jsonrpc": "2.0", "id": 3, "error": {"code": 1}}]}
+{"fn": "isJsonRpcResponse", "args": [{"jsonrpc": "2.0", "id": 3, "error": "boom"}]}
+{"fn": "isJsonRpcResponse", "args": [{"jsonrpc": "2.0", "id": 3, "error": null}]}
+{"fn": "isJsonRpcResponse", "args": [{"jsonrpc": "2.0", "id": 3, "result": null, "error": {"code": 1, "message": "m"}}]}
+{"fn": "isJsonRpcResponse", "args": [{"jsonrpc": "2.0", "id": 3}]}
+{"fn": "isJsonRpcResponse", "args": [{"jsonrpc": "2.0", "id": 3, "result": {"$undefined": true}}]}
+{"fn": "isJsonRpcResponse", "args": [{"jsonrpc": "2.0", "id": null, "error": {"code": -32700, "message": "Parse error"}}]}
+{"fn": "isJsonRpcResponse", "args": [{"jsonrpc": "2.0", "method": "notifications/progress", "params": {"progressToken": "7", "progress": 50, "total": 100, "message": "Halfway"}}]}
+{"fn": "isJsonRpcResponse", "args": [{"jsonrpc": "2.0", "method": "notifications/cancelled", "params": {"requestId": 4, "reason": "user"}}]}
+{"fn": "isJsonRpcResponse", "args": [{"jsonrpc": "2.0", "id": {"$undefined": true}, "method": "ping"}]}
+{"fn": "isJsonRpcResponse", "args": [{"jsonrpc": "2.0", "id": 5.5, "method": "ping"}]}
+{"fn": "isJsonRpcResponse", "args": [{"jsonrpc": "2.0", "id": {"$num": "NaN"}, "method": "ping"}]}
+{"fn": "isJsonRpcResponse", "args": [{"jsonrpc": "2.0", "id": {"$num": "Infinity"}, "method": "ping"}]}
+{"fn": "isJsonRpcResponse", "args": [{"jsonrpc": "2.0", "id": -1, "method": "ping"}]}
+{"fn": "isJsonRpcResponse", "args": [{"jsonrpc": "2.0", "id": "", "method": "ping"}]}
+{"fn": "isJsonRpcResponse", "args": [{"jsonrpc": "2.0", "id": true, "method": "ping"}]}
+{"fn": "isJsonRpcResponse", "args": [{"jsonrpc": "2.0", "id": [1], "method": "ping"}]}
+{"fn": "isJsonRpcResponse", "args": [{"jsonrpc": "2.0", "method": 5}]}
+{"fn": "isJsonRpcResponse", "args": [{"jsonrpc": "1.0", "id": 1, "method": "ping"}]}
+{"fn": "isJsonRpcResponse", "args": [{"jsonrpc": 2.0, "id": 1, "method": "ping"}]}
+{"fn": "isJsonRpcResponse", "args": [{"id": 1, "method": "ping"}]}
+{"fn": "isJsonRpcResponse", "args": [{"jsonrpc": "2.0", "id": 1, "method": "\u65e5\u672c\u8a9e/\u30e1\u30bd\u30c3\u30c9\ud83d\ude00"}]}
+{"fn": "isJsonRpcResponse", "args": [{"jsonrpc": "2.0", "id": "req-\u00fcn\u00ef", "method": "tools/call", "params": {"name": "mcp__docs__search", "arguments": {"q": "x"}}}]}
+{"fn": "isJsonRpcResponse", "args": [[{"jsonrpc": "2.0", "id": 1, "method": "ping"}]]}
+{"fn": "isJsonRpcResponse", "args": [null]}
+{"fn": "isJsonRpcResponse", "args": ["string"]}
+{"fn": "isJsonRpcResponse", "args": [42]}
+{"fn": "isJsonRpcResponse", "args": [true]}
+{"fn": "isJsonRpcResponse", "args": [{}]}
+{"fn": "parseJsonRpcMessage", "args": [{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-11-25", "capabilities": {"roots": {"listChanged": true}}, "clientInfo": {"name": "pi", "version": "1.7.0"}}}]}
+{"fn": "parseJsonRpcMessage", "args": [{"jsonrpc": "2.0", "id": 1, "result": {"protocolVersion": "2025-06-18", "capabilities": {"tools": {"listChanged": true}}, "serverInfo": {"name": "docs", "version": "0.1.0"}, "instructions": "Search the docs."}}]}
+{"fn": "parseJsonRpcMessage", "args": [{"jsonrpc": "2.0", "method": "notifications/initialized"}]}
+{"fn": "parseJsonRpcMessage", "args": [{"jsonrpc": "2.0", "id": "2", "method": "tools/list", "params": {"cursor": "abc"}}]}
+{"fn": "parseJsonRpcMessage", "args": [{"jsonrpc": "2.0", "id": 2, "result": {"tools": [{"name": "search", "inputSchema": {"type": "object"}}], "nextCursor": "n"}}]}
+{"fn": "parseJsonRpcMessage", "args": [{"jsonrpc": "2.0", "id": 3, "error": {"code": -32601, "message": "Method not found"}}]}
+{"fn": "parseJsonRpcMessage", "args": [{"jsonrpc": "2.0", "id": 3, "error": {"code": -32602, "message": "Invalid params", "data": {"field": "path"}}}]}
+{"fn": "parseJsonRpcMessage", "args": [{"jsonrpc": "2.0", "id": 3, "error": {"code": "-32601", "message": "x"}}]}
+{"fn": "parseJsonRpcMessage", "args": [{"jsonrpc": "2.0", "id": 3, "error": {"code": 1}}]}
+{"fn": "parseJsonRpcMessage", "args": [{"jsonrpc": "2.0", "id": 3, "error": "boom"}]}
+{"fn": "parseJsonRpcMessage", "args": [{"jsonrpc": "2.0", "id": 3, "error": null}]}
+{"fn": "parseJsonRpcMessage", "args": [{"jsonrpc": "2.0", "id": 3, "result": null, "error": {"code": 1, "message": "m"}}]}
+{"fn": "parseJsonRpcMessage", "args": [{"jsonrpc": "2.0", "id": 3}]}
+{"fn": "parseJsonRpcMessage", "args": [{"jsonrpc": "2.0", "id": 3, "result": {"$undefined": true}}]}
+{"fn": "parseJsonRpcMessage", "args": [{"jsonrpc": "2.0", "id": null, "error": {"code": -32700, "message": "Parse error"}}]}
+{"fn": "parseJsonRpcMessage", "args": [{"jsonrpc": "2.0", "method": "notifications/progress", "params": {"progressToken": "7", "progress": 50, "total": 100, "message": "Halfway"}}]}
+{"fn": "parseJsonRpcMessage", "args": [{"jsonrpc": "2.0", "method": "notifications/cancelled", "params": {"requestId": 4, "reason": "user"}}]}
+{"fn": "parseJsonRpcMessage", "args": [{"jsonrpc": "2.0", "id": {"$undefined": true}, "method": "ping"}]}
+{"fn": "parseJsonRpcMessage", "args": [{"jsonrpc": "2.0", "id": 5.5, "method": "ping"}]}
+{"fn": "parseJsonRpcMessage", "args": [{"jsonrpc": "2.0", "id": {"$num": "NaN"}, "method": "ping"}]}
+{"fn": "parseJsonRpcMessage", "args": [{"jsonrpc": "2.0", "id": {"$num": "Infinity"}, "method": "ping"}]}
+{"fn": "parseJsonRpcMessage", "args": [{"jsonrpc": "2.0", "id": -1, "method": "ping"}]}
+{"fn": "parseJsonRpcMessage", "args": [{"jsonrpc": "2.0", "id": "", "method": "ping"}]}
+{"fn": "parseJsonRpcMessage", "args": [{"jsonrpc": "2.0", "id": true, "method": "ping"}]}
+{"fn": "parseJsonRpcMessage", "args": [{"jsonrpc": "2.0", "id": [1], "method": "ping"}]}
+{"fn": "parseJsonRpcMessage", "args": [{"jsonrpc": "2.0", "method": 5}]}
+{"fn": "parseJsonRpcMessage", "args": [{"jsonrpc": "1.0", "id": 1, "method": "ping"}]}
+{"fn": "parseJsonRpcMessage", "args": [{"jsonrpc": 2.0, "id": 1, "method": "ping"}]}
+{"fn": "parseJsonRpcMessage", "args": [{"id": 1, "method": "ping"}]}
+{"fn": "parseJsonRpcMessage", "args": [{"jsonrpc": "2.0", "id": 1, "method": "\u65e5\u672c\u8a9e/\u30e1\u30bd\u30c3\u30c9\ud83d\ude00"}]}
+{"fn": "parseJsonRpcMessage", "args": [{"jsonrpc": "2.0", "id": "req-\u00fcn\u00ef", "method": "tools/call", "params": {"name": "mcp__docs__search", "arguments": {"q": "x"}}}]}
+{"fn": "parseJsonRpcMessage", "args": [[{"jsonrpc": "2.0", "id": 1, "method": "ping"}]]}
+{"fn": "parseJsonRpcMessage", "args": [null]}
+{"fn": "parseJsonRpcMessage", "args": ["string"]}
+{"fn": "parseJsonRpcMessage", "args": [42]}
+{"fn": "parseJsonRpcMessage", "args": [true]}
+{"fn": "parseJsonRpcMessage", "args": [{}]}
+{"fn": "isJsonRpcId", "args": [1]}
+{"fn": "isJsonRpcId", "args": ["1"]}
+{"fn": "isJsonRpcId", "args": [1.5]}
+{"fn": "isJsonRpcId", "args": ["x"]}
+{"fn": "isJsonRpcId", "args": [null]}
+{"fn": "isJsonRpcId", "args": [{"$num": "NaN"}]}
+{"fn": "isJsonRpcId", "args": [{"$num": "-0"}]}
+{"fn": "isJsonRpcId", "args": [-0.0]}
+{"fn": "normalizeOwnRequestId", "args": ["0"]}
+{"fn": "normalizeOwnRequestId", "args": ["1"]}
+{"fn": "normalizeOwnRequestId", "args": ["42"]}
+{"fn": "normalizeOwnRequestId", "args": ["01"]}
+{"fn": "normalizeOwnRequestId", "args": ["-1"]}
+{"fn": "normalizeOwnRequestId", "args": ["1.0"]}
+{"fn": "normalizeOwnRequestId", "args": [" 1"]}
+{"fn": "normalizeOwnRequestId", "args": ["1\n"]}
+{"fn": "normalizeOwnRequestId", "args": ["1e3"]}
+{"fn": "normalizeOwnRequestId", "args": ["9007199254740993"]}
+{"fn": "normalizeOwnRequestId", "args": ["10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"]}
+{"fn": "normalizeOwnRequestId", "args": ["\u0661\u0662"]}
+{"fn": "normalizeOwnRequestId", "args": [""]}
+{"fn": "normalizeOwnRequestId", "args": [0]}
+{"fn": "normalizeOwnRequestId", "args": [7]}
+{"fn": "normalizeOwnRequestId", "args": ["abc"]}
+{"fn": "normalizeOwnRequestId", "args": ["00"]}
+{"fn": "toLlmContent", "args": [{"content": [{"type": "text", "text": "Found 3 results"}]}]}
+{"fn": "toLlmContent", "args": [{"content": [{"type": "image", "data": "iVBORw0KGgo=", "mimeType": "image/png"}]}]}
+{"fn": "toLlmContent", "args": [{"content": [{"type": "audio", "data": "UklGR", "mimeType": "audio/wav"}]}]}
+{"fn": "toLlmContent", "args": [{"content": [{"type": "audio", "data": "x"}]}]}
+{"fn": "toLlmContent", "args": [{"content": [{"type": "resource_link", "uri": "file:///repo/README.md", "name": "README.md", "mimeType": "text/markdown"}]}]}
+{"fn": "toLlmContent", "args": [{"content": [{"type": "resource", "resource": {"uri": "file:///a.txt", "mimeType": "text/plain", "text": "hello"}}]}]}
+{"fn": "toLlmContent", "args": [{"content": [{"type": "resource", "resource": {"uri": "file:///a.png", "mimeType": "image/png", "blob": "iVBOR"}}]}]}
+{"fn": "toLlmContent", "args": [{"content": [{"type": "resource", "resource": {"uri": "file:///a.bin", "blob": "AAAA"}}]}]}
+{"fn": "toLlmContent", "args": [{"content": [{"type": "resource", "resource": {"uri": "file:///a.pdf", "mimeType": "application/pdf", "blob": "JVBER"}}]}]}
+{"fn": "toLlmContent", "args": [{"content": [{"type": "resource", "resource": {"uri": "file:///a.bin", "mimeType": null, "blob": "AAAA"}}]}]}
+{"fn": "toLlmContent", "args": [{"content": [{"type": "resource", "resource": {"uri": "x", "text": {"$undefined": true}}}]}]}
+{"fn": "toLlmContent", "args": [{"content": [{"type": "resource", "resource": null}]}]}
+{"fn": "toLlmContent", "args": [{"content": [{"type": "resource", "resource": "str"}]}]}
+{"fn": "toLlmContent", "args": [{"content": [{"type": "resource", "resource": {"uri": "x", "mimeType": 5, "blob": "b"}}]}]}
+{"fn": "toLlmContent", "args": [{"content": [{"type": "resource", "resource": {"uri": "x", "mimeType": "IMAGE/png", "blob": "b"}}]}]}
+{"fn": "toLlmContent", "args": [{"content": [{"type": "video", "url": "x"}]}]}
+{"fn": "toLlmContent", "args": [{"content": [{"type": 5}]}]}
+{"fn": "toLlmContent", "args": [{"content": [{"text": "no type"}]}]}
+{"fn": "toLlmContent", "args": [{"content": [null]}]}
+{"fn": "toLlmContent", "args": [{"content": ["text"]}]}
+{"fn": "toLlmContent", "args": [{"content": [{"type": "text"}]}]}
+{"fn": "toLlmContent", "args": [{"content": [{"type": "text", "text": "a", "annotations": {"audience": ["user"]}, "_meta": {"k": 1}}]}]}
+{"fn": "toLlmContent", "args": [{"content": [], "structuredContent": {"temperature": 22.5, "conditions": "Partly cloudy", "big": 1e+21, "tiny": 1.5e-07, "neg": -0.0, "list": [1, "two", null, [], {}], "nested": {"a": {"b": []}}}}]}
+{"fn": "toLlmContent", "args": [{"content": [], "structuredContent": [1, 2, 3]}]}
+{"fn": "toLlmContent", "args": [{"content": [], "structuredContent": null}]}
+{"fn": "toLlmContent", "args": [{"content": [], "structuredContent": "plain string with \"quotes\" and \u0001 ctrl and \u00e9 \ud83d\ude00"}]}
+{"fn": "toLlmContent", "args": [{"content": [], "structuredContent": {"$undefined": true}}]}
+{"fn": "toLlmContent", "args": [{"content": [], "structuredContent": {"u": {"$undefined": true}, "arr": [{"$undefined": true}], "n": {"$num": "NaN"}, "i": {"$num": "Infinity"}, "z": {"$num": "-0"}}}]}
+{"fn": "toLlmContent", "args": [{"content": [], "structuredContent": 100000000000000000000}]}
+{"fn": "toLlmContent", "args": [{"content": [], "structuredContent": 0.1}]}
+{"fn": "toLlmContent", "args": [{"structuredContent": {"ok": true}}]}
+{"fn": "toLlmContent", "args": [{"content": null, "structuredContent": {"ok": true}}]}
+{"fn": "toLlmContent", "args": [{"content": [{"type": "text", "text": "t"}], "structuredContent": {"ignored": true}}]}
+{"fn": "toLlmContent", "args": [{"content": "notarray"}]}
+{"fn": "toLlmContent", "args": [{"content": {"type": "text"}}]}
+{"fn": "toLlmContent", "args": [{}]}
+{"fn": "toLlmContent", "args": ["abc"]}
+{"fn": "toLlmContent", "args": [5]}
+{"fn": "toLlmContent", "args": [[]]}
+{"fn": "toLlmContent", "args": [true]}
+{"fn": "toLlmContent", "args": [null]}
+{"fn": "toLlmContent", "args": []}

@@ -1,0 +1,22 @@
+args = [
+  "--model",
+  "fake/fake-1",
+  "--no-session",
+  "--tui-mode",
+  "regular",
+]
+steps = [
+  "wait fake-1$",
+  "paste pasted text, one line",
+  "wait pasted text",
+  "snapshot short",
+  "paste line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12\nline 13\nline 14\nline 15",
+  "wait \\[paste #\\d+ \\+\\d+ lines\\]",
+  "snapshot large",
+  "send enter",
+  "wait fake reply [0-9a-f]{12}",
+  "snapshot reply",
+  "send ctrl+c ctrl+c",
+  "expect-exit 0",
+  "snapshot exit",
+]

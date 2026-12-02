@@ -1,0 +1,2 @@
+{"type":"response","command":"parse","success":false,"error":"Failed to parse command: Unexpected token 'o', \"not json\" is not valid JSON"}
+{"id":"1","type":"response","command":"no_such_command","success":false,"error":"Unknown command: no_such_command"}

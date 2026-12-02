@@ -1,0 +1,30 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/ramakrishna/Developer/pi",
+  "unit": "packages/codemode/src/identifier.ts",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "identifier-rs",
+  "exports": [
+    {
+      "name": "toCodemodeIdentifier",
+      "file": "packages/codemode/src/identifier.ts",
+      "line": 5,
+      "params": [
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

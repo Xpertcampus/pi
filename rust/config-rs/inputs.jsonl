@@ -1,0 +1,24 @@
+{"fn": "isMcpServerOverride", "args": [{"enabled": false}]}
+{"fn": "isMcpServerOverride", "args": [{"command": "npx", "args": ["-y", "@modelcontextprotocol/server-filesystem", "."]}]}
+{"fn": "isMcpServerOverride", "args": [{"url": "https://example.com/mcp", "headers": {"Authorization": "Bearer ${DOCS_TOKEN}"}}]}
+{"fn": "isMcpServerOverride", "args": [{"url": "https://mcp.sentry.dev/mcp"}]}
+{"fn": "isMcpServerOverride", "args": [{"url": "https://mcp.figma.com/mcp", "oauth": {"clientName": "Claude Code"}}]}
+{"fn": "isMcpServerOverride", "args": [{"type": "local", "command": ["npx", "server"], "environment": {"A": "1"}}]}
+{"fn": "isMcpServerOverride", "args": [{"type": "remote"}]}
+{"fn": "isMcpServerOverride", "args": [{"type": "sse", "url": "https://old.example.com/sse"}]}
+{"fn": "isMcpServerOverride", "args": [{"description": "Internal tools", "timeout": 30}]}
+{"fn": "isMcpServerOverride", "args": [{"command": null}]}
+{"fn": "isMcpServerOverride", "args": [{"url": null}]}
+{"fn": "isMcpServerOverride", "args": [{"type": null}]}
+{"fn": "isMcpServerOverride", "args": [{"command": {"$undefined": true}}]}
+{"fn": "isMcpServerOverride", "args": [{"url": {"$undefined": true}, "type": {"$undefined": true}, "command": {"$undefined": true}}]}
+{"fn": "isMcpServerOverride", "args": [{"type": ""}]}
+{"fn": "isMcpServerOverride", "args": [{"Command": "x", "URL": "y", "Type": "z"}]}
+{"fn": "isMcpServerOverride", "args": [{}]}
+{"fn": "isMcpServerOverride", "args": ["abc"]}
+{"fn": "isMcpServerOverride", "args": [[]]}
+{"fn": "isMcpServerOverride", "args": [[1]]}
+{"fn": "isMcpServerOverride", "args": [0]}
+{"fn": "isMcpServerOverride", "args": [true]}
+{"fn": "isMcpServerOverride", "args": [null]}
+{"fn": "isMcpServerOverride", "args": []}

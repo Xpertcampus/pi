@@ -1,0 +1,55 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/ramakrishna/Developer/pi",
+  "unit": "packages/coding-agent/src/main.ts",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "main-rs",
+  "exports": [
+    {
+      "name": "createSessionManager",
+      "file": "packages/coding-agent/src/main.ts",
+      "line": 400,
+      "params": [
+        {
+          "name": "parsed",
+          "ts_type": "Args",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "cwd",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "sessionDir",
+          "ts_type": "string | undefined",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "settingsManager",
+          "ts_type": "SettingsManager",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "Promise<SessionManager>",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "main",
+      "file": "packages/coding-agent/src/main.ts",
+      "line": 606,
+      "reason": "checks `instanceof`: class identity does not survive the bridge"
+    }
+  ]
+}

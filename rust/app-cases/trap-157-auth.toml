@@ -1,0 +1,4 @@
+bin.name = "pi"
+args = ["auth", "check", "--provider", "héllo wörld", "--json"]
+status.code = 1
+fs.sandbox = true

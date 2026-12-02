@@ -1,0 +1,36 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/ramakrishna/Developer/pi",
+  "unit": "rust/terminal-image-wrap/wrap.ts",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "terminal-image-state-rs",
+  "exports": [
+    {
+      "name": "terminalImage",
+      "file": "rust/terminal-image-wrap/wrap.ts",
+      "line": 77,
+      "params": [
+        {
+          "name": "setup",
+          "ts_type": "Setup",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "ops",
+          "ts_type": "(| { readonly op: \"detectCapabilities\"; readonly forwards?: boolean }\n\t| { readonly op: \"getCapabilities\" | \"resetCapabilitiesCache\" | \"getCellDimensions\" | \"allocateImageId\" | \"getMaxKittyImageRows\" }\n\t| { readonly op: \"getTerminalColorMode\"; readonly caps?: TerminalCapabilities }\n\t| { readonly op: \"setCapabilityOverrides\"; readonly overrides: Partial<TerminalCapabilities> }\n\t| { readonly op: \"setCapabilities\"; readonly caps: TerminalCapabilities }\n\t| { readonly op: \"setCellDimensions\"; readonly dims: CellDimensions }\n\t| { readonly op: \"registerKittyImageMetadata\"; readonly metadata: KittyImageMetadata }\n\t| { readonly op: \"getKittyImageMetadata\" | \"getKittyImagePlacementRows\" | \"getKittyImagePlacement\" | \"getImageLineExtent\"; readonly line: string }\n\t| { readonly op: \"cropKittyImageLine\"; readonly line: string; readonly hiddenRows: number; readonly visibleRows: number }\n\t| { readonly op: \"renderImage\"; readonly data: string; readonly dims: ImageDimensions; readonly options?: ImageRenderOptions }\n\t| { readonly op: \"imageFallback\"; readonly mimeType: string; readonly dims?: ImageDimensions; readonly filename?: string }\n\t/** `pngs` maps source data to the transcoder's result (missing: `null`); without it the transcoder is unset. */\n\t| { readonly op: \"setImageTranscoder\"; readonly pngs?: Record<string, string | null> }\n\t| { readonly op: \"newImage\"; readonly data: string; readonly mimeType: string; readonly theme: [string, string]; readonly options?: ImageOptions; readonly dims?: ImageDimensions }\n\t/** `image` is the index of a `newImage`; ops on a missing image do nothing. */\n\t| { readonly op: \"render\"; readonly image: number; readonly width: number }\n\t| { readonly op: \"invalidate\" | \"getImageId\"; readonly image: number })[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "[string, ...unknown[]][]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

@@ -1,0 +1,8 @@
+args = ["--model", "fake/fake-1", "--no-session"]
+steps = [
+  "wait fake-1$",
+  "type /quit",
+  "send enter",
+  "expect-exit 0",
+  "snapshot exit",
+]

@@ -1,0 +1,262 @@
+# snapshot picker
+size 100x30
+active alternate
+cursor 19 3 hidden
+modes bracketed-paste mouse=any mouse-encoding=SGR focus-events no-autowrap
+title π - proj
+text
+  1|
+  2| ▀▀█  v<VERSION>                                                                                        
+  3| █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more               
+  4| Press ctrl+o to show full startup help and loaded resources.                                       
+  5|                                                                                                    
+  6| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+  7|
+  8|
+  9| Warning: fd not found. Offline mode enabled, skipping download.                                    
+ 10| Warning: ripgrep not found. Offline mode enabled, skipping download.                               
+ 11|
+ 12|
+ 13|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 14|
+ 15|Thinking Level                                                                                      
+ 16|
+ 17|Shift+Tab cycles thinking levels in-session                                                         
+ 18|
+ 19|>                                                                                                   
+ 20|
+ 21|    off       No reasoning
+ 22|    minimal   Very brief reasoning (~1k tokens)
+ 23|    low       Light reasoning (~2k tokens)
+ 24|→ ✓ medium    Moderate reasoning (~8k tokens) · default
+ 25|    high      Deep reasoning (~16k tokens)
+ 26|
+ 27|  Enter to select · Ctrl+S to set as default · Escape/Ctrl+C to cancel                              
+ 28|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 29|~/proj
+ 30|0.0%/128k (auto)                                                                     fake-2 • medium
+attrs
+2: 1-1 fg=p174 bg=p67; 2-3 fg=p174; 6-11 fg=p244
+3: 1-2 fg=p67; 4-4 fg=p179; 6-11 fg=p244; 12-24 fg=p247; 25-37 fg=p244; 38-51 fg=p247; 52-52 fg=p244; 53-64 fg=p247; 65-65 fg=p244; 66-73 fg=p247; 74-79 fg=p244; 80-84 fg=p247
+4: 1-60 fg=p244
+6: 1-85 fg=p244
+9: 1-63 fg=p142
+10: 1-68 fg=p142
+13: 0-99 fg=p69
+19: 2-2 inverse
+21: 7-25 fg=p247
+22: 11-46 fg=p247
+23: 7-41 fg=p247
+24: 0-54 fg=p170
+25: 8-41 fg=p247
+27: 0-69 fg=p244
+28: 0-99 fg=p69
+29: 0-5 fg=p244
+30: 0-99 fg=p244
+# snapshot filtered
+size 100x30
+active alternate
+cursor 23 7 hidden
+modes bracketed-paste mouse=any mouse-encoding=SGR focus-events no-autowrap
+title π - proj
+text
+  1|
+  2| ▀▀█  v<VERSION>                                                                                        
+  3| █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more               
+  4| Press ctrl+o to show full startup help and loaded resources.                                       
+  5|                                                                                                    
+  6| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+  7|
+  8|
+  9| Warning: fd not found. Offline mode enabled, skipping download.                                    
+ 10| Warning: ripgrep not found. Offline mode enabled, skipping download.                               
+ 11|
+ 12|
+ 13|
+ 14|
+ 15|
+ 16|
+ 17|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 18|
+ 19|Thinking Level                                                                                      
+ 20|
+ 21|Shift+Tab cycles thinking levels in-session                                                         
+ 22|
+ 23|> deep                                                                                              
+ 24|
+ 25|→   high      Deep reasoning (~16k tokens)
+ 26|
+ 27|  Enter to select · Ctrl+S to set as default · Escape/Ctrl+C to cancel                              
+ 28|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 29|~/proj
+ 30|0.0%/128k (auto)                                                                     fake-2 • medium
+attrs
+2: 1-1 fg=p174 bg=p67; 2-3 fg=p174; 6-11 fg=p244
+3: 1-2 fg=p67; 4-4 fg=p179; 6-11 fg=p244; 12-24 fg=p247; 25-37 fg=p244; 38-51 fg=p247; 52-52 fg=p244; 53-64 fg=p247; 65-65 fg=p244; 66-73 fg=p247; 74-79 fg=p244; 80-84 fg=p247
+4: 1-60 fg=p244
+6: 1-85 fg=p244
+9: 1-63 fg=p142
+10: 1-68 fg=p142
+17: 0-99 fg=p69
+23: 6-6 inverse
+25: 0-41 fg=p170
+27: 0-69 fg=p244
+28: 0-99 fg=p69
+29: 0-5 fg=p244
+30: 0-99 fg=p244
+# snapshot selected
+size 100x30
+active alternate
+cursor 27 1 hidden
+modes bracketed-paste mouse=any mouse-encoding=SGR focus-events no-autowrap
+title π - proj
+text
+  1|
+  2| ▀▀█  v<VERSION>                                                                                        
+  3| █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more               
+  4| Press ctrl+o to show full startup help and loaded resources.                                       
+  5|                                                                                                    
+  6| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+  7|
+  8|
+  9| Warning: fd not found. Offline mode enabled, skipping download.                                    
+ 10| Warning: ripgrep not found. Offline mode enabled, skipping download.                               
+ 11|
+ 12| Thinking level: high                                                                               
+ 13|
+ 14|
+ 15|
+ 16|
+ 17|
+ 18|
+ 19|
+ 20|
+ 21|
+ 22|
+ 23|
+ 24|
+ 25|
+ 26|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 27|                                                                                                    
+ 28|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 29|~/proj
+ 30|0.0%/128k (auto)                                                                       fake-2 • high
+attrs
+2: 1-1 fg=p174 bg=p67; 2-3 fg=p174; 6-11 fg=p244
+3: 1-2 fg=p67; 4-4 fg=p179; 6-11 fg=p244; 12-24 fg=p247; 25-37 fg=p244; 38-51 fg=p247; 52-52 fg=p244; 53-64 fg=p247; 65-65 fg=p244; 66-73 fg=p247; 74-79 fg=p244; 80-84 fg=p247
+4: 1-60 fg=p244
+6: 1-85 fg=p244
+9: 1-63 fg=p142
+10: 1-68 fg=p142
+12: 1-20 fg=p244
+26: 0-99 fg=p164
+27: 0-0 inverse
+28: 0-99 fg=p164
+29: 0-5 fg=p244
+30: 0-99 fg=p244
+# snapshot reply
+size 100x30
+active alternate
+cursor 27 1 hidden
+modes bracketed-paste mouse=any mouse-encoding=SGR focus-events no-autowrap
+title π - proj
+text
+  1|
+  2| ▀▀█  v<VERSION>                                                                                        
+  3| █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more               
+  4| Press ctrl+o to show full startup help and loaded resources.                                       
+  5|                                                                                                    
+  6| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+  7|
+  8|
+  9| Warning: fd not found. Offline mode enabled, skipping download.                                    
+ 10| Warning: ripgrep not found. Offline mode enabled, skipping download.                               
+ 11|
+ 12| Thinking level: high                                                                               
+ 13|
+ 14|                                                                                                    
+ 15| say hi                                                                                             
+ 16|                                                                                                    
+ 17|
+ 18| fake reply a0926c3b4cee                                                                            
+ 19|
+ 20|
+ 21|
+ 22|
+ 23|
+ 24|
+ 25|
+ 26|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 27|                                                                                                    
+ 28|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 29|~/proj
+ 30|↑100 ↓5 0.1%/128k (auto)                                                               fake-2 • high
+attrs
+2: 1-1 fg=p174 bg=p67; 2-3 fg=p174; 6-11 fg=p244
+3: 1-2 fg=p67; 4-4 fg=p179; 6-11 fg=p244; 12-24 fg=p247; 25-37 fg=p244; 38-51 fg=p247; 52-52 fg=p244; 53-64 fg=p247; 65-65 fg=p244; 66-73 fg=p247; 74-79 fg=p244; 80-84 fg=p247
+4: 1-60 fg=p244
+6: 1-85 fg=p244
+9: 1-63 fg=p142
+10: 1-68 fg=p142
+12: 1-20 fg=p244
+14: 0-99 bg=p17
+15: 0-99 bg=p17
+16: 0-99 bg=p17
+26: 0-99 fg=p164
+27: 0-0 inverse
+28: 0-99 fg=p164
+29: 0-5 fg=p244
+30: 0-99 fg=p244
+# snapshot exit
+size 100x30
+active normal
+cursor 26 1 visible
+modes 
+title π - proj
+text
+  1|
+  2| ▀▀█  v<VERSION>                                                                                        
+  3| █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more               
+  4| Press ctrl+o to show full startup help and loaded resources.                                       
+  5|                                                                                                    
+  6| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+  7|
+  8|
+  9| Warning: fd not found. Offline mode enabled, skipping download.                                    
+ 10| Warning: ripgrep not found. Offline mode enabled, skipping download.                               
+ 11|
+ 12| Thinking level: high                                                                               
+ 13|
+ 14|                                                                                                    
+ 15| say hi                                                                                             
+ 16|                                                                                                    
+ 17|
+ 18| fake reply a0926c3b4cee                                                                            
+ 19|
+ 20|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 21|                                                                                                    
+ 22|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 23|~/proj
+ 24|↑100 ↓5 0.1%/128k (auto)                                                               fake-2 • high
+ 25|
+ 26|
+ 27|
+ 28|
+ 29|
+ 30|
+attrs
+2: 1-1 fg=p174 bg=p67; 2-3 fg=p174; 6-11 fg=p244
+3: 1-2 fg=p67; 4-4 fg=p179; 6-11 fg=p244; 12-24 fg=p247; 25-37 fg=p244; 38-51 fg=p247; 52-52 fg=p244; 53-64 fg=p247; 65-65 fg=p244; 66-73 fg=p247; 74-79 fg=p244; 80-84 fg=p247
+4: 1-60 fg=p244
+6: 1-85 fg=p244
+9: 1-63 fg=p142
+10: 1-68 fg=p142
+12: 1-20 fg=p244
+14: 0-99 bg=p17
+15: 0-99 bg=p17
+16: 0-99 bg=p17
+20: 0-99 fg=p164
+22: 0-99 fg=p164
+23: 0-5 fg=p244
+24: 0-99 fg=p244
+scrollback 0

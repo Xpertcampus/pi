@@ -1,0 +1,437 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/ramakrishna/Developer/pi",
+  "unit": "packages/tui/src/terminal-image.ts",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "terminal-image-rs",
+  "exports": [
+    {
+      "name": "isImageLine",
+      "file": "packages/tui/src/terminal-image.ts",
+      "line": 222,
+      "params": [
+        {
+          "name": "line",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "stripImageSequences",
+      "file": "packages/tui/src/terminal-image.ts",
+      "line": 276,
+      "params": [
+        {
+          "name": "line",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "encodeKitty",
+      "file": "packages/tui/src/terminal-image.ts",
+      "line": 291,
+      "params": [
+        {
+          "name": "base64Data",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "options",
+          "ts_type": "{\n\t\tcolumns?: number;\n\t\trows?: number;\n\t\timageId?: number;\n\t\t/** Whether Kitty should apply its default cursor movement after placement. Default: true. */\n\t\tmoveCursor?: boolean;\n\t}",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "deleteKittyImage",
+      "file": "packages/tui/src/terminal-image.ts",
+      "line": 341,
+      "params": [
+        {
+          "name": "imageId",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "deleteAllKittyImages",
+      "file": "packages/tui/src/terminal-image.ts",
+      "line": 349,
+      "params": [],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "deleteAllKittyPlacements",
+      "file": "packages/tui/src/terminal-image.ts",
+      "line": 354,
+      "params": [],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "encodeITerm2",
+      "file": "packages/tui/src/terminal-image.ts",
+      "line": 358,
+      "params": [
+        {
+          "name": "base64Data",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "options",
+          "ts_type": "{\n\t\twidth?: number | string;\n\t\theight?: number | string;\n\t\tname?: string;\n\t\tpreserveAspectRatio?: boolean;\n\t\tinline?: boolean;\n\t}",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "calculateImageCellSize",
+      "file": "packages/tui/src/terminal-image.ts",
+      "line": 555,
+      "params": [
+        {
+          "name": "imageDimensions",
+          "ts_type": "ImageDimensions",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "maxWidthCells",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "maxHeightCells",
+          "ts_type": "number",
+          "optional": true,
+          "rest": false
+        },
+        {
+          "name": "cellDimensions",
+          "ts_type": "CellDimensions",
+          "optional": true,
+          "rest": false
+        },
+        {
+          "name": "optimizeAspectRatio",
+          "ts_type": "boolean",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "ImageCellSize",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "calculateImageRows",
+      "file": "packages/tui/src/terminal-image.ts",
+      "line": 595,
+      "params": [
+        {
+          "name": "imageDimensions",
+          "ts_type": "ImageDimensions",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "targetWidthCells",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "cellDimensions",
+          "ts_type": "CellDimensions",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getPngDimensions",
+      "file": "packages/tui/src/terminal-image.ts",
+      "line": 603,
+      "params": [
+        {
+          "name": "base64Data",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "ImageDimensions | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getJpegDimensions",
+      "file": "packages/tui/src/terminal-image.ts",
+      "line": 624,
+      "params": [
+        {
+          "name": "base64Data",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "ImageDimensions | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getGifDimensions",
+      "file": "packages/tui/src/terminal-image.ts",
+      "line": 667,
+      "params": [
+        {
+          "name": "base64Data",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "ImageDimensions | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getWebpDimensions",
+      "file": "packages/tui/src/terminal-image.ts",
+      "line": 689,
+      "params": [
+        {
+          "name": "base64Data",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "ImageDimensions | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getImageDimensions",
+      "file": "packages/tui/src/terminal-image.ts",
+      "line": 728,
+      "params": [
+        {
+          "name": "base64Data",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "mimeType",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "ImageDimensions | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "hyperlink",
+      "file": "packages/tui/src/terminal-image.ts",
+      "line": 812,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "getCellDimensions",
+      "file": "packages/tui/src/terminal-image.ts",
+      "line": 42,
+      "reason": "reads or writes module state (not reproducible per case through the bridge)"
+    },
+    {
+      "name": "setCellDimensions",
+      "file": "packages/tui/src/terminal-image.ts",
+      "line": 46,
+      "reason": "reads or writes module state (not reproducible per case through the bridge)"
+    },
+    {
+      "name": "detectCapabilities",
+      "file": "packages/tui/src/terminal-image.ts",
+      "line": 161,
+      "reason": "reads process.env and takes a callback (tmux probe)"
+    },
+    {
+      "name": "getCapabilities",
+      "file": "packages/tui/src/terminal-image.ts",
+      "line": 182,
+      "reason": "reads or writes module state (not reproducible per case through the bridge) (capabilities cache, env)"
+    },
+    {
+      "name": "getTerminalColorMode",
+      "file": "packages/tui/src/terminal-image.ts",
+      "line": 193,
+      "reason": "default argument reads the capabilities cache"
+    },
+    {
+      "name": "resetCapabilitiesCache",
+      "file": "packages/tui/src/terminal-image.ts",
+      "line": 197,
+      "reason": "reads or writes module state (not reproducible per case through the bridge)"
+    },
+    {
+      "name": "setCapabilityOverrides",
+      "file": "packages/tui/src/terminal-image.ts",
+      "line": 202,
+      "reason": "reads or writes module state (not reproducible per case through the bridge)"
+    },
+    {
+      "name": "setCapabilities",
+      "file": "packages/tui/src/terminal-image.ts",
+      "line": 215,
+      "reason": "reads or writes module state (not reproducible per case through the bridge)"
+    },
+    {
+      "name": "getImageLineExtent",
+      "file": "packages/tui/src/terminal-image.ts",
+      "line": 246,
+      "reason": "reads the kitty image registry"
+    },
+    {
+      "name": "allocateImageId",
+      "file": "packages/tui/src/terminal-image.ts",
+      "line": 285,
+      "reason": "Math.random"
+    },
+    {
+      "name": "registerKittyImageMetadata",
+      "file": "packages/tui/src/terminal-image.ts",
+      "line": 417,
+      "reason": "reads or writes module state (not reproducible per case through the bridge) (kitty image registry)"
+    },
+    {
+      "name": "getMaxKittyImageRows",
+      "file": "packages/tui/src/terminal-image.ts",
+      "line": 429,
+      "reason": "reads or writes module state (not reproducible per case through the bridge)"
+    },
+    {
+      "name": "getKittyImageMetadata",
+      "file": "packages/tui/src/terminal-image.ts",
+      "line": 454,
+      "reason": "reads the kitty image registry"
+    },
+    {
+      "name": "getKittyImagePlacementRows",
+      "file": "packages/tui/src/terminal-image.ts",
+      "line": 487,
+      "reason": "reads the kitty image registry"
+    },
+    {
+      "name": "getKittyImagePlacement",
+      "file": "packages/tui/src/terminal-image.ts",
+      "line": 496,
+      "reason": "reads the kitty image registry"
+    },
+    {
+      "name": "cropKittyImageLine",
+      "file": "packages/tui/src/terminal-image.ts",
+      "line": 532,
+      "reason": "reads the kitty image registry"
+    },
+    {
+      "name": "renderImage",
+      "file": "packages/tui/src/terminal-image.ts",
+      "line": 744,
+      "reason": "reads the capabilities cache and cell dimensions, writes the kitty registry"
+    },
+    {
+      "name": "imageFallback",
+      "file": "packages/tui/src/terminal-image.ts",
+      "line": 833,
+      "reason": "reads the capabilities cache and homedir()"
+    }
+  ]
+}

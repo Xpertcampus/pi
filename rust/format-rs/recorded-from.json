@@ -1,0 +1,31 @@
+{
+  "unit": "packages/schema/src/formats/typebox/idna/format/",
+  "files": 2,
+  "fingerprint": "b435365cec5415c8",
+  "cases": 2388,
+  "cases_hash": "c0b10064c12b65bc",
+  "coverage": {
+    "lines": 371,
+    "reached": 371,
+    "files": [
+      {
+        "file": "packages/schema/src/formats/typebox/idna/format/bidi.ts",
+        "lines": 116,
+        "reached": 116,
+        "missed": ""
+      },
+      {
+        "file": "packages/schema/src/formats/typebox/idna/format/puny.ts",
+        "lines": 157,
+        "reached": 157,
+        "missed": ""
+      },
+      {
+        "file": "packages/schema/src/formats/typebox/idna/pattern/pattern.ts",
+        "lines": 98,
+        "reached": 98,
+        "missed": ""
+      }
+    ]
+  }
+}

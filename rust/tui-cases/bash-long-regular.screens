@@ -1,0 +1,167 @@
+# snapshot done
+size 100x40
+active normal
+cursor 37 1 hidden
+modes bracketed-paste
+title π - proj
+text
+  1| █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more               
+  2| Press ctrl+o to show full startup help and loaded resources.                                       
+  3|                                                                                                    
+  4| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+  5|
+  6|
+  7| Warning: fd not found. Offline mode enabled, skipping download.                                    
+  8| Warning: ripgrep not found. Offline mode enabled, skipping download.                               
+  9|
+ 10|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 11| $ seq 1 30                                                                                         
+ 12| 12                                                                                                 
+ 13| 13                                                                                                 
+ 14| 14                                                                                                 
+ 15| 15                                                                                                 
+ 16| 16                                                                                                 
+ 17| 17                                                                                                 
+ 18| 18                                                                                                 
+ 19| 19                                                                                                 
+ 20| 20                                                                                                 
+ 21| 21                                                                                                 
+ 22| 22                                                                                                 
+ 23| 23                                                                                                 
+ 24| 24                                                                                                 
+ 25| 25                                                                                                 
+ 26| 26                                                                                                 
+ 27| 27                                                                                                 
+ 28| 28                                                                                                 
+ 29| 29                                                                                                 
+ 30| 30                                                                                                 
+ 31|                                                                                                    
+ 32|                                                                                                    
+ 33| ... 11 more lines (ctrl+o to expand)                                                               
+ 34|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 35|
+ 36|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 37|                                                                                                    
+ 38|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 39|~/proj
+ 40|0.0%/128k (auto)                                                                              fake-1
+attrs
+1: 1-2 fg=p67; 4-4 fg=p179; 6-11 fg=p244; 12-24 fg=p247; 25-37 fg=p244; 38-51 fg=p247; 52-52 fg=p244; 53-64 fg=p247; 65-65 fg=p244; 66-73 fg=p247; 74-79 fg=p244; 80-84 fg=p247
+2: 1-60 fg=p244
+4: 1-85 fg=p244
+7: 1-63 fg=p142
+8: 1-68 fg=p142
+10: 0-99 fg=p34
+11: 1-10 fg=p34 bold
+12: 1-2 fg=p247
+13: 1-2 fg=p247
+14: 1-2 fg=p247
+15: 1-2 fg=p247
+16: 1-2 fg=p247
+17: 1-2 fg=p247
+18: 1-2 fg=p247
+19: 1-2 fg=p247
+20: 1-2 fg=p247
+21: 1-2 fg=p247
+22: 1-2 fg=p247
+23: 1-2 fg=p247
+24: 1-2 fg=p247
+25: 1-2 fg=p247
+26: 1-2 fg=p247
+27: 1-2 fg=p247
+28: 1-2 fg=p247
+29: 1-2 fg=p247
+30: 1-2 fg=p247
+33: 1-19 fg=p247; 20-25 fg=p244; 26-36 fg=p247
+34: 0-99 fg=p34
+36: 0-99 fg=p242
+37: 0-0 inverse
+38: 0-99 fg=p242
+39: 0-5 fg=p244
+40: 0-99 fg=p244
+scrollback 2
+   |
+   | ▀▀█  v<VERSION>                                                                                        
+# snapshot exit
+size 100x40
+active normal
+cursor 40 1 visible
+modes 
+title π - proj
+text
+  1| Press ctrl+o to show full startup help and loaded resources.                                       
+  2|                                                                                                    
+  3| Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.              
+  4|
+  5|
+  6| Warning: fd not found. Offline mode enabled, skipping download.                                    
+  7| Warning: ripgrep not found. Offline mode enabled, skipping download.                               
+  8|
+  9|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 10| $ seq 1 30                                                                                         
+ 11| 12                                                                                                 
+ 12| 13                                                                                                 
+ 13| 14                                                                                                 
+ 14| 15                                                                                                 
+ 15| 16                                                                                                 
+ 16| 17                                                                                                 
+ 17| 18                                                                                                 
+ 18| 19                                                                                                 
+ 19| 20                                                                                                 
+ 20| 21                                                                                                 
+ 21| 22                                                                                                 
+ 22| 23                                                                                                 
+ 23| 24                                                                                                 
+ 24| 25                                                                                                 
+ 25| 26                                                                                                 
+ 26| 27                                                                                                 
+ 27| 28                                                                                                 
+ 28| 29                                                                                                 
+ 29| 30                                                                                                 
+ 30|                                                                                                    
+ 31|                                                                                                    
+ 32| ... 11 more lines (ctrl+o to expand)                                                               
+ 33|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 34|
+ 35|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 36|                                                                                                    
+ 37|────────────────────────────────────────────────────────────────────────────────────────────────────
+ 38|~/proj
+ 39|0.0%/128k (auto)                                                                              fake-1
+ 40|
+attrs
+1: 1-60 fg=p244
+3: 1-85 fg=p244
+6: 1-63 fg=p142
+7: 1-68 fg=p142
+9: 0-99 fg=p34
+10: 1-10 fg=p34 bold
+11: 1-2 fg=p247
+12: 1-2 fg=p247
+13: 1-2 fg=p247
+14: 1-2 fg=p247
+15: 1-2 fg=p247
+16: 1-2 fg=p247
+17: 1-2 fg=p247
+18: 1-2 fg=p247
+19: 1-2 fg=p247
+20: 1-2 fg=p247
+21: 1-2 fg=p247
+22: 1-2 fg=p247
+23: 1-2 fg=p247
+24: 1-2 fg=p247
+25: 1-2 fg=p247
+26: 1-2 fg=p247
+27: 1-2 fg=p247
+28: 1-2 fg=p247
+29: 1-2 fg=p247
+32: 1-19 fg=p247; 20-25 fg=p244; 26-36 fg=p247
+33: 0-99 fg=p34
+35: 0-99 fg=p242
+37: 0-99 fg=p242
+38: 0-5 fg=p244
+39: 0-99 fg=p244
+scrollback 3
+   |
+   | ▀▀█  v<VERSION>                                                                                        
+   | █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more               

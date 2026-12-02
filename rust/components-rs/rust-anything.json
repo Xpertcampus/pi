@@ -1,0 +1,36 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/ramakrishna/Developer/pi",
+  "unit": "rust/components-wrap/wrap.ts",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "components-rs",
+  "exports": [
+    {
+      "name": "components",
+      "file": "rust/components-wrap/wrap.ts",
+      "line": 121,
+      "params": [
+        {
+          "name": "tree",
+          "ts_type": "Node",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "ops",
+          "ts_type": "Op[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown[][]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

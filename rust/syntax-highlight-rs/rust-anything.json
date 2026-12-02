@@ -1,0 +1,30 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/ramakrishna/Developer/pi",
+  "unit": "rust/syntax-highlight-wrap/wrap.ts",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "syntax-highlight-rs",
+  "exports": [
+    {
+      "name": "syntaxHighlight",
+      "file": "rust/syntax-highlight-wrap/wrap.ts",
+      "line": 82,
+      "params": [
+        {
+          "name": "ops",
+          "ts_type": "(| {\n\t\t\treadonly op: \"highlight\";\n\t\t\treadonly code: string;\n\t\t\treadonly language?: string;\n\t\t\treadonly ignoreIllegals?: boolean;\n\t\t\treadonly languageSubset?: string[];\n\t\t\treadonly theme?: Record<string, [string, string]>;\n\t  }\n\t| { readonly op: \"supportsLanguage\"; readonly name: string }\n\t| { readonly op: \"getHighlightLanguageCount\" | \"loadAllHighlightLanguages\" }\n\t| { readonly op: \"renderHighlightedHtml\"; readonly html: string; readonly theme?: Record<string, [string, string]> })[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

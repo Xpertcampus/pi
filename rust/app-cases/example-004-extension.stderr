@@ -1,0 +1,6 @@
+Error: Failed to load extension "[CWD]/safety.ts": Extension path does not exist: [CWD]/safety.ts
+Error: Failed to load extension "[CWD]/todo.ts": Extension path does not exist: [CWD]/todo.ts
+Warning: No models available. Use /login to log into a provider via OAuth or API key. See:
+  /Users/ramakrishna/Developer/pi/packages/coding-agent/docs/providers.md
+  /Users/ramakrishna/Developer/pi/packages/coding-agent/docs/models.md
+Hint: Start without extensions using "pi -ne".

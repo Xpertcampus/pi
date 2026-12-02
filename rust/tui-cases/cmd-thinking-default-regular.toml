@@ -1,0 +1,33 @@
+args = [
+  "--model",
+  "fake/fake-1",
+  "--no-session",
+  "--model",
+  "fake/fake-2",
+  "--tui-mode",
+  "regular",
+]
+size = "100x40"
+steps = [
+  "wait fake-2",
+  "type /thinking",
+  "send enter",
+  "wait Thinking Level",
+  "send down",
+  "send ctrl+s",
+  "wait Default thinking level: high",
+  "snapshot saved",
+  "type !cat .pi-agent/settings.json",
+  "send enter",
+  "wait defaultThinkingLevel",
+  "type /thinking",
+  "send enter",
+  "wait Thinking Level",
+  "snapshot again",
+  "send esc",
+  "wait not Thinking Level",
+  "snapshot cancelled",
+  "send ctrl+c ctrl+c",
+  "expect-exit 0",
+  "snapshot exit",
+]

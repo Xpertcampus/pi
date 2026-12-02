@@ -1,0 +1,9 @@
+args = ["--model", "fake/fake-1", "--no-session"]
+profile = "legacy"
+steps = [
+  "wait fake-1$",
+  "snapshot startup",
+  "send ctrl+c ctrl+c",
+  "expect-exit 0",
+  "snapshot exit",
+]

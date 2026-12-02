@@ -1,0 +1,4 @@
+Error: Model "👍🏽 thumbs" not found. Use --list-models to see available models.
+Warning: No models available. Use /login to log into a provider via OAuth or API key. See:
+  /Users/ramakrishna/Developer/pi/packages/coding-agent/docs/providers.md
+  /Users/ramakrishna/Developer/pi/packages/coding-agent/docs/models.md

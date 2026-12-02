@@ -1,0 +1,76 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/ramakrishna/Developer/pi",
+  "unit": "packages/tui/src/wheel-scroll.ts",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "wheel-scroll-rs",
+  "exports": [],
+  "classes": [
+    {
+      "name": "WheelScrollAccelerator",
+      "file": "packages/tui/src/wheel-scroll.ts",
+      "line": 35,
+      "constructor": [
+        {
+          "name": "lines",
+          "ts_type": "(number | \"auto\")",
+          "optional": true,
+          "rest": false
+        },
+        {
+          "name": "accelerate",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "setLines",
+          "file": "packages/tui/src/wheel-scroll.ts",
+          "line": 48,
+          "params": [
+            {
+              "name": "lines",
+              "ts_type": "(number | \"auto\")",
+              "optional": false,
+              "rest": false
+            }
+          ],
+          "returns": "void",
+          "is_async": false,
+          "is_generator": false,
+          "type_params": [],
+          "uses_instanceof": false
+        },
+        {
+          "name": "next",
+          "file": "packages/tui/src/wheel-scroll.ts",
+          "line": 54,
+          "params": [
+            {
+              "name": "direction",
+              "ts_type": "-1 | 1",
+              "optional": false,
+              "rest": false
+            },
+            {
+              "name": "now",
+              "ts_type": "number",
+              "optional": false,
+              "rest": false
+            }
+          ],
+          "returns": "number",
+          "is_async": false,
+          "is_generator": false,
+          "type_params": [],
+          "uses_instanceof": false
+        }
+      ],
+      "blocker": null
+    }
+  ],
+  "js_only": []
+}

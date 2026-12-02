@@ -1,0 +1,149 @@
+{"fn":"renderLatex","args":["\\mathbb{C}^3 \\to \\mathbb{C}^3"]}
+{"fn":"renderLatex","args":["\\{3x+2y,\\; 27x^2-4z-1,\\; x(x-1)(x+1)\\} \\quad\\Rightarrow\\quad x \\in \\{0, \\pm 1\\},"]}
+{"fn":"renderLatex","args":["F_1 = -\\frac{1}{4x^2}."]}
+{"fn":"renderLatex","args":["-2"]}
+{"fn":"renderLatex","args":["(0,0,-1/4)"]}
+{"fn":"renderLatex","args":["(1,-3/2,13/2)"]}
+{"fn":"renderLatex","args":["(1,1,1)"]}
+{"fn":"renderLatex","args":["(2,1,0)"]}
+{"fn":"renderLatex","args":["(-1/4, 0, 0)"]}
+{"fn":"renderLatex","args":["\\{(0,0,-1/4), (1,-3/2,13/2), (-1,3/2,13/2)\\}"]}
+{"fn":"renderLatex","args":["(2,1,1)"]}
+{"fn":"renderLatex","args":["(7/3,-2/5,11/7)"]}
+{"fn":"renderLatex","args":["\\{y - p(x),\\; q(x)\\}"]}
+{"fn":"renderLatex","args":["\\deg q = 3"]}
+{"fn":"renderLatex","args":["[\\mathbb{C}(x,y,z):\\mathbb{C}(F_1,F_2,F_3)] = 3"]}
+{"fn":"renderLatex","args":["u = 1+xy"]}
+{"fn":"renderLatex","args":["G = u^2 z + y^2(4+3xy)"]}
+{"fn":"renderLatex","args":["F_1 = uG"]}
+{"fn":"renderLatex","args":["F_2 = y + 3xG"]}
+{"fn":"renderLatex","args":["x=0"]}
+{"fn":"renderLatex","args":["F_2 = F_3 = 0"]}
+{"fn":"renderLatex","args":["xy = -3/2"]}
+{"fn":"renderLatex","args":["x^2 z = 13/2"]}
+{"fn":"renderLatex","args":["\\mathbb{C}^*"]}
+{"fn":"renderLatex","args":["s \\mapsto (s,\\, -\\tfrac{3}{2s},\\, \\tfrac{13}{2s^2})"]}
+{"fn":"renderLatex","args":["X"]}
+{"fn":"renderLatex","args":["p_\\pm"]}
+{"fn":"renderLatex","args":["F(-x,-y,z) = (F_1, -F_2, -F_3)"]}
+{"fn":"renderLatex","args":["p_0"]}
+{"fn":"renderLatex","args":["s \\to \\infty"]}
+{"fn":"renderLatex","args":["(0,0,0)"]}
+{"fn":"renderLatex","args":["\\Rightarrow"]}
+{"fn":"renderLatex","args":["\\ge 2"]}
+{"fn":"renderLatex","args":["\\ge 3"]}
+{"fn":"renderLatex","args":["1"]}
+{"fn":"renderLatex","args":["\\mathrm{diag}(-1/2,1,1),\\quad F_{\\rm intrinsic}(\\lambda)"]}
+{"fn":"renderLatex","args":["4+3xy"]}
+{"fn":"renderLatex","args":["E \\approx \\frac{0.1\\ \\text{lux}}{100\\ \\text{lm/W}} = 0.001\\ \\text{W/m}^2"]}
+{"fn":"renderLatex","args":["\\boxed{1\\ \\text{milliwatt per square metre}}"]}
+{"fn":"renderLatex","args":["5\\ \\text{km}^2 = 5{,}000{,}000\\ \\text{m}^2"]}
+{"fn":"renderLatex","args":["P_{\\text{light}} = 0.001 \\times 5{,}000{,}000\n= \\boxed{5{,}000\\ \\text{W}}"]}
+{"fn":"renderLatex","args":["P_{\\text{electric}} = 5\\ \\text{kW} \\times 0.2\n= \\boxed{1\\ \\text{kW}}"]}
+{"fn":"renderLatex","args":["\\pi(2.5\\ \\text{km})^2 = 19.6\\ \\text{km}^2"]}
+{"fn":"renderLatex","args":["0.001\\ \\text{W/m}^2 \\times 19.6 \\times 10^6\\ \\text{m}^2\n\\approx \\boxed{20\\ \\text{kW optical}}"]}
+{"fn":"renderLatex","args":["1\\ \\text{kW} \\times \\frac{1}{3600}\\ \\text{hour}\n= \\boxed{0.28\\ \\text{Wh}}"]}
+{"fn":"renderLatex","args":["\\det\\!\\left(\\frac{\\partial(F_1,F_2,F_3)}{\\partial(x,y,z)}\\right)=-2."]}
+{"fn":"renderLatex","args":["\\begin{aligned}\nF(0,0,-\\tfrac14)&=(-\\tfrac14,0,0),\\\\\nF(1,-\\tfrac32,\\tfrac{13}2)&=(-\\tfrac14,0,0),\\\\\nF(-1,\\tfrac32,\\tfrac{13}2)&=(-\\tfrac14,0,0).\n\\end{aligned}"]}
+{"fn":"renderLatex","args":["F=(F_1,F_2,F_3)"]}
+{"fn":"renderLatex","args":["F"]}
+{"fn":"renderLatex","args":["3"]}
+{"fn":"renderLatex","args":["J = \\begin{pmatrix}\n\\frac{\\partial f_1}{\\partial x} & \\frac{\\partial f_1}{\\partial y} & \\frac{\\partial f_1}{\\partial z} \\\\\n\\frac{\\partial f_2}{\\partial x} & \\frac{\\partial f_2}{\\partial y} & \\frac{\\partial f_2}{\\partial z} \\\\\n\\frac{\\partial f_3}{\\partial x} & \\frac{\\partial f_3}{\\partial y} & \\frac{\\partial f_3}{\\partial z}\n\\end{pmatrix}"]}
+{"fn":"renderLatex","args":["\\begin{aligned}\nf_1 &= (1+xy)^3 z + y^2(1+xy)(4+3xy) \\\\\nf_2 &= y + 3x(1+xy)^2 z + 3xy^2(4+3xy) \\\\\nf_3 &= 2x - 3x^2y - x^3z\n\\end{aligned}"]}
+{"fn":"renderLatex","args":["x, y, z"]}
+{"fn":"renderLatex","args":["(x, y, z)"]}
+{"fn":"renderLatex","args":["(0,\\; 0,\\; -\\tfrac14)"]}
+{"fn":"renderLatex","args":["(-\\tfrac14,\\; 0,\\; 0)"]}
+{"fn":"renderLatex","args":["(1,\\; -\\tfrac32,\\; \\tfrac{13}{2})"]}
+{"fn":"renderLatex","args":["(-1,\\; \\tfrac32,\\; \\tfrac{13}{2})"]}
+{"fn":"renderLatex","args":["(-\\frac14, 0, 0)"]}
+{"fn":"renderLatex","args":["F: \\mathbb{C}^3 \\to \\mathbb{C}^3"]}
+{"fn":"renderLatex","args":["F(0,0,-\\tfrac14) = F(1,-\\tfrac32,\\tfrac{13}{2}) = F(-1,\\tfrac32,\\tfrac{13}{2}) = (-\\tfrac14, 0, 0)"]}
+{"fn":"renderLatex","args":["\\mathbb{C}^3"]}
+{"fn":"renderLatex","args":["\\begin{aligned}\nf_1 &= \\frac{f_1^{\\text{ut}}(u,t)}{x^2}, \\quad\nf_2 = \\frac{f_2^{\\text{ut}}(u,t)}{x}, \\quad\nf_3 = x\\,(2 - 3u - t)\n\\end{aligned}"]}
+{"fn":"renderLatex","args":["\\det J_F"]}
+{"fn":"renderLatex","args":["(-\\tfrac14, 0, 0)"]}
+{"fn":"renderLatex","args":["u = xy"]}
+{"fn":"renderLatex","args":["t = x^2z"]}
+{"fn":"renderLatex","args":["x \\neq 0"]}
+{"fn":"renderLatex","args":["f_1^{\\text{ut}}, f_2^{\\text{ut}}"]}
+{"fn":"renderLatex","args":["u,t"]}
+{"fn":"renderLatex","args":["x"]}
+{"fn":"renderLatex","args":["x, x^2"]}
+{"fn":"renderLatex","args":["\\mathbb{C}^n \\to \\mathbb{C}^n"]}
+{"fn":"renderLatex","args":["n \\geq 2"]}
+{"fn":"renderLatex","args":["\\mathbb{P}^3"]}
+{"fn":"renderLatex","args":["e^{i\\pi}+1=0"]}
+{"fn":"renderLatex","args":["\\boxed{\n\\mathcal{Z}(\\beta)\n=\n\\int_{\\mathcal M}\n\\exp\\!\\left(\n-\\beta\\left[\n\\frac12 g^{ij}(x)\\,\\partial_i\\phi\\,\\partial_j\\phi\n+V(\\phi)\n\\right]\\right)\n\\mathcal D\\phi\n}"]}
+{"fn":"renderLatex","args":["\\begin{aligned}\n\\nabla_\\mu T^{\\mu\\nu}\n&=\n\\frac{1}{\\sqrt{-g}}\n\\partial_\\mu\\!\\left(\\sqrt{-g}\\,T^{\\mu\\nu}\\right)\n+\\Gamma^\\nu_{\\mu\\lambda}T^{\\mu\\lambda}\n=0, \\\\[4pt]\nR_{\\mu\\nu}-\\frac12 Rg_{\\mu\\nu}+\\Lambda g_{\\mu\\nu}\n&=\n\\frac{8\\pi G}{c^4}T_{\\mu\\nu}.\n\\end{aligned}"]}
+{"fn":"renderLatex","args":["f(z)\n=\n\\frac{1}{2\\pi i}\n\\oint_{\\gamma}\n\\frac{f(\\zeta)}{\\zeta-z}\\,d\\zeta,\n\\qquad\n\\det\\!\\begin{pmatrix}\n\\lambda-a & -b & 0\\\\\n-c & \\lambda-d & -e\\\\\n0 & -f & \\lambda-g\n\\end{pmatrix}\n=0."]}
+{"fn":"renderLatex","args":["\\Psi(x,t)=\n\\sum_{n=1}^{\\infty}\n\\underbrace{\nc_n\n\\sqrt{\\frac{2}{L}}\n\\sin\\!\\left(\\frac{n\\pi x}{L}\\right)\n}_{\\text{spatial eigenmode}}\n\\exp\\!\\left(-\\frac{i\\hbar n^2\\pi^2}{2mL^2}t\\right),\n\\qquad\n|\\Psi(x,t)|^2\n=\n\\begin{cases}\n\\Psi^\\ast\\Psi, & 0<x<L,\\\\\n0, & \\text{otherwise}.\n\\end{cases}"]}
+{"fn":"renderLatex","args":["x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}"]}
+{"fn":"renderLatex","args":["\\int_0^\\infty e^{-x^2}\\,dx=\\frac{\\sqrt{\\pi}}{2}"]}
+{"fn":"renderLatex","args":["e^{i\\theta}=\\cos\\theta+i\\sin\\theta"]}
+{"fn":"renderLatex","args":["\\sum_{n=1}^{\\infty}\\frac{1}{n^2}=\\frac{\\pi^2}{6}"]}
+{"fn":"renderLatex","args":["\\lim_{x\\to 0}\\frac{\\sin x}{x}=1"]}
+{"fn":"renderLatex","args":["\\lim_{n\\to\\infty}\n\\left(1+\\frac{1}{n}\\right)^n=e"]}
+{"fn":"renderLatex","args":["\\int_0^1 \\frac{x^2}{1+x^3}\\,dx\n=\\frac{1}{3}\\ln 2"]}
+{"fn":"renderLatex","args":["\\sum_{k=1}^{n}\\frac{k}{k+1}\n=n+1-H_{n+1}"]}
+{"fn":"renderLatex","args":["\\frac{\n  \\displaystyle \\frac{x^2+1}{x-1}\n  -\n  \\displaystyle \\frac{2x}{x+1}\n}{\n  \\displaystyle \\frac{x}{x^2-1}\n}"]}
+{"fn":"renderLatex","args":["\\lim_{x\\to 0}\n\\frac{\n  \\displaystyle \\frac{\\sin x}{x}-1\n}{\n  \\displaystyle \\frac{e^x-1}{x}-1\n}\n=0"]}
+{"fn":"renderLatex","args":["\\frac{\n  1+\\displaystyle\\frac{1}{1+\\frac{1}{x}}\n}{\n  1-\\displaystyle\\frac{1}{1-\\frac{1}{x}}\n}"]}
+{"fn":"renderLatex","args":["\\sum_{n=1}^{\\infty}\n\\frac{\n  \\displaystyle \\frac{1}{n}-\\frac{1}{n+1}\n}{\n  \\displaystyle 1+\\frac{1}{n^2}\n}"]}
+{"fn":"renderLatex","args":["\\sum_{i=0}^n \\alpha_i + \\int_0^\\infty e^{-x^2}\\,dx = \\sqrt{\\pi}"]}
+{"fn":"renderLatex","args":["\\binom{n}{k}+\\vec{x}+\\hat{y}+\\overline{AB}"]}
+{"fn":"renderLatex","args":["\\epsilon+\\varepsilon+\\varsigma+\\varkappa+\\oplus+\\otimes+\\therefore+\\because"]}
+{"fn":"renderLatex","args":["A\\not\\subseteq B,\\quad x\\not\\in X"]}
+{"fn":"renderLatex","args":["R\\bowtie S,\\quad R\\Join S"]}
+{"fn":"renderLatex","args":["R\\ltimes S,\\quad R\\rtimes S"]}
+{"fn":"renderLatex","args":["R\\leftouterjoin S,\\quad R\\rightouterjoin S,\\quad R\\fullouterjoin S"]}
+{"fn":"renderLatex","args":["\\lvert{x}\\rvert+\\lVert{v}\\rVert+\\left.\\frac{dy}{dx}\\right|_{x=0}"]}
+{"fn":"renderLatex","args":["\\left\\lbrace x \\middle| x>0 \\right\\rbrace"]}
+{"fn":"renderLatex","args":["\\operatorname*{arg\\,max}_{x\\in X} f(x)"]}
+{"fn":"renderLatex","args":["a\\bmod n,\\quad a\\equiv b\\pmod n"]}
+{"fn":"renderLatex","args":["\\overset{!}{=}+\\underset{n}{x}+\\stackrel{def}{=}"]}
+{"fn":"renderLatex","args":["\\sqrt[2]{x}+\\sqrt[3]{x}+\\sqrt[4]{x}+\\sqrt[n]{x}+\\sqrt[k]{x+1}"]}
+{"fn":"renderLatex","args":["\\acute{x}+\\grave{y}+\\widehat{xyz}+\\overrightarrow{AB}"]}
+{"fn":"renderLatex","args":["\\textnormal{hello}+\\mbox{world}+\\boldsymbol{x}+{\\rm roman}+{\\bf bold}+{\\it italic}+{\\sf sans}+{\\tt mono}+{\\cal calligraphic}+{\\sl slanted}"]}
+{"fn":"renderLatex","args":["\\begin{equation}\\begin{split}a&=b\\\\&=c\\end{split}\\end{equation}"]}
+{"fn":"renderLatex","args":["\\begin{alignedat}{2}a&=b&\\quad c&=d\\\\e&=f&g&=h\\end{alignedat}"]}
+{"fn":"renderLatex","args":["f(x)=\\begin{cases}a & x<0 \\\\ b & \\text{if }x=0 \\\\ c & \\text{otherwise}\\end{cases}"]}
+{"fn":"renderLatex","args":["\\begin{pmatrix}1&200\\\\3000&4\\end{pmatrix}"]}
+{"fn":"renderLatex","args":["R\\left(\\frac{\\pi}{4}\\right)\n=\n\\begin{pmatrix}\n\\frac{\\sqrt{2}}{2} & -\\frac{\\sqrt{2}}{2}\\\\\n\\frac{\\sqrt{2}}{2} & \\frac{\\sqrt{2}}{2}\n\\end{pmatrix}.",{"display":true}]}
+{"fn":"renderLatex","args":["\\mathbf w\n=\nR\\left(\\frac{\\pi}{4}\\right)\n\\begin{pmatrix}1\\\\0\\end{pmatrix}\n=\n\\begin{pmatrix}\\frac{\\sqrt{2}}{2}\\\\\\frac{\\sqrt{2}}{2}\\end{pmatrix}.",{"display":true}]}
+{"fn":"renderLatex","args":["A\\mathbf e_1=\\begin{pmatrix}\\pi\\\\0\\end{pmatrix},\\qquad A\\mathbf e_2=\\begin{pmatrix}0\\\\\\frac{1}{\\pi}\\end{pmatrix}.",{"display":true}]}
+{"fn":"renderLatex","args":["\\sum_{i=0}^n x_i=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}.",{"display":true}]}
+{"fn":"renderLatex","args":["x=y"]}
+{"fn":"renderLatex","args":["x =y"]}
+{"fn":"renderLatex","args":["x=\ny"]}
+{"fn":"renderLatex","args":["x\n=\ny"]}
+{"fn":"renderLatex","args":["x_{i=0}"]}
+{"fn":"renderLatex","args":["x\\neq0"]}
+{"fn":"renderLatex","args":["A\\to B"]}
+{"fn":"renderLatex","args":["\\pi\\cdot\\frac{1}{\\pi}"]}
+{"fn":"renderLatex","args":["\\sin\\theta"]}
+{"fn":"renderLatex","args":["\\sin^2 x"]}
+{"fn":"renderLatex","args":["-\\sin\\theta"]}
+{"fn":"renderLatex","args":["i\\sin\\theta"]}
+{"fn":"renderLatex","args":["\\det(A)"]}
+{"fn":"renderLatex","args":["\\boxed{\n(1,1,1),\\ (1,1,2),\\ (1,2,5),\\ (1,5,13),\\ (2,5,29),\\\n(1,13,34),\\ (1,34,89)\n}.",{"display":true}]}
+{"fn":"renderLatex","args":["a\\\r\nb"]}
+{"fn":"renderLatex","args":["\\sum_{i=0}^n x_i",{"display":true}]}
+{"fn":"renderLatex","args":["\\min_{x\\in X} f(x)",{"display":true}]}
+{"fn":"renderLatex","args":["\\operatorname*{arg\\,max}_{x\\in X} f(x)",{"display":true}]}
+{"fn":"renderLatex","args":["\\int\\nolimits_0^1 f(x)\\,dx",{"display":true}]}
+{"fn":"renderLatex","args":["\\int\\limits_0^1 f(x)\\,dx",{"display":true}]}
+{"fn":"renderLatex","args":["f(x) = \\begin{cases} x^{2} & x \\geq 0 \\\\ -x & x < 0 \\end{cases}"]}
+{"fn":"renderLatex","args":["x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}",{"display":true}]}
+{"fn":"renderLatex","args":["\\frac{x^2+1}{x-1}",{"display":true}]}
+{"fn":"renderLatex","args":["\\frac{1}\n{2}",{"display":true}]}
+{"fn":"renderLatex","args":["\\frac{\\frac{x^2+1}{x-1}-\\frac{2x}{x+1}}{\\frac{x}{x^2-1}}",{"display":true}]}
+{"fn":"renderLatex","args":["\\lim_{x\\to 0}\\frac{\\frac{\\sin x}{x}-1}{\\frac{e^x-1}{x}-1}=0",{"display":true}]}
+{"fn":"renderLatex","args":["\\frac{1+\\frac{1}{1+\\frac{1}{x}}}{1-\\frac{1}{1-\\frac{1}{x}}}",{"display":true}]}
+{"fn":"renderLatex","args":["\\partial_tU_2(t,0)=Aj_*(1-t)^{-A-1}.\\qquad x^{n^2}+x_{i_j}",{"display":true}]}
+{"fn":"renderLatex","args":["e^{\\frac{1}{2}}+\\tfrac{1}{2}",{"display":true}]}
+{"fn":"renderLatex","args":["x + \\unknown{y}"]}
+{"fn":"renderLatex","args":["\\frac{1}{x"]}
+{"fn":"renderLatex","args":["x}"]}
+{"fn":"renderLatex","args":["\\begin{matrix}1 & 2"]}
+{"fn":"renderLatex","args":["x\\"]}

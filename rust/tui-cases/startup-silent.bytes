@@ -1,0 +1,28 @@
+\e[?1049h\e[?7l\e[?1000h\e[?1002h\e[?1003h\e[?1004h\e[?1006h\e[2J\e[H\e[?25l\e[?2004h\e[>7u\e[?u\e]7501;?\e\\\e[c\e[?25l\e[?2031h\e]10;?\x07\e]11;?\x07\e]4;0;?\x07\e]4;1;?\x07\e]4;2;?\x07\e]4;3;?\x07\e]4;4;?\x07\e]4;5;?\x07\e]4;6;?\x07\e]4;7;?\x07\e]4;8;?\x07\e]4;9;?\x07\e]4;10;?\x07\e]4;11;?\x07\e]4;12;?\x07\e]4;13;?\x07\e]4;14;?\x07\e]4;15;?\x07\e[c\e[?2026h\e[2J\e[1;1H\e[2K\e[0m\e]8;;\x07\e[2;1H\e[2K\e[0m\e]8;;\x07\e[3;1H\e[2K\e[0m\e]8;;\x07\e[4;1H\e[2K\e[0m\e]8;;\x07\e[5;1H\e[2K\e[0m\e]8;;\x07\e[6;1H\e[2K\e[0m\e]8;;\x07\e[7;1H\e[2K\e[0m\e]8;;\x07\e[8;1H\e[2K\e[0m\e]8;;\x07\e[9;1H\e[2K\e[0m\e]8;;\x07\e[10;1H\e[2K\e[0m\e]8;;\x07\e[11;1H\e[2K\e[0m\e]8;;\x07\e[12;1H\e[2K\e[0m\e]8;;\x07\e[13;1H\e[2K\e[0m\e]8;;\x07\e[14;1H\e[2K\e[0m\e]8;;\x07\e[15;1H\e[2K\e[0m\e]8;;\x07\e[16;1H\e[2K\e[0m\e]8;;\x07\e[17;1H\e[2K\e[0m\e]8;;\x07\e[18;1H\e[2K\e[0m\e]8;;\x07\e[19;1H\e[2K\e[0m\e]8;;\x07\e[20;1H\e[2K\e[0m\e]8;;\x07\e[21;1H\e[2K\e[0m\e]8;;\x07\e[22;1H\e[2K\e[0m\e]8;;\x07\e[23;1H\e[2K\e[0m\e]8;;\x07\e[24;1H\e[2K\e[0m\e]8;;\x07\e[25;1H\e[2K\e[0m\e]8;;\x07\e[26;1H\e[2K\e[39m\e[2m────────────────────────────────────────────────────────────────────────────────────────────────────\e[22;39m\e[0m\e]8;;\x07\e[27;1H\e[2K\e[7m \e[27m                                                                                                   \e[0m\e]8;;\x07\e[28;1H\e[2K\e[39m\e[2m────────────────────────────────────────────────────────────────────────────────────────────────────\e[22;39m\e[0m\e]8;;\x07\e[29;1H\e[2K\e[39m\e[2m~/proj\e[22;39m\e[0m\e]8;;\x07\e[30;1H\e[2K\e[39m\e[2m0.0%/128k (auto)\e[22;39m\e[39m\e[2m                                                                              fake-1\e[22;39m\e[0m\e]8;;\x07\e[27;1H\e[?25l\e[?2026l
+\e]0;π - proj\x07\e[?2026h\e[2;1H\e[2K \e[38;5;174m\e[48;5;67m▀\e[0m\e[38;5;174m▀█\e[0m  \e[39m\e[2mv<VERSION>\e[22;39m                                                                                        \e[0m\e]8;;\x07\e[3;1H\e[2K \e[38;5;67m█▀\e[0m \e[38;5;179m█\e[0m \e[39m\e[2mescape\e[22;39m\e[39m\e[2m interrupt\e[22;39m\e[39m\e[2m · \e[22;39m\e[39m\e[2mctrl+c/ctrl+d\e[22;39m\e[39m\e[2m clear/exit\e[22;39m\e[39m\e[2m · \e[22;39m\e[39m\e[2m/\e[22;39m\e[39m\e[2m commands\e[22;39m\e[39m\e[2m · \e[22;39m\e[39m\e[2m!\e[22;39m\e[39m\e[2m bash\e[22;39m\e[39m\e[2m · \e[22;39m\e[39m\e[2mctrl+o\e[22;39m\e[39m\e[2m more\e[22;39m               \e[0m\e]8;;\x07\e[4;1H\e[2K \e[39m\e[2mPress ctrl+o to show full startup help and loaded resources.\e[22;39m                                       \e[0m\e]8;;\x07\e[5;1H\e[2K                                                                                                    \e[0m\e]8;;\x07\e[6;1H\e[2K \e[39m\e[2mPi can explain its own features and look up its docs. Ask it how to use or extend Pi.\e[22;39m              \e[0m\e]8;;\x07\e[9;1H\e[2K \e[38;5;3mWarning: fd not found. Offline mode enabled, skipping download.\e[39m                                    \e[0m\e]8;;\x07\e[10;1H\e[2K \e[38;5;3mWarning: ripgrep not found. Offline mode enabled, skipping download.\e[39m                               \e[0m\e]8;;\x07\e[27;1H\e[?25l\e[?2026l
+\e[?2026h\e[27;1H\e[?25l\e[?2026l
+# snapshot startup
+\e[?2026h\e[27;1H\e[?25l\e[?2026l
+\e[?2031l\e[<u\e[?2026h\e[27;1H\e[?25l\e[?2026l
+\e[?2026h\e[?1006l\e[?1004l\e[?1003l\e[?1002l\e[?1000l\e[?7h\e[?2026l
+\e[?25h\e[?2004l\e[?2026h\e[?1049l\e[?25h\e[?2026l
+\e[?2026h\e[0m\e]8;;\x07\x0d\x0a
+ \e[38;5;174m\e[48;5;67m▀\e[0m\e[38;5;174m▀█\e[0m  \e[39m\e[2mv<VERSION>\e[22;39m                                                                                        \e[0m\e]8;;\x07\x0d\x0a
+ \e[38;5;67m█▀\e[0m \e[38;5;179m█\e[0m \e[39m\e[2mescape\e[22;39m\e[39m\e[2m interrupt\e[22;39m\e[39m\e[2m · \e[22;39m\e[39m\e[2mctrl+c/ctrl+d\e[22;39m\e[39m\e[2m clear/exit\e[22;39m\e[39m\e[2m · \e[22;39m\e[39m\e[2m/\e[22;39m\e[39m\e[2m commands\e[22;39m\e[39m\e[2m · \e[22;39m\e[39m\e[2m!\e[22;39m\e[39m\e[2m bash\e[22;39m\e[39m\e[2m · \e[22;39m\e[39m\e[2mctrl+o\e[22;39m\e[39m\e[2m more\e[22;39m               \e[0m\e]8;;\x07\x0d\x0a
+ \e[39m\e[2mPress ctrl+o to show full startup help and loaded resources.\e[22;39m                                       \e[0m\e]8;;\x07\x0d\x0a
+                                                                                                    \e[0m\e]8;;\x07\x0d\x0a
+ \e[39m\e[2mPi can explain its own features and look up its docs. Ask it how to use or extend Pi.\e[22;39m              \e[0m\e]8;;\x07\x0d\x0a
+\e[0m\e]8;;\x07\x0d\x0a
+\e[0m\e]8;;\x07\x0d\x0a
+ \e[38;5;3mWarning: fd not found. Offline mode enabled, skipping download.\e[39m                                    \e[0m\e]8;;\x07\x0d\x0a
+ \e[38;5;3mWarning: ripgrep not found. Offline mode enabled, skipping download.\e[39m                               \e[0m\e]8;;\x07\x0d\x0a
+\e[0m\e]8;;\x07\x0d\x0a
+\e[39m\e[2m────────────────────────────────────────────────────────────────────────────────────────────────────\e[22;39m\e[0m\e]8;;\x07\x0d\x0a
+\e[7m \e[27m                                                                                                   \e[0m\e]8;;\x07\x0d\x0a
+\e[39m\e[2m────────────────────────────────────────────────────────────────────────────────────────────────────\e[22;39m\e[0m\e]8;;\x07\x0d\x0a
+\e[39m\e[2m~/proj\e[22;39m\e[0m\e]8;;\x07\x0d\x0a
+\e[39m\e[2m0.0%/128k (auto)\e[22;39m\e[39m\e[2m                                                                              fake-1\e[22;39m\e[0m\e]8;;\x07\e[?2026l
+\e[3A\e[1G\e[?25l \e[4B\x0d\x0a
+\e[?25h\e[?2004l\e]0;π - proj\x07
+# snapshot exit
+# snapshot <end>

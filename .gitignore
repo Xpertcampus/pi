@@ -46,3 +46,9 @@ plans/
 .pi/settings.json
 collect.sh
 packages/agent/docs/extensions/pi-server-artifact/index.md
+.claude/settings.local.json
+rust/.pi-home/
+rust/.pi-env.lock/
+rust/**/target/
+rust/**/__pycache__/
+graphify-out/

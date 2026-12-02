@@ -1,0 +1,25 @@
+{
+  "unit": "packages/codemode/src/declarations.ts",
+  "files": 1,
+  "fingerprint": "fadce92e6a1d6192",
+  "cases": 763,
+  "cases_hash": "af0522319ba28402",
+  "coverage": {
+    "lines": 338,
+    "reached": 276,
+    "files": [
+      {
+        "file": "packages/codemode/src/declarations.ts",
+        "lines": 326,
+        "reached": 271,
+        "missed": "46-70, 77-85, 92-97, 104-111, 113-119"
+      },
+      {
+        "file": "packages/codemode/src/identifier.ts",
+        "lines": 12,
+        "reached": 5,
+        "missed": "6-12"
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{"fn":"toCodemodeIdentifier","args":["hidden-dynamic-tool"]}
+{"fn":"toCodemodeIdentifier","args":["free"]}
+{"fn":"toCodemodeIdentifier","args":["plain"]}
+{"fn":"toCodemodeIdentifier","args":["foo"]}
+{"fn":"toCodemodeIdentifier","args":["read"]}
+{"fn":"toCodemodeIdentifier","args":["remote-api"]}
+{"fn":"toCodemodeIdentifier","args":["x"]}
+{"fn":"toCodemodeIdentifier","args":["tick"]}
+{"fn":"toCodemodeIdentifier","args":["add"]}
+{"fn":"toCodemodeIdentifier","args":["hang"]}

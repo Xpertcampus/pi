@@ -1,0 +1,16 @@
+args = ["--model", "fake/fake-1", "--no-session"]
+size = "100x40"
+steps = [
+  "wait fake-1$",
+  "type TOOL:bash {\"command\": \"sleep 2\"}",
+  "send enter",
+  "see \\$ sleep 2",
+  "type and steer",
+  "send enter",
+  "see Steering: and steer",
+  "wait \\n and steer(?s:.*)fake reply [0-9a-f]{12}",
+  "snapshot reply",
+  "send ctrl+c ctrl+c",
+  "expect-exit 0",
+  "snapshot exit",
+]

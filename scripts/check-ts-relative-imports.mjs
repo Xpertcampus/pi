@@ -13,12 +13,14 @@ import {
 import { API } from "typescript/unstable/sync";
 
 const ignoredDirectories = new Set([".git", "coverage", "dist", "node_modules"]);
+// The Rust port's recording wrappers (outside tsconfig and Biome too); they import vendored .js files on purpose.
+const ignoredPaths = new Set(["rust"]);
 const files = [];
 
 function collectTypescriptFiles(directory) {
 	for (const entry of readdirSync(directory, { withFileTypes: true })) {
 		if (entry.isDirectory()) {
-			if (!ignoredDirectories.has(entry.name)) {
+			if (!ignoredDirectories.has(entry.name) && !ignoredPaths.has(join(directory, entry.name))) {
 				collectTypescriptFiles(join(directory, entry.name));
 			}
 			continue;

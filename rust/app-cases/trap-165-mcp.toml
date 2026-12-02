@@ -1,0 +1,4 @@
+bin.name = "pi"
+args = ["mcp", "add", "héllo wörld", "--url", "https://example.com/mcp", "--bearer-token-env-var", "DOCS_TOKEN"]
+status.code = 1
+fs.sandbox = true

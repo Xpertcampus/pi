@@ -1,0 +1,6 @@
+bin.name = "pi"
+args = ["-p", "--no-session", "--model", "fake/fake-1", 'TOOL:edit {"path": "a.txt", "edits": [{"oldText": "world", "newText": "there"}]}']
+env.add.PI_CODING_AGENT_DIR = "agent"
+status.code = 0
+fs.sandbox = true
+fs.base = "tool-edit.in"

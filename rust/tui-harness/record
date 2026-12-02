@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Records TUI cases from the original: rust/tui-harness/record <case|all>
+here="$(cd "$(dirname "$0")" && pwd)"
+exec "$here/../pi-env.sh" python3 "$here/harness.py" record "$@"

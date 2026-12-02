@@ -1,0 +1,12 @@
+#!/bin/sh
+# Fake `fd` for rust/autocomplete-wrap (a scaffold, deleted at the lift). Called through a per-call symlink `<tmp>/fd`,
+# it keeps its state in `$0.d`: call n writes its arguments (NUL-separated) to `args.n`, prints `out.n`, exits with
+# `code.n` (default 0), and sleeps instead when `hang.n` exists (until the provider kills it on abort).
+d="$0.d"
+n=0
+while [ -e "$d/args.$n" ]; do n=$((n + 1)); done
+for a in "$@"; do printf '%s\0' "$a"; done > "$d/args.$n.tmp"
+mv "$d/args.$n.tmp" "$d/args.$n"
+[ -e "$d/hang.$n" ] && exec sleep 30
+[ -e "$d/out.$n" ] && cat "$d/out.$n"
+exit "$(cat "$d/code.$n" 2>/dev/null || echo 0)"

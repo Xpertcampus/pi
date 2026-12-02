@@ -1,0 +1,61 @@
+{
+  "unit": "packages/schema/src/formats/typebox/idna/",
+  "files": 9,
+  "fingerprint": "cfa12cefa5229ec2",
+  "cases": 883,
+  "cases_hash": "c61f8653a9719e88",
+  "coverage": {
+    "lines": 655,
+    "reached": 654,
+    "files": [
+      {
+        "file": "packages/schema/src/formats/typebox/idna/format/bidi.ts",
+        "lines": 116,
+        "reached": 116,
+        "missed": ""
+      },
+      {
+        "file": "packages/schema/src/formats/typebox/idna/format/puny.ts",
+        "lines": 157,
+        "reached": 156,
+        "missed": "96"
+      },
+      {
+        "file": "packages/schema/src/formats/typebox/idna/hostname.ts",
+        "lines": 33,
+        "reached": 33,
+        "missed": ""
+      },
+      {
+        "file": "packages/schema/src/formats/typebox/idna/idn-hostname.ts",
+        "lines": 63,
+        "reached": 63,
+        "missed": ""
+      },
+      {
+        "file": "packages/schema/src/formats/typebox/idna/label/ascii.ts",
+        "lines": 31,
+        "reached": 31,
+        "missed": ""
+      },
+      {
+        "file": "packages/schema/src/formats/typebox/idna/label/puny.ts",
+        "lines": 44,
+        "reached": 44,
+        "missed": ""
+      },
+      {
+        "file": "packages/schema/src/formats/typebox/idna/label/unicode.ts",
+        "lines": 113,
+        "reached": 113,
+        "missed": ""
+      },
+      {
+        "file": "packages/schema/src/formats/typebox/idna/pattern/pattern.ts",
+        "lines": 98,
+        "reached": 98,
+        "missed": ""
+      }
+    ]
+  }
+}

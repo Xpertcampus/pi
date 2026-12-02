@@ -1,0 +1,2 @@
+Error: Model "héllo wörld" not found. Use --list-models to see available models.
+Error: --api-key requires a model to be specified via --model, --provider/--model, or --models

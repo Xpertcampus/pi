@@ -1,0 +1,901 @@
+{"fn": "renderLatex", "args": [".leading", {"display": true}]}
+{"fn": "renderLatex", "args": [".leading"]}
+{"fn": "renderLatex", "args": ["\u0130stanbul", {"display": true}]}
+{"fn": "renderLatex", "args": ["\u0130stanbul"]}
+{"fn": "renderLatex", "args": ["./x/**/*.json\u00fcn\u00efc\u00f6d\u00e9", {"display": true}]}
+{"fn": "renderLatex", "args": ["./x/**/*.json\u00fcn\u00efc\u00f6d\u00e9"]}
+{"fn": "renderLatex", "args": ["aa..b", {"display": true}]}
+{"fn": "renderLatex", "args": ["aa..b"]}
+{"fn": "renderLatex", "args": ["ab", {"display": true}]}
+{"fn": "renderLatex", "args": ["ab"]}
+{"fn": "renderLatex", "args": ["trailing.", {"display": true}]}
+{"fn": "renderLatex", "args": ["trailing."]}
+{"fn": "renderLatex", "args": ["a\ud83d\ude00b\ud83d\ude00cabc", {"display": true}]}
+{"fn": "renderLatex", "args": ["a\ud83d\ude00b\ud83d\ude00cabc"]}
+{"fn": "renderLatex", "args": ["\u65e5\u672c\u8a9e\u306e\u30c6\u30ad\u30b9\u30c8\u65e5\u672c\u8a9e\u306e\u30c6\u30ad\u30b9\u30c8", {"display": true}]}
+{"fn": "renderLatex", "args": ["\u65e5\u672c\u8a9e\u306e\u30c6\u30ad\u30b9\u30c8\u65e5\u672c\u8a9e\u306e\u30c6\u30ad\u30b9\u30c8"]}
+{"fn": "renderLatex", "args": [":", {"display": true}]}
+{"fn": "renderLatex", "args": [":"]}
+{"fn": "renderLatex", "args": [".leading:", {"display": true}]}
+{"fn": "renderLatex", "args": [".leading:"]}
+{"fn": "renderLatex", "args": ["\ufeffbom", {"display": true}]}
+{"fn": "renderLatex", "args": ["\ufeffbom"]}
+{"fn": "renderLatex", "args": ["a\ud83d\ude00b\ud83d\ude00c", {"display": true}]}
+{"fn": "renderLatex", "args": ["a\ud83d\ude00b\ud83d\ude00c"]}
+{"fn": "renderLatex", "args": ["\ud83d\ude00", {"display": true}]}
+{"fn": "renderLatex", "args": ["\ud83d\ude00"]}
+{"fn": "renderLatex", "args": ["ns:key.pathHELLO", {"display": true}]}
+{"fn": "renderLatex", "args": ["ns:key.pathHELLO"]}
+{"fn": "renderLatex", "args": ["\u00fcn\u00efc\u00f6d\u00e9", {"display": true}]}
+{"fn": "renderLatex", "args": ["\u00fcn\u00efc\u00f6d\u00e9"]}
+{"fn": "renderLatex", "args": ["tab\tseparated", {"display": true}]}
+{"fn": "renderLatex", "args": ["tab\tseparated"]}
+{"fn": "renderLatex", "args": ["a:b:c", {"display": true}]}
+{"fn": "renderLatex", "args": ["a:b:c"]}
+{"fn": "renderLatex", "args": ["e\u0301", {"display": true}]}
+{"fn": "renderLatex", "args": ["e\u0301"]}
+{"fn": "renderLatex", "args": ["line1\nline2", {"display": true}]}
+{"fn": "renderLatex", "args": ["line1\nline2"]}
+{"fn": "renderLatex", "args": ["ns:key.path", {"display": true}]}
+{"fn": "renderLatex", "args": ["ns:key.path"]}
+{"fn": "renderLatex", "args": ["./x/**/*.json", {"display": true}]}
+{"fn": "renderLatex", "args": ["./x/**/*.json"]}
+{"fn": "renderLatex", "args": ["\u65e5\u672c\u8a9e\u306e\u30c6\u30ad\u30b9\u30c8", {"display": true}]}
+{"fn": "renderLatex", "args": ["\u65e5\u672c\u8a9e\u306e\u30c6\u30ad\u30b9\u30c8"]}
+{"fn": "renderLatex", "args": ["key_name-1", {"display": true}]}
+{"fn": "renderLatex", "args": ["key_name-1"]}
+{"fn": "renderLatex", "args": ["a\ud83d\ude00b\ud83d\ude00c.leading", {"display": true}]}
+{"fn": "renderLatex", "args": ["a\ud83d\ude00b\ud83d\ude00c.leading"]}
+{"fn": "renderLatex", "args": ["a", {"display": true}]}
+{"fn": "renderLatex", "args": ["a"]}
+{"fn": "renderLatex", "args": ["\u00fcn\u00efc\u00f6d\u00e9a.b.c", {"display": true}]}
+{"fn": "renderLatex", "args": ["\u00fcn\u00efc\u00f6d\u00e9a.b.c"]}
+{"fn": "renderLatex", "args": ["hello", {"display": true}]}
+{"fn": "renderLatex", "args": ["hello"]}
+{"fn": "renderLatex", "args": [":\ufeffbom", {"display": true}]}
+{"fn": "renderLatex", "args": [":\ufeffbom"]}
+{"fn": "renderLatex", "args": ["{name} has {count} items", {"display": true}]}
+{"fn": "renderLatex", "args": ["{name} has {count} items"]}
+{"fn": "renderLatex", "args": ["Hello World", {"display": true}]}
+{"fn": "renderLatex", "args": ["Hello World"]}
+{"fn": "renderLatex", "args": ["stra\u00dfe\ufeffbom", {"display": true}]}
+{"fn": "renderLatex", "args": ["stra\u00dfe\ufeffbom"]}
+{"fn": "renderLatex", "args": ["HELLO", {"display": true}]}
+{"fn": "renderLatex", "args": ["HELLO"]}
+{"fn": "renderLatex", "args": ["\ufeffbomtab\tseparated", {"display": true}]}
+{"fn": "renderLatex", "args": ["\ufeffbomtab\tseparated"]}
+{"fn": "renderLatex", "args": ["a..b", {"display": true}]}
+{"fn": "renderLatex", "args": ["a..b"]}
+{"fn": "renderLatex", "args": ["emoji \ud83d\udc4d\ud83c\udffd mix", {"display": true}]}
+{"fn": "renderLatex", "args": ["emoji \ud83d\udc4d\ud83c\udffd mix"]}
+{"fn": "renderLatex", "args": ["\ufeffboma.b.c", {"display": true}]}
+{"fn": "renderLatex", "args": ["\ufeffboma.b.c"]}
+{"fn": "renderLatex", "args": ["stra\u00dfe", {"display": true}]}
+{"fn": "renderLatex", "args": ["stra\u00dfe"]}
+{"fn": "renderLatex", "args": ["stra\u00dfe  padded  ", {"display": true}]}
+{"fn": "renderLatex", "args": ["stra\u00dfe  padded  "]}
+{"fn": "renderLatex", "args": ["emoji \ud83d\udc4d\ud83c\udffd mix./x/**/*.json", {"display": true}]}
+{"fn": "renderLatex", "args": ["emoji \ud83d\udc4d\ud83c\udffd mix./x/**/*.json"]}
+{"fn": "renderLatex", "args": ["  padded  ", {"display": true}]}
+{"fn": "renderLatex", "args": ["  padded  "]}
+{"fn": "renderLatex", "args": ["a.b.c", {"display": true}]}
+{"fn": "renderLatex", "args": ["a.b.c"]}
+{"fn": "renderLatex", "args": ["\u0130stanbula\ud83d\ude00b\ud83d\ude00c", {"display": true}]}
+{"fn": "renderLatex", "args": ["\u0130stanbula\ud83d\ude00b\ud83d\ude00c"]}
+{"fn": "renderLatex", "args": ["", {"display": true}]}
+{"fn": "renderLatex", "args": [""]}
+{"fn": "renderLatex", "args": ["a..b\u0130stanbul", {"display": true}]}
+{"fn": "renderLatex", "args": ["a..b\u0130stanbul"]}
+{"fn": "renderLatex", "args": ["emoji \ud83d\udc4d\ud83c\udffd mixHello World", {"display": true}]}
+{"fn": "renderLatex", "args": ["emoji \ud83d\udc4d\ud83c\udffd mixHello World"]}
+{"fn": "renderLatex", "args": ["ns:key.pathab", {"display": true}]}
+{"fn": "renderLatex", "args": ["ns:key.pathab"]}
+{"fn": "renderLatex", "args": ["{name} has {count} itemsHello World", {"display": true}]}
+{"fn": "renderLatex", "args": ["{name} has {count} itemsHello World"]}
+{"fn": "renderLatex", "args": ["hello world", {"display": true}]}
+{"fn": "renderLatex", "args": ["hello world"]}
+{"fn": "renderLatex", "args": ["a{name} has {count} items", {"display": true}]}
+{"fn": "renderLatex", "args": ["a{name} has {count} items"]}
+{"fn": "renderLatex", "args": ["abca.b.c", {"display": true}]}
+{"fn": "renderLatex", "args": ["abca.b.c"]}
+{"fn": "renderLatex", "args": ["src/a/b.ts", {"display": true}]}
+{"fn": "renderLatex", "args": ["src/a/b.ts"]}
+{"fn": "renderLatex", "args": ["abc", {"display": true}]}
+{"fn": "renderLatex", "args": ["abc"]}
+{"fn": "renderLatex", "args": ["\u03a3\u038a\u03a3\u03a5\u03a6\u039f\u03a3", {"display": true}]}
+{"fn": "renderLatex", "args": ["\u03a3\u038a\u03a3\u03a5\u03a6\u039f\u03a3"]}
+{"fn": "renderLatex", "args": ["a..bns:key.path", {"display": true}]}
+{"fn": "renderLatex", "args": ["a..bns:key.path"]}
+{"fn": "renderLatex", "args": ["line1\nline2\u00fcn\u00efc\u00f6d\u00e9", {"display": true}]}
+{"fn": "renderLatex", "args": ["line1\nline2\u00fcn\u00efc\u00f6d\u00e9"]}
+{"fn": "renderLatex", "args": ["a.b.c\u00fcn\u00efc\u00f6d\u00e9", {"display": true}]}
+{"fn": "renderLatex", "args": ["a.b.c\u00fcn\u00efc\u00f6d\u00e9"]}
+{"fn": "renderLatex", "args": ["hello\u00fcn\u00efc\u00f6d\u00e9", {"display": true}]}
+{"fn": "renderLatex", "args": ["hello\u00fcn\u00efc\u00f6d\u00e9"]}
+{"fn": "renderLatex", "args": ["tab\tseparateda..b", {"display": true}]}
+{"fn": "renderLatex", "args": ["tab\tseparateda..b"]}
+{"fn": "renderLatex", "args": ["{name} has {count} items./x/**/*.json", {"display": true}]}
+{"fn": "renderLatex", "args": ["{name} has {count} items./x/**/*.json"]}
+{"fn": "renderLatex", "args": ["a.b.cHELLO", {"display": true}]}
+{"fn": "renderLatex", "args": ["a.b.cHELLO"]}
+{"fn": "renderLatex", "args": ["\u65e5\u672c\u8a9e\u306e\u30c6\u30ad\u30b9\u30c8a\ud83d\ude00b\ud83d\ude00c", {"display": true}]}
+{"fn": "renderLatex", "args": ["\u65e5\u672c\u8a9e\u306e\u30c6\u30ad\u30b9\u30c8a\ud83d\ude00b\ud83d\ude00c"]}
+{"fn": "renderLatex", "args": ["key_name-1e\u0301", {"display": true}]}
+{"fn": "renderLatex", "args": ["key_name-1e\u0301"]}
+{"fn": "renderLatex", "args": ["\u0130stanbula..b", {"display": true}]}
+{"fn": "renderLatex", "args": ["\u0130stanbula..b"]}
+{"fn": "renderLatex", "args": [".leadingsrc/a/b.ts", {"display": true}]}
+{"fn": "renderLatex", "args": [".leadingsrc/a/b.ts"]}
+{"fn": "renderLatex", "args": ["a:b:ca\ud83d\ude00b\ud83d\ude00c", {"display": true}]}
+{"fn": "renderLatex", "args": ["a:b:ca\ud83d\ude00b\ud83d\ude00c"]}
+{"fn": "renderLatex", "args": ["key_name-1ns:key.path", {"display": true}]}
+{"fn": "renderLatex", "args": ["key_name-1ns:key.path"]}
+{"fn": "renderLatex", "args": ["key_name-1tab\tseparated", {"display": true}]}
+{"fn": "renderLatex", "args": ["key_name-1tab\tseparated"]}
+{"fn": "renderLatex", "args": ["line1\nline2.leading", {"display": true}]}
+{"fn": "renderLatex", "args": ["line1\nline2.leading"]}
+{"fn": "renderLatex", "args": ["\u03a3\u038a\u03a3\u03a5\u03a6\u039f\u03a3stra\u00dfe", {"display": true}]}
+{"fn": "renderLatex", "args": ["\u03a3\u038a\u03a3\u03a5\u03a6\u039f\u03a3stra\u00dfe"]}
+{"fn": "renderLatex", "args": ["aa:b:c", {"display": true}]}
+{"fn": "renderLatex", "args": ["aa:b:c"]}
+{"fn": "renderLatex", "args": ["a\ud83d\ude00b\ud83d\ude00c\u03a3\u038a\u03a3\u03a5\u03a6\u039f\u03a3", {"display": true}]}
+{"fn": "renderLatex", "args": ["a\ud83d\ude00b\ud83d\ude00c\u03a3\u038a\u03a3\u03a5\u03a6\u039f\u03a3"]}
+{"fn": "renderLatex", "args": ["a.b.ca:b:c", {"display": true}]}
+{"fn": "renderLatex", "args": ["a.b.ca:b:c"]}
+{"fn": "renderLatex", "args": ["Hello Worldtrailing.", {"display": true}]}
+{"fn": "renderLatex", "args": ["Hello Worldtrailing."]}
+{"fn": "renderLatex", "args": ["key_name-1\u65e5\u672c\u8a9e\u306e\u30c6\u30ad\u30b9\u30c8", {"display": true}]}
+{"fn": "renderLatex", "args": ["key_name-1\u65e5\u672c\u8a9e\u306e\u30c6\u30ad\u30b9\u30c8"]}
+{"fn": "renderLatex", "args": [".leading.leading", {"display": true}]}
+{"fn": "renderLatex", "args": [".leading.leading"]}
+{"fn": "renderLatex", "args": ["  padded  a:b:c", {"display": true}]}
+{"fn": "renderLatex", "args": ["  padded  a:b:c"]}
+{"fn": "renderLatex", "args": ["emoji \ud83d\udc4d\ud83c\udffd mixline1\nline2", {"display": true}]}
+{"fn": "renderLatex", "args": ["emoji \ud83d\udc4d\ud83c\udffd mixline1\nline2"]}
+{"fn": "renderLatex", "args": ["  padded  Hello World", {"display": true}]}
+{"fn": "renderLatex", "args": ["  padded  Hello World"]}
+{"fn": "renderLatex", "args": ["trailing.a..b", {"display": true}]}
+{"fn": "renderLatex", "args": ["trailing.a..b"]}
+{"fn": "renderLatex", "args": ["trailing.key_name-1", {"display": true}]}
+{"fn": "renderLatex", "args": ["trailing.key_name-1"]}
+{"fn": "renderLatex", "args": ["emoji \ud83d\udc4d\ud83c\udffd mixa\ud83d\ude00b\ud83d\ude00c", {"display": true}]}
+{"fn": "renderLatex", "args": ["emoji \ud83d\udc4d\ud83c\udffd mixa\ud83d\ude00b\ud83d\ude00c"]}
+{"fn": "renderLatex", "args": ["ab  padded  ", {"display": true}]}
+{"fn": "renderLatex", "args": ["ab  padded  "]}
+{"fn": "renderLatex", "args": ["aabc", {"display": true}]}
+{"fn": "renderLatex", "args": ["aabc"]}
+{"fn": "renderLatex", "args": ["Hello Worldhello", {"display": true}]}
+{"fn": "renderLatex", "args": ["Hello Worldhello"]}
+{"fn": "renderLatex", "args": ["trailing.stra\u00dfe", {"display": true}]}
+{"fn": "renderLatex", "args": ["trailing.stra\u00dfe"]}
+{"fn": "renderLatex", "args": ["x", {"display": true}]}
+{"fn": "renderLatex", "args": ["x"]}
+{"fn": "renderLatex", "args": ["hello worldemoji \ud83d\udc4d\ud83c\udffd mix", {"display": true}]}
+{"fn": "renderLatex", "args": ["hello worldemoji \ud83d\udc4d\ud83c\udffd mix"]}
+{"fn": "renderLatex", "args": ["h\u00e9llo w\u00f6rld", {"display": true}]}
+{"fn": "renderLatex", "args": ["h\u00e9llo w\u00f6rld"]}
+{"fn": "renderLatex", "args": ["\ud83d\udc4d\ud83c\udffd thumbs", {"display": true}]}
+{"fn": "renderLatex", "args": ["\ud83d\udc4d\ud83c\udffd thumbs"]}
+{"fn": "renderLatex", "args": ["\u65e5\u672c\u8a9e", {"display": true}]}
+{"fn": "renderLatex", "args": ["\u65e5\u672c\u8a9e"]}
+{"fn": "renderLatex", "args": ["\u0131l\u0131k \u0131rmak", {"display": true}]}
+{"fn": "renderLatex", "args": ["\u0131l\u0131k \u0131rmak"]}
+{"fn": "renderLatex", "args": ["\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67 family", {"display": true}]}
+{"fn": "renderLatex", "args": ["\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67 family"]}
+{"fn": "renderLatex", "args": ["a\u00a0b", {"display": true}]}
+{"fn": "renderLatex", "args": ["a\u00a0b"]}
+{"fn": "renderLatex", "args": ["a\ud83d\ude00b", {"display": true}]}
+{"fn": "renderLatex", "args": ["a\ud83d\ude00b"]}
+{"fn": "renderLatex", "args": ["a\u00b2b x\u00bd y\u2460", {"display": true}]}
+{"fn": "renderLatex", "args": ["a\u00b2b x\u00bd y\u2460"]}
+{"fn": "renderLatex", "args": ["a\u2160b \u216b", {"display": true}]}
+{"fn": "renderLatex", "args": ["a\u2160b \u216b"]}
+{"fn": "renderLatex", "args": ["a\ud801\udc00b \ud835\udc00bc", {"display": true}]}
+{"fn": "renderLatex", "args": ["a\ud801\udc00b \ud835\udc00bc"]}
+{"fn": "renderLatex", "args": ["\u0915\u093f \u0663\u0664", {"display": true}]}
+{"fn": "renderLatex", "args": ["\u0915\u093f \u0663\u0664"]}
+{"fn": "renderLatex", "args": ["I\u0131 \u0130i", {"display": true}]}
+{"fn": "renderLatex", "args": ["I\u0131 \u0130i"]}
+{"fn": "renderLatex", "args": ["K \u212a k", {"display": true}]}
+{"fn": "renderLatex", "args": ["K \u212a k"]}
+{"fn": "renderLatex", "args": ["\u017f s S", {"display": true}]}
+{"fn": "renderLatex", "args": ["\u017f s S"]}
+{"fn": "renderLatex", "args": ["x\u200dy \ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67", {"display": true}]}
+{"fn": "renderLatex", "args": ["x\u200dy \ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67"]}
+{"fn": "renderLatex", "args": ["a\u00a0b\u2009c\u3000d", {"display": true}]}
+{"fn": "renderLatex", "args": ["a\u00a0b\u2009c\u3000d"]}
+{"fn": "renderLatex", "args": ["\u0661\u0662\u0663 \u0664\u0665", {"display": true}]}
+{"fn": "renderLatex", "args": ["\u0661\u0662\u0663 \u0664\u0665"]}
+{"fn": "renderLatex", "args": ["\ud835\udfd8\ud835\udfd9 \u00b2\u00b3", {"display": true}]}
+{"fn": "renderLatex", "args": ["\ud835\udfd8\ud835\udfd9 \u00b2\u00b3"]}
+{"fn": "renderLatex", "args": ["snake_case foo-bar o'neil", {"display": true}]}
+{"fn": "renderLatex", "args": ["snake_case foo-bar o'neil"]}
+{"fn": "renderLatex", "args": ["\u01c5ungla \u01c4", {"display": true}]}
+{"fn": "renderLatex", "args": ["\u01c5ungla \u01c4"]}
+{"fn": "renderLatex", "args": ["one\r\ntwo\u2028three\u0085four", {"display": true}]}
+{"fn": "renderLatex", "args": ["one\r\ntwo\u2028three\u0085four"]}
+{"fn": "renderLatex", "args": ["cafe\u0301 caf\u00e9", {"display": true}]}
+{"fn": "renderLatex", "args": ["cafe\u0301 caf\u00e9"]}
+{"fn": "renderLatex", "args": ["\u03a3\u0391\u03a3 \u03c3\u03b1\u03c2 \u03c2", {"display": true}]}
+{"fn": "renderLatex", "args": ["\u03a3\u0391\u03a3 \u03c3\u03b1\u03c2 \u03c2"]}
+{"fn": "renderLatex", "args": ["\\mathbb{C}^3 \\to \\mathbb{C}^3", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\mathbb{C}^3 \\to \\mathbb{C}^3"]}
+{"fn": "renderLatex", "args": ["\\{3x+2y,\\; 27x^2-4z-1,\\; x(x-1)(x+1)\\} \\quad\\Rightarrow\\quad x \\in \\{0, \\pm 1\\},", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\{3x+2y,\\; 27x^2-4z-1,\\; x(x-1)(x+1)\\} \\quad\\Rightarrow\\quad x \\in \\{0, \\pm 1\\},"]}
+{"fn": "renderLatex", "args": ["F_1 = -\\frac{1}{4x^2}.", {"display": true}]}
+{"fn": "renderLatex", "args": ["F_1 = -\\frac{1}{4x^2}."]}
+{"fn": "renderLatex", "args": ["-2", {"display": true}]}
+{"fn": "renderLatex", "args": ["-2"]}
+{"fn": "renderLatex", "args": ["(0,0,-1/4)", {"display": true}]}
+{"fn": "renderLatex", "args": ["(0,0,-1/4)"]}
+{"fn": "renderLatex", "args": ["(1,-3/2,13/2)", {"display": true}]}
+{"fn": "renderLatex", "args": ["(1,-3/2,13/2)"]}
+{"fn": "renderLatex", "args": ["(1,1,1)", {"display": true}]}
+{"fn": "renderLatex", "args": ["(1,1,1)"]}
+{"fn": "renderLatex", "args": ["(2,1,0)", {"display": true}]}
+{"fn": "renderLatex", "args": ["(2,1,0)"]}
+{"fn": "renderLatex", "args": ["(-1/4, 0, 0)", {"display": true}]}
+{"fn": "renderLatex", "args": ["(-1/4, 0, 0)"]}
+{"fn": "renderLatex", "args": ["\\{(0,0,-1/4), (1,-3/2,13/2), (-1,3/2,13/2)\\}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\{(0,0,-1/4), (1,-3/2,13/2), (-1,3/2,13/2)\\}"]}
+{"fn": "renderLatex", "args": ["(2,1,1)", {"display": true}]}
+{"fn": "renderLatex", "args": ["(2,1,1)"]}
+{"fn": "renderLatex", "args": ["(7/3,-2/5,11/7)", {"display": true}]}
+{"fn": "renderLatex", "args": ["(7/3,-2/5,11/7)"]}
+{"fn": "renderLatex", "args": ["\\{y - p(x),\\; q(x)\\}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\{y - p(x),\\; q(x)\\}"]}
+{"fn": "renderLatex", "args": ["\\deg q = 3", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\deg q = 3"]}
+{"fn": "renderLatex", "args": ["[\\mathbb{C}(x,y,z):\\mathbb{C}(F_1,F_2,F_3)] = 3", {"display": true}]}
+{"fn": "renderLatex", "args": ["[\\mathbb{C}(x,y,z):\\mathbb{C}(F_1,F_2,F_3)] = 3"]}
+{"fn": "renderLatex", "args": ["u = 1+xy", {"display": true}]}
+{"fn": "renderLatex", "args": ["u = 1+xy"]}
+{"fn": "renderLatex", "args": ["G = u^2 z + y^2(4+3xy)", {"display": true}]}
+{"fn": "renderLatex", "args": ["G = u^2 z + y^2(4+3xy)"]}
+{"fn": "renderLatex", "args": ["F_1 = uG", {"display": true}]}
+{"fn": "renderLatex", "args": ["F_1 = uG"]}
+{"fn": "renderLatex", "args": ["F_2 = y + 3xG", {"display": true}]}
+{"fn": "renderLatex", "args": ["F_2 = y + 3xG"]}
+{"fn": "renderLatex", "args": ["x=0", {"display": true}]}
+{"fn": "renderLatex", "args": ["x=0"]}
+{"fn": "renderLatex", "args": ["F_2 = F_3 = 0", {"display": true}]}
+{"fn": "renderLatex", "args": ["F_2 = F_3 = 0"]}
+{"fn": "renderLatex", "args": ["xy = -3/2", {"display": true}]}
+{"fn": "renderLatex", "args": ["xy = -3/2"]}
+{"fn": "renderLatex", "args": ["x^2 z = 13/2", {"display": true}]}
+{"fn": "renderLatex", "args": ["x^2 z = 13/2"]}
+{"fn": "renderLatex", "args": ["\\mathbb{C}^*", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\mathbb{C}^*"]}
+{"fn": "renderLatex", "args": ["s \\mapsto (s,\\, -\\tfrac{3}{2s},\\, \\tfrac{13}{2s^2})", {"display": true}]}
+{"fn": "renderLatex", "args": ["s \\mapsto (s,\\, -\\tfrac{3}{2s},\\, \\tfrac{13}{2s^2})"]}
+{"fn": "renderLatex", "args": ["X", {"display": true}]}
+{"fn": "renderLatex", "args": ["X"]}
+{"fn": "renderLatex", "args": ["p_\\pm", {"display": true}]}
+{"fn": "renderLatex", "args": ["p_\\pm"]}
+{"fn": "renderLatex", "args": ["F(-x,-y,z) = (F_1, -F_2, -F_3)", {"display": true}]}
+{"fn": "renderLatex", "args": ["F(-x,-y,z) = (F_1, -F_2, -F_3)"]}
+{"fn": "renderLatex", "args": ["p_0", {"display": true}]}
+{"fn": "renderLatex", "args": ["p_0"]}
+{"fn": "renderLatex", "args": ["s \\to \\infty", {"display": true}]}
+{"fn": "renderLatex", "args": ["s \\to \\infty"]}
+{"fn": "renderLatex", "args": ["(0,0,0)", {"display": true}]}
+{"fn": "renderLatex", "args": ["(0,0,0)"]}
+{"fn": "renderLatex", "args": ["\\Rightarrow", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\Rightarrow"]}
+{"fn": "renderLatex", "args": ["\\ge 2", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\ge 2"]}
+{"fn": "renderLatex", "args": ["\\ge 3", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\ge 3"]}
+{"fn": "renderLatex", "args": ["1", {"display": true}]}
+{"fn": "renderLatex", "args": ["1"]}
+{"fn": "renderLatex", "args": ["\\mathrm{diag}(-1/2,1,1),\\quad F_{\\rm intrinsic}(\\lambda)", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\mathrm{diag}(-1/2,1,1),\\quad F_{\\rm intrinsic}(\\lambda)"]}
+{"fn": "renderLatex", "args": ["4+3xy", {"display": true}]}
+{"fn": "renderLatex", "args": ["4+3xy"]}
+{"fn": "renderLatex", "args": ["E \\approx \\frac{0.1\\ \\text{lux}}{100\\ \\text{lm/W}} = 0.001\\ \\text{W/m}^2", {"display": true}]}
+{"fn": "renderLatex", "args": ["E \\approx \\frac{0.1\\ \\text{lux}}{100\\ \\text{lm/W}} = 0.001\\ \\text{W/m}^2"]}
+{"fn": "renderLatex", "args": ["\\boxed{1\\ \\text{milliwatt per square metre}}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\boxed{1\\ \\text{milliwatt per square metre}}"]}
+{"fn": "renderLatex", "args": ["5\\ \\text{km}^2 = 5{,}000{,}000\\ \\text{m}^2", {"display": true}]}
+{"fn": "renderLatex", "args": ["5\\ \\text{km}^2 = 5{,}000{,}000\\ \\text{m}^2"]}
+{"fn": "renderLatex", "args": ["P_{\\text{light}} = 0.001 \\times 5{,}000{,}000\n= \\boxed{5{,}000\\ \\text{W}}", {"display": true}]}
+{"fn": "renderLatex", "args": ["P_{\\text{light}} = 0.001 \\times 5{,}000{,}000\n= \\boxed{5{,}000\\ \\text{W}}"]}
+{"fn": "renderLatex", "args": ["P_{\\text{electric}} = 5\\ \\text{kW} \\times 0.2\n= \\boxed{1\\ \\text{kW}}", {"display": true}]}
+{"fn": "renderLatex", "args": ["P_{\\text{electric}} = 5\\ \\text{kW} \\times 0.2\n= \\boxed{1\\ \\text{kW}}"]}
+{"fn": "renderLatex", "args": ["\\pi(2.5\\ \\text{km})^2 = 19.6\\ \\text{km}^2", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\pi(2.5\\ \\text{km})^2 = 19.6\\ \\text{km}^2"]}
+{"fn": "renderLatex", "args": ["0.001\\ \\text{W/m}^2 \\times 19.6 \\times 10^6\\ \\text{m}^2\n\\approx \\boxed{20\\ \\text{kW optical}}", {"display": true}]}
+{"fn": "renderLatex", "args": ["0.001\\ \\text{W/m}^2 \\times 19.6 \\times 10^6\\ \\text{m}^2\n\\approx \\boxed{20\\ \\text{kW optical}}"]}
+{"fn": "renderLatex", "args": ["1\\ \\text{kW} \\times \\frac{1}{3600}\\ \\text{hour}\n= \\boxed{0.28\\ \\text{Wh}}", {"display": true}]}
+{"fn": "renderLatex", "args": ["1\\ \\text{kW} \\times \\frac{1}{3600}\\ \\text{hour}\n= \\boxed{0.28\\ \\text{Wh}}"]}
+{"fn": "renderLatex", "args": ["\\det\\!\\left(\\frac{\\partial(F_1,F_2,F_3)}{\\partial(x,y,z)}\\right)=-2.", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\det\\!\\left(\\frac{\\partial(F_1,F_2,F_3)}{\\partial(x,y,z)}\\right)=-2."]}
+{"fn": "renderLatex", "args": ["\\begin{aligned}\nF(0,0,-\\tfrac14)&=(-\\tfrac14,0,0),\\\\\nF(1,-\\tfrac32,\\tfrac{13}2)&=(-\\tfrac14,0,0),\\\\\nF(-1,\\tfrac32,\\tfrac{13}2)&=(-\\tfrac14,0,0).\n\\end{aligned}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\begin{aligned}\nF(0,0,-\\tfrac14)&=(-\\tfrac14,0,0),\\\\\nF(1,-\\tfrac32,\\tfrac{13}2)&=(-\\tfrac14,0,0),\\\\\nF(-1,\\tfrac32,\\tfrac{13}2)&=(-\\tfrac14,0,0).\n\\end{aligned}"]}
+{"fn": "renderLatex", "args": ["F=(F_1,F_2,F_3)", {"display": true}]}
+{"fn": "renderLatex", "args": ["F=(F_1,F_2,F_3)"]}
+{"fn": "renderLatex", "args": ["F", {"display": true}]}
+{"fn": "renderLatex", "args": ["F"]}
+{"fn": "renderLatex", "args": ["3", {"display": true}]}
+{"fn": "renderLatex", "args": ["3"]}
+{"fn": "renderLatex", "args": ["J = \\begin{pmatrix}\n\\frac{\\partial f_1}{\\partial x} & \\frac{\\partial f_1}{\\partial y} & \\frac{\\partial f_1}{\\partial z} \\\\\n\\frac{\\partial f_2}{\\partial x} & \\frac{\\partial f_2}{\\partial y} & \\frac{\\partial f_2}{\\partial z} \\\\\n\\frac{\\partial f_3}{\\partial x} & \\frac{\\partial f_3}{\\partial y} & \\frac{\\partial f_3}{\\partial z}\n\\end{pmatrix}", {"display": true}]}
+{"fn": "renderLatex", "args": ["J = \\begin{pmatrix}\n\\frac{\\partial f_1}{\\partial x} & \\frac{\\partial f_1}{\\partial y} & \\frac{\\partial f_1}{\\partial z} \\\\\n\\frac{\\partial f_2}{\\partial x} & \\frac{\\partial f_2}{\\partial y} & \\frac{\\partial f_2}{\\partial z} \\\\\n\\frac{\\partial f_3}{\\partial x} & \\frac{\\partial f_3}{\\partial y} & \\frac{\\partial f_3}{\\partial z}\n\\end{pmatrix}"]}
+{"fn": "renderLatex", "args": ["\\begin{aligned}\nf_1 &= (1+xy)^3 z + y^2(1+xy)(4+3xy) \\\\\nf_2 &= y + 3x(1+xy)^2 z + 3xy^2(4+3xy) \\\\\nf_3 &= 2x - 3x^2y - x^3z\n\\end{aligned}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\begin{aligned}\nf_1 &= (1+xy)^3 z + y^2(1+xy)(4+3xy) \\\\\nf_2 &= y + 3x(1+xy)^2 z + 3xy^2(4+3xy) \\\\\nf_3 &= 2x - 3x^2y - x^3z\n\\end{aligned}"]}
+{"fn": "renderLatex", "args": ["x, y, z", {"display": true}]}
+{"fn": "renderLatex", "args": ["x, y, z"]}
+{"fn": "renderLatex", "args": ["(x, y, z)", {"display": true}]}
+{"fn": "renderLatex", "args": ["(x, y, z)"]}
+{"fn": "renderLatex", "args": ["(0,\\; 0,\\; -\\tfrac14)", {"display": true}]}
+{"fn": "renderLatex", "args": ["(0,\\; 0,\\; -\\tfrac14)"]}
+{"fn": "renderLatex", "args": ["(-\\tfrac14,\\; 0,\\; 0)", {"display": true}]}
+{"fn": "renderLatex", "args": ["(-\\tfrac14,\\; 0,\\; 0)"]}
+{"fn": "renderLatex", "args": ["(1,\\; -\\tfrac32,\\; \\tfrac{13}{2})", {"display": true}]}
+{"fn": "renderLatex", "args": ["(1,\\; -\\tfrac32,\\; \\tfrac{13}{2})"]}
+{"fn": "renderLatex", "args": ["(-1,\\; \\tfrac32,\\; \\tfrac{13}{2})", {"display": true}]}
+{"fn": "renderLatex", "args": ["(-1,\\; \\tfrac32,\\; \\tfrac{13}{2})"]}
+{"fn": "renderLatex", "args": ["(-\\frac14, 0, 0)", {"display": true}]}
+{"fn": "renderLatex", "args": ["(-\\frac14, 0, 0)"]}
+{"fn": "renderLatex", "args": ["F: \\mathbb{C}^3 \\to \\mathbb{C}^3", {"display": true}]}
+{"fn": "renderLatex", "args": ["F: \\mathbb{C}^3 \\to \\mathbb{C}^3"]}
+{"fn": "renderLatex", "args": ["F(0,0,-\\tfrac14) = F(1,-\\tfrac32,\\tfrac{13}{2}) = F(-1,\\tfrac32,\\tfrac{13}{2}) = (-\\tfrac14, 0, 0)", {"display": true}]}
+{"fn": "renderLatex", "args": ["F(0,0,-\\tfrac14) = F(1,-\\tfrac32,\\tfrac{13}{2}) = F(-1,\\tfrac32,\\tfrac{13}{2}) = (-\\tfrac14, 0, 0)"]}
+{"fn": "renderLatex", "args": ["\\mathbb{C}^3", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\mathbb{C}^3"]}
+{"fn": "renderLatex", "args": ["\\begin{aligned}\nf_1 &= \\frac{f_1^{\\text{ut}}(u,t)}{x^2}, \\quad\nf_2 = \\frac{f_2^{\\text{ut}}(u,t)}{x}, \\quad\nf_3 = x\\,(2 - 3u - t)\n\\end{aligned}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\begin{aligned}\nf_1 &= \\frac{f_1^{\\text{ut}}(u,t)}{x^2}, \\quad\nf_2 = \\frac{f_2^{\\text{ut}}(u,t)}{x}, \\quad\nf_3 = x\\,(2 - 3u - t)\n\\end{aligned}"]}
+{"fn": "renderLatex", "args": ["\\det J_F", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\det J_F"]}
+{"fn": "renderLatex", "args": ["(-\\tfrac14, 0, 0)", {"display": true}]}
+{"fn": "renderLatex", "args": ["(-\\tfrac14, 0, 0)"]}
+{"fn": "renderLatex", "args": ["u = xy", {"display": true}]}
+{"fn": "renderLatex", "args": ["u = xy"]}
+{"fn": "renderLatex", "args": ["t = x^2z", {"display": true}]}
+{"fn": "renderLatex", "args": ["t = x^2z"]}
+{"fn": "renderLatex", "args": ["x \\neq 0", {"display": true}]}
+{"fn": "renderLatex", "args": ["x \\neq 0"]}
+{"fn": "renderLatex", "args": ["f_1^{\\text{ut}}, f_2^{\\text{ut}}", {"display": true}]}
+{"fn": "renderLatex", "args": ["f_1^{\\text{ut}}, f_2^{\\text{ut}}"]}
+{"fn": "renderLatex", "args": ["u,t", {"display": true}]}
+{"fn": "renderLatex", "args": ["u,t"]}
+{"fn": "renderLatex", "args": ["x, x^2", {"display": true}]}
+{"fn": "renderLatex", "args": ["x, x^2"]}
+{"fn": "renderLatex", "args": ["\\mathbb{C}^n \\to \\mathbb{C}^n", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\mathbb{C}^n \\to \\mathbb{C}^n"]}
+{"fn": "renderLatex", "args": ["n \\geq 2", {"display": true}]}
+{"fn": "renderLatex", "args": ["n \\geq 2"]}
+{"fn": "renderLatex", "args": ["\\mathbb{P}^3", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\mathbb{P}^3"]}
+{"fn": "renderLatex", "args": ["e^{i\\pi}+1=0", {"display": true}]}
+{"fn": "renderLatex", "args": ["e^{i\\pi}+1=0"]}
+{"fn": "renderLatex", "args": ["\\boxed{\n\\mathcal{Z}(\\beta)\n=\n\\int_{\\mathcal M}\n\\exp\\!\\left(\n-\\beta\\left[\n\\frac12 g^{ij}(x)\\,\\partial_i\\phi\\,\\partial_j\\phi\n+V(\\phi)\n\\right]\\right)\n\\mathcal D\\phi\n}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\boxed{\n\\mathcal{Z}(\\beta)\n=\n\\int_{\\mathcal M}\n\\exp\\!\\left(\n-\\beta\\left[\n\\frac12 g^{ij}(x)\\,\\partial_i\\phi\\,\\partial_j\\phi\n+V(\\phi)\n\\right]\\right)\n\\mathcal D\\phi\n}"]}
+{"fn": "renderLatex", "args": ["\\begin{aligned}\n\\nabla_\\mu T^{\\mu\\nu}\n&=\n\\frac{1}{\\sqrt{-g}}\n\\partial_\\mu\\!\\left(\\sqrt{-g}\\,T^{\\mu\\nu}\\right)\n+\\Gamma^\\nu_{\\mu\\lambda}T^{\\mu\\lambda}\n=0, \\\\[4pt]\nR_{\\mu\\nu}-\\frac12 Rg_{\\mu\\nu}+\\Lambda g_{\\mu\\nu}\n&=\n\\frac{8\\pi G}{c^4}T_{\\mu\\nu}.\n\\end{aligned}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\begin{aligned}\n\\nabla_\\mu T^{\\mu\\nu}\n&=\n\\frac{1}{\\sqrt{-g}}\n\\partial_\\mu\\!\\left(\\sqrt{-g}\\,T^{\\mu\\nu}\\right)\n+\\Gamma^\\nu_{\\mu\\lambda}T^{\\mu\\lambda}\n=0, \\\\[4pt]\nR_{\\mu\\nu}-\\frac12 Rg_{\\mu\\nu}+\\Lambda g_{\\mu\\nu}\n&=\n\\frac{8\\pi G}{c^4}T_{\\mu\\nu}.\n\\end{aligned}"]}
+{"fn": "renderLatex", "args": ["f(z)\n=\n\\frac{1}{2\\pi i}\n\\oint_{\\gamma}\n\\frac{f(\\zeta)}{\\zeta-z}\\,d\\zeta,\n\\qquad\n\\det\\!\\begin{pmatrix}\n\\lambda-a & -b & 0\\\\\n-c & \\lambda-d & -e\\\\\n0 & -f & \\lambda-g\n\\end{pmatrix}\n=0.", {"display": true}]}
+{"fn": "renderLatex", "args": ["f(z)\n=\n\\frac{1}{2\\pi i}\n\\oint_{\\gamma}\n\\frac{f(\\zeta)}{\\zeta-z}\\,d\\zeta,\n\\qquad\n\\det\\!\\begin{pmatrix}\n\\lambda-a & -b & 0\\\\\n-c & \\lambda-d & -e\\\\\n0 & -f & \\lambda-g\n\\end{pmatrix}\n=0."]}
+{"fn": "renderLatex", "args": ["\\Psi(x,t)=\n\\sum_{n=1}^{\\infty}\n\\underbrace{\nc_n\n\\sqrt{\\frac{2}{L}}\n\\sin\\!\\left(\\frac{n\\pi x}{L}\\right)\n}_{\\text{spatial eigenmode}}\n\\exp\\!\\left(-\\frac{i\\hbar n^2\\pi^2}{2mL^2}t\\right),\n\\qquad\n|\\Psi(x,t)|^2\n=\n\\begin{cases}\n\\Psi^\\ast\\Psi, & 0<x<L,\\\\\n0, & \\text{otherwise}.\n\\end{cases}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\Psi(x,t)=\n\\sum_{n=1}^{\\infty}\n\\underbrace{\nc_n\n\\sqrt{\\frac{2}{L}}\n\\sin\\!\\left(\\frac{n\\pi x}{L}\\right)\n}_{\\text{spatial eigenmode}}\n\\exp\\!\\left(-\\frac{i\\hbar n^2\\pi^2}{2mL^2}t\\right),\n\\qquad\n|\\Psi(x,t)|^2\n=\n\\begin{cases}\n\\Psi^\\ast\\Psi, & 0<x<L,\\\\\n0, & \\text{otherwise}.\n\\end{cases}"]}
+{"fn": "renderLatex", "args": ["x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}", {"display": true}]}
+{"fn": "renderLatex", "args": ["x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}"]}
+{"fn": "renderLatex", "args": ["\\int_0^\\infty e^{-x^2}\\,dx=\\frac{\\sqrt{\\pi}}{2}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\int_0^\\infty e^{-x^2}\\,dx=\\frac{\\sqrt{\\pi}}{2}"]}
+{"fn": "renderLatex", "args": ["e^{i\\theta}=\\cos\\theta+i\\sin\\theta", {"display": true}]}
+{"fn": "renderLatex", "args": ["e^{i\\theta}=\\cos\\theta+i\\sin\\theta"]}
+{"fn": "renderLatex", "args": ["\\sum_{n=1}^{\\infty}\\frac{1}{n^2}=\\frac{\\pi^2}{6}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\sum_{n=1}^{\\infty}\\frac{1}{n^2}=\\frac{\\pi^2}{6}"]}
+{"fn": "renderLatex", "args": ["\\lim_{x\\to 0}\\frac{\\sin x}{x}=1", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\lim_{x\\to 0}\\frac{\\sin x}{x}=1"]}
+{"fn": "renderLatex", "args": ["\\lim_{n\\to\\infty}\n\\left(1+\\frac{1}{n}\\right)^n=e", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\lim_{n\\to\\infty}\n\\left(1+\\frac{1}{n}\\right)^n=e"]}
+{"fn": "renderLatex", "args": ["\\int_0^1 \\frac{x^2}{1+x^3}\\,dx\n=\\frac{1}{3}\\ln 2", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\int_0^1 \\frac{x^2}{1+x^3}\\,dx\n=\\frac{1}{3}\\ln 2"]}
+{"fn": "renderLatex", "args": ["\\sum_{k=1}^{n}\\frac{k}{k+1}\n=n+1-H_{n+1}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\sum_{k=1}^{n}\\frac{k}{k+1}\n=n+1-H_{n+1}"]}
+{"fn": "renderLatex", "args": ["\\frac{\n  \\displaystyle \\frac{x^2+1}{x-1}\n  -\n  \\displaystyle \\frac{2x}{x+1}\n}{\n  \\displaystyle \\frac{x}{x^2-1}\n}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\frac{\n  \\displaystyle \\frac{x^2+1}{x-1}\n  -\n  \\displaystyle \\frac{2x}{x+1}\n}{\n  \\displaystyle \\frac{x}{x^2-1}\n}"]}
+{"fn": "renderLatex", "args": ["\\lim_{x\\to 0}\n\\frac{\n  \\displaystyle \\frac{\\sin x}{x}-1\n}{\n  \\displaystyle \\frac{e^x-1}{x}-1\n}\n=0", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\lim_{x\\to 0}\n\\frac{\n  \\displaystyle \\frac{\\sin x}{x}-1\n}{\n  \\displaystyle \\frac{e^x-1}{x}-1\n}\n=0"]}
+{"fn": "renderLatex", "args": ["\\frac{\n  1+\\displaystyle\\frac{1}{1+\\frac{1}{x}}\n}{\n  1-\\displaystyle\\frac{1}{1-\\frac{1}{x}}\n}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\frac{\n  1+\\displaystyle\\frac{1}{1+\\frac{1}{x}}\n}{\n  1-\\displaystyle\\frac{1}{1-\\frac{1}{x}}\n}"]}
+{"fn": "renderLatex", "args": ["\\sum_{n=1}^{\\infty}\n\\frac{\n  \\displaystyle \\frac{1}{n}-\\frac{1}{n+1}\n}{\n  \\displaystyle 1+\\frac{1}{n^2}\n}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\sum_{n=1}^{\\infty}\n\\frac{\n  \\displaystyle \\frac{1}{n}-\\frac{1}{n+1}\n}{\n  \\displaystyle 1+\\frac{1}{n^2}\n}"]}
+{"fn": "renderLatex", "args": ["\\sum_{i=0}^n \\alpha_i + \\int_0^\\infty e^{-x^2}\\,dx = \\sqrt{\\pi}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\sum_{i=0}^n \\alpha_i + \\int_0^\\infty e^{-x^2}\\,dx = \\sqrt{\\pi}"]}
+{"fn": "renderLatex", "args": ["\\binom{n}{k}+\\vec{x}+\\hat{y}+\\overline{AB}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\binom{n}{k}+\\vec{x}+\\hat{y}+\\overline{AB}"]}
+{"fn": "renderLatex", "args": ["\\epsilon+\\varepsilon+\\varsigma+\\varkappa+\\oplus+\\otimes+\\therefore+\\because", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\epsilon+\\varepsilon+\\varsigma+\\varkappa+\\oplus+\\otimes+\\therefore+\\because"]}
+{"fn": "renderLatex", "args": ["A\\not\\subseteq B,\\quad x\\not\\in X", {"display": true}]}
+{"fn": "renderLatex", "args": ["A\\not\\subseteq B,\\quad x\\not\\in X"]}
+{"fn": "renderLatex", "args": ["R\\bowtie S,\\quad R\\Join S", {"display": true}]}
+{"fn": "renderLatex", "args": ["R\\bowtie S,\\quad R\\Join S"]}
+{"fn": "renderLatex", "args": ["R\\ltimes S,\\quad R\\rtimes S", {"display": true}]}
+{"fn": "renderLatex", "args": ["R\\ltimes S,\\quad R\\rtimes S"]}
+{"fn": "renderLatex", "args": ["R\\leftouterjoin S,\\quad R\\rightouterjoin S,\\quad R\\fullouterjoin S", {"display": true}]}
+{"fn": "renderLatex", "args": ["R\\leftouterjoin S,\\quad R\\rightouterjoin S,\\quad R\\fullouterjoin S"]}
+{"fn": "renderLatex", "args": ["\\lvert{x}\\rvert+\\lVert{v}\\rVert+\\left.\\frac{dy}{dx}\\right|_{x=0}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\lvert{x}\\rvert+\\lVert{v}\\rVert+\\left.\\frac{dy}{dx}\\right|_{x=0}"]}
+{"fn": "renderLatex", "args": ["\\left\\lbrace x \\middle| x>0 \\right\\rbrace", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\left\\lbrace x \\middle| x>0 \\right\\rbrace"]}
+{"fn": "renderLatex", "args": ["\\operatorname*{arg\\,max}_{x\\in X} f(x)", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\operatorname*{arg\\,max}_{x\\in X} f(x)"]}
+{"fn": "renderLatex", "args": ["a\\bmod n,\\quad a\\equiv b\\pmod n", {"display": true}]}
+{"fn": "renderLatex", "args": ["a\\bmod n,\\quad a\\equiv b\\pmod n"]}
+{"fn": "renderLatex", "args": ["\\overset{!}{=}+\\underset{n}{x}+\\stackrel{def}{=}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\overset{!}{=}+\\underset{n}{x}+\\stackrel{def}{=}"]}
+{"fn": "renderLatex", "args": ["\\sqrt[2]{x}+\\sqrt[3]{x}+\\sqrt[4]{x}+\\sqrt[n]{x}+\\sqrt[k]{x+1}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\sqrt[2]{x}+\\sqrt[3]{x}+\\sqrt[4]{x}+\\sqrt[n]{x}+\\sqrt[k]{x+1}"]}
+{"fn": "renderLatex", "args": ["\\acute{x}+\\grave{y}+\\widehat{xyz}+\\overrightarrow{AB}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\acute{x}+\\grave{y}+\\widehat{xyz}+\\overrightarrow{AB}"]}
+{"fn": "renderLatex", "args": ["\\textnormal{hello}+\\mbox{world}+\\boldsymbol{x}+{\\rm roman}+{\\bf bold}+{\\it italic}+{\\sf sans}+{\\tt mono}+{\\cal calligraphic}+{\\sl slanted}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\textnormal{hello}+\\mbox{world}+\\boldsymbol{x}+{\\rm roman}+{\\bf bold}+{\\it italic}+{\\sf sans}+{\\tt mono}+{\\cal calligraphic}+{\\sl slanted}"]}
+{"fn": "renderLatex", "args": ["\\begin{equation}\\begin{split}a&=b\\\\&=c\\end{split}\\end{equation}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\begin{equation}\\begin{split}a&=b\\\\&=c\\end{split}\\end{equation}"]}
+{"fn": "renderLatex", "args": ["\\begin{alignedat}{2}a&=b&\\quad c&=d\\\\e&=f&g&=h\\end{alignedat}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\begin{alignedat}{2}a&=b&\\quad c&=d\\\\e&=f&g&=h\\end{alignedat}"]}
+{"fn": "renderLatex", "args": ["f(x)=\\begin{cases}a & x<0 \\\\ b & \\text{if }x=0 \\\\ c & \\text{otherwise}\\end{cases}", {"display": true}]}
+{"fn": "renderLatex", "args": ["f(x)=\\begin{cases}a & x<0 \\\\ b & \\text{if }x=0 \\\\ c & \\text{otherwise}\\end{cases}"]}
+{"fn": "renderLatex", "args": ["\\begin{pmatrix}1&200\\\\3000&4\\end{pmatrix}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\begin{pmatrix}1&200\\\\3000&4\\end{pmatrix}"]}
+{"fn": "renderLatex", "args": ["R\\left(\\frac{\\pi}{4}\\right)\n=\n\\begin{pmatrix}\n\\frac{\\sqrt{2}}{2} & -\\frac{\\sqrt{2}}{2}\\\\\n\\frac{\\sqrt{2}}{2} & \\frac{\\sqrt{2}}{2}\n\\end{pmatrix}.", {"display": true}]}
+{"fn": "renderLatex", "args": ["R\\left(\\frac{\\pi}{4}\\right)\n=\n\\begin{pmatrix}\n\\frac{\\sqrt{2}}{2} & -\\frac{\\sqrt{2}}{2}\\\\\n\\frac{\\sqrt{2}}{2} & \\frac{\\sqrt{2}}{2}\n\\end{pmatrix}."]}
+{"fn": "renderLatex", "args": ["\\mathbf w\n=\nR\\left(\\frac{\\pi}{4}\\right)\n\\begin{pmatrix}1\\\\0\\end{pmatrix}\n=\n\\begin{pmatrix}\\frac{\\sqrt{2}}{2}\\\\\\frac{\\sqrt{2}}{2}\\end{pmatrix}.", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\mathbf w\n=\nR\\left(\\frac{\\pi}{4}\\right)\n\\begin{pmatrix}1\\\\0\\end{pmatrix}\n=\n\\begin{pmatrix}\\frac{\\sqrt{2}}{2}\\\\\\frac{\\sqrt{2}}{2}\\end{pmatrix}."]}
+{"fn": "renderLatex", "args": ["A\\mathbf e_1=\\begin{pmatrix}\\pi\\\\0\\end{pmatrix},\\qquad A\\mathbf e_2=\\begin{pmatrix}0\\\\\\frac{1}{\\pi}\\end{pmatrix}.", {"display": true}]}
+{"fn": "renderLatex", "args": ["A\\mathbf e_1=\\begin{pmatrix}\\pi\\\\0\\end{pmatrix},\\qquad A\\mathbf e_2=\\begin{pmatrix}0\\\\\\frac{1}{\\pi}\\end{pmatrix}."]}
+{"fn": "renderLatex", "args": ["\\sum_{i=0}^n x_i=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}.", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\sum_{i=0}^n x_i=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}."]}
+{"fn": "renderLatex", "args": ["x=y", {"display": true}]}
+{"fn": "renderLatex", "args": ["x=y"]}
+{"fn": "renderLatex", "args": ["x =y", {"display": true}]}
+{"fn": "renderLatex", "args": ["x =y"]}
+{"fn": "renderLatex", "args": ["x=\ny", {"display": true}]}
+{"fn": "renderLatex", "args": ["x=\ny"]}
+{"fn": "renderLatex", "args": ["x\n=\ny", {"display": true}]}
+{"fn": "renderLatex", "args": ["x\n=\ny"]}
+{"fn": "renderLatex", "args": ["x_{i=0}", {"display": true}]}
+{"fn": "renderLatex", "args": ["x_{i=0}"]}
+{"fn": "renderLatex", "args": ["x\\neq0", {"display": true}]}
+{"fn": "renderLatex", "args": ["x\\neq0"]}
+{"fn": "renderLatex", "args": ["A\\to B", {"display": true}]}
+{"fn": "renderLatex", "args": ["A\\to B"]}
+{"fn": "renderLatex", "args": ["\\pi\\cdot\\frac{1}{\\pi}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\pi\\cdot\\frac{1}{\\pi}"]}
+{"fn": "renderLatex", "args": ["\\sin\\theta", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\sin\\theta"]}
+{"fn": "renderLatex", "args": ["\\sin^2 x", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\sin^2 x"]}
+{"fn": "renderLatex", "args": ["-\\sin\\theta", {"display": true}]}
+{"fn": "renderLatex", "args": ["-\\sin\\theta"]}
+{"fn": "renderLatex", "args": ["i\\sin\\theta", {"display": true}]}
+{"fn": "renderLatex", "args": ["i\\sin\\theta"]}
+{"fn": "renderLatex", "args": ["\\det(A)", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\det(A)"]}
+{"fn": "renderLatex", "args": ["\\boxed{\n(1,1,1),\\ (1,1,2),\\ (1,2,5),\\ (1,5,13),\\ (2,5,29),\\\n(1,13,34),\\ (1,34,89)\n}.", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\boxed{\n(1,1,1),\\ (1,1,2),\\ (1,2,5),\\ (1,5,13),\\ (2,5,29),\\\n(1,13,34),\\ (1,34,89)\n}."]}
+{"fn": "renderLatex", "args": ["a\\\r\nb", {"display": true}]}
+{"fn": "renderLatex", "args": ["a\\\r\nb"]}
+{"fn": "renderLatex", "args": ["\\sum_{i=0}^n x_i", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\sum_{i=0}^n x_i"]}
+{"fn": "renderLatex", "args": ["\\min_{x\\in X} f(x)", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\min_{x\\in X} f(x)"]}
+{"fn": "renderLatex", "args": ["\\int\\nolimits_0^1 f(x)\\,dx", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\int\\nolimits_0^1 f(x)\\,dx"]}
+{"fn": "renderLatex", "args": ["\\int\\limits_0^1 f(x)\\,dx", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\int\\limits_0^1 f(x)\\,dx"]}
+{"fn": "renderLatex", "args": ["f(x) = \\begin{cases} x^{2} & x \\geq 0 \\\\ -x & x < 0 \\end{cases}", {"display": true}]}
+{"fn": "renderLatex", "args": ["f(x) = \\begin{cases} x^{2} & x \\geq 0 \\\\ -x & x < 0 \\end{cases}"]}
+{"fn": "renderLatex", "args": ["\\frac{x^2+1}{x-1}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\frac{x^2+1}{x-1}"]}
+{"fn": "renderLatex", "args": ["\\frac{1}\n{2}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\frac{1}\n{2}"]}
+{"fn": "renderLatex", "args": ["\\frac{\\frac{x^2+1}{x-1}-\\frac{2x}{x+1}}{\\frac{x}{x^2-1}}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\frac{\\frac{x^2+1}{x-1}-\\frac{2x}{x+1}}{\\frac{x}{x^2-1}}"]}
+{"fn": "renderLatex", "args": ["\\lim_{x\\to 0}\\frac{\\frac{\\sin x}{x}-1}{\\frac{e^x-1}{x}-1}=0", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\lim_{x\\to 0}\\frac{\\frac{\\sin x}{x}-1}{\\frac{e^x-1}{x}-1}=0"]}
+{"fn": "renderLatex", "args": ["\\frac{1+\\frac{1}{1+\\frac{1}{x}}}{1-\\frac{1}{1-\\frac{1}{x}}}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\frac{1+\\frac{1}{1+\\frac{1}{x}}}{1-\\frac{1}{1-\\frac{1}{x}}}"]}
+{"fn": "renderLatex", "args": ["\\partial_tU_2(t,0)=Aj_*(1-t)^{-A-1}.\\qquad x^{n^2}+x_{i_j}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\partial_tU_2(t,0)=Aj_*(1-t)^{-A-1}.\\qquad x^{n^2}+x_{i_j}"]}
+{"fn": "renderLatex", "args": ["e^{\\frac{1}{2}}+\\tfrac{1}{2}", {"display": true}]}
+{"fn": "renderLatex", "args": ["e^{\\frac{1}{2}}+\\tfrac{1}{2}"]}
+{"fn": "renderLatex", "args": ["x + \\unknown{y}", {"display": true}]}
+{"fn": "renderLatex", "args": ["x + \\unknown{y}"]}
+{"fn": "renderLatex", "args": ["\\frac{1}{x", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\frac{1}{x"]}
+{"fn": "renderLatex", "args": ["x}", {"display": true}]}
+{"fn": "renderLatex", "args": ["x}"]}
+{"fn": "renderLatex", "args": ["\\begin{matrix}1 & 2", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\begin{matrix}1 & 2"]}
+{"fn": "renderLatex", "args": ["x\\", {"display": true}]}
+{"fn": "renderLatex", "args": ["x\\"]}
+{"fn": "renderLatex", "args": ["\\frac{a}{b}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\frac{a}{b}"]}
+{"fn": "renderLatex", "args": ["\\frac{\\frac{1}{2}}{3}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\frac{\\frac{1}{2}}{3}"]}
+{"fn": "renderLatex", "args": ["x = \\frac{-b \\pm \\sqrt{b^2-4ac}}{2a}", {"display": true}]}
+{"fn": "renderLatex", "args": ["x = \\frac{-b \\pm \\sqrt{b^2-4ac}}{2a}"]}
+{"fn": "renderLatex", "args": ["\\sum_{i=1}^{n} i^2 = \\frac{n(n+1)(2n+1)}{6}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\sum_{i=1}^{n} i^2 = \\frac{n(n+1)(2n+1)}{6}"]}
+{"fn": "renderLatex", "args": ["\\int_0^\\infty e^{-x^2} dx = \\frac{\\sqrt{\\pi}}{2}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\int_0^\\infty e^{-x^2} dx = \\frac{\\sqrt{\\pi}}{2}"]}
+{"fn": "renderLatex", "args": ["\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1"]}
+{"fn": "renderLatex", "args": ["\\lim\\limits_{n\\to\\infty} a_n", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\lim\\limits_{n\\to\\infty} a_n"]}
+{"fn": "renderLatex", "args": ["\\sum\\nolimits_{k} k", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\sum\\nolimits_{k} k"]}
+{"fn": "renderLatex", "args": ["\\prod_{p} \\frac{1}{1-p^{-s}}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\prod_{p} \\frac{1}{1-p^{-s}}"]}
+{"fn": "renderLatex", "args": ["\\operatorname{argmax}_{x} f(x)", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\operatorname{argmax}_{x} f(x)"]}
+{"fn": "renderLatex", "args": ["\\operatorname*{argmax}_{x \\in S} f(x)", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\operatorname*{argmax}_{x \\in S} f(x)"]}
+{"fn": "renderLatex", "args": ["\\max_{a,b} \\min_c", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\max_{a,b} \\min_c"]}
+{"fn": "renderLatex", "args": ["\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}"]}
+{"fn": "renderLatex", "args": ["\\begin{bmatrix} a & b \\\\ c & d \\\\ e & f \\end{bmatrix}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\begin{bmatrix} a & b \\\\ c & d \\\\ e & f \\end{bmatrix}"]}
+{"fn": "renderLatex", "args": ["\\begin{vmatrix} a & b \\\\ c & d \\end{vmatrix}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\begin{vmatrix} a & b \\\\ c & d \\end{vmatrix}"]}
+{"fn": "renderLatex", "args": ["\\begin{Vmatrix} 1 \\end{Vmatrix}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\begin{Vmatrix} 1 \\end{Vmatrix}"]}
+{"fn": "renderLatex", "args": ["\\begin{Bmatrix} x & y \\\\ z & w \\end{Bmatrix}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\begin{Bmatrix} x & y \\\\ z & w \\end{Bmatrix}"]}
+{"fn": "renderLatex", "args": ["\\begin{matrix} 1 & 22 & 333 \\\\ 4444 & 5 \\end{matrix}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\begin{matrix} 1 & 22 & 333 \\\\ 4444 & 5 \\end{matrix}"]}
+{"fn": "renderLatex", "args": ["\\begin{smallmatrix} a & b \\\\ c & d \\end{smallmatrix}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\begin{smallmatrix} a & b \\\\ c & d \\end{smallmatrix}"]}
+{"fn": "renderLatex", "args": ["\\begin{array}{cc} 1 & 2 \\\\ 3 & 4 \\end{array}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\begin{array}{cc} 1 & 2 \\\\ 3 & 4 \\end{array}"]}
+{"fn": "renderLatex", "args": ["\\begin{cases} x & x > 0 \\\\ -x & \\text{otherwise} \\end{cases}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\begin{cases} x & x > 0 \\\\ -x & \\text{otherwise} \\end{cases}"]}
+{"fn": "renderLatex", "args": ["f(x) = \\begin{cases} 1, & \\text{if } x \\ge 0 \\\\ 0, & x < 0 \\\\ 2 & \\end{cases}", {"display": true}]}
+{"fn": "renderLatex", "args": ["f(x) = \\begin{cases} 1, & \\text{if } x \\ge 0 \\\\ 0, & x < 0 \\\\ 2 & \\end{cases}"]}
+{"fn": "renderLatex", "args": ["\\begin{cases} a \\end{cases}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\begin{cases} a \\end{cases}"]}
+{"fn": "renderLatex", "args": ["\\begin{cases} a & b \\\\ c & d \\\\ e & f \\\\ g & h \\end{cases}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\begin{cases} a & b \\\\ c & d \\\\ e & f \\\\ g & h \\end{cases}"]}
+{"fn": "renderLatex", "args": ["\\begin{cases} a & When b \\\\ c & forall d \\end{cases}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\begin{cases} a & When b \\\\ c & forall d \\end{cases}"]}
+{"fn": "renderLatex", "args": ["\\begin{aligned} a &= b + c \\\\ &= d \\end{aligned}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\begin{aligned} a &= b + c \\\\ &= d \\end{aligned}"]}
+{"fn": "renderLatex", "args": ["\\begin{align*} x &= 1 \\\\[2pt] y &= 2 \\end{align*}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\begin{align*} x &= 1 \\\\[2pt] y &= 2 \\end{align*}"]}
+{"fn": "renderLatex", "args": ["\\begin{alignat}{2} a &= b & c &= d \\end{alignat}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\begin{alignat}{2} a &= b & c &= d \\end{alignat}"]}
+{"fn": "renderLatex", "args": ["\\begin{alignedat}{3} a &= b & c &= d & e &= f \\\\ g &= h \\end{alignedat}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\begin{alignedat}{3} a &= b & c &= d & e &= f \\\\ g &= h \\end{alignedat}"]}
+{"fn": "renderLatex", "args": ["\\begin{gather} a \\\\ b \\end{gather}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\begin{gather} a \\\\ b \\end{gather}"]}
+{"fn": "renderLatex", "args": ["\\begin{equation} E = mc^2 \\end{equation}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\begin{equation} E = mc^2 \\end{equation}"]}
+{"fn": "renderLatex", "args": ["\\begin{equation*} \\frac{1}{2} \\end{equation*}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\begin{equation*} \\frac{1}{2} \\end{equation*}"]}
+{"fn": "renderLatex", "args": ["\\begin{foo} x \\end{foo}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\begin{foo} x \\end{foo}"]}
+{"fn": "renderLatex", "args": ["\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}.", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}."]}
+{"fn": "renderLatex", "args": ["\\begin{pmatrix} 1 & \\frac{1}{2} \\\\ 3 & 4 \\end{pmatrix}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\begin{pmatrix} 1 & \\frac{1}{2} \\\\ 3 & 4 \\end{pmatrix}"]}
+{"fn": "renderLatex", "args": ["\\begin{pmatrix} 1 & 2 \\\\ 3 & 4", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\begin{pmatrix} 1 & 2 \\\\ 3 & 4"]}
+{"fn": "renderLatex", "args": ["\\begin{}x\\end{}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\begin{}x\\end{}"]}
+{"fn": "renderLatex", "args": ["\\begin x", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\begin x"]}
+{"fn": "renderLatex", "args": ["\\left( \\frac{a}{b} \\right)", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\left( \\frac{a}{b} \\right)"]}
+{"fn": "renderLatex", "args": ["\\left. \\frac{df}{dx} \\right|_{x=0}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\left. \\frac{df}{dx} \\right|_{x=0}"]}
+{"fn": "renderLatex", "args": ["x^{\\frac{1}{2}}", {"display": true}]}
+{"fn": "renderLatex", "args": ["x^{\\frac{1}{2}}"]}
+{"fn": "renderLatex", "args": ["e^{i\\pi} + 1 = 0", {"display": true}]}
+{"fn": "renderLatex", "args": ["e^{i\\pi} + 1 = 0"]}
+{"fn": "renderLatex", "args": ["a_{i,j}^{2}", {"display": true}]}
+{"fn": "renderLatex", "args": ["a_{i,j}^{2}"]}
+{"fn": "renderLatex", "args": ["x_1^2 + x_2^2", {"display": true}]}
+{"fn": "renderLatex", "args": ["x_1^2 + x_2^2"]}
+{"fn": "renderLatex", "args": ["x^2_1", {"display": true}]}
+{"fn": "renderLatex", "args": ["x^2_1"]}
+{"fn": "renderLatex", "args": ["\\sqrt[3]{x}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\sqrt[3]{x}"]}
+{"fn": "renderLatex", "args": ["\\sqrt[4]{x+1}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\sqrt[4]{x+1}"]}
+{"fn": "renderLatex", "args": ["\\sqrt[n]{x}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\sqrt[n]{x}"]}
+{"fn": "renderLatex", "args": ["\\sqrt[2]{y}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\sqrt[2]{y}"]}
+{"fn": "renderLatex", "args": ["\\sqrt[ab]{y}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\sqrt[ab]{y}"]}
+{"fn": "renderLatex", "args": ["\\sqrt{\\frac{a}{b}}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\sqrt{\\frac{a}{b}}"]}
+{"fn": "renderLatex", "args": ["\\binom{n}{k}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\binom{n}{k}"]}
+{"fn": "renderLatex", "args": ["\\hat{x} + \\vec{v} + \\bar{ab}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\hat{x} + \\vec{v} + \\bar{ab}"]}
+{"fn": "renderLatex", "args": ["\\overline{AB}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\overline{AB}"]}
+{"fn": "renderLatex", "args": ["\\mathbb{R}^n \\times \\mathbb{Z}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\mathbb{R}^n \\times \\mathbb{Z}"]}
+{"fn": "renderLatex", "args": ["\\not= \\not\\in \\not< \\not\\equiv \\not{a}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\not= \\not\\in \\not< \\not\\equiv \\not{a}"]}
+{"fn": "renderLatex", "args": ["\\not{ab}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\not{ab}"]}
+{"fn": "renderLatex", "args": ["\\not{}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\not{}"]}
+{"fn": "renderLatex", "args": ["a \\pmod{n} \\quad b \\pod{m} \\quad c \\bmod d", {"display": true}]}
+{"fn": "renderLatex", "args": ["a \\pmod{n} \\quad b \\pod{m} \\quad c \\bmod d"]}
+{"fn": "renderLatex", "args": ["\\overset{def}{=} \\stackrel{?}{=} \\underset{x}{\\arg}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\overset{def}{=} \\stackrel{?}{=} \\underset{x}{\\arg}"]}
+{"fn": "renderLatex", "args": ["\\text{hello world} \\mathrm{ x } \\textbf{bold}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\text{hello world} \\mathrm{ x } \\textbf{bold}"]}
+{"fn": "renderLatex", "args": ["\\text{ a } b \\mbox{ c }", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\text{ a } b \\mbox{ c }"]}
+{"fn": "renderLatex", "args": ["\\displaystyle\\sum_{i}^{} x", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\displaystyle\\sum_{i}^{} x"]}
+{"fn": "renderLatex", "args": ["\\alpha\\beta\\gamma \\Gamma \\Omega", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\alpha\\beta\\gamma \\Gamma \\Omega"]}
+{"fn": "renderLatex", "args": ["a \\cdot b \\times c", {"display": true}]}
+{"fn": "renderLatex", "args": ["a \\cdot b \\times c"]}
+{"fn": "renderLatex", "args": ["\\sin x \\cos y \\log_2 n \\ln(x) \\exp{x}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\sin x \\cos y \\log_2 n \\ln(x) \\exp{x}"]}
+{"fn": "renderLatex", "args": ["\\sin\\!x \\, \\; \\: \\quad \\qquad y", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\sin\\!x \\, \\; \\: \\quad \\qquad y"]}
+{"fn": "renderLatex", "args": ["a\\!b", {"display": true}]}
+{"fn": "renderLatex", "args": ["a\\!b"]}
+{"fn": "renderLatex", "args": ["\\sin\\! x", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\sin\\! x"]}
+{"fn": "renderLatex", "args": ["\\sin^2 x", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\sin^2 x"]}
+{"fn": "renderLatex", "args": ["\\det(A)\\dim V", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\det(A)\\dim V"]}
+{"fn": "renderLatex", "args": ["\\{ a \\} \\% \\$ \\# \\& \\_", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\{ a \\} \\% \\$ \\# \\& \\_"]}
+{"fn": "renderLatex", "args": ["a \\| b \\| c", {"display": true}]}
+{"fn": "renderLatex", "args": ["a \\| b \\| c"]}
+{"fn": "renderLatex", "args": ["\\\\ newline", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\\\ newline"]}
+{"fn": "renderLatex", "args": ["x \\\\ y \\\\ z", {"display": true}]}
+{"fn": "renderLatex", "args": ["x \\\\ y \\\\ z"]}
+{"fn": "renderLatex", "args": ["\\frac{a}{b} \\\\ \\frac{c}{d}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\frac{a}{b} \\\\ \\frac{c}{d}"]}
+{"fn": "renderLatex", "args": ["\\frac{a}{b} \\\\ x \\\\ \\frac{c}{d}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\frac{a}{b} \\\\ x \\\\ \\frac{c}{d}"]}
+{"fn": "renderLatex", "args": ["\\unknown", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\unknown"]}
+{"fn": "renderLatex", "args": ["\\end{x}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\end{x}"]}
+{"fn": "renderLatex", "args": ["{ unbalanced", {"display": true}]}
+{"fn": "renderLatex", "args": ["{ unbalanced"]}
+{"fn": "renderLatex", "args": ["unbalanced }", {"display": true}]}
+{"fn": "renderLatex", "args": ["unbalanced }"]}
+{"fn": "renderLatex", "args": ["\\frac{a}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\frac{a}"]}
+{"fn": "renderLatex", "args": ["\\sqrt[3", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\sqrt[3"]}
+{"fn": "renderLatex", "args": ["x^", {"display": true}]}
+{"fn": "renderLatex", "args": ["x^"]}
+{"fn": "renderLatex", "args": ["\\", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\"]}
+{"fn": "renderLatex", "args": ["a_{b_{c}}", {"display": true}]}
+{"fn": "renderLatex", "args": ["a_{b_{c}}"]}
+{"fn": "renderLatex", "args": ["x^{a^{b}}", {"display": true}]}
+{"fn": "renderLatex", "args": ["x^{a^{b}}"]}
+{"fn": "renderLatex", "args": ["x^{-1}", {"display": true}]}
+{"fn": "renderLatex", "args": ["x^{-1}"]}
+{"fn": "renderLatex", "args": ["x^{n+1}", {"display": true}]}
+{"fn": "renderLatex", "args": ["x^{n+1}"]}
+{"fn": "renderLatex", "args": ["x^{ n + 1 }", {"display": true}]}
+{"fn": "renderLatex", "args": ["x^{ n + 1 }"]}
+{"fn": "renderLatex", "args": ["x_{ij}", {"display": true}]}
+{"fn": "renderLatex", "args": ["x_{ij}"]}
+{"fn": "renderLatex", "args": ["x^{AB}", {"display": true}]}
+{"fn": "renderLatex", "args": ["x^{AB}"]}
+{"fn": "renderLatex", "args": ["x^{2*}", {"display": true}]}
+{"fn": "renderLatex", "args": ["x^{2*}"]}
+{"fn": "renderLatex", "args": ["x^{a/b}", {"display": true}]}
+{"fn": "renderLatex", "args": ["x^{a/b}"]}
+{"fn": "renderLatex", "args": ["x^{ab}", {"display": true}]}
+{"fn": "renderLatex", "args": ["x^{ab}"]}
+{"fn": "renderLatex", "args": ["x_{ab}", {"display": true}]}
+{"fn": "renderLatex", "args": ["x_{ab}"]}
+{"fn": "renderLatex", "args": ["x_{a b}", {"display": true}]}
+{"fn": "renderLatex", "args": ["x_{a b}"]}
+{"fn": "renderLatex", "args": ["2^{10} \\cdot 3_{x y}", {"display": true}]}
+{"fn": "renderLatex", "args": ["2^{10} \\cdot 3_{x y}"]}
+{"fn": "renderLatex", "args": ["\\frac 12", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\frac 12"]}
+{"fn": "renderLatex", "args": ["\\frac\\alpha\\beta", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\frac\\alpha\\beta"]}
+{"fn": "renderLatex", "args": ["\\tfrac{1}{2} \\dfrac{3}{4}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\tfrac{1}{2} \\dfrac{3}{4}"]}
+{"fn": "renderLatex", "args": ["\\bf x \\it y \\rm z", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\bf x \\it y \\rm z"]}
+{"fn": "renderLatex", "args": ["\\big( \\Big[ \\bigg\\{ x \\bigg\\} \\Big] \\big)", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\big( \\Big[ \\bigg\\{ x \\bigg\\} \\Big] \\big)"]}
+{"fn": "renderLatex", "args": ["\\boxed{x = 1}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\boxed{x = 1}"]}
+{"fn": "renderLatex", "args": ["\\fbox{a}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\fbox{a}"]}
+{"fn": "renderLatex", "args": ["\\mathbb{CHNPQRZ} \\mathbb{X}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\mathbb{CHNPQRZ} \\mathbb{X}"]}
+{"fn": "renderLatex", "args": ["a ~ b & c", {"display": true}]}
+{"fn": "renderLatex", "args": ["a ~ b & c"]}
+{"fn": "renderLatex", "args": ["1.5 . 2", {"display": true}]}
+{"fn": "renderLatex", "args": ["1.5 . 2"]}
+{"fn": "renderLatex", "args": ["\\begin{pmatrix} a \\\\ b \\end{pmatrix}.", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\begin{pmatrix} a \\\\ b \\end{pmatrix}."]}
+{"fn": "renderLatex", "args": ["\\begin{cases} a & b \\\\ c & d \\end{cases}.", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\begin{cases} a & b \\\\ c & d \\end{cases}."]}
+{"fn": "renderLatex", "args": ["x \\in A \\implies y \\notin B", {"display": true}]}
+{"fn": "renderLatex", "args": ["x \\in A \\implies y \\notin B"]}
+{"fn": "renderLatex", "args": ["a \\leq b \\geq c \\neq d", {"display": true}]}
+{"fn": "renderLatex", "args": ["a \\leq b \\geq c \\neq d"]}
+{"fn": "renderLatex", "args": ["p \\land q \\lor r \\neg s", {"display": true}]}
+{"fn": "renderLatex", "args": ["p \\land q \\lor r \\neg s"]}
+{"fn": "renderLatex", "args": ["\\forall x \\exists y", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\forall x \\exists y"]}
+{"fn": "renderLatex", "args": ["f \\circ g", {"display": true}]}
+{"fn": "renderLatex", "args": ["f \\circ g"]}
+{"fn": "renderLatex", "args": ["\\langle x, y \\rangle", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\langle x, y \\rangle"]}
+{"fn": "renderLatex", "args": ["\\lfloor x \\rfloor \\lceil y \\rceil", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\lfloor x \\rfloor \\lceil y \\rceil"]}
+{"fn": "renderLatex", "args": ["\\ldots \\cdots \\vdots \\ddots", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\ldots \\cdots \\vdots \\ddots"]}
+{"fn": "renderLatex", "args": ["\\infty \\partial \\nabla", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\infty \\partial \\nabla"]}
+{"fn": "renderLatex", "args": ["\\hbar \\ell \\Re \\Im", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\hbar \\ell \\Re \\Im"]}
+{"fn": "renderLatex", "args": ["\\sum_{i=1}^n \\sum_{j=1}^m a_{ij}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\sum_{i=1}^n \\sum_{j=1}^m a_{ij}"]}
+{"fn": "renderLatex", "args": ["\\int\\limits_a^b f", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\int\\limits_a^b f"]}
+{"fn": "renderLatex", "args": ["\\oint_C F \\cdot dr", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\oint_C F \\cdot dr"]}
+{"fn": "renderLatex", "args": ["\\iint_D dA", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\iint_D dA"]}
+{"fn": "renderLatex", "args": ["\\bigcup_{i} A_i \\bigcap_j B_j", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\bigcup_{i} A_i \\bigcap_j B_j"]}
+{"fn": "renderLatex", "args": ["\\sum_{\\substack{i < j}} x", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\sum_{\\substack{i < j}} x"]}
+{"fn": "renderLatex", "args": ["\\mathbf{x}^T \\mathbf{y}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\mathbf{x}^T \\mathbf{y}"]}
+{"fn": "renderLatex", "args": ["x^\\prime f'(x) f''(x)", {"display": true}]}
+{"fn": "renderLatex", "args": ["x^\\prime f'(x) f''(x)"]}
+{"fn": "renderLatex", "args": ["\\frac{\\partial^2 f}{\\partial x^2}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\frac{\\partial^2 f}{\\partial x^2}"]}
+{"fn": "renderLatex", "args": ["a^{\\text{th}}", {"display": true}]}
+{"fn": "renderLatex", "args": ["a^{\\text{th}}"]}
+{"fn": "renderLatex", "args": ["x^\ud83d\ude00", {"display": true}]}
+{"fn": "renderLatex", "args": ["x^\ud83d\ude00"]}
+{"fn": "renderLatex", "args": ["x_\ud83d\ude00", {"display": true}]}
+{"fn": "renderLatex", "args": ["x_\ud83d\ude00"]}
+{"fn": "renderLatex", "args": ["\\frac\ud83d\ude00x", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\frac\ud83d\ude00x"]}
+{"fn": "renderLatex", "args": ["\\hat\ud83d\ude00", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\hat\ud83d\ude00"]}
+{"fn": "renderLatex", "args": ["\\sqrt\ud83d\ude00", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\sqrt\ud83d\ude00"]}
+{"fn": "renderLatex", "args": ["\\not\ud83d\ude00", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\not\ud83d\ude00"]}
+{"fn": "renderLatex", "args": ["\\mathbb\ud83d\ude00", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\mathbb\ud83d\ude00"]}
+{"fn": "renderLatex", "args": ["\ud83d\ude00^2", {"display": true}]}
+{"fn": "renderLatex", "args": ["\ud83d\ude00^2"]}
+{"fn": "renderLatex", "args": ["\ud83d\ude00_i", {"display": true}]}
+{"fn": "renderLatex", "args": ["\ud83d\ude00_i"]}
+{"fn": "renderLatex", "args": ["\\\ud83d\ude00", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\\ud83d\ude00"]}
+{"fn": "renderLatex", "args": ["a\ud83d\ude00b", {"display": true}]}
+{"fn": "renderLatex", "args": ["a\ud83d\ude00b"]}
+{"fn": "renderLatex", "args": ["\\frac{\ud83d\ude00}{2}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\frac{\ud83d\ude00}{2}"]}
+{"fn": "renderLatex", "args": ["x^{\ud83d\ude00}", {"display": true}]}
+{"fn": "renderLatex", "args": ["x^{\ud83d\ude00}"]}
+{"fn": "renderLatex", "args": ["x \t y", {"display": true}]}
+{"fn": "renderLatex", "args": ["x \t y"]}
+{"fn": "renderLatex", "args": ["x\\", {"display": true}]}
+{"fn": "renderLatex", "args": ["x\\"]}
+{"fn": "renderLatex", "args": ["y", {"display": true}]}
+{"fn": "renderLatex", "args": ["y"]}
+{"fn": "renderLatex", "args": ["a\\\\[3pt]b", {"display": true}]}
+{"fn": "renderLatex", "args": ["a\\\\[3pt]b"]}
+{"fn": "renderLatex", "args": ["x^{a}_{b} y", {"display": true}]}
+{"fn": "renderLatex", "args": ["x^{a}_{b} y"]}
+{"fn": "renderLatex", "args": ["x_{a}^{b}", {"display": true}]}
+{"fn": "renderLatex", "args": ["x_{a}^{b}"]}
+{"fn": "renderLatex", "args": ["x^{a}^{b}", {"display": true}]}
+{"fn": "renderLatex", "args": ["x^{a}^{b}"]}
+{"fn": "renderLatex", "args": ["\\sum_a_b", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\sum_a_b"]}
+{"fn": "renderLatex", "args": ["\\sum^a^b", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\sum^a^b"]}
+{"fn": "renderLatex", "args": ["\\lim_{x}^{y}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\lim_{x}^{y}"]}
+{"fn": "renderLatex", "args": ["\\sin \\left( x \\right)", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\sin \\left( x \\right)"]}
+{"fn": "renderLatex", "args": ["\\sin{x}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\sin{x}"]}
+{"fn": "renderLatex", "args": ["\\sin^{-1} x", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\sin^{-1} x"]}
+{"fn": "renderLatex", "args": ["\\log_{10}(x)", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\log_{10}(x)"]}
+{"fn": "renderLatex", "args": ["2\\sin x", {"display": true}]}
+{"fn": "renderLatex", "args": ["2\\sin x"]}
+{"fn": "renderLatex", "args": ["(a)\\sin x", {"display": true}]}
+{"fn": "renderLatex", "args": ["(a)\\sin x"]}
+{"fn": "renderLatex", "args": ["\\sin\\sqrt{x}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\sin\\sqrt{x}"]}
+{"fn": "renderLatex", "args": ["\\sin\\frac{1}{2}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\sin\\frac{1}{2}"]}
+{"fn": "renderLatex", "args": ["\\sin\\begin{pmatrix}1\\\\2\\end{pmatrix}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\sin\\begin{pmatrix}1\\\\2\\end{pmatrix}"]}
+{"fn": "renderLatex", "args": ["\\operatorname{rank}(A)", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\operatorname{rank}(A)"]}
+{"fn": "renderLatex", "args": ["\\operatorname{rank}_{x}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\operatorname{rank}_{x}"]}
+{"fn": "renderLatex", "args": ["\\mod", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\mod"]}
+{"fn": "renderLatex", "args": ["x \\mod y", {"display": true}]}
+{"fn": "renderLatex", "args": ["x \\mod y"]}
+{"fn": "renderLatex", "args": ["\\phantom{x}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\phantom{x}"]}
+{"fn": "renderLatex", "args": ["\\color{red}{x}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\color{red}{x}"]}
+{"fn": "renderLatex", "args": ["\u4e2d\u6587 x^2 \\frac{\u4e2d}{\u6587}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\u4e2d\u6587 x^2 \\frac{\u4e2d}{\u6587}"]}
+{"fn": "renderLatex", "args": ["\\frac{\u5168\u89d2}{x}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\frac{\u5168\u89d2}{x}"]}
+{"fn": "renderLatex", "args": ["\\text{\u65e5\u672c\u8a9e}_{i}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\text{\u65e5\u672c\u8a9e}_{i}"]}
+{"fn": "renderLatex", "args": ["x^{\\sum_{i}^{n} i}", {"display": true}]}
+{"fn": "renderLatex", "args": ["x^{\\sum_{i}^{n} i}"]}
+{"fn": "renderLatex", "args": ["\\frac{\\sum_{i}^{n}}{2}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\frac{\\sum_{i}^{n}}{2}"]}
+{"fn": "renderLatex", "args": ["\\frac{1}{\\begin{pmatrix}a\\\\b\\end{pmatrix}}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\frac{1}{\\begin{pmatrix}a\\\\b\\end{pmatrix}}"]}
+{"fn": "renderLatex", "args": ["\\begin{pmatrix}\\frac{1}{2}\\\\3\\end{pmatrix}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\begin{pmatrix}\\frac{1}{2}\\\\3\\end{pmatrix}"]}
+{"fn": "renderLatex", "args": ["x_{\\frac{1}{2}}", {"display": true}]}
+{"fn": "renderLatex", "args": ["x_{\\frac{1}{2}}"]}
+{"fn": "renderLatex", "args": ["\\sum_{i}^{n}\\frac{1}{i}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\sum_{i}^{n}\\frac{1}{i}"]}
+{"fn": "renderLatex", "args": ["\\frac{a}{b}\\frac{c}{d}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\frac{a}{b}\\frac{c}{d}"]}
+{"fn": "renderLatex", "args": ["  \\frac{a}{b}  ", {"display": true}]}
+{"fn": "renderLatex", "args": ["  \\frac{a}{b}  "]}
+{"fn": "renderLatex", "args": ["\\frac{a}{b} = \\frac{c}{d}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\frac{a}{b} = \\frac{c}{d}"]}
+{"fn": "renderLatex", "args": ["a \\frac{b}{c} d", {"display": true}]}
+{"fn": "renderLatex", "args": ["a \\frac{b}{c} d"]}
+{"fn": "renderLatex", "args": ["x^{y}_{z} \\frac{1}{2}", {"display": true}]}
+{"fn": "renderLatex", "args": ["x^{y}_{z} \\frac{1}{2}"]}
+{"fn": "renderLatex", "args": ["\\lim_{n \\to \\infty} \\left(1 + \\frac{1}{n}\\right)^n", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\lim_{n \\to \\infty} \\left(1 + \\frac{1}{n}\\right)^n"]}
+{"fn": "renderLatex", "args": ["\\begin{cases} \\frac{1}{2} & x \\\\ 0 & y \\end{cases}", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\begin{cases} \\frac{1}{2} & x \\\\ 0 & y \\end{cases}"]}
+{"fn": "renderLatex", "args": ["\udb80\udc000\udb80\udc01", {"display": true}]}
+{"fn": "renderLatex", "args": ["\udb80\udc000\udb80\udc01"]}
+{"fn": "renderLatex", "args": ["a\udb80\udc04b\udb80\udc05c", {"display": true}]}
+{"fn": "renderLatex", "args": ["a\udb80\udc04b\udb80\udc05c"]}
+{"fn": "renderLatex", "args": ["x\udb80\udc02y", {"display": true}]}
+{"fn": "renderLatex", "args": ["x\udb80\udc02y"]}
+{"fn": "renderLatex", "args": ["\\frac{a}{b}\udb80\udc000\udb80\udc01", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\frac{a}{b}\udb80\udc000\udb80\udc01"]}
+{"fn": "renderLatex", "args": ["x^{\udb80\udc000\udb80\udc01}", {"display": true}]}
+{"fn": "renderLatex", "args": ["x^{\udb80\udc000\udb80\udc01}"]}
+{"fn": "renderLatex", "args": ["\\sin\udb80\udc04x", {"display": true}]}
+{"fn": "renderLatex", "args": ["\\sin\udb80\udc04x"]}
+{"fn": "renderLatex", "args": ["(\udb80\udc05)\\sin x", {"display": true}]}
+{"fn": "renderLatex", "args": ["(\udb80\udc05)\\sin x"]}
+{"fn": "renderLatex", "args": ["x^{\udb80\udc009\udb80\udc01}", {"display": true}]}
+{"fn": "renderLatex", "args": ["x^{\udb80\udc009\udb80\udc01}"]}
+{"fn": "renderLatex", "args": ["\\frac{a}{b}", {}]}
+{"fn": "renderLatex", "args": ["\\frac{a}{b}", {"display": 1}]}
+{"fn": "renderLatex", "args": ["\\frac{a}{b}", {"display": "true"}]}
+{"fn": "renderLatex", "args": ["\\frac{a}{b}", null]}
+{"fn": "renderLatex", "args": ["\\frac{a}{b}", {"display": false}]}

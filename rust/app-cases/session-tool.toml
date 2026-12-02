@@ -1,0 +1,6 @@
+bin.name = "pi"
+args = ["-p", "--model", "fake/fake-1", "--session", "s/fixed.jsonl", 'TOOL:write {"path": "w.txt", "content": "x"}']
+env.add.PI_CODING_AGENT_DIR = "agent"
+status.code = 0
+fs.sandbox = true
+fs.base = "session-tool.in"

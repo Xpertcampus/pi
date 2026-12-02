@@ -1,0 +1,36 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/ramakrishna/Developer/pi",
+  "unit": "rust/editor-wrap/wrap.ts",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "editor-rs",
+  "exports": [
+    {
+      "name": "editor",
+      "file": "rust/editor-wrap/wrap.ts",
+      "line": 176,
+      "params": [
+        {
+          "name": "spec",
+          "ts_type": "Spec | undefined",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "ops",
+          "ts_type": "Op[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "Promise<unknown[][]>",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

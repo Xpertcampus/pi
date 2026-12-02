@@ -1,0 +1,2 @@
+{"fn":"createMcpResultSchema","args":[{"$undefined":true}]}
+{"fn":"createMcpResultSchema","args":[{"type":"object","properties":{"hits":{"type":"array","items":{"$ref":"#/$defs/Hit"}},"children":{"type":"array","items":{"$ref":"#"}},"default":{"$ref":"#/definitions/Hit"},"remote":{"$ref":"https://example.com/schema.json"}},"$defs":{"Hit":{"type":"object","properties":{"id":{"type":"string"}},"default":{"$ref":"#/stays"}}},"definitions":{"Hit":{"type":"object","properties":{"id":{"type":"string"}}}}}]}

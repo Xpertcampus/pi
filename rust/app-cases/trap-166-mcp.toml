@@ -1,0 +1,4 @@
+bin.name = "pi"
+args = ["mcp", "add", "-l", "héllo wörld", "--env", "API_KEY=${TOOLS_KEY}", "--", "uvx", "tools-mcp"]
+status.code = 1
+fs.sandbox = true

@@ -1,0 +1,4 @@
+bin.name = "pi"
+args = ["install", "git:github.com/example/pi-tools@v1"]
+status.code = 1
+fs.sandbox = true

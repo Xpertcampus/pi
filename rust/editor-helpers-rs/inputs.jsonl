@@ -1,0 +1,2443 @@
+{"fn":"findWordBackward","args":["hello [paste #1 +5 lines] world",0,{"segments":{"hello [paste #1 +5 lines] world":[["hello",true],[" ",false],["[paste #1 +5 lines]",true],[" ",false],["world",true]],"hello [paste #1 +5 lines] ":[["hello",true],[" ",false],["[paste #1 +5 lines]",true],[" ",false]],"[paste #1 +5 lines] world":[["[paste #1 +5 lines]",true],[" ",false],["world",true]]},"atomic":["[paste #1 +5 lines]"]}]}
+{"fn":"findWordForward","args":["hello [paste #1 +5 lines] world",0,{"segments":{"hello [paste #1 +5 lines] world":[["hello",true],[" ",false],["[paste #1 +5 lines]",true],[" ",false],["world",true]],"hello [paste #1 +5 lines] ":[["hello",true],[" ",false],["[paste #1 +5 lines]",true],[" ",false]],"[paste #1 +5 lines] world":[["[paste #1 +5 lines]",true],[" ",false],["world",true]]},"atomic":["[paste #1 +5 lines]"]}]}
+{"fn":"findWordBackward","args":["hello [paste #1 +5 lines] world",5,{"segments":{"hello [paste #1 +5 lines] world":[["hello",true],[" ",false],["[paste #1 +5 lines]",true],[" ",false],["world",true]],"hello [paste #1 +5 lines] ":[["hello",true],[" ",false],["[paste #1 +5 lines]",true],[" ",false]],"[paste #1 +5 lines] world":[["[paste #1 +5 lines]",true],[" ",false],["world",true]]},"atomic":["[paste #1 +5 lines]"]}]}
+{"fn":"findWordForward","args":["hello [paste #1 +5 lines] world",5,{"segments":{"hello [paste #1 +5 lines] world":[["hello",true],[" ",false],["[paste #1 +5 lines]",true],[" ",false],["world",true]],"hello [paste #1 +5 lines] ":[["hello",true],[" ",false],["[paste #1 +5 lines]",true],[" ",false]],"[paste #1 +5 lines] world":[["[paste #1 +5 lines]",true],[" ",false],["world",true]]},"atomic":["[paste #1 +5 lines]"]}]}
+{"fn":"findWordBackward","args":["hello [paste #1 +5 lines] world",6,{"segments":{"hello [paste #1 +5 lines] world":[["hello",true],[" ",false],["[paste #1 +5 lines]",true],[" ",false],["world",true]],"hello [paste #1 +5 lines] ":[["hello",true],[" ",false],["[paste #1 +5 lines]",true],[" ",false]],"[paste #1 +5 lines] world":[["[paste #1 +5 lines]",true],[" ",false],["world",true]]},"atomic":["[paste #1 +5 lines]"]}]}
+{"fn":"findWordForward","args":["hello [paste #1 +5 lines] world",6,{"segments":{"hello [paste #1 +5 lines] world":[["hello",true],[" ",false],["[paste #1 +5 lines]",true],[" ",false],["world",true]],"hello [paste #1 +5 lines] ":[["hello",true],[" ",false],["[paste #1 +5 lines]",true],[" ",false]],"[paste #1 +5 lines] world":[["[paste #1 +5 lines]",true],[" ",false],["world",true]]},"atomic":["[paste #1 +5 lines]"]}]}
+{"fn":"findWordBackward","args":["hello [paste #1 +5 lines] world",25,{"segments":{"hello [paste #1 +5 lines] world":[["hello",true],[" ",false],["[paste #1 +5 lines]",true],[" ",false],["world",true]],"hello [paste #1 +5 lines] ":[["hello",true],[" ",false],["[paste #1 +5 lines]",true],[" ",false]],"[paste #1 +5 lines] world":[["[paste #1 +5 lines]",true],[" ",false],["world",true]]},"atomic":["[paste #1 +5 lines]"]}]}
+{"fn":"findWordForward","args":["hello [paste #1 +5 lines] world",25,{"segments":{"hello [paste #1 +5 lines] world":[["hello",true],[" ",false],["[paste #1 +5 lines]",true],[" ",false],["world",true]],"hello [paste #1 +5 lines] ":[["hello",true],[" ",false],["[paste #1 +5 lines]",true],[" ",false]],"[paste #1 +5 lines] world":[["[paste #1 +5 lines]",true],[" ",false],["world",true]]},"atomic":["[paste #1 +5 lines]"]}]}
+{"fn":"findWordBackward","args":["hello [paste #1 +5 lines] world",26,{"segments":{"hello [paste #1 +5 lines] world":[["hello",true],[" ",false],["[paste #1 +5 lines]",true],[" ",false],["world",true]],"hello [paste #1 +5 lines] ":[["hello",true],[" ",false],["[paste #1 +5 lines]",true],[" ",false]],"[paste #1 +5 lines] world":[["[paste #1 +5 lines]",true],[" ",false],["world",true]]},"atomic":["[paste #1 +5 lines]"]}]}
+{"fn":"findWordForward","args":["hello [paste #1 +5 lines] world",26,{"segments":{"hello [paste #1 +5 lines] world":[["hello",true],[" ",false],["[paste #1 +5 lines]",true],[" ",false],["world",true]],"hello [paste #1 +5 lines] ":[["hello",true],[" ",false],["[paste #1 +5 lines]",true],[" ",false]],"[paste #1 +5 lines] world":[["[paste #1 +5 lines]",true],[" ",false],["world",true]]},"atomic":["[paste #1 +5 lines]"]}]}
+{"fn":"findWordBackward","args":["hello [paste #1 +5 lines] world",31,{"segments":{"hello [paste #1 +5 lines] world":[["hello",true],[" ",false],["[paste #1 +5 lines]",true],[" ",false],["world",true]],"hello [paste #1 +5 lines] ":[["hello",true],[" ",false],["[paste #1 +5 lines]",true],[" ",false]],"[paste #1 +5 lines] world":[["[paste #1 +5 lines]",true],[" ",false],["world",true]]},"atomic":["[paste #1 +5 lines]"]}]}
+{"fn":"findWordForward","args":["hello [paste #1 +5 lines] world",31,{"segments":{"hello [paste #1 +5 lines] world":[["hello",true],[" ",false],["[paste #1 +5 lines]",true],[" ",false],["world",true]],"hello [paste #1 +5 lines] ":[["hello",true],[" ",false],["[paste #1 +5 lines]",true],[" ",false]],"[paste #1 +5 lines] world":[["[paste #1 +5 lines]",true],[" ",false],["world",true]]},"atomic":["[paste #1 +5 lines]"]}]}
+{"fn":"findWordBackward","args":["hello [paste #1 +5 lines] world",31,{"segments":{"hello [paste #1 +5 lines] world":[["hello",true],[" ",false],["[paste #1 +5 lines]",true],[" ",false],["world",true]],"hello [paste #1 +5 lines] ":[["hello",true],[" ",false],["[paste #1 +5 lines]",true],[" ",false]],"[paste #1 +5 lines] world":[["[paste #1 +5 lines]",true],[" ",false],["world",true]]}}]}
+{"fn":"findWordForward","args":["hello [paste #1 +5 lines] world",6,{"atomic":["[paste #1 +5 lines]"]}]}
+{"fn":"findWordForward","args":["hello [paste #1 +5 lines] world",0,{"segments":{}}]}
+{"fn":"findWordBackward","args":["hello [paste #1 +5 lines] world",10,{"segments":{},"atomic":[]}]}
+{"fn":"findWordBackward","args":["hello world",-1]}
+{"fn":"findWordForward","args":["hello world",-1]}
+{"fn":"findWordBackward","args":["hello world",0]}
+{"fn":"findWordForward","args":["hello world",0]}
+{"fn":"findWordBackward","args":["hello world",1]}
+{"fn":"findWordForward","args":["hello world",1]}
+{"fn":"findWordBackward","args":["hello world",2]}
+{"fn":"findWordForward","args":["hello world",2]}
+{"fn":"findWordBackward","args":["hello world",3]}
+{"fn":"findWordForward","args":["hello world",3]}
+{"fn":"findWordBackward","args":["hello world",4]}
+{"fn":"findWordForward","args":["hello world",4]}
+{"fn":"findWordBackward","args":["hello world",5]}
+{"fn":"findWordForward","args":["hello world",5]}
+{"fn":"findWordBackward","args":["hello world",6]}
+{"fn":"findWordForward","args":["hello world",6]}
+{"fn":"findWordBackward","args":["hello world",7]}
+{"fn":"findWordForward","args":["hello world",7]}
+{"fn":"findWordBackward","args":["hello world",8]}
+{"fn":"findWordForward","args":["hello world",8]}
+{"fn":"findWordBackward","args":["hello world",9]}
+{"fn":"findWordForward","args":["hello world",9]}
+{"fn":"findWordBackward","args":["hello world",10]}
+{"fn":"findWordForward","args":["hello world",10]}
+{"fn":"findWordBackward","args":["hello world",11]}
+{"fn":"findWordForward","args":["hello world",11]}
+{"fn":"findWordBackward","args":["hello world",12]}
+{"fn":"findWordForward","args":["hello world",12]}
+{"fn":"findWordForward","args":["hello world",-14]}
+{"fn":"findWordBackward","args":["foo.bar",-1]}
+{"fn":"findWordForward","args":["foo.bar",-1]}
+{"fn":"findWordBackward","args":["foo.bar",0]}
+{"fn":"findWordForward","args":["foo.bar",0]}
+{"fn":"findWordBackward","args":["foo.bar",1]}
+{"fn":"findWordForward","args":["foo.bar",1]}
+{"fn":"findWordBackward","args":["foo.bar",2]}
+{"fn":"findWordForward","args":["foo.bar",2]}
+{"fn":"findWordBackward","args":["foo.bar",3]}
+{"fn":"findWordForward","args":["foo.bar",3]}
+{"fn":"findWordBackward","args":["foo.bar",4]}
+{"fn":"findWordForward","args":["foo.bar",4]}
+{"fn":"findWordBackward","args":["foo.bar",5]}
+{"fn":"findWordForward","args":["foo.bar",5]}
+{"fn":"findWordBackward","args":["foo.bar",6]}
+{"fn":"findWordForward","args":["foo.bar",6]}
+{"fn":"findWordBackward","args":["foo.bar",7]}
+{"fn":"findWordForward","args":["foo.bar",7]}
+{"fn":"findWordBackward","args":["foo.bar",8]}
+{"fn":"findWordForward","args":["foo.bar",8]}
+{"fn":"findWordForward","args":["foo.bar",-10]}
+{"fn":"findWordBackward","args":["foo:bar",-1]}
+{"fn":"findWordForward","args":["foo:bar",-1]}
+{"fn":"findWordBackward","args":["foo:bar",0]}
+{"fn":"findWordForward","args":["foo:bar",0]}
+{"fn":"findWordBackward","args":["foo:bar",1]}
+{"fn":"findWordForward","args":["foo:bar",1]}
+{"fn":"findWordBackward","args":["foo:bar",2]}
+{"fn":"findWordForward","args":["foo:bar",2]}
+{"fn":"findWordBackward","args":["foo:bar",3]}
+{"fn":"findWordForward","args":["foo:bar",3]}
+{"fn":"findWordBackward","args":["foo:bar",4]}
+{"fn":"findWordForward","args":["foo:bar",4]}
+{"fn":"findWordBackward","args":["foo:bar",5]}
+{"fn":"findWordForward","args":["foo:bar",5]}
+{"fn":"findWordBackward","args":["foo:bar",6]}
+{"fn":"findWordForward","args":["foo:bar",6]}
+{"fn":"findWordBackward","args":["foo:bar",7]}
+{"fn":"findWordForward","args":["foo:bar",7]}
+{"fn":"findWordBackward","args":["foo:bar",8]}
+{"fn":"findWordForward","args":["foo:bar",8]}
+{"fn":"findWordForward","args":["foo:bar",-10]}
+{"fn":"findWordBackward","args":["path/to/file",-1]}
+{"fn":"findWordForward","args":["path/to/file",-1]}
+{"fn":"findWordBackward","args":["path/to/file",0]}
+{"fn":"findWordForward","args":["path/to/file",0]}
+{"fn":"findWordBackward","args":["path/to/file",1]}
+{"fn":"findWordForward","args":["path/to/file",1]}
+{"fn":"findWordBackward","args":["path/to/file",2]}
+{"fn":"findWordForward","args":["path/to/file",2]}
+{"fn":"findWordBackward","args":["path/to/file",3]}
+{"fn":"findWordForward","args":["path/to/file",3]}
+{"fn":"findWordBackward","args":["path/to/file",4]}
+{"fn":"findWordForward","args":["path/to/file",4]}
+{"fn":"findWordBackward","args":["path/to/file",5]}
+{"fn":"findWordForward","args":["path/to/file",5]}
+{"fn":"findWordBackward","args":["path/to/file",6]}
+{"fn":"findWordForward","args":["path/to/file",6]}
+{"fn":"findWordBackward","args":["path/to/file",7]}
+{"fn":"findWordForward","args":["path/to/file",7]}
+{"fn":"findWordBackward","args":["path/to/file",8]}
+{"fn":"findWordForward","args":["path/to/file",8]}
+{"fn":"findWordBackward","args":["path/to/file",9]}
+{"fn":"findWordForward","args":["path/to/file",9]}
+{"fn":"findWordBackward","args":["path/to/file",10]}
+{"fn":"findWordForward","args":["path/to/file",10]}
+{"fn":"findWordBackward","args":["path/to/file",11]}
+{"fn":"findWordForward","args":["path/to/file",11]}
+{"fn":"findWordBackward","args":["path/to/file",12]}
+{"fn":"findWordForward","args":["path/to/file",12]}
+{"fn":"findWordBackward","args":["path/to/file",13]}
+{"fn":"findWordForward","args":["path/to/file",13]}
+{"fn":"findWordBackward","args":["path/to/file",6.5]}
+{"fn":"findWordForward","args":["path/to/file",6.5]}
+{"fn":"findWordForward","args":["path/to/file",-15]}
+{"fn":"findWordBackward","args":["你好世界 test",-1]}
+{"fn":"findWordForward","args":["你好世界 test",-1]}
+{"fn":"findWordBackward","args":["你好世界 test",0]}
+{"fn":"findWordForward","args":["你好世界 test",0]}
+{"fn":"findWordBackward","args":["你好世界 test",1]}
+{"fn":"findWordForward","args":["你好世界 test",1]}
+{"fn":"findWordBackward","args":["你好世界 test",2]}
+{"fn":"findWordForward","args":["你好世界 test",2]}
+{"fn":"findWordBackward","args":["你好世界 test",3]}
+{"fn":"findWordForward","args":["你好世界 test",3]}
+{"fn":"findWordBackward","args":["你好世界 test",4]}
+{"fn":"findWordForward","args":["你好世界 test",4]}
+{"fn":"findWordBackward","args":["你好世界 test",5]}
+{"fn":"findWordForward","args":["你好世界 test",5]}
+{"fn":"findWordBackward","args":["你好世界 test",6]}
+{"fn":"findWordForward","args":["你好世界 test",6]}
+{"fn":"findWordBackward","args":["你好世界 test",7]}
+{"fn":"findWordForward","args":["你好世界 test",7]}
+{"fn":"findWordBackward","args":["你好世界 test",8]}
+{"fn":"findWordForward","args":["你好世界 test",8]}
+{"fn":"findWordBackward","args":["你好世界 test",9]}
+{"fn":"findWordForward","args":["你好世界 test",9]}
+{"fn":"findWordBackward","args":["你好世界 test",10]}
+{"fn":"findWordForward","args":["你好世界 test",10]}
+{"fn":"findWordForward","args":["你好世界 test",-12]}
+{"fn":"findWordBackward","args":["  hello  ",-1]}
+{"fn":"findWordForward","args":["  hello  ",-1]}
+{"fn":"findWordBackward","args":["  hello  ",0]}
+{"fn":"findWordForward","args":["  hello  ",0]}
+{"fn":"findWordBackward","args":["  hello  ",1]}
+{"fn":"findWordForward","args":["  hello  ",1]}
+{"fn":"findWordBackward","args":["  hello  ",2]}
+{"fn":"findWordForward","args":["  hello  ",2]}
+{"fn":"findWordBackward","args":["  hello  ",3]}
+{"fn":"findWordForward","args":["  hello  ",3]}
+{"fn":"findWordBackward","args":["  hello  ",4]}
+{"fn":"findWordForward","args":["  hello  ",4]}
+{"fn":"findWordBackward","args":["  hello  ",5]}
+{"fn":"findWordForward","args":["  hello  ",5]}
+{"fn":"findWordBackward","args":["  hello  ",6]}
+{"fn":"findWordForward","args":["  hello  ",6]}
+{"fn":"findWordBackward","args":["  hello  ",7]}
+{"fn":"findWordForward","args":["  hello  ",7]}
+{"fn":"findWordBackward","args":["  hello  ",8]}
+{"fn":"findWordForward","args":["  hello  ",8]}
+{"fn":"findWordBackward","args":["  hello  ",9]}
+{"fn":"findWordForward","args":["  hello  ",9]}
+{"fn":"findWordBackward","args":["  hello  ",10]}
+{"fn":"findWordForward","args":["  hello  ",10]}
+{"fn":"findWordForward","args":["  hello  ",-12]}
+{"fn":"findWordBackward","args":["foo...bar",-1]}
+{"fn":"findWordForward","args":["foo...bar",-1]}
+{"fn":"findWordBackward","args":["foo...bar",0]}
+{"fn":"findWordForward","args":["foo...bar",0]}
+{"fn":"findWordBackward","args":["foo...bar",1]}
+{"fn":"findWordForward","args":["foo...bar",1]}
+{"fn":"findWordBackward","args":["foo...bar",2]}
+{"fn":"findWordForward","args":["foo...bar",2]}
+{"fn":"findWordBackward","args":["foo...bar",3]}
+{"fn":"findWordForward","args":["foo...bar",3]}
+{"fn":"findWordBackward","args":["foo...bar",4]}
+{"fn":"findWordForward","args":["foo...bar",4]}
+{"fn":"findWordBackward","args":["foo...bar",5]}
+{"fn":"findWordForward","args":["foo...bar",5]}
+{"fn":"findWordBackward","args":["foo...bar",6]}
+{"fn":"findWordForward","args":["foo...bar",6]}
+{"fn":"findWordBackward","args":["foo...bar",7]}
+{"fn":"findWordForward","args":["foo...bar",7]}
+{"fn":"findWordBackward","args":["foo...bar",8]}
+{"fn":"findWordForward","args":["foo...bar",8]}
+{"fn":"findWordBackward","args":["foo...bar",9]}
+{"fn":"findWordForward","args":["foo...bar",9]}
+{"fn":"findWordBackward","args":["foo...bar",10]}
+{"fn":"findWordForward","args":["foo...bar",10]}
+{"fn":"findWordForward","args":["foo...bar",-12]}
+{"fn":"findWordBackward","args":["hello",-1]}
+{"fn":"findWordForward","args":["hello",-1]}
+{"fn":"findWordBackward","args":["hello",0]}
+{"fn":"findWordForward","args":["hello",0]}
+{"fn":"findWordBackward","args":["hello",1]}
+{"fn":"findWordForward","args":["hello",1]}
+{"fn":"findWordBackward","args":["hello",2]}
+{"fn":"findWordForward","args":["hello",2]}
+{"fn":"findWordBackward","args":["hello",3]}
+{"fn":"findWordForward","args":["hello",3]}
+{"fn":"findWordBackward","args":["hello",4]}
+{"fn":"findWordForward","args":["hello",4]}
+{"fn":"findWordBackward","args":["hello",5]}
+{"fn":"findWordForward","args":["hello",5]}
+{"fn":"findWordBackward","args":["hello",6]}
+{"fn":"findWordForward","args":["hello",6]}
+{"fn":"findWordForward","args":["hello",-8]}
+{"fn":"findWordBackward","args":["",-1]}
+{"fn":"findWordForward","args":["",-1]}
+{"fn":"findWordBackward","args":["",0]}
+{"fn":"findWordForward","args":["",0]}
+{"fn":"findWordBackward","args":["",1]}
+{"fn":"findWordForward","args":["",1]}
+{"fn":"findWordBackward","args":["",0.5]}
+{"fn":"findWordForward","args":["",0.5]}
+{"fn":"findWordForward","args":["",-3]}
+{"fn":"findWordBackward","args":[" ",-1]}
+{"fn":"findWordForward","args":[" ",-1]}
+{"fn":"findWordBackward","args":[" ",0]}
+{"fn":"findWordForward","args":[" ",0]}
+{"fn":"findWordBackward","args":[" ",1]}
+{"fn":"findWordForward","args":[" ",1]}
+{"fn":"findWordBackward","args":[" ",2]}
+{"fn":"findWordForward","args":[" ",2]}
+{"fn":"findWordForward","args":[" ",-4]}
+{"fn":"findWordBackward","args":["src/foo-bar_baz.ts:12:3",-1]}
+{"fn":"findWordForward","args":["src/foo-bar_baz.ts:12:3",-1]}
+{"fn":"findWordBackward","args":["src/foo-bar_baz.ts:12:3",0]}
+{"fn":"findWordForward","args":["src/foo-bar_baz.ts:12:3",0]}
+{"fn":"findWordBackward","args":["src/foo-bar_baz.ts:12:3",1]}
+{"fn":"findWordForward","args":["src/foo-bar_baz.ts:12:3",1]}
+{"fn":"findWordBackward","args":["src/foo-bar_baz.ts:12:3",2]}
+{"fn":"findWordForward","args":["src/foo-bar_baz.ts:12:3",2]}
+{"fn":"findWordBackward","args":["src/foo-bar_baz.ts:12:3",3]}
+{"fn":"findWordForward","args":["src/foo-bar_baz.ts:12:3",3]}
+{"fn":"findWordBackward","args":["src/foo-bar_baz.ts:12:3",4]}
+{"fn":"findWordForward","args":["src/foo-bar_baz.ts:12:3",4]}
+{"fn":"findWordBackward","args":["src/foo-bar_baz.ts:12:3",5]}
+{"fn":"findWordForward","args":["src/foo-bar_baz.ts:12:3",5]}
+{"fn":"findWordBackward","args":["src/foo-bar_baz.ts:12:3",6]}
+{"fn":"findWordForward","args":["src/foo-bar_baz.ts:12:3",6]}
+{"fn":"findWordBackward","args":["src/foo-bar_baz.ts:12:3",7]}
+{"fn":"findWordForward","args":["src/foo-bar_baz.ts:12:3",7]}
+{"fn":"findWordBackward","args":["src/foo-bar_baz.ts:12:3",8]}
+{"fn":"findWordForward","args":["src/foo-bar_baz.ts:12:3",8]}
+{"fn":"findWordBackward","args":["src/foo-bar_baz.ts:12:3",9]}
+{"fn":"findWordForward","args":["src/foo-bar_baz.ts:12:3",9]}
+{"fn":"findWordBackward","args":["src/foo-bar_baz.ts:12:3",10]}
+{"fn":"findWordForward","args":["src/foo-bar_baz.ts:12:3",10]}
+{"fn":"findWordBackward","args":["src/foo-bar_baz.ts:12:3",11]}
+{"fn":"findWordForward","args":["src/foo-bar_baz.ts:12:3",11]}
+{"fn":"findWordBackward","args":["src/foo-bar_baz.ts:12:3",12]}
+{"fn":"findWordForward","args":["src/foo-bar_baz.ts:12:3",12]}
+{"fn":"findWordBackward","args":["src/foo-bar_baz.ts:12:3",13]}
+{"fn":"findWordForward","args":["src/foo-bar_baz.ts:12:3",13]}
+{"fn":"findWordBackward","args":["src/foo-bar_baz.ts:12:3",14]}
+{"fn":"findWordForward","args":["src/foo-bar_baz.ts:12:3",14]}
+{"fn":"findWordBackward","args":["src/foo-bar_baz.ts:12:3",15]}
+{"fn":"findWordForward","args":["src/foo-bar_baz.ts:12:3",15]}
+{"fn":"findWordBackward","args":["src/foo-bar_baz.ts:12:3",16]}
+{"fn":"findWordForward","args":["src/foo-bar_baz.ts:12:3",16]}
+{"fn":"findWordBackward","args":["src/foo-bar_baz.ts:12:3",17]}
+{"fn":"findWordForward","args":["src/foo-bar_baz.ts:12:3",17]}
+{"fn":"findWordBackward","args":["src/foo-bar_baz.ts:12:3",18]}
+{"fn":"findWordForward","args":["src/foo-bar_baz.ts:12:3",18]}
+{"fn":"findWordBackward","args":["src/foo-bar_baz.ts:12:3",19]}
+{"fn":"findWordForward","args":["src/foo-bar_baz.ts:12:3",19]}
+{"fn":"findWordBackward","args":["src/foo-bar_baz.ts:12:3",20]}
+{"fn":"findWordForward","args":["src/foo-bar_baz.ts:12:3",20]}
+{"fn":"findWordBackward","args":["src/foo-bar_baz.ts:12:3",21]}
+{"fn":"findWordForward","args":["src/foo-bar_baz.ts:12:3",21]}
+{"fn":"findWordBackward","args":["src/foo-bar_baz.ts:12:3",22]}
+{"fn":"findWordForward","args":["src/foo-bar_baz.ts:12:3",22]}
+{"fn":"findWordBackward","args":["src/foo-bar_baz.ts:12:3",23]}
+{"fn":"findWordForward","args":["src/foo-bar_baz.ts:12:3",23]}
+{"fn":"findWordBackward","args":["src/foo-bar_baz.ts:12:3",24]}
+{"fn":"findWordForward","args":["src/foo-bar_baz.ts:12:3",24]}
+{"fn":"findWordForward","args":["src/foo-bar_baz.ts:12:3",-26]}
+{"fn":"findWordBackward","args":["https://example.com/a?b=c&d=e#f",-1]}
+{"fn":"findWordForward","args":["https://example.com/a?b=c&d=e#f",-1]}
+{"fn":"findWordBackward","args":["https://example.com/a?b=c&d=e#f",0]}
+{"fn":"findWordForward","args":["https://example.com/a?b=c&d=e#f",0]}
+{"fn":"findWordBackward","args":["https://example.com/a?b=c&d=e#f",1]}
+{"fn":"findWordForward","args":["https://example.com/a?b=c&d=e#f",1]}
+{"fn":"findWordBackward","args":["https://example.com/a?b=c&d=e#f",2]}
+{"fn":"findWordForward","args":["https://example.com/a?b=c&d=e#f",2]}
+{"fn":"findWordBackward","args":["https://example.com/a?b=c&d=e#f",3]}
+{"fn":"findWordForward","args":["https://example.com/a?b=c&d=e#f",3]}
+{"fn":"findWordBackward","args":["https://example.com/a?b=c&d=e#f",4]}
+{"fn":"findWordForward","args":["https://example.com/a?b=c&d=e#f",4]}
+{"fn":"findWordBackward","args":["https://example.com/a?b=c&d=e#f",5]}
+{"fn":"findWordForward","args":["https://example.com/a?b=c&d=e#f",5]}
+{"fn":"findWordBackward","args":["https://example.com/a?b=c&d=e#f",6]}
+{"fn":"findWordForward","args":["https://example.com/a?b=c&d=e#f",6]}
+{"fn":"findWordBackward","args":["https://example.com/a?b=c&d=e#f",7]}
+{"fn":"findWordForward","args":["https://example.com/a?b=c&d=e#f",7]}
+{"fn":"findWordBackward","args":["https://example.com/a?b=c&d=e#f",8]}
+{"fn":"findWordForward","args":["https://example.com/a?b=c&d=e#f",8]}
+{"fn":"findWordBackward","args":["https://example.com/a?b=c&d=e#f",9]}
+{"fn":"findWordForward","args":["https://example.com/a?b=c&d=e#f",9]}
+{"fn":"findWordBackward","args":["https://example.com/a?b=c&d=e#f",10]}
+{"fn":"findWordForward","args":["https://example.com/a?b=c&d=e#f",10]}
+{"fn":"findWordBackward","args":["https://example.com/a?b=c&d=e#f",11]}
+{"fn":"findWordForward","args":["https://example.com/a?b=c&d=e#f",11]}
+{"fn":"findWordBackward","args":["https://example.com/a?b=c&d=e#f",12]}
+{"fn":"findWordForward","args":["https://example.com/a?b=c&d=e#f",12]}
+{"fn":"findWordBackward","args":["https://example.com/a?b=c&d=e#f",13]}
+{"fn":"findWordForward","args":["https://example.com/a?b=c&d=e#f",13]}
+{"fn":"findWordBackward","args":["https://example.com/a?b=c&d=e#f",14]}
+{"fn":"findWordForward","args":["https://example.com/a?b=c&d=e#f",14]}
+{"fn":"findWordBackward","args":["https://example.com/a?b=c&d=e#f",15]}
+{"fn":"findWordForward","args":["https://example.com/a?b=c&d=e#f",15]}
+{"fn":"findWordBackward","args":["https://example.com/a?b=c&d=e#f",16]}
+{"fn":"findWordForward","args":["https://example.com/a?b=c&d=e#f",16]}
+{"fn":"findWordBackward","args":["https://example.com/a?b=c&d=e#f",17]}
+{"fn":"findWordForward","args":["https://example.com/a?b=c&d=e#f",17]}
+{"fn":"findWordBackward","args":["https://example.com/a?b=c&d=e#f",18]}
+{"fn":"findWordForward","args":["https://example.com/a?b=c&d=e#f",18]}
+{"fn":"findWordBackward","args":["https://example.com/a?b=c&d=e#f",19]}
+{"fn":"findWordForward","args":["https://example.com/a?b=c&d=e#f",19]}
+{"fn":"findWordBackward","args":["https://example.com/a?b=c&d=e#f",20]}
+{"fn":"findWordForward","args":["https://example.com/a?b=c&d=e#f",20]}
+{"fn":"findWordBackward","args":["https://example.com/a?b=c&d=e#f",21]}
+{"fn":"findWordForward","args":["https://example.com/a?b=c&d=e#f",21]}
+{"fn":"findWordBackward","args":["https://example.com/a?b=c&d=e#f",22]}
+{"fn":"findWordForward","args":["https://example.com/a?b=c&d=e#f",22]}
+{"fn":"findWordBackward","args":["https://example.com/a?b=c&d=e#f",23]}
+{"fn":"findWordForward","args":["https://example.com/a?b=c&d=e#f",23]}
+{"fn":"findWordBackward","args":["https://example.com/a?b=c&d=e#f",24]}
+{"fn":"findWordForward","args":["https://example.com/a?b=c&d=e#f",24]}
+{"fn":"findWordBackward","args":["https://example.com/a?b=c&d=e#f",25]}
+{"fn":"findWordForward","args":["https://example.com/a?b=c&d=e#f",25]}
+{"fn":"findWordBackward","args":["https://example.com/a?b=c&d=e#f",26]}
+{"fn":"findWordForward","args":["https://example.com/a?b=c&d=e#f",26]}
+{"fn":"findWordBackward","args":["https://example.com/a?b=c&d=e#f",27]}
+{"fn":"findWordForward","args":["https://example.com/a?b=c&d=e#f",27]}
+{"fn":"findWordBackward","args":["https://example.com/a?b=c&d=e#f",28]}
+{"fn":"findWordForward","args":["https://example.com/a?b=c&d=e#f",28]}
+{"fn":"findWordBackward","args":["https://example.com/a?b=c&d=e#f",29]}
+{"fn":"findWordForward","args":["https://example.com/a?b=c&d=e#f",29]}
+{"fn":"findWordBackward","args":["https://example.com/a?b=c&d=e#f",30]}
+{"fn":"findWordForward","args":["https://example.com/a?b=c&d=e#f",30]}
+{"fn":"findWordBackward","args":["https://example.com/a?b=c&d=e#f",31]}
+{"fn":"findWordForward","args":["https://example.com/a?b=c&d=e#f",31]}
+{"fn":"findWordBackward","args":["https://example.com/a?b=c&d=e#f",32]}
+{"fn":"findWordForward","args":["https://example.com/a?b=c&d=e#f",32]}
+{"fn":"findWordForward","args":["https://example.com/a?b=c&d=e#f",-34]}
+{"fn":"findWordBackward","args":["don't stop, won't stop!",-1]}
+{"fn":"findWordForward","args":["don't stop, won't stop!",-1]}
+{"fn":"findWordBackward","args":["don't stop, won't stop!",0]}
+{"fn":"findWordForward","args":["don't stop, won't stop!",0]}
+{"fn":"findWordBackward","args":["don't stop, won't stop!",1]}
+{"fn":"findWordForward","args":["don't stop, won't stop!",1]}
+{"fn":"findWordBackward","args":["don't stop, won't stop!",2]}
+{"fn":"findWordForward","args":["don't stop, won't stop!",2]}
+{"fn":"findWordBackward","args":["don't stop, won't stop!",3]}
+{"fn":"findWordForward","args":["don't stop, won't stop!",3]}
+{"fn":"findWordBackward","args":["don't stop, won't stop!",4]}
+{"fn":"findWordForward","args":["don't stop, won't stop!",4]}
+{"fn":"findWordBackward","args":["don't stop, won't stop!",5]}
+{"fn":"findWordForward","args":["don't stop, won't stop!",5]}
+{"fn":"findWordBackward","args":["don't stop, won't stop!",6]}
+{"fn":"findWordForward","args":["don't stop, won't stop!",6]}
+{"fn":"findWordBackward","args":["don't stop, won't stop!",7]}
+{"fn":"findWordForward","args":["don't stop, won't stop!",7]}
+{"fn":"findWordBackward","args":["don't stop, won't stop!",8]}
+{"fn":"findWordForward","args":["don't stop, won't stop!",8]}
+{"fn":"findWordBackward","args":["don't stop, won't stop!",9]}
+{"fn":"findWordForward","args":["don't stop, won't stop!",9]}
+{"fn":"findWordBackward","args":["don't stop, won't stop!",10]}
+{"fn":"findWordForward","args":["don't stop, won't stop!",10]}
+{"fn":"findWordBackward","args":["don't stop, won't stop!",11]}
+{"fn":"findWordForward","args":["don't stop, won't stop!",11]}
+{"fn":"findWordBackward","args":["don't stop, won't stop!",12]}
+{"fn":"findWordForward","args":["don't stop, won't stop!",12]}
+{"fn":"findWordBackward","args":["don't stop, won't stop!",13]}
+{"fn":"findWordForward","args":["don't stop, won't stop!",13]}
+{"fn":"findWordBackward","args":["don't stop, won't stop!",14]}
+{"fn":"findWordForward","args":["don't stop, won't stop!",14]}
+{"fn":"findWordBackward","args":["don't stop, won't stop!",15]}
+{"fn":"findWordForward","args":["don't stop, won't stop!",15]}
+{"fn":"findWordBackward","args":["don't stop, won't stop!",16]}
+{"fn":"findWordForward","args":["don't stop, won't stop!",16]}
+{"fn":"findWordBackward","args":["don't stop, won't stop!",17]}
+{"fn":"findWordForward","args":["don't stop, won't stop!",17]}
+{"fn":"findWordBackward","args":["don't stop, won't stop!",18]}
+{"fn":"findWordForward","args":["don't stop, won't stop!",18]}
+{"fn":"findWordBackward","args":["don't stop, won't stop!",19]}
+{"fn":"findWordForward","args":["don't stop, won't stop!",19]}
+{"fn":"findWordBackward","args":["don't stop, won't stop!",20]}
+{"fn":"findWordForward","args":["don't stop, won't stop!",20]}
+{"fn":"findWordBackward","args":["don't stop, won't stop!",21]}
+{"fn":"findWordForward","args":["don't stop, won't stop!",21]}
+{"fn":"findWordBackward","args":["don't stop, won't stop!",22]}
+{"fn":"findWordForward","args":["don't stop, won't stop!",22]}
+{"fn":"findWordBackward","args":["don't stop, won't stop!",23]}
+{"fn":"findWordForward","args":["don't stop, won't stop!",23]}
+{"fn":"findWordBackward","args":["don't stop, won't stop!",24]}
+{"fn":"findWordForward","args":["don't stop, won't stop!",24]}
+{"fn":"findWordForward","args":["don't stop, won't stop!",-26]}
+{"fn":"findWordBackward","args":["3.14 1,000 1e-9 0x1F",-1]}
+{"fn":"findWordForward","args":["3.14 1,000 1e-9 0x1F",-1]}
+{"fn":"findWordBackward","args":["3.14 1,000 1e-9 0x1F",0]}
+{"fn":"findWordForward","args":["3.14 1,000 1e-9 0x1F",0]}
+{"fn":"findWordBackward","args":["3.14 1,000 1e-9 0x1F",1]}
+{"fn":"findWordForward","args":["3.14 1,000 1e-9 0x1F",1]}
+{"fn":"findWordBackward","args":["3.14 1,000 1e-9 0x1F",2]}
+{"fn":"findWordForward","args":["3.14 1,000 1e-9 0x1F",2]}
+{"fn":"findWordBackward","args":["3.14 1,000 1e-9 0x1F",3]}
+{"fn":"findWordForward","args":["3.14 1,000 1e-9 0x1F",3]}
+{"fn":"findWordBackward","args":["3.14 1,000 1e-9 0x1F",4]}
+{"fn":"findWordForward","args":["3.14 1,000 1e-9 0x1F",4]}
+{"fn":"findWordBackward","args":["3.14 1,000 1e-9 0x1F",5]}
+{"fn":"findWordForward","args":["3.14 1,000 1e-9 0x1F",5]}
+{"fn":"findWordBackward","args":["3.14 1,000 1e-9 0x1F",6]}
+{"fn":"findWordForward","args":["3.14 1,000 1e-9 0x1F",6]}
+{"fn":"findWordBackward","args":["3.14 1,000 1e-9 0x1F",7]}
+{"fn":"findWordForward","args":["3.14 1,000 1e-9 0x1F",7]}
+{"fn":"findWordBackward","args":["3.14 1,000 1e-9 0x1F",8]}
+{"fn":"findWordForward","args":["3.14 1,000 1e-9 0x1F",8]}
+{"fn":"findWordBackward","args":["3.14 1,000 1e-9 0x1F",9]}
+{"fn":"findWordForward","args":["3.14 1,000 1e-9 0x1F",9]}
+{"fn":"findWordBackward","args":["3.14 1,000 1e-9 0x1F",10]}
+{"fn":"findWordForward","args":["3.14 1,000 1e-9 0x1F",10]}
+{"fn":"findWordBackward","args":["3.14 1,000 1e-9 0x1F",11]}
+{"fn":"findWordForward","args":["3.14 1,000 1e-9 0x1F",11]}
+{"fn":"findWordBackward","args":["3.14 1,000 1e-9 0x1F",12]}
+{"fn":"findWordForward","args":["3.14 1,000 1e-9 0x1F",12]}
+{"fn":"findWordBackward","args":["3.14 1,000 1e-9 0x1F",13]}
+{"fn":"findWordForward","args":["3.14 1,000 1e-9 0x1F",13]}
+{"fn":"findWordBackward","args":["3.14 1,000 1e-9 0x1F",14]}
+{"fn":"findWordForward","args":["3.14 1,000 1e-9 0x1F",14]}
+{"fn":"findWordBackward","args":["3.14 1,000 1e-9 0x1F",15]}
+{"fn":"findWordForward","args":["3.14 1,000 1e-9 0x1F",15]}
+{"fn":"findWordBackward","args":["3.14 1,000 1e-9 0x1F",16]}
+{"fn":"findWordForward","args":["3.14 1,000 1e-9 0x1F",16]}
+{"fn":"findWordBackward","args":["3.14 1,000 1e-9 0x1F",17]}
+{"fn":"findWordForward","args":["3.14 1,000 1e-9 0x1F",17]}
+{"fn":"findWordBackward","args":["3.14 1,000 1e-9 0x1F",18]}
+{"fn":"findWordForward","args":["3.14 1,000 1e-9 0x1F",18]}
+{"fn":"findWordBackward","args":["3.14 1,000 1e-9 0x1F",19]}
+{"fn":"findWordForward","args":["3.14 1,000 1e-9 0x1F",19]}
+{"fn":"findWordBackward","args":["3.14 1,000 1e-9 0x1F",20]}
+{"fn":"findWordForward","args":["3.14 1,000 1e-9 0x1F",20]}
+{"fn":"findWordBackward","args":["3.14 1,000 1e-9 0x1F",21]}
+{"fn":"findWordForward","args":["3.14 1,000 1e-9 0x1F",21]}
+{"fn":"findWordBackward","args":["3.14 1,000 1e-9 0x1F",10.5]}
+{"fn":"findWordForward","args":["3.14 1,000 1e-9 0x1F",10.5]}
+{"fn":"findWordForward","args":["3.14 1,000 1e-9 0x1F",-23]}
+{"fn":"findWordBackward","args":["snake_case camelCase kebab-case",-1]}
+{"fn":"findWordForward","args":["snake_case camelCase kebab-case",-1]}
+{"fn":"findWordBackward","args":["snake_case camelCase kebab-case",0]}
+{"fn":"findWordForward","args":["snake_case camelCase kebab-case",0]}
+{"fn":"findWordBackward","args":["snake_case camelCase kebab-case",1]}
+{"fn":"findWordForward","args":["snake_case camelCase kebab-case",1]}
+{"fn":"findWordBackward","args":["snake_case camelCase kebab-case",2]}
+{"fn":"findWordForward","args":["snake_case camelCase kebab-case",2]}
+{"fn":"findWordBackward","args":["snake_case camelCase kebab-case",3]}
+{"fn":"findWordForward","args":["snake_case camelCase kebab-case",3]}
+{"fn":"findWordBackward","args":["snake_case camelCase kebab-case",4]}
+{"fn":"findWordForward","args":["snake_case camelCase kebab-case",4]}
+{"fn":"findWordBackward","args":["snake_case camelCase kebab-case",5]}
+{"fn":"findWordForward","args":["snake_case camelCase kebab-case",5]}
+{"fn":"findWordBackward","args":["snake_case camelCase kebab-case",6]}
+{"fn":"findWordForward","args":["snake_case camelCase kebab-case",6]}
+{"fn":"findWordBackward","args":["snake_case camelCase kebab-case",7]}
+{"fn":"findWordForward","args":["snake_case camelCase kebab-case",7]}
+{"fn":"findWordBackward","args":["snake_case camelCase kebab-case",8]}
+{"fn":"findWordForward","args":["snake_case camelCase kebab-case",8]}
+{"fn":"findWordBackward","args":["snake_case camelCase kebab-case",9]}
+{"fn":"findWordForward","args":["snake_case camelCase kebab-case",9]}
+{"fn":"findWordBackward","args":["snake_case camelCase kebab-case",10]}
+{"fn":"findWordForward","args":["snake_case camelCase kebab-case",10]}
+{"fn":"findWordBackward","args":["snake_case camelCase kebab-case",11]}
+{"fn":"findWordForward","args":["snake_case camelCase kebab-case",11]}
+{"fn":"findWordBackward","args":["snake_case camelCase kebab-case",12]}
+{"fn":"findWordForward","args":["snake_case camelCase kebab-case",12]}
+{"fn":"findWordBackward","args":["snake_case camelCase kebab-case",13]}
+{"fn":"findWordForward","args":["snake_case camelCase kebab-case",13]}
+{"fn":"findWordBackward","args":["snake_case camelCase kebab-case",14]}
+{"fn":"findWordForward","args":["snake_case camelCase kebab-case",14]}
+{"fn":"findWordBackward","args":["snake_case camelCase kebab-case",15]}
+{"fn":"findWordForward","args":["snake_case camelCase kebab-case",15]}
+{"fn":"findWordBackward","args":["snake_case camelCase kebab-case",16]}
+{"fn":"findWordForward","args":["snake_case camelCase kebab-case",16]}
+{"fn":"findWordBackward","args":["snake_case camelCase kebab-case",17]}
+{"fn":"findWordForward","args":["snake_case camelCase kebab-case",17]}
+{"fn":"findWordBackward","args":["snake_case camelCase kebab-case",18]}
+{"fn":"findWordForward","args":["snake_case camelCase kebab-case",18]}
+{"fn":"findWordBackward","args":["snake_case camelCase kebab-case",19]}
+{"fn":"findWordForward","args":["snake_case camelCase kebab-case",19]}
+{"fn":"findWordBackward","args":["snake_case camelCase kebab-case",20]}
+{"fn":"findWordForward","args":["snake_case camelCase kebab-case",20]}
+{"fn":"findWordBackward","args":["snake_case camelCase kebab-case",21]}
+{"fn":"findWordForward","args":["snake_case camelCase kebab-case",21]}
+{"fn":"findWordBackward","args":["snake_case camelCase kebab-case",22]}
+{"fn":"findWordForward","args":["snake_case camelCase kebab-case",22]}
+{"fn":"findWordBackward","args":["snake_case camelCase kebab-case",23]}
+{"fn":"findWordForward","args":["snake_case camelCase kebab-case",23]}
+{"fn":"findWordBackward","args":["snake_case camelCase kebab-case",24]}
+{"fn":"findWordForward","args":["snake_case camelCase kebab-case",24]}
+{"fn":"findWordBackward","args":["snake_case camelCase kebab-case",25]}
+{"fn":"findWordForward","args":["snake_case camelCase kebab-case",25]}
+{"fn":"findWordBackward","args":["snake_case camelCase kebab-case",26]}
+{"fn":"findWordForward","args":["snake_case camelCase kebab-case",26]}
+{"fn":"findWordBackward","args":["snake_case camelCase kebab-case",27]}
+{"fn":"findWordForward","args":["snake_case camelCase kebab-case",27]}
+{"fn":"findWordBackward","args":["snake_case camelCase kebab-case",28]}
+{"fn":"findWordForward","args":["snake_case camelCase kebab-case",28]}
+{"fn":"findWordBackward","args":["snake_case camelCase kebab-case",29]}
+{"fn":"findWordForward","args":["snake_case camelCase kebab-case",29]}
+{"fn":"findWordBackward","args":["snake_case camelCase kebab-case",30]}
+{"fn":"findWordForward","args":["snake_case camelCase kebab-case",30]}
+{"fn":"findWordBackward","args":["snake_case camelCase kebab-case",31]}
+{"fn":"findWordForward","args":["snake_case camelCase kebab-case",31]}
+{"fn":"findWordBackward","args":["snake_case camelCase kebab-case",32]}
+{"fn":"findWordForward","args":["snake_case camelCase kebab-case",32]}
+{"fn":"findWordForward","args":["snake_case camelCase kebab-case",-34]}
+{"fn":"findWordBackward","args":["a\tb\t\tc",-1]}
+{"fn":"findWordForward","args":["a\tb\t\tc",-1]}
+{"fn":"findWordBackward","args":["a\tb\t\tc",0]}
+{"fn":"findWordForward","args":["a\tb\t\tc",0]}
+{"fn":"findWordBackward","args":["a\tb\t\tc",1]}
+{"fn":"findWordForward","args":["a\tb\t\tc",1]}
+{"fn":"findWordBackward","args":["a\tb\t\tc",2]}
+{"fn":"findWordForward","args":["a\tb\t\tc",2]}
+{"fn":"findWordBackward","args":["a\tb\t\tc",3]}
+{"fn":"findWordForward","args":["a\tb\t\tc",3]}
+{"fn":"findWordBackward","args":["a\tb\t\tc",4]}
+{"fn":"findWordForward","args":["a\tb\t\tc",4]}
+{"fn":"findWordBackward","args":["a\tb\t\tc",5]}
+{"fn":"findWordForward","args":["a\tb\t\tc",5]}
+{"fn":"findWordBackward","args":["a\tb\t\tc",6]}
+{"fn":"findWordForward","args":["a\tb\t\tc",6]}
+{"fn":"findWordBackward","args":["a\tb\t\tc",7]}
+{"fn":"findWordForward","args":["a\tb\t\tc",7]}
+{"fn":"findWordBackward","args":["a\tb\t\tc",3.5]}
+{"fn":"findWordForward","args":["a\tb\t\tc",3.5]}
+{"fn":"findWordForward","args":["a\tb\t\tc",-9]}
+{"fn":"findWordBackward","args":["line1\nline2\r\nline3",-1]}
+{"fn":"findWordForward","args":["line1\nline2\r\nline3",-1]}
+{"fn":"findWordBackward","args":["line1\nline2\r\nline3",0]}
+{"fn":"findWordForward","args":["line1\nline2\r\nline3",0]}
+{"fn":"findWordBackward","args":["line1\nline2\r\nline3",1]}
+{"fn":"findWordForward","args":["line1\nline2\r\nline3",1]}
+{"fn":"findWordBackward","args":["line1\nline2\r\nline3",2]}
+{"fn":"findWordForward","args":["line1\nline2\r\nline3",2]}
+{"fn":"findWordBackward","args":["line1\nline2\r\nline3",3]}
+{"fn":"findWordForward","args":["line1\nline2\r\nline3",3]}
+{"fn":"findWordBackward","args":["line1\nline2\r\nline3",4]}
+{"fn":"findWordForward","args":["line1\nline2\r\nline3",4]}
+{"fn":"findWordBackward","args":["line1\nline2\r\nline3",5]}
+{"fn":"findWordForward","args":["line1\nline2\r\nline3",5]}
+{"fn":"findWordBackward","args":["line1\nline2\r\nline3",6]}
+{"fn":"findWordForward","args":["line1\nline2\r\nline3",6]}
+{"fn":"findWordBackward","args":["line1\nline2\r\nline3",7]}
+{"fn":"findWordForward","args":["line1\nline2\r\nline3",7]}
+{"fn":"findWordBackward","args":["line1\nline2\r\nline3",8]}
+{"fn":"findWordForward","args":["line1\nline2\r\nline3",8]}
+{"fn":"findWordBackward","args":["line1\nline2\r\nline3",9]}
+{"fn":"findWordForward","args":["line1\nline2\r\nline3",9]}
+{"fn":"findWordBackward","args":["line1\nline2\r\nline3",10]}
+{"fn":"findWordForward","args":["line1\nline2\r\nline3",10]}
+{"fn":"findWordBackward","args":["line1\nline2\r\nline3",11]}
+{"fn":"findWordForward","args":["line1\nline2\r\nline3",11]}
+{"fn":"findWordBackward","args":["line1\nline2\r\nline3",12]}
+{"fn":"findWordForward","args":["line1\nline2\r\nline3",12]}
+{"fn":"findWordBackward","args":["line1\nline2\r\nline3",13]}
+{"fn":"findWordForward","args":["line1\nline2\r\nline3",13]}
+{"fn":"findWordBackward","args":["line1\nline2\r\nline3",14]}
+{"fn":"findWordForward","args":["line1\nline2\r\nline3",14]}
+{"fn":"findWordBackward","args":["line1\nline2\r\nline3",15]}
+{"fn":"findWordForward","args":["line1\nline2\r\nline3",15]}
+{"fn":"findWordBackward","args":["line1\nline2\r\nline3",16]}
+{"fn":"findWordForward","args":["line1\nline2\r\nline3",16]}
+{"fn":"findWordBackward","args":["line1\nline2\r\nline3",17]}
+{"fn":"findWordForward","args":["line1\nline2\r\nline3",17]}
+{"fn":"findWordBackward","args":["line1\nline2\r\nline3",18]}
+{"fn":"findWordForward","args":["line1\nline2\r\nline3",18]}
+{"fn":"findWordBackward","args":["line1\nline2\r\nline3",19]}
+{"fn":"findWordForward","args":["line1\nline2\r\nline3",19]}
+{"fn":"findWordBackward","args":["line1\nline2\r\nline3",9.5]}
+{"fn":"findWordForward","args":["line1\nline2\r\nline3",9.5]}
+{"fn":"findWordForward","args":["line1\nline2\r\nline3",-21]}
+{"fn":"findWordBackward","args":["x = (a + b) * c; // done",-1]}
+{"fn":"findWordForward","args":["x = (a + b) * c; // done",-1]}
+{"fn":"findWordBackward","args":["x = (a + b) * c; // done",0]}
+{"fn":"findWordForward","args":["x = (a + b) * c; // done",0]}
+{"fn":"findWordBackward","args":["x = (a + b) * c; // done",1]}
+{"fn":"findWordForward","args":["x = (a + b) * c; // done",1]}
+{"fn":"findWordBackward","args":["x = (a + b) * c; // done",2]}
+{"fn":"findWordForward","args":["x = (a + b) * c; // done",2]}
+{"fn":"findWordBackward","args":["x = (a + b) * c; // done",3]}
+{"fn":"findWordForward","args":["x = (a + b) * c; // done",3]}
+{"fn":"findWordBackward","args":["x = (a + b) * c; // done",4]}
+{"fn":"findWordForward","args":["x = (a + b) * c; // done",4]}
+{"fn":"findWordBackward","args":["x = (a + b) * c; // done",5]}
+{"fn":"findWordForward","args":["x = (a + b) * c; // done",5]}
+{"fn":"findWordBackward","args":["x = (a + b) * c; // done",6]}
+{"fn":"findWordForward","args":["x = (a + b) * c; // done",6]}
+{"fn":"findWordBackward","args":["x = (a + b) * c; // done",7]}
+{"fn":"findWordForward","args":["x = (a + b) * c; // done",7]}
+{"fn":"findWordBackward","args":["x = (a + b) * c; // done",8]}
+{"fn":"findWordForward","args":["x = (a + b) * c; // done",8]}
+{"fn":"findWordBackward","args":["x = (a + b) * c; // done",9]}
+{"fn":"findWordForward","args":["x = (a + b) * c; // done",9]}
+{"fn":"findWordBackward","args":["x = (a + b) * c; // done",10]}
+{"fn":"findWordForward","args":["x = (a + b) * c; // done",10]}
+{"fn":"findWordBackward","args":["x = (a + b) * c; // done",11]}
+{"fn":"findWordForward","args":["x = (a + b) * c; // done",11]}
+{"fn":"findWordBackward","args":["x = (a + b) * c; // done",12]}
+{"fn":"findWordForward","args":["x = (a + b) * c; // done",12]}
+{"fn":"findWordBackward","args":["x = (a + b) * c; // done",13]}
+{"fn":"findWordForward","args":["x = (a + b) * c; // done",13]}
+{"fn":"findWordBackward","args":["x = (a + b) * c; // done",14]}
+{"fn":"findWordForward","args":["x = (a + b) * c; // done",14]}
+{"fn":"findWordBackward","args":["x = (a + b) * c; // done",15]}
+{"fn":"findWordForward","args":["x = (a + b) * c; // done",15]}
+{"fn":"findWordBackward","args":["x = (a + b) * c; // done",16]}
+{"fn":"findWordForward","args":["x = (a + b) * c; // done",16]}
+{"fn":"findWordBackward","args":["x = (a + b) * c; // done",17]}
+{"fn":"findWordForward","args":["x = (a + b) * c; // done",17]}
+{"fn":"findWordBackward","args":["x = (a + b) * c; // done",18]}
+{"fn":"findWordForward","args":["x = (a + b) * c; // done",18]}
+{"fn":"findWordBackward","args":["x = (a + b) * c; // done",19]}
+{"fn":"findWordForward","args":["x = (a + b) * c; // done",19]}
+{"fn":"findWordBackward","args":["x = (a + b) * c; // done",20]}
+{"fn":"findWordForward","args":["x = (a + b) * c; // done",20]}
+{"fn":"findWordBackward","args":["x = (a + b) * c; // done",21]}
+{"fn":"findWordForward","args":["x = (a + b) * c; // done",21]}
+{"fn":"findWordBackward","args":["x = (a + b) * c; // done",22]}
+{"fn":"findWordForward","args":["x = (a + b) * c; // done",22]}
+{"fn":"findWordBackward","args":["x = (a + b) * c; // done",23]}
+{"fn":"findWordForward","args":["x = (a + b) * c; // done",23]}
+{"fn":"findWordBackward","args":["x = (a + b) * c; // done",24]}
+{"fn":"findWordForward","args":["x = (a + b) * c; // done",24]}
+{"fn":"findWordBackward","args":["x = (a + b) * c; // done",25]}
+{"fn":"findWordForward","args":["x = (a + b) * c; // done",25]}
+{"fn":"findWordBackward","args":["x = (a + b) * c; // done",12.5]}
+{"fn":"findWordForward","args":["x = (a + b) * c; // done",12.5]}
+{"fn":"findWordForward","args":["x = (a + b) * c; // done",-27]}
+{"fn":"findWordBackward","args":["\"quoted\" 'single' `back`",-1]}
+{"fn":"findWordForward","args":["\"quoted\" 'single' `back`",-1]}
+{"fn":"findWordBackward","args":["\"quoted\" 'single' `back`",0]}
+{"fn":"findWordForward","args":["\"quoted\" 'single' `back`",0]}
+{"fn":"findWordBackward","args":["\"quoted\" 'single' `back`",1]}
+{"fn":"findWordForward","args":["\"quoted\" 'single' `back`",1]}
+{"fn":"findWordBackward","args":["\"quoted\" 'single' `back`",2]}
+{"fn":"findWordForward","args":["\"quoted\" 'single' `back`",2]}
+{"fn":"findWordBackward","args":["\"quoted\" 'single' `back`",3]}
+{"fn":"findWordForward","args":["\"quoted\" 'single' `back`",3]}
+{"fn":"findWordBackward","args":["\"quoted\" 'single' `back`",4]}
+{"fn":"findWordForward","args":["\"quoted\" 'single' `back`",4]}
+{"fn":"findWordBackward","args":["\"quoted\" 'single' `back`",5]}
+{"fn":"findWordForward","args":["\"quoted\" 'single' `back`",5]}
+{"fn":"findWordBackward","args":["\"quoted\" 'single' `back`",6]}
+{"fn":"findWordForward","args":["\"quoted\" 'single' `back`",6]}
+{"fn":"findWordBackward","args":["\"quoted\" 'single' `back`",7]}
+{"fn":"findWordForward","args":["\"quoted\" 'single' `back`",7]}
+{"fn":"findWordBackward","args":["\"quoted\" 'single' `back`",8]}
+{"fn":"findWordForward","args":["\"quoted\" 'single' `back`",8]}
+{"fn":"findWordBackward","args":["\"quoted\" 'single' `back`",9]}
+{"fn":"findWordForward","args":["\"quoted\" 'single' `back`",9]}
+{"fn":"findWordBackward","args":["\"quoted\" 'single' `back`",10]}
+{"fn":"findWordForward","args":["\"quoted\" 'single' `back`",10]}
+{"fn":"findWordBackward","args":["\"quoted\" 'single' `back`",11]}
+{"fn":"findWordForward","args":["\"quoted\" 'single' `back`",11]}
+{"fn":"findWordBackward","args":["\"quoted\" 'single' `back`",12]}
+{"fn":"findWordForward","args":["\"quoted\" 'single' `back`",12]}
+{"fn":"findWordBackward","args":["\"quoted\" 'single' `back`",13]}
+{"fn":"findWordForward","args":["\"quoted\" 'single' `back`",13]}
+{"fn":"findWordBackward","args":["\"quoted\" 'single' `back`",14]}
+{"fn":"findWordForward","args":["\"quoted\" 'single' `back`",14]}
+{"fn":"findWordBackward","args":["\"quoted\" 'single' `back`",15]}
+{"fn":"findWordForward","args":["\"quoted\" 'single' `back`",15]}
+{"fn":"findWordBackward","args":["\"quoted\" 'single' `back`",16]}
+{"fn":"findWordForward","args":["\"quoted\" 'single' `back`",16]}
+{"fn":"findWordBackward","args":["\"quoted\" 'single' `back`",17]}
+{"fn":"findWordForward","args":["\"quoted\" 'single' `back`",17]}
+{"fn":"findWordBackward","args":["\"quoted\" 'single' `back`",18]}
+{"fn":"findWordForward","args":["\"quoted\" 'single' `back`",18]}
+{"fn":"findWordBackward","args":["\"quoted\" 'single' `back`",19]}
+{"fn":"findWordForward","args":["\"quoted\" 'single' `back`",19]}
+{"fn":"findWordBackward","args":["\"quoted\" 'single' `back`",20]}
+{"fn":"findWordForward","args":["\"quoted\" 'single' `back`",20]}
+{"fn":"findWordBackward","args":["\"quoted\" 'single' `back`",21]}
+{"fn":"findWordForward","args":["\"quoted\" 'single' `back`",21]}
+{"fn":"findWordBackward","args":["\"quoted\" 'single' `back`",22]}
+{"fn":"findWordForward","args":["\"quoted\" 'single' `back`",22]}
+{"fn":"findWordBackward","args":["\"quoted\" 'single' `back`",23]}
+{"fn":"findWordForward","args":["\"quoted\" 'single' `back`",23]}
+{"fn":"findWordBackward","args":["\"quoted\" 'single' `back`",24]}
+{"fn":"findWordForward","args":["\"quoted\" 'single' `back`",24]}
+{"fn":"findWordBackward","args":["\"quoted\" 'single' `back`",25]}
+{"fn":"findWordForward","args":["\"quoted\" 'single' `back`",25]}
+{"fn":"findWordBackward","args":["\"quoted\" 'single' `back`",12.5]}
+{"fn":"findWordForward","args":["\"quoted\" 'single' `back`",12.5]}
+{"fn":"findWordForward","args":["\"quoted\" 'single' `back`",-27]}
+{"fn":"findWordBackward","args":["日本語のテキストを編集する",-1]}
+{"fn":"findWordForward","args":["日本語のテキストを編集する",-1]}
+{"fn":"findWordBackward","args":["日本語のテキストを編集する",0]}
+{"fn":"findWordForward","args":["日本語のテキストを編集する",0]}
+{"fn":"findWordBackward","args":["日本語のテキストを編集する",1]}
+{"fn":"findWordForward","args":["日本語のテキストを編集する",1]}
+{"fn":"findWordBackward","args":["日本語のテキストを編集する",2]}
+{"fn":"findWordForward","args":["日本語のテキストを編集する",2]}
+{"fn":"findWordBackward","args":["日本語のテキストを編集する",3]}
+{"fn":"findWordForward","args":["日本語のテキストを編集する",3]}
+{"fn":"findWordBackward","args":["日本語のテキストを編集する",4]}
+{"fn":"findWordForward","args":["日本語のテキストを編集する",4]}
+{"fn":"findWordBackward","args":["日本語のテキストを編集する",5]}
+{"fn":"findWordForward","args":["日本語のテキストを編集する",5]}
+{"fn":"findWordBackward","args":["日本語のテキストを編集する",6]}
+{"fn":"findWordForward","args":["日本語のテキストを編集する",6]}
+{"fn":"findWordBackward","args":["日本語のテキストを編集する",7]}
+{"fn":"findWordForward","args":["日本語のテキストを編集する",7]}
+{"fn":"findWordBackward","args":["日本語のテキストを編集する",8]}
+{"fn":"findWordForward","args":["日本語のテキストを編集する",8]}
+{"fn":"findWordBackward","args":["日本語のテキストを編集する",9]}
+{"fn":"findWordForward","args":["日本語のテキストを編集する",9]}
+{"fn":"findWordBackward","args":["日本語のテキストを編集する",10]}
+{"fn":"findWordForward","args":["日本語のテキストを編集する",10]}
+{"fn":"findWordBackward","args":["日本語のテキストを編集する",11]}
+{"fn":"findWordForward","args":["日本語のテキストを編集する",11]}
+{"fn":"findWordBackward","args":["日本語のテキストを編集する",12]}
+{"fn":"findWordForward","args":["日本語のテキストを編集する",12]}
+{"fn":"findWordBackward","args":["日本語のテキストを編集する",13]}
+{"fn":"findWordForward","args":["日本語のテキストを編集する",13]}
+{"fn":"findWordBackward","args":["日本語のテキストを編集する",14]}
+{"fn":"findWordForward","args":["日本語のテキストを編集する",14]}
+{"fn":"findWordForward","args":["日本語のテキストを編集する",-16]}
+{"fn":"findWordBackward","args":["カタカナとひらがな",-1]}
+{"fn":"findWordForward","args":["カタカナとひらがな",-1]}
+{"fn":"findWordBackward","args":["カタカナとひらがな",0]}
+{"fn":"findWordForward","args":["カタカナとひらがな",0]}
+{"fn":"findWordBackward","args":["カタカナとひらがな",1]}
+{"fn":"findWordForward","args":["カタカナとひらがな",1]}
+{"fn":"findWordBackward","args":["カタカナとひらがな",2]}
+{"fn":"findWordForward","args":["カタカナとひらがな",2]}
+{"fn":"findWordBackward","args":["カタカナとひらがな",3]}
+{"fn":"findWordForward","args":["カタカナとひらがな",3]}
+{"fn":"findWordBackward","args":["カタカナとひらがな",4]}
+{"fn":"findWordForward","args":["カタカナとひらがな",4]}
+{"fn":"findWordBackward","args":["カタカナとひらがな",5]}
+{"fn":"findWordForward","args":["カタカナとひらがな",5]}
+{"fn":"findWordBackward","args":["カタカナとひらがな",6]}
+{"fn":"findWordForward","args":["カタカナとひらがな",6]}
+{"fn":"findWordBackward","args":["カタカナとひらがな",7]}
+{"fn":"findWordForward","args":["カタカナとひらがな",7]}
+{"fn":"findWordBackward","args":["カタカナとひらがな",8]}
+{"fn":"findWordForward","args":["カタカナとひらがな",8]}
+{"fn":"findWordBackward","args":["カタカナとひらがな",9]}
+{"fn":"findWordForward","args":["カタカナとひらがな",9]}
+{"fn":"findWordBackward","args":["カタカナとひらがな",10]}
+{"fn":"findWordForward","args":["カタカナとひらがな",10]}
+{"fn":"findWordForward","args":["カタカナとひらがな",-12]}
+{"fn":"findWordBackward","args":["한국어 텍스트 편집",-1]}
+{"fn":"findWordForward","args":["한국어 텍스트 편집",-1]}
+{"fn":"findWordBackward","args":["한국어 텍스트 편집",0]}
+{"fn":"findWordForward","args":["한국어 텍스트 편집",0]}
+{"fn":"findWordBackward","args":["한국어 텍스트 편집",1]}
+{"fn":"findWordForward","args":["한국어 텍스트 편집",1]}
+{"fn":"findWordBackward","args":["한국어 텍스트 편집",2]}
+{"fn":"findWordForward","args":["한국어 텍스트 편집",2]}
+{"fn":"findWordBackward","args":["한국어 텍스트 편집",3]}
+{"fn":"findWordForward","args":["한국어 텍스트 편집",3]}
+{"fn":"findWordBackward","args":["한국어 텍스트 편집",4]}
+{"fn":"findWordForward","args":["한국어 텍스트 편집",4]}
+{"fn":"findWordBackward","args":["한국어 텍스트 편집",5]}
+{"fn":"findWordForward","args":["한국어 텍스트 편집",5]}
+{"fn":"findWordBackward","args":["한국어 텍스트 편집",6]}
+{"fn":"findWordForward","args":["한국어 텍스트 편집",6]}
+{"fn":"findWordBackward","args":["한국어 텍스트 편집",7]}
+{"fn":"findWordForward","args":["한국어 텍스트 편집",7]}
+{"fn":"findWordBackward","args":["한국어 텍스트 편집",8]}
+{"fn":"findWordForward","args":["한국어 텍스트 편집",8]}
+{"fn":"findWordBackward","args":["한국어 텍스트 편집",9]}
+{"fn":"findWordForward","args":["한국어 텍스트 편집",9]}
+{"fn":"findWordBackward","args":["한국어 텍스트 편집",10]}
+{"fn":"findWordForward","args":["한국어 텍스트 편집",10]}
+{"fn":"findWordBackward","args":["한국어 텍스트 편집",11]}
+{"fn":"findWordForward","args":["한국어 텍스트 편집",11]}
+{"fn":"findWordBackward","args":["한국어 텍스트 편집",5.5]}
+{"fn":"findWordForward","args":["한국어 텍스트 편집",5.5]}
+{"fn":"findWordForward","args":["한국어 텍스트 편집",-13]}
+{"fn":"findWordBackward","args":["สวัสดีครับ ยินดีต้อนรับ",-1]}
+{"fn":"findWordForward","args":["สวัสดีครับ ยินดีต้อนรับ",-1]}
+{"fn":"findWordBackward","args":["สวัสดีครับ ยินดีต้อนรับ",0]}
+{"fn":"findWordForward","args":["สวัสดีครับ ยินดีต้อนรับ",0]}
+{"fn":"findWordBackward","args":["สวัสดีครับ ยินดีต้อนรับ",1]}
+{"fn":"findWordForward","args":["สวัสดีครับ ยินดีต้อนรับ",1]}
+{"fn":"findWordBackward","args":["สวัสดีครับ ยินดีต้อนรับ",2]}
+{"fn":"findWordForward","args":["สวัสดีครับ ยินดีต้อนรับ",2]}
+{"fn":"findWordBackward","args":["สวัสดีครับ ยินดีต้อนรับ",3]}
+{"fn":"findWordForward","args":["สวัสดีครับ ยินดีต้อนรับ",3]}
+{"fn":"findWordBackward","args":["สวัสดีครับ ยินดีต้อนรับ",4]}
+{"fn":"findWordForward","args":["สวัสดีครับ ยินดีต้อนรับ",4]}
+{"fn":"findWordBackward","args":["สวัสดีครับ ยินดีต้อนรับ",5]}
+{"fn":"findWordForward","args":["สวัสดีครับ ยินดีต้อนรับ",5]}
+{"fn":"findWordBackward","args":["สวัสดีครับ ยินดีต้อนรับ",6]}
+{"fn":"findWordForward","args":["สวัสดีครับ ยินดีต้อนรับ",6]}
+{"fn":"findWordBackward","args":["สวัสดีครับ ยินดีต้อนรับ",7]}
+{"fn":"findWordForward","args":["สวัสดีครับ ยินดีต้อนรับ",7]}
+{"fn":"findWordBackward","args":["สวัสดีครับ ยินดีต้อนรับ",8]}
+{"fn":"findWordForward","args":["สวัสดีครับ ยินดีต้อนรับ",8]}
+{"fn":"findWordBackward","args":["สวัสดีครับ ยินดีต้อนรับ",9]}
+{"fn":"findWordForward","args":["สวัสดีครับ ยินดีต้อนรับ",9]}
+{"fn":"findWordBackward","args":["สวัสดีครับ ยินดีต้อนรับ",10]}
+{"fn":"findWordForward","args":["สวัสดีครับ ยินดีต้อนรับ",10]}
+{"fn":"findWordBackward","args":["สวัสดีครับ ยินดีต้อนรับ",11]}
+{"fn":"findWordForward","args":["สวัสดีครับ ยินดีต้อนรับ",11]}
+{"fn":"findWordBackward","args":["สวัสดีครับ ยินดีต้อนรับ",12]}
+{"fn":"findWordForward","args":["สวัสดีครับ ยินดีต้อนรับ",12]}
+{"fn":"findWordBackward","args":["สวัสดีครับ ยินดีต้อนรับ",13]}
+{"fn":"findWordForward","args":["สวัสดีครับ ยินดีต้อนรับ",13]}
+{"fn":"findWordBackward","args":["สวัสดีครับ ยินดีต้อนรับ",14]}
+{"fn":"findWordForward","args":["สวัสดีครับ ยินดีต้อนรับ",14]}
+{"fn":"findWordBackward","args":["สวัสดีครับ ยินดีต้อนรับ",15]}
+{"fn":"findWordForward","args":["สวัสดีครับ ยินดีต้อนรับ",15]}
+{"fn":"findWordBackward","args":["สวัสดีครับ ยินดีต้อนรับ",16]}
+{"fn":"findWordForward","args":["สวัสดีครับ ยินดีต้อนรับ",16]}
+{"fn":"findWordBackward","args":["สวัสดีครับ ยินดีต้อนรับ",17]}
+{"fn":"findWordForward","args":["สวัสดีครับ ยินดีต้อนรับ",17]}
+{"fn":"findWordBackward","args":["สวัสดีครับ ยินดีต้อนรับ",18]}
+{"fn":"findWordForward","args":["สวัสดีครับ ยินดีต้อนรับ",18]}
+{"fn":"findWordBackward","args":["สวัสดีครับ ยินดีต้อนรับ",19]}
+{"fn":"findWordForward","args":["สวัสดีครับ ยินดีต้อนรับ",19]}
+{"fn":"findWordBackward","args":["สวัสดีครับ ยินดีต้อนรับ",20]}
+{"fn":"findWordForward","args":["สวัสดีครับ ยินดีต้อนรับ",20]}
+{"fn":"findWordBackward","args":["สวัสดีครับ ยินดีต้อนรับ",21]}
+{"fn":"findWordForward","args":["สวัสดีครับ ยินดีต้อนรับ",21]}
+{"fn":"findWordBackward","args":["สวัสดีครับ ยินดีต้อนรับ",22]}
+{"fn":"findWordForward","args":["สวัสดีครับ ยินดีต้อนรับ",22]}
+{"fn":"findWordBackward","args":["สวัสดีครับ ยินดีต้อนรับ",23]}
+{"fn":"findWordForward","args":["สวัสดีครับ ยินดีต้อนรับ",23]}
+{"fn":"findWordBackward","args":["สวัสดีครับ ยินดีต้อนรับ",24]}
+{"fn":"findWordForward","args":["สวัสดีครับ ยินดีต้อนรับ",24]}
+{"fn":"findWordForward","args":["สวัสดีครับ ยินดีต้อนรับ",-26]}
+{"fn":"findWordBackward","args":["مرحبا بالعالم",-1]}
+{"fn":"findWordForward","args":["مرحبا بالعالم",-1]}
+{"fn":"findWordBackward","args":["مرحبا بالعالم",0]}
+{"fn":"findWordForward","args":["مرحبا بالعالم",0]}
+{"fn":"findWordBackward","args":["مرحبا بالعالم",1]}
+{"fn":"findWordForward","args":["مرحبا بالعالم",1]}
+{"fn":"findWordBackward","args":["مرحبا بالعالم",2]}
+{"fn":"findWordForward","args":["مرحبا بالعالم",2]}
+{"fn":"findWordBackward","args":["مرحبا بالعالم",3]}
+{"fn":"findWordForward","args":["مرحبا بالعالم",3]}
+{"fn":"findWordBackward","args":["مرحبا بالعالم",4]}
+{"fn":"findWordForward","args":["مرحبا بالعالم",4]}
+{"fn":"findWordBackward","args":["مرحبا بالعالم",5]}
+{"fn":"findWordForward","args":["مرحبا بالعالم",5]}
+{"fn":"findWordBackward","args":["مرحبا بالعالم",6]}
+{"fn":"findWordForward","args":["مرحبا بالعالم",6]}
+{"fn":"findWordBackward","args":["مرحبا بالعالم",7]}
+{"fn":"findWordForward","args":["مرحبا بالعالم",7]}
+{"fn":"findWordBackward","args":["مرحبا بالعالم",8]}
+{"fn":"findWordForward","args":["مرحبا بالعالم",8]}
+{"fn":"findWordBackward","args":["مرحبا بالعالم",9]}
+{"fn":"findWordForward","args":["مرحبا بالعالم",9]}
+{"fn":"findWordBackward","args":["مرحبا بالعالم",10]}
+{"fn":"findWordForward","args":["مرحبا بالعالم",10]}
+{"fn":"findWordBackward","args":["مرحبا بالعالم",11]}
+{"fn":"findWordForward","args":["مرحبا بالعالم",11]}
+{"fn":"findWordBackward","args":["مرحبا بالعالم",12]}
+{"fn":"findWordForward","args":["مرحبا بالعالم",12]}
+{"fn":"findWordBackward","args":["مرحبا بالعالم",13]}
+{"fn":"findWordForward","args":["مرحبا بالعالم",13]}
+{"fn":"findWordBackward","args":["مرحبا بالعالم",14]}
+{"fn":"findWordForward","args":["مرحبا بالعالم",14]}
+{"fn":"findWordForward","args":["مرحبا بالعالم",-16]}
+{"fn":"findWordBackward","args":["a😀b 😀😀 c",-1]}
+{"fn":"findWordForward","args":["a😀b 😀😀 c",-1]}
+{"fn":"findWordBackward","args":["a😀b 😀😀 c",0]}
+{"fn":"findWordForward","args":["a😀b 😀😀 c",0]}
+{"fn":"findWordBackward","args":["a😀b 😀😀 c",1]}
+{"fn":"findWordForward","args":["a😀b 😀😀 c",1]}
+{"fn":"findWordBackward","args":["a😀b 😀😀 c",2]}
+{"fn":"findWordForward","args":["a😀b 😀😀 c",2]}
+{"fn":"findWordBackward","args":["a😀b 😀😀 c",3]}
+{"fn":"findWordForward","args":["a😀b 😀😀 c",3]}
+{"fn":"findWordBackward","args":["a😀b 😀😀 c",4]}
+{"fn":"findWordForward","args":["a😀b 😀😀 c",4]}
+{"fn":"findWordBackward","args":["a😀b 😀😀 c",5]}
+{"fn":"findWordForward","args":["a😀b 😀😀 c",5]}
+{"fn":"findWordBackward","args":["a😀b 😀😀 c",6]}
+{"fn":"findWordForward","args":["a😀b 😀😀 c",6]}
+{"fn":"findWordBackward","args":["a😀b 😀😀 c",7]}
+{"fn":"findWordForward","args":["a😀b 😀😀 c",7]}
+{"fn":"findWordBackward","args":["a😀b 😀😀 c",8]}
+{"fn":"findWordForward","args":["a😀b 😀😀 c",8]}
+{"fn":"findWordBackward","args":["a😀b 😀😀 c",9]}
+{"fn":"findWordForward","args":["a😀b 😀😀 c",9]}
+{"fn":"findWordBackward","args":["a😀b 😀😀 c",10]}
+{"fn":"findWordForward","args":["a😀b 😀😀 c",10]}
+{"fn":"findWordBackward","args":["a😀b 😀😀 c",11]}
+{"fn":"findWordForward","args":["a😀b 😀😀 c",11]}
+{"fn":"findWordBackward","args":["a😀b 😀😀 c",12]}
+{"fn":"findWordForward","args":["a😀b 😀😀 c",12]}
+{"fn":"findWordForward","args":["a😀b 😀😀 c",-14]}
+{"fn":"findWordBackward","args":["👨‍👩‍👧 family 👍🏽 ok",-1]}
+{"fn":"findWordForward","args":["👨‍👩‍👧 family 👍🏽 ok",-1]}
+{"fn":"findWordBackward","args":["👨‍👩‍👧 family 👍🏽 ok",0]}
+{"fn":"findWordForward","args":["👨‍👩‍👧 family 👍🏽 ok",0]}
+{"fn":"findWordBackward","args":["👨‍👩‍👧 family 👍🏽 ok",1]}
+{"fn":"findWordForward","args":["👨‍👩‍👧 family 👍🏽 ok",1]}
+{"fn":"findWordBackward","args":["👨‍👩‍👧 family 👍🏽 ok",2]}
+{"fn":"findWordForward","args":["👨‍👩‍👧 family 👍🏽 ok",2]}
+{"fn":"findWordBackward","args":["👨‍👩‍👧 family 👍🏽 ok",3]}
+{"fn":"findWordForward","args":["👨‍👩‍👧 family 👍🏽 ok",3]}
+{"fn":"findWordBackward","args":["👨‍👩‍👧 family 👍🏽 ok",4]}
+{"fn":"findWordForward","args":["👨‍👩‍👧 family 👍🏽 ok",4]}
+{"fn":"findWordBackward","args":["👨‍👩‍👧 family 👍🏽 ok",5]}
+{"fn":"findWordForward","args":["👨‍👩‍👧 family 👍🏽 ok",5]}
+{"fn":"findWordBackward","args":["👨‍👩‍👧 family 👍🏽 ok",6]}
+{"fn":"findWordForward","args":["👨‍👩‍👧 family 👍🏽 ok",6]}
+{"fn":"findWordBackward","args":["👨‍👩‍👧 family 👍🏽 ok",7]}
+{"fn":"findWordForward","args":["👨‍👩‍👧 family 👍🏽 ok",7]}
+{"fn":"findWordBackward","args":["👨‍👩‍👧 family 👍🏽 ok",8]}
+{"fn":"findWordForward","args":["👨‍👩‍👧 family 👍🏽 ok",8]}
+{"fn":"findWordBackward","args":["👨‍👩‍👧 family 👍🏽 ok",9]}
+{"fn":"findWordForward","args":["👨‍👩‍👧 family 👍🏽 ok",9]}
+{"fn":"findWordBackward","args":["👨‍👩‍👧 family 👍🏽 ok",10]}
+{"fn":"findWordForward","args":["👨‍👩‍👧 family 👍🏽 ok",10]}
+{"fn":"findWordBackward","args":["👨‍👩‍👧 family 👍🏽 ok",11]}
+{"fn":"findWordForward","args":["👨‍👩‍👧 family 👍🏽 ok",11]}
+{"fn":"findWordBackward","args":["👨‍👩‍👧 family 👍🏽 ok",12]}
+{"fn":"findWordForward","args":["👨‍👩‍👧 family 👍🏽 ok",12]}
+{"fn":"findWordBackward","args":["👨‍👩‍👧 family 👍🏽 ok",13]}
+{"fn":"findWordForward","args":["👨‍👩‍👧 family 👍🏽 ok",13]}
+{"fn":"findWordBackward","args":["👨‍👩‍👧 family 👍🏽 ok",14]}
+{"fn":"findWordForward","args":["👨‍👩‍👧 family 👍🏽 ok",14]}
+{"fn":"findWordBackward","args":["👨‍👩‍👧 family 👍🏽 ok",15]}
+{"fn":"findWordForward","args":["👨‍👩‍👧 family 👍🏽 ok",15]}
+{"fn":"findWordBackward","args":["👨‍👩‍👧 family 👍🏽 ok",16]}
+{"fn":"findWordForward","args":["👨‍👩‍👧 family 👍🏽 ok",16]}
+{"fn":"findWordBackward","args":["👨‍👩‍👧 family 👍🏽 ok",17]}
+{"fn":"findWordForward","args":["👨‍👩‍👧 family 👍🏽 ok",17]}
+{"fn":"findWordBackward","args":["👨‍👩‍👧 family 👍🏽 ok",18]}
+{"fn":"findWordForward","args":["👨‍👩‍👧 family 👍🏽 ok",18]}
+{"fn":"findWordBackward","args":["👨‍👩‍👧 family 👍🏽 ok",19]}
+{"fn":"findWordForward","args":["👨‍👩‍👧 family 👍🏽 ok",19]}
+{"fn":"findWordBackward","args":["👨‍👩‍👧 family 👍🏽 ok",20]}
+{"fn":"findWordForward","args":["👨‍👩‍👧 family 👍🏽 ok",20]}
+{"fn":"findWordBackward","args":["👨‍👩‍👧 family 👍🏽 ok",21]}
+{"fn":"findWordForward","args":["👨‍👩‍👧 family 👍🏽 ok",21]}
+{"fn":"findWordBackward","args":["👨‍👩‍👧 family 👍🏽 ok",22]}
+{"fn":"findWordForward","args":["👨‍👩‍👧 family 👍🏽 ok",22]}
+{"fn":"findWordBackward","args":["👨‍👩‍👧 family 👍🏽 ok",23]}
+{"fn":"findWordForward","args":["👨‍👩‍👧 family 👍🏽 ok",23]}
+{"fn":"findWordBackward","args":["👨‍👩‍👧 family 👍🏽 ok",24]}
+{"fn":"findWordForward","args":["👨‍👩‍👧 family 👍🏽 ok",24]}
+{"fn":"findWordForward","args":["👨‍👩‍👧 family 👍🏽 ok",-26]}
+{"fn":"findWordBackward","args":["🇯🇵🇺🇸 flags",-1]}
+{"fn":"findWordForward","args":["🇯🇵🇺🇸 flags",-1]}
+{"fn":"findWordBackward","args":["🇯🇵🇺🇸 flags",0]}
+{"fn":"findWordForward","args":["🇯🇵🇺🇸 flags",0]}
+{"fn":"findWordBackward","args":["🇯🇵🇺🇸 flags",1]}
+{"fn":"findWordForward","args":["🇯🇵🇺🇸 flags",1]}
+{"fn":"findWordBackward","args":["🇯🇵🇺🇸 flags",2]}
+{"fn":"findWordForward","args":["🇯🇵🇺🇸 flags",2]}
+{"fn":"findWordBackward","args":["🇯🇵🇺🇸 flags",3]}
+{"fn":"findWordForward","args":["🇯🇵🇺🇸 flags",3]}
+{"fn":"findWordBackward","args":["🇯🇵🇺🇸 flags",4]}
+{"fn":"findWordForward","args":["🇯🇵🇺🇸 flags",4]}
+{"fn":"findWordBackward","args":["🇯🇵🇺🇸 flags",5]}
+{"fn":"findWordForward","args":["🇯🇵🇺🇸 flags",5]}
+{"fn":"findWordBackward","args":["🇯🇵🇺🇸 flags",6]}
+{"fn":"findWordForward","args":["🇯🇵🇺🇸 flags",6]}
+{"fn":"findWordBackward","args":["🇯🇵🇺🇸 flags",7]}
+{"fn":"findWordForward","args":["🇯🇵🇺🇸 flags",7]}
+{"fn":"findWordBackward","args":["🇯🇵🇺🇸 flags",8]}
+{"fn":"findWordForward","args":["🇯🇵🇺🇸 flags",8]}
+{"fn":"findWordBackward","args":["🇯🇵🇺🇸 flags",9]}
+{"fn":"findWordForward","args":["🇯🇵🇺🇸 flags",9]}
+{"fn":"findWordBackward","args":["🇯🇵🇺🇸 flags",10]}
+{"fn":"findWordForward","args":["🇯🇵🇺🇸 flags",10]}
+{"fn":"findWordBackward","args":["🇯🇵🇺🇸 flags",11]}
+{"fn":"findWordForward","args":["🇯🇵🇺🇸 flags",11]}
+{"fn":"findWordBackward","args":["🇯🇵🇺🇸 flags",12]}
+{"fn":"findWordForward","args":["🇯🇵🇺🇸 flags",12]}
+{"fn":"findWordBackward","args":["🇯🇵🇺🇸 flags",13]}
+{"fn":"findWordForward","args":["🇯🇵🇺🇸 flags",13]}
+{"fn":"findWordBackward","args":["🇯🇵🇺🇸 flags",14]}
+{"fn":"findWordForward","args":["🇯🇵🇺🇸 flags",14]}
+{"fn":"findWordBackward","args":["🇯🇵🇺🇸 flags",15]}
+{"fn":"findWordForward","args":["🇯🇵🇺🇸 flags",15]}
+{"fn":"findWordBackward","args":["🇯🇵🇺🇸 flags",7.5]}
+{"fn":"findWordForward","args":["🇯🇵🇺🇸 flags",7.5]}
+{"fn":"findWordForward","args":["🇯🇵🇺🇸 flags",-17]}
+{"fn":"findWordBackward","args":["café crème brûlée",-1]}
+{"fn":"findWordForward","args":["café crème brûlée",-1]}
+{"fn":"findWordBackward","args":["café crème brûlée",0]}
+{"fn":"findWordForward","args":["café crème brûlée",0]}
+{"fn":"findWordBackward","args":["café crème brûlée",1]}
+{"fn":"findWordForward","args":["café crème brûlée",1]}
+{"fn":"findWordBackward","args":["café crème brûlée",2]}
+{"fn":"findWordForward","args":["café crème brûlée",2]}
+{"fn":"findWordBackward","args":["café crème brûlée",3]}
+{"fn":"findWordForward","args":["café crème brûlée",3]}
+{"fn":"findWordBackward","args":["café crème brûlée",4]}
+{"fn":"findWordForward","args":["café crème brûlée",4]}
+{"fn":"findWordBackward","args":["café crème brûlée",5]}
+{"fn":"findWordForward","args":["café crème brûlée",5]}
+{"fn":"findWordBackward","args":["café crème brûlée",6]}
+{"fn":"findWordForward","args":["café crème brûlée",6]}
+{"fn":"findWordBackward","args":["café crème brûlée",7]}
+{"fn":"findWordForward","args":["café crème brûlée",7]}
+{"fn":"findWordBackward","args":["café crème brûlée",8]}
+{"fn":"findWordForward","args":["café crème brûlée",8]}
+{"fn":"findWordBackward","args":["café crème brûlée",9]}
+{"fn":"findWordForward","args":["café crème brûlée",9]}
+{"fn":"findWordBackward","args":["café crème brûlée",10]}
+{"fn":"findWordForward","args":["café crème brûlée",10]}
+{"fn":"findWordBackward","args":["café crème brûlée",11]}
+{"fn":"findWordForward","args":["café crème brûlée",11]}
+{"fn":"findWordBackward","args":["café crème brûlée",12]}
+{"fn":"findWordForward","args":["café crème brûlée",12]}
+{"fn":"findWordBackward","args":["café crème brûlée",13]}
+{"fn":"findWordForward","args":["café crème brûlée",13]}
+{"fn":"findWordBackward","args":["café crème brûlée",14]}
+{"fn":"findWordForward","args":["café crème brûlée",14]}
+{"fn":"findWordBackward","args":["café crème brûlée",15]}
+{"fn":"findWordForward","args":["café crème brûlée",15]}
+{"fn":"findWordBackward","args":["café crème brûlée",16]}
+{"fn":"findWordForward","args":["café crème brûlée",16]}
+{"fn":"findWordBackward","args":["café crème brûlée",17]}
+{"fn":"findWordForward","args":["café crème brûlée",17]}
+{"fn":"findWordBackward","args":["café crème brûlée",18]}
+{"fn":"findWordForward","args":["café crème brûlée",18]}
+{"fn":"findWordForward","args":["café crème brûlée",-20]}
+{"fn":"findWordBackward","args":["été ñ",-1]}
+{"fn":"findWordForward","args":["été ñ",-1]}
+{"fn":"findWordBackward","args":["été ñ",0]}
+{"fn":"findWordForward","args":["été ñ",0]}
+{"fn":"findWordBackward","args":["été ñ",1]}
+{"fn":"findWordForward","args":["été ñ",1]}
+{"fn":"findWordBackward","args":["été ñ",2]}
+{"fn":"findWordForward","args":["été ñ",2]}
+{"fn":"findWordBackward","args":["été ñ",3]}
+{"fn":"findWordForward","args":["été ñ",3]}
+{"fn":"findWordBackward","args":["été ñ",4]}
+{"fn":"findWordForward","args":["été ñ",4]}
+{"fn":"findWordBackward","args":["été ñ",5]}
+{"fn":"findWordForward","args":["été ñ",5]}
+{"fn":"findWordBackward","args":["été ñ",6]}
+{"fn":"findWordForward","args":["été ñ",6]}
+{"fn":"findWordBackward","args":["été ñ",7]}
+{"fn":"findWordForward","args":["été ñ",7]}
+{"fn":"findWordBackward","args":["été ñ",8]}
+{"fn":"findWordForward","args":["été ñ",8]}
+{"fn":"findWordBackward","args":["été ñ",9]}
+{"fn":"findWordForward","args":["été ñ",9]}
+{"fn":"findWordBackward","args":["été ñ",4.5]}
+{"fn":"findWordForward","args":["été ñ",4.5]}
+{"fn":"findWordForward","args":["été ñ",-11]}
+{"fn":"findWordBackward","args":["hello世界test",-1]}
+{"fn":"findWordForward","args":["hello世界test",-1]}
+{"fn":"findWordBackward","args":["hello世界test",0]}
+{"fn":"findWordForward","args":["hello世界test",0]}
+{"fn":"findWordBackward","args":["hello世界test",1]}
+{"fn":"findWordForward","args":["hello世界test",1]}
+{"fn":"findWordBackward","args":["hello世界test",2]}
+{"fn":"findWordForward","args":["hello世界test",2]}
+{"fn":"findWordBackward","args":["hello世界test",3]}
+{"fn":"findWordForward","args":["hello世界test",3]}
+{"fn":"findWordBackward","args":["hello世界test",4]}
+{"fn":"findWordForward","args":["hello世界test",4]}
+{"fn":"findWordBackward","args":["hello世界test",5]}
+{"fn":"findWordForward","args":["hello世界test",5]}
+{"fn":"findWordBackward","args":["hello世界test",6]}
+{"fn":"findWordForward","args":["hello世界test",6]}
+{"fn":"findWordBackward","args":["hello世界test",7]}
+{"fn":"findWordForward","args":["hello世界test",7]}
+{"fn":"findWordBackward","args":["hello世界test",8]}
+{"fn":"findWordForward","args":["hello世界test",8]}
+{"fn":"findWordBackward","args":["hello世界test",9]}
+{"fn":"findWordForward","args":["hello世界test",9]}
+{"fn":"findWordBackward","args":["hello世界test",10]}
+{"fn":"findWordForward","args":["hello世界test",10]}
+{"fn":"findWordBackward","args":["hello世界test",11]}
+{"fn":"findWordForward","args":["hello世界test",11]}
+{"fn":"findWordBackward","args":["hello世界test",12]}
+{"fn":"findWordForward","args":["hello世界test",12]}
+{"fn":"findWordForward","args":["hello世界test",-14]}
+{"fn":"findWordBackward","args":["non breaking　space",-1]}
+{"fn":"findWordForward","args":["non breaking　space",-1]}
+{"fn":"findWordBackward","args":["non breaking　space",0]}
+{"fn":"findWordForward","args":["non breaking　space",0]}
+{"fn":"findWordBackward","args":["non breaking　space",1]}
+{"fn":"findWordForward","args":["non breaking　space",1]}
+{"fn":"findWordBackward","args":["non breaking　space",2]}
+{"fn":"findWordForward","args":["non breaking　space",2]}
+{"fn":"findWordBackward","args":["non breaking　space",3]}
+{"fn":"findWordForward","args":["non breaking　space",3]}
+{"fn":"findWordBackward","args":["non breaking　space",4]}
+{"fn":"findWordForward","args":["non breaking　space",4]}
+{"fn":"findWordBackward","args":["non breaking　space",5]}
+{"fn":"findWordForward","args":["non breaking　space",5]}
+{"fn":"findWordBackward","args":["non breaking　space",6]}
+{"fn":"findWordForward","args":["non breaking　space",6]}
+{"fn":"findWordBackward","args":["non breaking　space",7]}
+{"fn":"findWordForward","args":["non breaking　space",7]}
+{"fn":"findWordBackward","args":["non breaking　space",8]}
+{"fn":"findWordForward","args":["non breaking　space",8]}
+{"fn":"findWordBackward","args":["non breaking　space",9]}
+{"fn":"findWordForward","args":["non breaking　space",9]}
+{"fn":"findWordBackward","args":["non breaking　space",10]}
+{"fn":"findWordForward","args":["non breaking　space",10]}
+{"fn":"findWordBackward","args":["non breaking　space",11]}
+{"fn":"findWordForward","args":["non breaking　space",11]}
+{"fn":"findWordBackward","args":["non breaking　space",12]}
+{"fn":"findWordForward","args":["non breaking　space",12]}
+{"fn":"findWordBackward","args":["non breaking　space",13]}
+{"fn":"findWordForward","args":["non breaking　space",13]}
+{"fn":"findWordBackward","args":["non breaking　space",14]}
+{"fn":"findWordForward","args":["non breaking　space",14]}
+{"fn":"findWordBackward","args":["non breaking　space",15]}
+{"fn":"findWordForward","args":["non breaking　space",15]}
+{"fn":"findWordBackward","args":["non breaking　space",16]}
+{"fn":"findWordForward","args":["non breaking　space",16]}
+{"fn":"findWordBackward","args":["non breaking　space",17]}
+{"fn":"findWordForward","args":["non breaking　space",17]}
+{"fn":"findWordBackward","args":["non breaking　space",18]}
+{"fn":"findWordForward","args":["non breaking　space",18]}
+{"fn":"findWordBackward","args":["non breaking　space",19]}
+{"fn":"findWordForward","args":["non breaking　space",19]}
+{"fn":"findWordBackward","args":["non breaking　space",9.5]}
+{"fn":"findWordForward","args":["non breaking　space",9.5]}
+{"fn":"findWordForward","args":["non breaking　space",-21]}
+{"fn":"findWordBackward","args":["zero​width‍join",-1]}
+{"fn":"findWordForward","args":["zero​width‍join",-1]}
+{"fn":"findWordBackward","args":["zero​width‍join",0]}
+{"fn":"findWordForward","args":["zero​width‍join",0]}
+{"fn":"findWordBackward","args":["zero​width‍join",1]}
+{"fn":"findWordForward","args":["zero​width‍join",1]}
+{"fn":"findWordBackward","args":["zero​width‍join",2]}
+{"fn":"findWordForward","args":["zero​width‍join",2]}
+{"fn":"findWordBackward","args":["zero​width‍join",3]}
+{"fn":"findWordForward","args":["zero​width‍join",3]}
+{"fn":"findWordBackward","args":["zero​width‍join",4]}
+{"fn":"findWordForward","args":["zero​width‍join",4]}
+{"fn":"findWordBackward","args":["zero​width‍join",5]}
+{"fn":"findWordForward","args":["zero​width‍join",5]}
+{"fn":"findWordBackward","args":["zero​width‍join",6]}
+{"fn":"findWordForward","args":["zero​width‍join",6]}
+{"fn":"findWordBackward","args":["zero​width‍join",7]}
+{"fn":"findWordForward","args":["zero​width‍join",7]}
+{"fn":"findWordBackward","args":["zero​width‍join",8]}
+{"fn":"findWordForward","args":["zero​width‍join",8]}
+{"fn":"findWordBackward","args":["zero​width‍join",9]}
+{"fn":"findWordForward","args":["zero​width‍join",9]}
+{"fn":"findWordBackward","args":["zero​width‍join",10]}
+{"fn":"findWordForward","args":["zero​width‍join",10]}
+{"fn":"findWordBackward","args":["zero​width‍join",11]}
+{"fn":"findWordForward","args":["zero​width‍join",11]}
+{"fn":"findWordBackward","args":["zero​width‍join",12]}
+{"fn":"findWordForward","args":["zero​width‍join",12]}
+{"fn":"findWordBackward","args":["zero​width‍join",13]}
+{"fn":"findWordForward","args":["zero​width‍join",13]}
+{"fn":"findWordBackward","args":["zero​width‍join",14]}
+{"fn":"findWordForward","args":["zero​width‍join",14]}
+{"fn":"findWordBackward","args":["zero​width‍join",15]}
+{"fn":"findWordForward","args":["zero​width‍join",15]}
+{"fn":"findWordBackward","args":["zero​width‍join",16]}
+{"fn":"findWordForward","args":["zero​width‍join",16]}
+{"fn":"findWordForward","args":["zero​width‍join",-18]}
+{"fn":"findWordBackward","args":["emoji❤️heart ✨sparkle",-1]}
+{"fn":"findWordForward","args":["emoji❤️heart ✨sparkle",-1]}
+{"fn":"findWordBackward","args":["emoji❤️heart ✨sparkle",0]}
+{"fn":"findWordForward","args":["emoji❤️heart ✨sparkle",0]}
+{"fn":"findWordBackward","args":["emoji❤️heart ✨sparkle",1]}
+{"fn":"findWordForward","args":["emoji❤️heart ✨sparkle",1]}
+{"fn":"findWordBackward","args":["emoji❤️heart ✨sparkle",2]}
+{"fn":"findWordForward","args":["emoji❤️heart ✨sparkle",2]}
+{"fn":"findWordBackward","args":["emoji❤️heart ✨sparkle",3]}
+{"fn":"findWordForward","args":["emoji❤️heart ✨sparkle",3]}
+{"fn":"findWordBackward","args":["emoji❤️heart ✨sparkle",4]}
+{"fn":"findWordForward","args":["emoji❤️heart ✨sparkle",4]}
+{"fn":"findWordBackward","args":["emoji❤️heart ✨sparkle",5]}
+{"fn":"findWordForward","args":["emoji❤️heart ✨sparkle",5]}
+{"fn":"findWordBackward","args":["emoji❤️heart ✨sparkle",6]}
+{"fn":"findWordForward","args":["emoji❤️heart ✨sparkle",6]}
+{"fn":"findWordBackward","args":["emoji❤️heart ✨sparkle",7]}
+{"fn":"findWordForward","args":["emoji❤️heart ✨sparkle",7]}
+{"fn":"findWordBackward","args":["emoji❤️heart ✨sparkle",8]}
+{"fn":"findWordForward","args":["emoji❤️heart ✨sparkle",8]}
+{"fn":"findWordBackward","args":["emoji❤️heart ✨sparkle",9]}
+{"fn":"findWordForward","args":["emoji❤️heart ✨sparkle",9]}
+{"fn":"findWordBackward","args":["emoji❤️heart ✨sparkle",10]}
+{"fn":"findWordForward","args":["emoji❤️heart ✨sparkle",10]}
+{"fn":"findWordBackward","args":["emoji❤️heart ✨sparkle",11]}
+{"fn":"findWordForward","args":["emoji❤️heart ✨sparkle",11]}
+{"fn":"findWordBackward","args":["emoji❤️heart ✨sparkle",12]}
+{"fn":"findWordForward","args":["emoji❤️heart ✨sparkle",12]}
+{"fn":"findWordBackward","args":["emoji❤️heart ✨sparkle",13]}
+{"fn":"findWordForward","args":["emoji❤️heart ✨sparkle",13]}
+{"fn":"findWordBackward","args":["emoji❤️heart ✨sparkle",14]}
+{"fn":"findWordForward","args":["emoji❤️heart ✨sparkle",14]}
+{"fn":"findWordBackward","args":["emoji❤️heart ✨sparkle",15]}
+{"fn":"findWordForward","args":["emoji❤️heart ✨sparkle",15]}
+{"fn":"findWordBackward","args":["emoji❤️heart ✨sparkle",16]}
+{"fn":"findWordForward","args":["emoji❤️heart ✨sparkle",16]}
+{"fn":"findWordBackward","args":["emoji❤️heart ✨sparkle",17]}
+{"fn":"findWordForward","args":["emoji❤️heart ✨sparkle",17]}
+{"fn":"findWordBackward","args":["emoji❤️heart ✨sparkle",18]}
+{"fn":"findWordForward","args":["emoji❤️heart ✨sparkle",18]}
+{"fn":"findWordBackward","args":["emoji❤️heart ✨sparkle",19]}
+{"fn":"findWordForward","args":["emoji❤️heart ✨sparkle",19]}
+{"fn":"findWordBackward","args":["emoji❤️heart ✨sparkle",20]}
+{"fn":"findWordForward","args":["emoji❤️heart ✨sparkle",20]}
+{"fn":"findWordBackward","args":["emoji❤️heart ✨sparkle",21]}
+{"fn":"findWordForward","args":["emoji❤️heart ✨sparkle",21]}
+{"fn":"findWordBackward","args":["emoji❤️heart ✨sparkle",22]}
+{"fn":"findWordForward","args":["emoji❤️heart ✨sparkle",22]}
+{"fn":"findWordForward","args":["emoji❤️heart ✨sparkle",-24]}
+{"fn":"findWordBackward","args":["tab\tafter, comma;semi",-1]}
+{"fn":"findWordForward","args":["tab\tafter, comma;semi",-1]}
+{"fn":"findWordBackward","args":["tab\tafter, comma;semi",0]}
+{"fn":"findWordForward","args":["tab\tafter, comma;semi",0]}
+{"fn":"findWordBackward","args":["tab\tafter, comma;semi",1]}
+{"fn":"findWordForward","args":["tab\tafter, comma;semi",1]}
+{"fn":"findWordBackward","args":["tab\tafter, comma;semi",2]}
+{"fn":"findWordForward","args":["tab\tafter, comma;semi",2]}
+{"fn":"findWordBackward","args":["tab\tafter, comma;semi",3]}
+{"fn":"findWordForward","args":["tab\tafter, comma;semi",3]}
+{"fn":"findWordBackward","args":["tab\tafter, comma;semi",4]}
+{"fn":"findWordForward","args":["tab\tafter, comma;semi",4]}
+{"fn":"findWordBackward","args":["tab\tafter, comma;semi",5]}
+{"fn":"findWordForward","args":["tab\tafter, comma;semi",5]}
+{"fn":"findWordBackward","args":["tab\tafter, comma;semi",6]}
+{"fn":"findWordForward","args":["tab\tafter, comma;semi",6]}
+{"fn":"findWordBackward","args":["tab\tafter, comma;semi",7]}
+{"fn":"findWordForward","args":["tab\tafter, comma;semi",7]}
+{"fn":"findWordBackward","args":["tab\tafter, comma;semi",8]}
+{"fn":"findWordForward","args":["tab\tafter, comma;semi",8]}
+{"fn":"findWordBackward","args":["tab\tafter, comma;semi",9]}
+{"fn":"findWordForward","args":["tab\tafter, comma;semi",9]}
+{"fn":"findWordBackward","args":["tab\tafter, comma;semi",10]}
+{"fn":"findWordForward","args":["tab\tafter, comma;semi",10]}
+{"fn":"findWordBackward","args":["tab\tafter, comma;semi",11]}
+{"fn":"findWordForward","args":["tab\tafter, comma;semi",11]}
+{"fn":"findWordBackward","args":["tab\tafter, comma;semi",12]}
+{"fn":"findWordForward","args":["tab\tafter, comma;semi",12]}
+{"fn":"findWordBackward","args":["tab\tafter, comma;semi",13]}
+{"fn":"findWordForward","args":["tab\tafter, comma;semi",13]}
+{"fn":"findWordBackward","args":["tab\tafter, comma;semi",14]}
+{"fn":"findWordForward","args":["tab\tafter, comma;semi",14]}
+{"fn":"findWordBackward","args":["tab\tafter, comma;semi",15]}
+{"fn":"findWordForward","args":["tab\tafter, comma;semi",15]}
+{"fn":"findWordBackward","args":["tab\tafter, comma;semi",16]}
+{"fn":"findWordForward","args":["tab\tafter, comma;semi",16]}
+{"fn":"findWordBackward","args":["tab\tafter, comma;semi",17]}
+{"fn":"findWordForward","args":["tab\tafter, comma;semi",17]}
+{"fn":"findWordBackward","args":["tab\tafter, comma;semi",18]}
+{"fn":"findWordForward","args":["tab\tafter, comma;semi",18]}
+{"fn":"findWordBackward","args":["tab\tafter, comma;semi",19]}
+{"fn":"findWordForward","args":["tab\tafter, comma;semi",19]}
+{"fn":"findWordBackward","args":["tab\tafter, comma;semi",20]}
+{"fn":"findWordForward","args":["tab\tafter, comma;semi",20]}
+{"fn":"findWordBackward","args":["tab\tafter, comma;semi",21]}
+{"fn":"findWordForward","args":["tab\tafter, comma;semi",21]}
+{"fn":"findWordBackward","args":["tab\tafter, comma;semi",22]}
+{"fn":"findWordForward","args":["tab\tafter, comma;semi",22]}
+{"fn":"findWordForward","args":["tab\tafter, comma;semi",-24]}
+{"fn":"findWordBackward","args":["(){}[]<>",-1]}
+{"fn":"findWordForward","args":["(){}[]<>",-1]}
+{"fn":"findWordBackward","args":["(){}[]<>",0]}
+{"fn":"findWordForward","args":["(){}[]<>",0]}
+{"fn":"findWordBackward","args":["(){}[]<>",1]}
+{"fn":"findWordForward","args":["(){}[]<>",1]}
+{"fn":"findWordBackward","args":["(){}[]<>",2]}
+{"fn":"findWordForward","args":["(){}[]<>",2]}
+{"fn":"findWordBackward","args":["(){}[]<>",3]}
+{"fn":"findWordForward","args":["(){}[]<>",3]}
+{"fn":"findWordBackward","args":["(){}[]<>",4]}
+{"fn":"findWordForward","args":["(){}[]<>",4]}
+{"fn":"findWordBackward","args":["(){}[]<>",5]}
+{"fn":"findWordForward","args":["(){}[]<>",5]}
+{"fn":"findWordBackward","args":["(){}[]<>",6]}
+{"fn":"findWordForward","args":["(){}[]<>",6]}
+{"fn":"findWordBackward","args":["(){}[]<>",7]}
+{"fn":"findWordForward","args":["(){}[]<>",7]}
+{"fn":"findWordBackward","args":["(){}[]<>",8]}
+{"fn":"findWordForward","args":["(){}[]<>",8]}
+{"fn":"findWordBackward","args":["(){}[]<>",9]}
+{"fn":"findWordForward","args":["(){}[]<>",9]}
+{"fn":"findWordBackward","args":["(){}[]<>",4.5]}
+{"fn":"findWordForward","args":["(){}[]<>",4.5]}
+{"fn":"findWordForward","args":["(){}[]<>",-11]}
+{"fn":"findWordBackward","args":["...",-1]}
+{"fn":"findWordForward","args":["...",-1]}
+{"fn":"findWordBackward","args":["...",0]}
+{"fn":"findWordForward","args":["...",0]}
+{"fn":"findWordBackward","args":["...",1]}
+{"fn":"findWordForward","args":["...",1]}
+{"fn":"findWordBackward","args":["...",2]}
+{"fn":"findWordForward","args":["...",2]}
+{"fn":"findWordBackward","args":["...",3]}
+{"fn":"findWordForward","args":["...",3]}
+{"fn":"findWordBackward","args":["...",4]}
+{"fn":"findWordForward","args":["...",4]}
+{"fn":"findWordForward","args":["...",-6]}
+{"fn":"findWordBackward","args":["a",-1]}
+{"fn":"findWordForward","args":["a",-1]}
+{"fn":"findWordBackward","args":["a",0]}
+{"fn":"findWordForward","args":["a",0]}
+{"fn":"findWordBackward","args":["a",1]}
+{"fn":"findWordForward","args":["a",1]}
+{"fn":"findWordBackward","args":["a",2]}
+{"fn":"findWordForward","args":["a",2]}
+{"fn":"findWordForward","args":["a",-4]}
+{"fn":"findWordBackward","args":["Ünïcödé wörds ñ",-1]}
+{"fn":"findWordForward","args":["Ünïcödé wörds ñ",-1]}
+{"fn":"findWordBackward","args":["Ünïcödé wörds ñ",0]}
+{"fn":"findWordForward","args":["Ünïcödé wörds ñ",0]}
+{"fn":"findWordBackward","args":["Ünïcödé wörds ñ",1]}
+{"fn":"findWordForward","args":["Ünïcödé wörds ñ",1]}
+{"fn":"findWordBackward","args":["Ünïcödé wörds ñ",2]}
+{"fn":"findWordForward","args":["Ünïcödé wörds ñ",2]}
+{"fn":"findWordBackward","args":["Ünïcödé wörds ñ",3]}
+{"fn":"findWordForward","args":["Ünïcödé wörds ñ",3]}
+{"fn":"findWordBackward","args":["Ünïcödé wörds ñ",4]}
+{"fn":"findWordForward","args":["Ünïcödé wörds ñ",4]}
+{"fn":"findWordBackward","args":["Ünïcödé wörds ñ",5]}
+{"fn":"findWordForward","args":["Ünïcödé wörds ñ",5]}
+{"fn":"findWordBackward","args":["Ünïcödé wörds ñ",6]}
+{"fn":"findWordForward","args":["Ünïcödé wörds ñ",6]}
+{"fn":"findWordBackward","args":["Ünïcödé wörds ñ",7]}
+{"fn":"findWordForward","args":["Ünïcödé wörds ñ",7]}
+{"fn":"findWordBackward","args":["Ünïcödé wörds ñ",8]}
+{"fn":"findWordForward","args":["Ünïcödé wörds ñ",8]}
+{"fn":"findWordBackward","args":["Ünïcödé wörds ñ",9]}
+{"fn":"findWordForward","args":["Ünïcödé wörds ñ",9]}
+{"fn":"findWordBackward","args":["Ünïcödé wörds ñ",10]}
+{"fn":"findWordForward","args":["Ünïcödé wörds ñ",10]}
+{"fn":"findWordBackward","args":["Ünïcödé wörds ñ",11]}
+{"fn":"findWordForward","args":["Ünïcödé wörds ñ",11]}
+{"fn":"findWordBackward","args":["Ünïcödé wörds ñ",12]}
+{"fn":"findWordForward","args":["Ünïcödé wörds ñ",12]}
+{"fn":"findWordBackward","args":["Ünïcödé wörds ñ",13]}
+{"fn":"findWordForward","args":["Ünïcödé wörds ñ",13]}
+{"fn":"findWordBackward","args":["Ünïcödé wörds ñ",14]}
+{"fn":"findWordForward","args":["Ünïcödé wörds ñ",14]}
+{"fn":"findWordBackward","args":["Ünïcödé wörds ñ",15]}
+{"fn":"findWordForward","args":["Ünïcödé wörds ñ",15]}
+{"fn":"findWordBackward","args":["Ünïcödé wörds ñ",16]}
+{"fn":"findWordForward","args":["Ünïcödé wörds ñ",16]}
+{"fn":"findWordForward","args":["Ünïcödé wörds ñ",-18]}
+{"fn":"findWordBackward","args":["ﬁnancial ǅungla",-1]}
+{"fn":"findWordForward","args":["ﬁnancial ǅungla",-1]}
+{"fn":"findWordBackward","args":["ﬁnancial ǅungla",0]}
+{"fn":"findWordForward","args":["ﬁnancial ǅungla",0]}
+{"fn":"findWordBackward","args":["ﬁnancial ǅungla",1]}
+{"fn":"findWordForward","args":["ﬁnancial ǅungla",1]}
+{"fn":"findWordBackward","args":["ﬁnancial ǅungla",2]}
+{"fn":"findWordForward","args":["ﬁnancial ǅungla",2]}
+{"fn":"findWordBackward","args":["ﬁnancial ǅungla",3]}
+{"fn":"findWordForward","args":["ﬁnancial ǅungla",3]}
+{"fn":"findWordBackward","args":["ﬁnancial ǅungla",4]}
+{"fn":"findWordForward","args":["ﬁnancial ǅungla",4]}
+{"fn":"findWordBackward","args":["ﬁnancial ǅungla",5]}
+{"fn":"findWordForward","args":["ﬁnancial ǅungla",5]}
+{"fn":"findWordBackward","args":["ﬁnancial ǅungla",6]}
+{"fn":"findWordForward","args":["ﬁnancial ǅungla",6]}
+{"fn":"findWordBackward","args":["ﬁnancial ǅungla",7]}
+{"fn":"findWordForward","args":["ﬁnancial ǅungla",7]}
+{"fn":"findWordBackward","args":["ﬁnancial ǅungla",8]}
+{"fn":"findWordForward","args":["ﬁnancial ǅungla",8]}
+{"fn":"findWordBackward","args":["ﬁnancial ǅungla",9]}
+{"fn":"findWordForward","args":["ﬁnancial ǅungla",9]}
+{"fn":"findWordBackward","args":["ﬁnancial ǅungla",10]}
+{"fn":"findWordForward","args":["ﬁnancial ǅungla",10]}
+{"fn":"findWordBackward","args":["ﬁnancial ǅungla",11]}
+{"fn":"findWordForward","args":["ﬁnancial ǅungla",11]}
+{"fn":"findWordBackward","args":["ﬁnancial ǅungla",12]}
+{"fn":"findWordForward","args":["ﬁnancial ǅungla",12]}
+{"fn":"findWordBackward","args":["ﬁnancial ǅungla",13]}
+{"fn":"findWordForward","args":["ﬁnancial ǅungla",13]}
+{"fn":"findWordBackward","args":["ﬁnancial ǅungla",14]}
+{"fn":"findWordForward","args":["ﬁnancial ǅungla",14]}
+{"fn":"findWordBackward","args":["ﬁnancial ǅungla",15]}
+{"fn":"findWordForward","args":["ﬁnancial ǅungla",15]}
+{"fn":"findWordBackward","args":["ﬁnancial ǅungla",16]}
+{"fn":"findWordForward","args":["ﬁnancial ǅungla",16]}
+{"fn":"findWordForward","args":["ﬁnancial ǅungla",-18]}
+{"fn":"findWordBackward","args":["123abc456 def",-1]}
+{"fn":"findWordForward","args":["123abc456 def",-1]}
+{"fn":"findWordBackward","args":["123abc456 def",0]}
+{"fn":"findWordForward","args":["123abc456 def",0]}
+{"fn":"findWordBackward","args":["123abc456 def",1]}
+{"fn":"findWordForward","args":["123abc456 def",1]}
+{"fn":"findWordBackward","args":["123abc456 def",2]}
+{"fn":"findWordForward","args":["123abc456 def",2]}
+{"fn":"findWordBackward","args":["123abc456 def",3]}
+{"fn":"findWordForward","args":["123abc456 def",3]}
+{"fn":"findWordBackward","args":["123abc456 def",4]}
+{"fn":"findWordForward","args":["123abc456 def",4]}
+{"fn":"findWordBackward","args":["123abc456 def",5]}
+{"fn":"findWordForward","args":["123abc456 def",5]}
+{"fn":"findWordBackward","args":["123abc456 def",6]}
+{"fn":"findWordForward","args":["123abc456 def",6]}
+{"fn":"findWordBackward","args":["123abc456 def",7]}
+{"fn":"findWordForward","args":["123abc456 def",7]}
+{"fn":"findWordBackward","args":["123abc456 def",8]}
+{"fn":"findWordForward","args":["123abc456 def",8]}
+{"fn":"findWordBackward","args":["123abc456 def",9]}
+{"fn":"findWordForward","args":["123abc456 def",9]}
+{"fn":"findWordBackward","args":["123abc456 def",10]}
+{"fn":"findWordForward","args":["123abc456 def",10]}
+{"fn":"findWordBackward","args":["123abc456 def",11]}
+{"fn":"findWordForward","args":["123abc456 def",11]}
+{"fn":"findWordBackward","args":["123abc456 def",12]}
+{"fn":"findWordForward","args":["123abc456 def",12]}
+{"fn":"findWordBackward","args":["123abc456 def",13]}
+{"fn":"findWordForward","args":["123abc456 def",13]}
+{"fn":"findWordBackward","args":["123abc456 def",14]}
+{"fn":"findWordForward","args":["123abc456 def",14]}
+{"fn":"findWordForward","args":["123abc456 def",-16]}
+{"fn":"findWordBackward","args":["$HOME/~user@host:/var/log",-1]}
+{"fn":"findWordForward","args":["$HOME/~user@host:/var/log",-1]}
+{"fn":"findWordBackward","args":["$HOME/~user@host:/var/log",0]}
+{"fn":"findWordForward","args":["$HOME/~user@host:/var/log",0]}
+{"fn":"findWordBackward","args":["$HOME/~user@host:/var/log",1]}
+{"fn":"findWordForward","args":["$HOME/~user@host:/var/log",1]}
+{"fn":"findWordBackward","args":["$HOME/~user@host:/var/log",2]}
+{"fn":"findWordForward","args":["$HOME/~user@host:/var/log",2]}
+{"fn":"findWordBackward","args":["$HOME/~user@host:/var/log",3]}
+{"fn":"findWordForward","args":["$HOME/~user@host:/var/log",3]}
+{"fn":"findWordBackward","args":["$HOME/~user@host:/var/log",4]}
+{"fn":"findWordForward","args":["$HOME/~user@host:/var/log",4]}
+{"fn":"findWordBackward","args":["$HOME/~user@host:/var/log",5]}
+{"fn":"findWordForward","args":["$HOME/~user@host:/var/log",5]}
+{"fn":"findWordBackward","args":["$HOME/~user@host:/var/log",6]}
+{"fn":"findWordForward","args":["$HOME/~user@host:/var/log",6]}
+{"fn":"findWordBackward","args":["$HOME/~user@host:/var/log",7]}
+{"fn":"findWordForward","args":["$HOME/~user@host:/var/log",7]}
+{"fn":"findWordBackward","args":["$HOME/~user@host:/var/log",8]}
+{"fn":"findWordForward","args":["$HOME/~user@host:/var/log",8]}
+{"fn":"findWordBackward","args":["$HOME/~user@host:/var/log",9]}
+{"fn":"findWordForward","args":["$HOME/~user@host:/var/log",9]}
+{"fn":"findWordBackward","args":["$HOME/~user@host:/var/log",10]}
+{"fn":"findWordForward","args":["$HOME/~user@host:/var/log",10]}
+{"fn":"findWordBackward","args":["$HOME/~user@host:/var/log",11]}
+{"fn":"findWordForward","args":["$HOME/~user@host:/var/log",11]}
+{"fn":"findWordBackward","args":["$HOME/~user@host:/var/log",12]}
+{"fn":"findWordForward","args":["$HOME/~user@host:/var/log",12]}
+{"fn":"findWordBackward","args":["$HOME/~user@host:/var/log",13]}
+{"fn":"findWordForward","args":["$HOME/~user@host:/var/log",13]}
+{"fn":"findWordBackward","args":["$HOME/~user@host:/var/log",14]}
+{"fn":"findWordForward","args":["$HOME/~user@host:/var/log",14]}
+{"fn":"findWordBackward","args":["$HOME/~user@host:/var/log",15]}
+{"fn":"findWordForward","args":["$HOME/~user@host:/var/log",15]}
+{"fn":"findWordBackward","args":["$HOME/~user@host:/var/log",16]}
+{"fn":"findWordForward","args":["$HOME/~user@host:/var/log",16]}
+{"fn":"findWordBackward","args":["$HOME/~user@host:/var/log",17]}
+{"fn":"findWordForward","args":["$HOME/~user@host:/var/log",17]}
+{"fn":"findWordBackward","args":["$HOME/~user@host:/var/log",18]}
+{"fn":"findWordForward","args":["$HOME/~user@host:/var/log",18]}
+{"fn":"findWordBackward","args":["$HOME/~user@host:/var/log",19]}
+{"fn":"findWordForward","args":["$HOME/~user@host:/var/log",19]}
+{"fn":"findWordBackward","args":["$HOME/~user@host:/var/log",20]}
+{"fn":"findWordForward","args":["$HOME/~user@host:/var/log",20]}
+{"fn":"findWordBackward","args":["$HOME/~user@host:/var/log",21]}
+{"fn":"findWordForward","args":["$HOME/~user@host:/var/log",21]}
+{"fn":"findWordBackward","args":["$HOME/~user@host:/var/log",22]}
+{"fn":"findWordForward","args":["$HOME/~user@host:/var/log",22]}
+{"fn":"findWordBackward","args":["$HOME/~user@host:/var/log",23]}
+{"fn":"findWordForward","args":["$HOME/~user@host:/var/log",23]}
+{"fn":"findWordBackward","args":["$HOME/~user@host:/var/log",24]}
+{"fn":"findWordForward","args":["$HOME/~user@host:/var/log",24]}
+{"fn":"findWordBackward","args":["$HOME/~user@host:/var/log",25]}
+{"fn":"findWordForward","args":["$HOME/~user@host:/var/log",25]}
+{"fn":"findWordBackward","args":["$HOME/~user@host:/var/log",26]}
+{"fn":"findWordForward","args":["$HOME/~user@host:/var/log",26]}
+{"fn":"findWordForward","args":["$HOME/~user@host:/var/log",-28]}
+{"fn":"findWordBackward","args":["[paste #1 +5 lines] after",-1]}
+{"fn":"findWordForward","args":["[paste #1 +5 lines] after",-1]}
+{"fn":"findWordBackward","args":["[paste #1 +5 lines] after",0]}
+{"fn":"findWordForward","args":["[paste #1 +5 lines] after",0]}
+{"fn":"findWordBackward","args":["[paste #1 +5 lines] after",1]}
+{"fn":"findWordForward","args":["[paste #1 +5 lines] after",1]}
+{"fn":"findWordBackward","args":["[paste #1 +5 lines] after",2]}
+{"fn":"findWordForward","args":["[paste #1 +5 lines] after",2]}
+{"fn":"findWordBackward","args":["[paste #1 +5 lines] after",3]}
+{"fn":"findWordForward","args":["[paste #1 +5 lines] after",3]}
+{"fn":"findWordBackward","args":["[paste #1 +5 lines] after",4]}
+{"fn":"findWordForward","args":["[paste #1 +5 lines] after",4]}
+{"fn":"findWordBackward","args":["[paste #1 +5 lines] after",5]}
+{"fn":"findWordForward","args":["[paste #1 +5 lines] after",5]}
+{"fn":"findWordBackward","args":["[paste #1 +5 lines] after",6]}
+{"fn":"findWordForward","args":["[paste #1 +5 lines] after",6]}
+{"fn":"findWordBackward","args":["[paste #1 +5 lines] after",7]}
+{"fn":"findWordForward","args":["[paste #1 +5 lines] after",7]}
+{"fn":"findWordBackward","args":["[paste #1 +5 lines] after",8]}
+{"fn":"findWordForward","args":["[paste #1 +5 lines] after",8]}
+{"fn":"findWordBackward","args":["[paste #1 +5 lines] after",9]}
+{"fn":"findWordForward","args":["[paste #1 +5 lines] after",9]}
+{"fn":"findWordBackward","args":["[paste #1 +5 lines] after",10]}
+{"fn":"findWordForward","args":["[paste #1 +5 lines] after",10]}
+{"fn":"findWordBackward","args":["[paste #1 +5 lines] after",11]}
+{"fn":"findWordForward","args":["[paste #1 +5 lines] after",11]}
+{"fn":"findWordBackward","args":["[paste #1 +5 lines] after",12]}
+{"fn":"findWordForward","args":["[paste #1 +5 lines] after",12]}
+{"fn":"findWordBackward","args":["[paste #1 +5 lines] after",13]}
+{"fn":"findWordForward","args":["[paste #1 +5 lines] after",13]}
+{"fn":"findWordBackward","args":["[paste #1 +5 lines] after",14]}
+{"fn":"findWordForward","args":["[paste #1 +5 lines] after",14]}
+{"fn":"findWordBackward","args":["[paste #1 +5 lines] after",15]}
+{"fn":"findWordForward","args":["[paste #1 +5 lines] after",15]}
+{"fn":"findWordBackward","args":["[paste #1 +5 lines] after",16]}
+{"fn":"findWordForward","args":["[paste #1 +5 lines] after",16]}
+{"fn":"findWordBackward","args":["[paste #1 +5 lines] after",17]}
+{"fn":"findWordForward","args":["[paste #1 +5 lines] after",17]}
+{"fn":"findWordBackward","args":["[paste #1 +5 lines] after",18]}
+{"fn":"findWordForward","args":["[paste #1 +5 lines] after",18]}
+{"fn":"findWordBackward","args":["[paste #1 +5 lines] after",19]}
+{"fn":"findWordForward","args":["[paste #1 +5 lines] after",19]}
+{"fn":"findWordBackward","args":["[paste #1 +5 lines] after",20]}
+{"fn":"findWordForward","args":["[paste #1 +5 lines] after",20]}
+{"fn":"findWordBackward","args":["[paste #1 +5 lines] after",21]}
+{"fn":"findWordForward","args":["[paste #1 +5 lines] after",21]}
+{"fn":"findWordBackward","args":["[paste #1 +5 lines] after",22]}
+{"fn":"findWordForward","args":["[paste #1 +5 lines] after",22]}
+{"fn":"findWordBackward","args":["[paste #1 +5 lines] after",23]}
+{"fn":"findWordForward","args":["[paste #1 +5 lines] after",23]}
+{"fn":"findWordBackward","args":["[paste #1 +5 lines] after",24]}
+{"fn":"findWordForward","args":["[paste #1 +5 lines] after",24]}
+{"fn":"findWordBackward","args":["[paste #1 +5 lines] after",25]}
+{"fn":"findWordForward","args":["[paste #1 +5 lines] after",25]}
+{"fn":"findWordBackward","args":["[paste #1 +5 lines] after",26]}
+{"fn":"findWordForward","args":["[paste #1 +5 lines] after",26]}
+{"fn":"findWordForward","args":["[paste #1 +5 lines] after",-28]}
+{"fn":"findWordBackward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",-1]}
+{"fn":"findWordForward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",-1]}
+{"fn":"findWordBackward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",0]}
+{"fn":"findWordForward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",0]}
+{"fn":"findWordBackward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",1]}
+{"fn":"findWordForward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",1]}
+{"fn":"findWordBackward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",2]}
+{"fn":"findWordForward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",2]}
+{"fn":"findWordBackward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",3]}
+{"fn":"findWordForward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",3]}
+{"fn":"findWordBackward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",4]}
+{"fn":"findWordForward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",4]}
+{"fn":"findWordBackward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",5]}
+{"fn":"findWordForward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",5]}
+{"fn":"findWordBackward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",6]}
+{"fn":"findWordForward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",6]}
+{"fn":"findWordBackward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",7]}
+{"fn":"findWordForward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",7]}
+{"fn":"findWordBackward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",8]}
+{"fn":"findWordForward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",8]}
+{"fn":"findWordBackward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",9]}
+{"fn":"findWordForward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",9]}
+{"fn":"findWordBackward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",10]}
+{"fn":"findWordForward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",10]}
+{"fn":"findWordBackward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",11]}
+{"fn":"findWordForward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",11]}
+{"fn":"findWordBackward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",12]}
+{"fn":"findWordForward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",12]}
+{"fn":"findWordBackward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",13]}
+{"fn":"findWordForward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",13]}
+{"fn":"findWordBackward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",14]}
+{"fn":"findWordForward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",14]}
+{"fn":"findWordBackward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",15]}
+{"fn":"findWordForward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",15]}
+{"fn":"findWordBackward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",16]}
+{"fn":"findWordForward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",16]}
+{"fn":"findWordBackward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",17]}
+{"fn":"findWordForward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",17]}
+{"fn":"findWordBackward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",18]}
+{"fn":"findWordForward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",18]}
+{"fn":"findWordBackward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",19]}
+{"fn":"findWordForward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",19]}
+{"fn":"findWordBackward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",20]}
+{"fn":"findWordForward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",20]}
+{"fn":"findWordBackward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",21]}
+{"fn":"findWordForward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",21]}
+{"fn":"findWordBackward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",22]}
+{"fn":"findWordForward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",22]}
+{"fn":"findWordBackward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",23]}
+{"fn":"findWordForward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",23]}
+{"fn":"findWordBackward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",24]}
+{"fn":"findWordForward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",24]}
+{"fn":"findWordBackward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",25]}
+{"fn":"findWordForward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",25]}
+{"fn":"findWordBackward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",26]}
+{"fn":"findWordForward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",26]}
+{"fn":"findWordBackward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",27]}
+{"fn":"findWordForward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",27]}
+{"fn":"findWordBackward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",28]}
+{"fn":"findWordForward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",28]}
+{"fn":"findWordBackward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",29]}
+{"fn":"findWordForward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",29]}
+{"fn":"findWordBackward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",30]}
+{"fn":"findWordForward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",30]}
+{"fn":"findWordForward","args":["ผู้ใช้สามารถติดตั้งโปรแกรมได้",-32]}
+{"fn":"findWordBackward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",-1]}
+{"fn":"findWordForward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",-1]}
+{"fn":"findWordBackward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",0]}
+{"fn":"findWordForward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",0]}
+{"fn":"findWordBackward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",1]}
+{"fn":"findWordForward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",1]}
+{"fn":"findWordBackward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",2]}
+{"fn":"findWordForward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",2]}
+{"fn":"findWordBackward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",3]}
+{"fn":"findWordForward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",3]}
+{"fn":"findWordBackward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",4]}
+{"fn":"findWordForward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",4]}
+{"fn":"findWordBackward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",5]}
+{"fn":"findWordForward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",5]}
+{"fn":"findWordBackward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",6]}
+{"fn":"findWordForward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",6]}
+{"fn":"findWordBackward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",7]}
+{"fn":"findWordForward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",7]}
+{"fn":"findWordBackward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",8]}
+{"fn":"findWordForward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",8]}
+{"fn":"findWordBackward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",9]}
+{"fn":"findWordForward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",9]}
+{"fn":"findWordBackward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",10]}
+{"fn":"findWordForward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",10]}
+{"fn":"findWordBackward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",11]}
+{"fn":"findWordForward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",11]}
+{"fn":"findWordBackward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",12]}
+{"fn":"findWordForward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",12]}
+{"fn":"findWordBackward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",13]}
+{"fn":"findWordForward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",13]}
+{"fn":"findWordBackward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",14]}
+{"fn":"findWordForward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",14]}
+{"fn":"findWordBackward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",15]}
+{"fn":"findWordForward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",15]}
+{"fn":"findWordBackward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",16]}
+{"fn":"findWordForward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",16]}
+{"fn":"findWordBackward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",17]}
+{"fn":"findWordForward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",17]}
+{"fn":"findWordBackward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",18]}
+{"fn":"findWordForward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",18]}
+{"fn":"findWordBackward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",19]}
+{"fn":"findWordForward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",19]}
+{"fn":"findWordBackward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",9.5]}
+{"fn":"findWordForward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",9.5]}
+{"fn":"findWordForward","args":["กรุงเทพฯ เด็กๆ ฯลฯ",-21]}
+{"fn":"findWordBackward","args":["abcภาษาไทย123",-1]}
+{"fn":"findWordForward","args":["abcภาษาไทย123",-1]}
+{"fn":"findWordBackward","args":["abcภาษาไทย123",0]}
+{"fn":"findWordForward","args":["abcภาษาไทย123",0]}
+{"fn":"findWordBackward","args":["abcภาษาไทย123",1]}
+{"fn":"findWordForward","args":["abcภาษาไทย123",1]}
+{"fn":"findWordBackward","args":["abcภาษาไทย123",2]}
+{"fn":"findWordForward","args":["abcภาษาไทย123",2]}
+{"fn":"findWordBackward","args":["abcภาษาไทย123",3]}
+{"fn":"findWordForward","args":["abcภาษาไทย123",3]}
+{"fn":"findWordBackward","args":["abcภาษาไทย123",4]}
+{"fn":"findWordForward","args":["abcภาษาไทย123",4]}
+{"fn":"findWordBackward","args":["abcภาษาไทย123",5]}
+{"fn":"findWordForward","args":["abcภาษาไทย123",5]}
+{"fn":"findWordBackward","args":["abcภาษาไทย123",6]}
+{"fn":"findWordForward","args":["abcภาษาไทย123",6]}
+{"fn":"findWordBackward","args":["abcภาษาไทย123",7]}
+{"fn":"findWordForward","args":["abcภาษาไทย123",7]}
+{"fn":"findWordBackward","args":["abcภาษาไทย123",8]}
+{"fn":"findWordForward","args":["abcภาษาไทย123",8]}
+{"fn":"findWordBackward","args":["abcภาษาไทย123",9]}
+{"fn":"findWordForward","args":["abcภาษาไทย123",9]}
+{"fn":"findWordBackward","args":["abcภาษาไทย123",10]}
+{"fn":"findWordForward","args":["abcภาษาไทย123",10]}
+{"fn":"findWordBackward","args":["abcภาษาไทย123",11]}
+{"fn":"findWordForward","args":["abcภาษาไทย123",11]}
+{"fn":"findWordBackward","args":["abcภาษาไทย123",12]}
+{"fn":"findWordForward","args":["abcภาษาไทย123",12]}
+{"fn":"findWordBackward","args":["abcภาษาไทย123",13]}
+{"fn":"findWordForward","args":["abcภาษาไทย123",13]}
+{"fn":"findWordBackward","args":["abcภาษาไทย123",14]}
+{"fn":"findWordForward","args":["abcภาษาไทย123",14]}
+{"fn":"findWordForward","args":["abcภาษาไทย123",-16]}
+{"fn":"findWordBackward","args":["ພາສາລາວເປັນພາສາທາງການ",-1]}
+{"fn":"findWordForward","args":["ພາສາລາວເປັນພາສາທາງການ",-1]}
+{"fn":"findWordBackward","args":["ພາສາລາວເປັນພາສາທາງການ",0]}
+{"fn":"findWordForward","args":["ພາສາລາວເປັນພາສາທາງການ",0]}
+{"fn":"findWordBackward","args":["ພາສາລາວເປັນພາສາທາງການ",1]}
+{"fn":"findWordForward","args":["ພາສາລາວເປັນພາສາທາງການ",1]}
+{"fn":"findWordBackward","args":["ພາສາລາວເປັນພາສາທາງການ",2]}
+{"fn":"findWordForward","args":["ພາສາລາວເປັນພາສາທາງການ",2]}
+{"fn":"findWordBackward","args":["ພາສາລາວເປັນພາສາທາງການ",3]}
+{"fn":"findWordForward","args":["ພາສາລາວເປັນພາສາທາງການ",3]}
+{"fn":"findWordBackward","args":["ພາສາລາວເປັນພາສາທາງການ",4]}
+{"fn":"findWordForward","args":["ພາສາລາວເປັນພາສາທາງການ",4]}
+{"fn":"findWordBackward","args":["ພາສາລາວເປັນພາສາທາງການ",5]}
+{"fn":"findWordForward","args":["ພາສາລາວເປັນພາສາທາງການ",5]}
+{"fn":"findWordBackward","args":["ພາສາລາວເປັນພາສາທາງການ",6]}
+{"fn":"findWordForward","args":["ພາສາລາວເປັນພາສາທາງການ",6]}
+{"fn":"findWordBackward","args":["ພາສາລາວເປັນພາສາທາງການ",7]}
+{"fn":"findWordForward","args":["ພາສາລາວເປັນພາສາທາງການ",7]}
+{"fn":"findWordBackward","args":["ພາສາລາວເປັນພາສາທາງການ",8]}
+{"fn":"findWordForward","args":["ພາສາລາວເປັນພາສາທາງການ",8]}
+{"fn":"findWordBackward","args":["ພາສາລາວເປັນພາສາທາງການ",9]}
+{"fn":"findWordForward","args":["ພາສາລາວເປັນພາສາທາງການ",9]}
+{"fn":"findWordBackward","args":["ພາສາລາວເປັນພາສາທາງການ",10]}
+{"fn":"findWordForward","args":["ພາສາລາວເປັນພາສາທາງການ",10]}
+{"fn":"findWordBackward","args":["ພາສາລາວເປັນພາສາທາງການ",11]}
+{"fn":"findWordForward","args":["ພາສາລາວເປັນພາສາທາງການ",11]}
+{"fn":"findWordBackward","args":["ພາສາລາວເປັນພາສາທາງການ",12]}
+{"fn":"findWordForward","args":["ພາສາລາວເປັນພາສາທາງການ",12]}
+{"fn":"findWordBackward","args":["ພາສາລາວເປັນພາສາທາງການ",13]}
+{"fn":"findWordForward","args":["ພາສາລາວເປັນພາສາທາງການ",13]}
+{"fn":"findWordBackward","args":["ພາສາລາວເປັນພາສາທາງການ",14]}
+{"fn":"findWordForward","args":["ພາສາລາວເປັນພາສາທາງການ",14]}
+{"fn":"findWordBackward","args":["ພາສາລາວເປັນພາສາທາງການ",15]}
+{"fn":"findWordForward","args":["ພາສາລາວເປັນພາສາທາງການ",15]}
+{"fn":"findWordBackward","args":["ພາສາລາວເປັນພາສາທາງການ",16]}
+{"fn":"findWordForward","args":["ພາສາລາວເປັນພາສາທາງການ",16]}
+{"fn":"findWordBackward","args":["ພາສາລາວເປັນພາສາທາງການ",17]}
+{"fn":"findWordForward","args":["ພາສາລາວເປັນພາສາທາງການ",17]}
+{"fn":"findWordBackward","args":["ພາສາລາວເປັນພາສາທາງການ",18]}
+{"fn":"findWordForward","args":["ພາສາລາວເປັນພາສາທາງການ",18]}
+{"fn":"findWordBackward","args":["ພາສາລາວເປັນພາສາທາງການ",19]}
+{"fn":"findWordForward","args":["ພາສາລາວເປັນພາສາທາງການ",19]}
+{"fn":"findWordBackward","args":["ພາສາລາວເປັນພາສາທາງການ",20]}
+{"fn":"findWordForward","args":["ພາສາລາວເປັນພາສາທາງການ",20]}
+{"fn":"findWordBackward","args":["ພາສາລາວເປັນພາສາທາງການ",21]}
+{"fn":"findWordForward","args":["ພາສາລາວເປັນພາສາທາງການ",21]}
+{"fn":"findWordBackward","args":["ພາສາລາວເປັນພາສາທາງການ",22]}
+{"fn":"findWordForward","args":["ພາສາລາວເປັນພາສາທາງການ",22]}
+{"fn":"findWordForward","args":["ພາສາລາວເປັນພາສາທາງການ",-24]}
+{"fn":"findWordBackward","args":["ສະບາຍດີ ຂອບໃຈ",-1]}
+{"fn":"findWordForward","args":["ສະບາຍດີ ຂອບໃຈ",-1]}
+{"fn":"findWordBackward","args":["ສະບາຍດີ ຂອບໃຈ",0]}
+{"fn":"findWordForward","args":["ສະບາຍດີ ຂອບໃຈ",0]}
+{"fn":"findWordBackward","args":["ສະບາຍດີ ຂອບໃຈ",1]}
+{"fn":"findWordForward","args":["ສະບາຍດີ ຂອບໃຈ",1]}
+{"fn":"findWordBackward","args":["ສະບາຍດີ ຂອບໃຈ",2]}
+{"fn":"findWordForward","args":["ສະບາຍດີ ຂອບໃຈ",2]}
+{"fn":"findWordBackward","args":["ສະບາຍດີ ຂອບໃຈ",3]}
+{"fn":"findWordForward","args":["ສະບາຍດີ ຂອບໃຈ",3]}
+{"fn":"findWordBackward","args":["ສະບາຍດີ ຂອບໃຈ",4]}
+{"fn":"findWordForward","args":["ສະບາຍດີ ຂອບໃຈ",4]}
+{"fn":"findWordBackward","args":["ສະບາຍດີ ຂອບໃຈ",5]}
+{"fn":"findWordForward","args":["ສະບາຍດີ ຂອບໃຈ",5]}
+{"fn":"findWordBackward","args":["ສະບາຍດີ ຂອບໃຈ",6]}
+{"fn":"findWordForward","args":["ສະບາຍດີ ຂອບໃຈ",6]}
+{"fn":"findWordBackward","args":["ສະບາຍດີ ຂອບໃຈ",7]}
+{"fn":"findWordForward","args":["ສະບາຍດີ ຂອບໃຈ",7]}
+{"fn":"findWordBackward","args":["ສະບາຍດີ ຂອບໃຈ",8]}
+{"fn":"findWordForward","args":["ສະບາຍດີ ຂອບໃຈ",8]}
+{"fn":"findWordBackward","args":["ສະບາຍດີ ຂອບໃຈ",9]}
+{"fn":"findWordForward","args":["ສະບາຍດີ ຂອບໃຈ",9]}
+{"fn":"findWordBackward","args":["ສະບາຍດີ ຂອບໃຈ",10]}
+{"fn":"findWordForward","args":["ສະບາຍດີ ຂອບໃຈ",10]}
+{"fn":"findWordBackward","args":["ສະບາຍດີ ຂອບໃຈ",11]}
+{"fn":"findWordForward","args":["ສະບາຍດີ ຂອບໃຈ",11]}
+{"fn":"findWordBackward","args":["ສະບາຍດີ ຂອບໃຈ",12]}
+{"fn":"findWordForward","args":["ສະບາຍດີ ຂອບໃຈ",12]}
+{"fn":"findWordBackward","args":["ສະບາຍດີ ຂອບໃຈ",13]}
+{"fn":"findWordForward","args":["ສະບາຍດີ ຂອບໃຈ",13]}
+{"fn":"findWordBackward","args":["ສະບາຍດີ ຂອບໃຈ",14]}
+{"fn":"findWordForward","args":["ສະບາຍດີ ຂອບໃຈ",14]}
+{"fn":"findWordForward","args":["ສະບາຍດີ ຂອບໃຈ",-16]}
+{"fn":"findWordBackward","args":["ព្រះរាជាណាចក្រកម្ពុជា",-1]}
+{"fn":"findWordForward","args":["ព្រះរាជាណាចក្រកម្ពុជា",-1]}
+{"fn":"findWordBackward","args":["ព្រះរាជាណាចក្រកម្ពុជា",0]}
+{"fn":"findWordForward","args":["ព្រះរាជាណាចក្រកម្ពុជា",0]}
+{"fn":"findWordBackward","args":["ព្រះរាជាណាចក្រកម្ពុជា",1]}
+{"fn":"findWordForward","args":["ព្រះរាជាណាចក្រកម្ពុជា",1]}
+{"fn":"findWordBackward","args":["ព្រះរាជាណាចក្រកម្ពុជា",2]}
+{"fn":"findWordForward","args":["ព្រះរាជាណាចក្រកម្ពុជា",2]}
+{"fn":"findWordBackward","args":["ព្រះរាជាណាចក្រកម្ពុជា",3]}
+{"fn":"findWordForward","args":["ព្រះរាជាណាចក្រកម្ពុជា",3]}
+{"fn":"findWordBackward","args":["ព្រះរាជាណាចក្រកម្ពុជា",4]}
+{"fn":"findWordForward","args":["ព្រះរាជាណាចក្រកម្ពុជា",4]}
+{"fn":"findWordBackward","args":["ព្រះរាជាណាចក្រកម្ពុជា",5]}
+{"fn":"findWordForward","args":["ព្រះរាជាណាចក្រកម្ពុជា",5]}
+{"fn":"findWordBackward","args":["ព្រះរាជាណាចក្រកម្ពុជា",6]}
+{"fn":"findWordForward","args":["ព្រះរាជាណាចក្រកម្ពុជា",6]}
+{"fn":"findWordBackward","args":["ព្រះរាជាណាចក្រកម្ពុជា",7]}
+{"fn":"findWordForward","args":["ព្រះរាជាណាចក្រកម្ពុជា",7]}
+{"fn":"findWordBackward","args":["ព្រះរាជាណាចក្រកម្ពុជា",8]}
+{"fn":"findWordForward","args":["ព្រះរាជាណាចក្រកម្ពុជា",8]}
+{"fn":"findWordBackward","args":["ព្រះរាជាណាចក្រកម្ពុជា",9]}
+{"fn":"findWordForward","args":["ព្រះរាជាណាចក្រកម្ពុជា",9]}
+{"fn":"findWordBackward","args":["ព្រះរាជាណាចក្រកម្ពុជា",10]}
+{"fn":"findWordForward","args":["ព្រះរាជាណាចក្រកម្ពុជា",10]}
+{"fn":"findWordBackward","args":["ព្រះរាជាណាចក្រកម្ពុជា",11]}
+{"fn":"findWordForward","args":["ព្រះរាជាណាចក្រកម្ពុជា",11]}
+{"fn":"findWordBackward","args":["ព្រះរាជាណាចក្រកម្ពុជា",12]}
+{"fn":"findWordForward","args":["ព្រះរាជាណាចក្រកម្ពុជា",12]}
+{"fn":"findWordBackward","args":["ព្រះរាជាណាចក្រកម្ពុជា",13]}
+{"fn":"findWordForward","args":["ព្រះរាជាណាចក្រកម្ពុជា",13]}
+{"fn":"findWordBackward","args":["ព្រះរាជាណាចក្រកម្ពុជា",14]}
+{"fn":"findWordForward","args":["ព្រះរាជាណាចក្រកម្ពុជា",14]}
+{"fn":"findWordBackward","args":["ព្រះរាជាណាចក្រកម្ពុជា",15]}
+{"fn":"findWordForward","args":["ព្រះរាជាណាចក្រកម្ពុជា",15]}
+{"fn":"findWordBackward","args":["ព្រះរាជាណាចក្រកម្ពុជា",16]}
+{"fn":"findWordForward","args":["ព្រះរាជាណាចក្រកម្ពុជា",16]}
+{"fn":"findWordBackward","args":["ព្រះរាជាណាចក្រកម្ពុជា",17]}
+{"fn":"findWordForward","args":["ព្រះរាជាណាចក្រកម្ពុជា",17]}
+{"fn":"findWordBackward","args":["ព្រះរាជាណាចក្រកម្ពុជា",18]}
+{"fn":"findWordForward","args":["ព្រះរាជាណាចក្រកម្ពុជា",18]}
+{"fn":"findWordBackward","args":["ព្រះរាជាណាចក្រកម្ពុជា",19]}
+{"fn":"findWordForward","args":["ព្រះរាជាណាចក្រកម្ពុជា",19]}
+{"fn":"findWordBackward","args":["ព្រះរាជាណាចក្រកម្ពុជា",20]}
+{"fn":"findWordForward","args":["ព្រះរាជាណាចក្រកម្ពុជា",20]}
+{"fn":"findWordBackward","args":["ព្រះរាជាណាចក្រកម្ពុជា",21]}
+{"fn":"findWordForward","args":["ព្រះរាជាណាចក្រកម្ពុជា",21]}
+{"fn":"findWordBackward","args":["ព្រះរាជាណាចក្រកម្ពុជា",22]}
+{"fn":"findWordForward","args":["ព្រះរាជាណាចក្រកម្ពុជា",22]}
+{"fn":"findWordForward","args":["ព្រះរាជាណាចក្រកម្ពុជា",-24]}
+{"fn":"findWordBackward","args":["ភាសាខ្មែរ សួស្តី",-1]}
+{"fn":"findWordForward","args":["ភាសាខ្មែរ សួស្តី",-1]}
+{"fn":"findWordBackward","args":["ភាសាខ្មែរ សួស្តី",0]}
+{"fn":"findWordForward","args":["ភាសាខ្មែរ សួស្តី",0]}
+{"fn":"findWordBackward","args":["ភាសាខ្មែរ សួស្តី",1]}
+{"fn":"findWordForward","args":["ភាសាខ្មែរ សួស្តី",1]}
+{"fn":"findWordBackward","args":["ភាសាខ្មែរ សួស្តី",2]}
+{"fn":"findWordForward","args":["ភាសាខ្មែរ សួស្តី",2]}
+{"fn":"findWordBackward","args":["ភាសាខ្មែរ សួស្តី",3]}
+{"fn":"findWordForward","args":["ភាសាខ្មែរ សួស្តី",3]}
+{"fn":"findWordBackward","args":["ភាសាខ្មែរ សួស្តី",4]}
+{"fn":"findWordForward","args":["ភាសាខ្មែរ សួស្តី",4]}
+{"fn":"findWordBackward","args":["ភាសាខ្មែរ សួស្តី",5]}
+{"fn":"findWordForward","args":["ភាសាខ្មែរ សួស្តី",5]}
+{"fn":"findWordBackward","args":["ភាសាខ្មែរ សួស្តី",6]}
+{"fn":"findWordForward","args":["ភាសាខ្មែរ សួស្តី",6]}
+{"fn":"findWordBackward","args":["ភាសាខ្មែរ សួស្តី",7]}
+{"fn":"findWordForward","args":["ភាសាខ្មែរ សួស្តី",7]}
+{"fn":"findWordBackward","args":["ភាសាខ្មែរ សួស្តី",8]}
+{"fn":"findWordForward","args":["ភាសាខ្មែរ សួស្តី",8]}
+{"fn":"findWordBackward","args":["ភាសាខ្មែរ សួស្តី",9]}
+{"fn":"findWordForward","args":["ភាសាខ្មែរ សួស្តី",9]}
+{"fn":"findWordBackward","args":["ភាសាខ្មែរ សួស្តី",10]}
+{"fn":"findWordForward","args":["ភាសាខ្មែរ សួស្តី",10]}
+{"fn":"findWordBackward","args":["ភាសាខ្មែរ សួស្តី",11]}
+{"fn":"findWordForward","args":["ភាសាខ្មែរ សួស្តី",11]}
+{"fn":"findWordBackward","args":["ភាសាខ្មែរ សួស្តី",12]}
+{"fn":"findWordForward","args":["ភាសាខ្មែរ សួស្តី",12]}
+{"fn":"findWordBackward","args":["ភាសាខ្មែរ សួស្តី",13]}
+{"fn":"findWordForward","args":["ភាសាខ្មែរ សួស្តី",13]}
+{"fn":"findWordBackward","args":["ភាសាខ្មែរ សួស្តី",14]}
+{"fn":"findWordForward","args":["ភាសាខ្មែរ សួស្តី",14]}
+{"fn":"findWordBackward","args":["ភាសាខ្មែរ សួស្តី",15]}
+{"fn":"findWordForward","args":["ភាសាខ្មែរ សួស្តី",15]}
+{"fn":"findWordBackward","args":["ភាសាខ្មែរ សួស្តី",16]}
+{"fn":"findWordForward","args":["ភាសាខ្មែរ សួស្តី",16]}
+{"fn":"findWordBackward","args":["ភាសាខ្មែរ សួស្តី",17]}
+{"fn":"findWordForward","args":["ភាសាខ្មែរ សួស្តី",17]}
+{"fn":"findWordBackward","args":["ភាសាខ្មែរ សួស្តី",8.5]}
+{"fn":"findWordForward","args":["ភាសាខ្មែរ សួស្តី",8.5]}
+{"fn":"findWordForward","args":["ភាសាខ្មែរ សួស្តី",-19]}
+{"fn":"findWordBackward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",-1]}
+{"fn":"findWordForward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",-1]}
+{"fn":"findWordBackward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",0]}
+{"fn":"findWordForward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",0]}
+{"fn":"findWordBackward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",1]}
+{"fn":"findWordForward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",1]}
+{"fn":"findWordBackward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",2]}
+{"fn":"findWordForward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",2]}
+{"fn":"findWordBackward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",3]}
+{"fn":"findWordForward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",3]}
+{"fn":"findWordBackward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",4]}
+{"fn":"findWordForward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",4]}
+{"fn":"findWordBackward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",5]}
+{"fn":"findWordForward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",5]}
+{"fn":"findWordBackward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",6]}
+{"fn":"findWordForward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",6]}
+{"fn":"findWordBackward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",7]}
+{"fn":"findWordForward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",7]}
+{"fn":"findWordBackward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",8]}
+{"fn":"findWordForward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",8]}
+{"fn":"findWordBackward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",9]}
+{"fn":"findWordForward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",9]}
+{"fn":"findWordBackward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",10]}
+{"fn":"findWordForward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",10]}
+{"fn":"findWordBackward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",11]}
+{"fn":"findWordForward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",11]}
+{"fn":"findWordBackward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",12]}
+{"fn":"findWordForward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",12]}
+{"fn":"findWordBackward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",13]}
+{"fn":"findWordForward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",13]}
+{"fn":"findWordBackward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",14]}
+{"fn":"findWordForward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",14]}
+{"fn":"findWordBackward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",15]}
+{"fn":"findWordForward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",15]}
+{"fn":"findWordBackward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",16]}
+{"fn":"findWordForward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",16]}
+{"fn":"findWordBackward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",17]}
+{"fn":"findWordForward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",17]}
+{"fn":"findWordBackward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",18]}
+{"fn":"findWordForward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",18]}
+{"fn":"findWordBackward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",19]}
+{"fn":"findWordForward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",19]}
+{"fn":"findWordBackward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",20]}
+{"fn":"findWordForward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",20]}
+{"fn":"findWordBackward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",21]}
+{"fn":"findWordForward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",21]}
+{"fn":"findWordBackward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",22]}
+{"fn":"findWordForward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",22]}
+{"fn":"findWordBackward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",23]}
+{"fn":"findWordForward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",23]}
+{"fn":"findWordBackward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",24]}
+{"fn":"findWordForward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",24]}
+{"fn":"findWordBackward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",25]}
+{"fn":"findWordForward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",25]}
+{"fn":"findWordBackward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",26]}
+{"fn":"findWordForward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",26]}
+{"fn":"findWordBackward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",27]}
+{"fn":"findWordForward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",27]}
+{"fn":"findWordBackward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",28]}
+{"fn":"findWordForward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",28]}
+{"fn":"findWordBackward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",29]}
+{"fn":"findWordForward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",29]}
+{"fn":"findWordBackward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",30]}
+{"fn":"findWordForward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",30]}
+{"fn":"findWordBackward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",31]}
+{"fn":"findWordForward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",31]}
+{"fn":"findWordBackward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",15.5]}
+{"fn":"findWordForward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",15.5]}
+{"fn":"findWordForward","args":["မြန်မာနိုင်ငံသည်အရှေ့တောင်အာရှ",-33]}
+{"fn":"findWordBackward","args":["မင်္ဂလာပါ ကျေးဇူး",-1]}
+{"fn":"findWordForward","args":["မင်္ဂလာပါ ကျေးဇူး",-1]}
+{"fn":"findWordBackward","args":["မင်္ဂလာပါ ကျေးဇူး",0]}
+{"fn":"findWordForward","args":["မင်္ဂလာပါ ကျေးဇူး",0]}
+{"fn":"findWordBackward","args":["မင်္ဂလာပါ ကျေးဇူး",1]}
+{"fn":"findWordForward","args":["မင်္ဂလာပါ ကျေးဇူး",1]}
+{"fn":"findWordBackward","args":["မင်္ဂလာပါ ကျေးဇူး",2]}
+{"fn":"findWordForward","args":["မင်္ဂလာပါ ကျေးဇူး",2]}
+{"fn":"findWordBackward","args":["မင်္ဂလာပါ ကျေးဇူး",3]}
+{"fn":"findWordForward","args":["မင်္ဂလာပါ ကျေးဇူး",3]}
+{"fn":"findWordBackward","args":["မင်္ဂလာပါ ကျေးဇူး",4]}
+{"fn":"findWordForward","args":["မင်္ဂလာပါ ကျေးဇူး",4]}
+{"fn":"findWordBackward","args":["မင်္ဂလာပါ ကျေးဇူး",5]}
+{"fn":"findWordForward","args":["မင်္ဂလာပါ ကျေးဇူး",5]}
+{"fn":"findWordBackward","args":["မင်္ဂလာပါ ကျေးဇူး",6]}
+{"fn":"findWordForward","args":["မင်္ဂလာပါ ကျေးဇူး",6]}
+{"fn":"findWordBackward","args":["မင်္ဂလာပါ ကျေးဇူး",7]}
+{"fn":"findWordForward","args":["မင်္ဂလာပါ ကျေးဇူး",7]}
+{"fn":"findWordBackward","args":["မင်္ဂလာပါ ကျေးဇူး",8]}
+{"fn":"findWordForward","args":["မင်္ဂလာပါ ကျေးဇူး",8]}
+{"fn":"findWordBackward","args":["မင်္ဂလာပါ ကျေးဇူး",9]}
+{"fn":"findWordForward","args":["မင်္ဂလာပါ ကျေးဇူး",9]}
+{"fn":"findWordBackward","args":["မင်္ဂလာပါ ကျေးဇူး",10]}
+{"fn":"findWordForward","args":["မင်္ဂလာပါ ကျေးဇူး",10]}
+{"fn":"findWordBackward","args":["မင်္ဂလာပါ ကျေးဇူး",11]}
+{"fn":"findWordForward","args":["မင်္ဂလာပါ ကျေးဇူး",11]}
+{"fn":"findWordBackward","args":["မင်္ဂလာပါ ကျေးဇူး",12]}
+{"fn":"findWordForward","args":["မင်္ဂလာပါ ကျေးဇူး",12]}
+{"fn":"findWordBackward","args":["မင်္ဂလာပါ ကျေးဇူး",13]}
+{"fn":"findWordForward","args":["မင်္ဂလာပါ ကျေးဇူး",13]}
+{"fn":"findWordBackward","args":["မင်္ဂလာပါ ကျေးဇူး",14]}
+{"fn":"findWordForward","args":["မင်္ဂလာပါ ကျေးဇူး",14]}
+{"fn":"findWordBackward","args":["မင်္ဂလာပါ ကျေးဇူး",15]}
+{"fn":"findWordForward","args":["မင်္ဂလာပါ ကျေးဇူး",15]}
+{"fn":"findWordBackward","args":["မင်္ဂလာပါ ကျေးဇူး",16]}
+{"fn":"findWordForward","args":["မင်္ဂလာပါ ကျေးဇူး",16]}
+{"fn":"findWordBackward","args":["မင်္ဂလာပါ ကျေးဇူး",17]}
+{"fn":"findWordForward","args":["မင်္ဂလာပါ ကျေးဇူး",17]}
+{"fn":"findWordBackward","args":["မင်္ဂလာပါ ကျေးဇူး",18]}
+{"fn":"findWordForward","args":["မင်္ဂလာပါ ကျေးဇူး",18]}
+{"fn":"findWordForward","args":["မင်္ဂလာပါ ကျေးဇူး",-20]}
+{"fn":"findWordBackward","args":["私は東京大学の学生です。",-1]}
+{"fn":"findWordForward","args":["私は東京大学の学生です。",-1]}
+{"fn":"findWordBackward","args":["私は東京大学の学生です。",0]}
+{"fn":"findWordForward","args":["私は東京大学の学生です。",0]}
+{"fn":"findWordBackward","args":["私は東京大学の学生です。",1]}
+{"fn":"findWordForward","args":["私は東京大学の学生です。",1]}
+{"fn":"findWordBackward","args":["私は東京大学の学生です。",2]}
+{"fn":"findWordForward","args":["私は東京大学の学生です。",2]}
+{"fn":"findWordBackward","args":["私は東京大学の学生です。",3]}
+{"fn":"findWordForward","args":["私は東京大学の学生です。",3]}
+{"fn":"findWordBackward","args":["私は東京大学の学生です。",4]}
+{"fn":"findWordForward","args":["私は東京大学の学生です。",4]}
+{"fn":"findWordBackward","args":["私は東京大学の学生です。",5]}
+{"fn":"findWordForward","args":["私は東京大学の学生です。",5]}
+{"fn":"findWordBackward","args":["私は東京大学の学生です。",6]}
+{"fn":"findWordForward","args":["私は東京大学の学生です。",6]}
+{"fn":"findWordBackward","args":["私は東京大学の学生です。",7]}
+{"fn":"findWordForward","args":["私は東京大学の学生です。",7]}
+{"fn":"findWordBackward","args":["私は東京大学の学生です。",8]}
+{"fn":"findWordForward","args":["私は東京大学の学生です。",8]}
+{"fn":"findWordBackward","args":["私は東京大学の学生です。",9]}
+{"fn":"findWordForward","args":["私は東京大学の学生です。",9]}
+{"fn":"findWordBackward","args":["私は東京大学の学生です。",10]}
+{"fn":"findWordForward","args":["私は東京大学の学生です。",10]}
+{"fn":"findWordBackward","args":["私は東京大学の学生です。",11]}
+{"fn":"findWordForward","args":["私は東京大学の学生です。",11]}
+{"fn":"findWordBackward","args":["私は東京大学の学生です。",12]}
+{"fn":"findWordForward","args":["私は東京大学の学生です。",12]}
+{"fn":"findWordBackward","args":["私は東京大学の学生です。",13]}
+{"fn":"findWordForward","args":["私は東京大学の学生です。",13]}
+{"fn":"findWordBackward","args":["私は東京大学の学生です。",6.5]}
+{"fn":"findWordForward","args":["私は東京大学の学生です。",6.5]}
+{"fn":"findWordForward","args":["私は東京大学の学生です。",-15]}
+{"fn":"findWordBackward","args":["コンピューターソフトウェア",-1]}
+{"fn":"findWordForward","args":["コンピューターソフトウェア",-1]}
+{"fn":"findWordBackward","args":["コンピューターソフトウェア",0]}
+{"fn":"findWordForward","args":["コンピューターソフトウェア",0]}
+{"fn":"findWordBackward","args":["コンピューターソフトウェア",1]}
+{"fn":"findWordForward","args":["コンピューターソフトウェア",1]}
+{"fn":"findWordBackward","args":["コンピューターソフトウェア",2]}
+{"fn":"findWordForward","args":["コンピューターソフトウェア",2]}
+{"fn":"findWordBackward","args":["コンピューターソフトウェア",3]}
+{"fn":"findWordForward","args":["コンピューターソフトウェア",3]}
+{"fn":"findWordBackward","args":["コンピューターソフトウェア",4]}
+{"fn":"findWordForward","args":["コンピューターソフトウェア",4]}
+{"fn":"findWordBackward","args":["コンピューターソフトウェア",5]}
+{"fn":"findWordForward","args":["コンピューターソフトウェア",5]}
+{"fn":"findWordBackward","args":["コンピューターソフトウェア",6]}
+{"fn":"findWordForward","args":["コンピューターソフトウェア",6]}
+{"fn":"findWordBackward","args":["コンピューターソフトウェア",7]}
+{"fn":"findWordForward","args":["コンピューターソフトウェア",7]}
+{"fn":"findWordBackward","args":["コンピューターソフトウェア",8]}
+{"fn":"findWordForward","args":["コンピューターソフトウェア",8]}
+{"fn":"findWordBackward","args":["コンピューターソフトウェア",9]}
+{"fn":"findWordForward","args":["コンピューターソフトウェア",9]}
+{"fn":"findWordBackward","args":["コンピューターソフトウェア",10]}
+{"fn":"findWordForward","args":["コンピューターソフトウェア",10]}
+{"fn":"findWordBackward","args":["コンピューターソフトウェア",11]}
+{"fn":"findWordForward","args":["コンピューターソフトウェア",11]}
+{"fn":"findWordBackward","args":["コンピューターソフトウェア",12]}
+{"fn":"findWordForward","args":["コンピューターソフトウェア",12]}
+{"fn":"findWordBackward","args":["コンピューターソフトウェア",13]}
+{"fn":"findWordForward","args":["コンピューターソフトウェア",13]}
+{"fn":"findWordBackward","args":["コンピューターソフトウェア",14]}
+{"fn":"findWordForward","args":["コンピューターソフトウェア",14]}
+{"fn":"findWordForward","args":["コンピューターソフトウェア",-16]}
+{"fn":"findWordBackward","args":["今日はいい天気ですね",-1]}
+{"fn":"findWordForward","args":["今日はいい天気ですね",-1]}
+{"fn":"findWordBackward","args":["今日はいい天気ですね",0]}
+{"fn":"findWordForward","args":["今日はいい天気ですね",0]}
+{"fn":"findWordBackward","args":["今日はいい天気ですね",1]}
+{"fn":"findWordForward","args":["今日はいい天気ですね",1]}
+{"fn":"findWordBackward","args":["今日はいい天気ですね",2]}
+{"fn":"findWordForward","args":["今日はいい天気ですね",2]}
+{"fn":"findWordBackward","args":["今日はいい天気ですね",3]}
+{"fn":"findWordForward","args":["今日はいい天気ですね",3]}
+{"fn":"findWordBackward","args":["今日はいい天気ですね",4]}
+{"fn":"findWordForward","args":["今日はいい天気ですね",4]}
+{"fn":"findWordBackward","args":["今日はいい天気ですね",5]}
+{"fn":"findWordForward","args":["今日はいい天気ですね",5]}
+{"fn":"findWordBackward","args":["今日はいい天気ですね",6]}
+{"fn":"findWordForward","args":["今日はいい天気ですね",6]}
+{"fn":"findWordBackward","args":["今日はいい天気ですね",7]}
+{"fn":"findWordForward","args":["今日はいい天気ですね",7]}
+{"fn":"findWordBackward","args":["今日はいい天気ですね",8]}
+{"fn":"findWordForward","args":["今日はいい天気ですね",8]}
+{"fn":"findWordBackward","args":["今日はいい天気ですね",9]}
+{"fn":"findWordForward","args":["今日はいい天気ですね",9]}
+{"fn":"findWordBackward","args":["今日はいい天気ですね",10]}
+{"fn":"findWordForward","args":["今日はいい天気ですね",10]}
+{"fn":"findWordBackward","args":["今日はいい天気ですね",11]}
+{"fn":"findWordForward","args":["今日はいい天気ですね",11]}
+{"fn":"findWordBackward","args":["今日はいい天気ですね",5.5]}
+{"fn":"findWordForward","args":["今日はいい天気ですね",5.5]}
+{"fn":"findWordForward","args":["今日はいい天気ですね",-13]}
+{"fn":"findWordBackward","args":["ｺﾝﾋﾟｭｰﾀｰとﾊﾟｿｺﾝ",-1]}
+{"fn":"findWordForward","args":["ｺﾝﾋﾟｭｰﾀｰとﾊﾟｿｺﾝ",-1]}
+{"fn":"findWordBackward","args":["ｺﾝﾋﾟｭｰﾀｰとﾊﾟｿｺﾝ",0]}
+{"fn":"findWordForward","args":["ｺﾝﾋﾟｭｰﾀｰとﾊﾟｿｺﾝ",0]}
+{"fn":"findWordBackward","args":["ｺﾝﾋﾟｭｰﾀｰとﾊﾟｿｺﾝ",1]}
+{"fn":"findWordForward","args":["ｺﾝﾋﾟｭｰﾀｰとﾊﾟｿｺﾝ",1]}
+{"fn":"findWordBackward","args":["ｺﾝﾋﾟｭｰﾀｰとﾊﾟｿｺﾝ",2]}
+{"fn":"findWordForward","args":["ｺﾝﾋﾟｭｰﾀｰとﾊﾟｿｺﾝ",2]}
+{"fn":"findWordBackward","args":["ｺﾝﾋﾟｭｰﾀｰとﾊﾟｿｺﾝ",3]}
+{"fn":"findWordForward","args":["ｺﾝﾋﾟｭｰﾀｰとﾊﾟｿｺﾝ",3]}
+{"fn":"findWordBackward","args":["ｺﾝﾋﾟｭｰﾀｰとﾊﾟｿｺﾝ",4]}
+{"fn":"findWordForward","args":["ｺﾝﾋﾟｭｰﾀｰとﾊﾟｿｺﾝ",4]}
+{"fn":"findWordBackward","args":["ｺﾝﾋﾟｭｰﾀｰとﾊﾟｿｺﾝ",5]}
+{"fn":"findWordForward","args":["ｺﾝﾋﾟｭｰﾀｰとﾊﾟｿｺﾝ",5]}
+{"fn":"findWordBackward","args":["ｺﾝﾋﾟｭｰﾀｰとﾊﾟｿｺﾝ",6]}
+{"fn":"findWordForward","args":["ｺﾝﾋﾟｭｰﾀｰとﾊﾟｿｺﾝ",6]}
+{"fn":"findWordBackward","args":["ｺﾝﾋﾟｭｰﾀｰとﾊﾟｿｺﾝ",7]}
+{"fn":"findWordForward","args":["ｺﾝﾋﾟｭｰﾀｰとﾊﾟｿｺﾝ",7]}
+{"fn":"findWordBackward","args":["ｺﾝﾋﾟｭｰﾀｰとﾊﾟｿｺﾝ",8]}
+{"fn":"findWordForward","args":["ｺﾝﾋﾟｭｰﾀｰとﾊﾟｿｺﾝ",8]}
+{"fn":"findWordBackward","args":["ｺﾝﾋﾟｭｰﾀｰとﾊﾟｿｺﾝ",9]}
+{"fn":"findWordForward","args":["ｺﾝﾋﾟｭｰﾀｰとﾊﾟｿｺﾝ",9]}
+{"fn":"findWordBackward","args":["ｺﾝﾋﾟｭｰﾀｰとﾊﾟｿｺﾝ",10]}
+{"fn":"findWordForward","args":["ｺﾝﾋﾟｭｰﾀｰとﾊﾟｿｺﾝ",10]}
+{"fn":"findWordBackward","args":["ｺﾝﾋﾟｭｰﾀｰとﾊﾟｿｺﾝ",11]}
+{"fn":"findWordForward","args":["ｺﾝﾋﾟｭｰﾀｰとﾊﾟｿｺﾝ",11]}
+{"fn":"findWordBackward","args":["ｺﾝﾋﾟｭｰﾀｰとﾊﾟｿｺﾝ",12]}
+{"fn":"findWordForward","args":["ｺﾝﾋﾟｭｰﾀｰとﾊﾟｿｺﾝ",12]}
+{"fn":"findWordBackward","args":["ｺﾝﾋﾟｭｰﾀｰとﾊﾟｿｺﾝ",13]}
+{"fn":"findWordForward","args":["ｺﾝﾋﾟｭｰﾀｰとﾊﾟｿｺﾝ",13]}
+{"fn":"findWordBackward","args":["ｺﾝﾋﾟｭｰﾀｰとﾊﾟｿｺﾝ",14]}
+{"fn":"findWordForward","args":["ｺﾝﾋﾟｭｰﾀｰとﾊﾟｿｺﾝ",14]}
+{"fn":"findWordBackward","args":["ｺﾝﾋﾟｭｰﾀｰとﾊﾟｿｺﾝ",15]}
+{"fn":"findWordForward","args":["ｺﾝﾋﾟｭｰﾀｰとﾊﾟｿｺﾝ",15]}
+{"fn":"findWordBackward","args":["ｺﾝﾋﾟｭｰﾀｰとﾊﾟｿｺﾝ",7.5]}
+{"fn":"findWordForward","args":["ｺﾝﾋﾟｭｰﾀｰとﾊﾟｿｺﾝ",7.5]}
+{"fn":"findWordForward","args":["ｺﾝﾋﾟｭｰﾀｰとﾊﾟｿｺﾝ",-17]}
+{"fn":"findWordBackward","args":["ガッカリしたけどﾊﾞｶﾊﾞｶしい",-1]}
+{"fn":"findWordForward","args":["ガッカリしたけどﾊﾞｶﾊﾞｶしい",-1]}
+{"fn":"findWordBackward","args":["ガッカリしたけどﾊﾞｶﾊﾞｶしい",0]}
+{"fn":"findWordForward","args":["ガッカリしたけどﾊﾞｶﾊﾞｶしい",0]}
+{"fn":"findWordBackward","args":["ガッカリしたけどﾊﾞｶﾊﾞｶしい",1]}
+{"fn":"findWordForward","args":["ガッカリしたけどﾊﾞｶﾊﾞｶしい",1]}
+{"fn":"findWordBackward","args":["ガッカリしたけどﾊﾞｶﾊﾞｶしい",2]}
+{"fn":"findWordForward","args":["ガッカリしたけどﾊﾞｶﾊﾞｶしい",2]}
+{"fn":"findWordBackward","args":["ガッカリしたけどﾊﾞｶﾊﾞｶしい",3]}
+{"fn":"findWordForward","args":["ガッカリしたけどﾊﾞｶﾊﾞｶしい",3]}
+{"fn":"findWordBackward","args":["ガッカリしたけどﾊﾞｶﾊﾞｶしい",4]}
+{"fn":"findWordForward","args":["ガッカリしたけどﾊﾞｶﾊﾞｶしい",4]}
+{"fn":"findWordBackward","args":["ガッカリしたけどﾊﾞｶﾊﾞｶしい",5]}
+{"fn":"findWordForward","args":["ガッカリしたけどﾊﾞｶﾊﾞｶしい",5]}
+{"fn":"findWordBackward","args":["ガッカリしたけどﾊﾞｶﾊﾞｶしい",6]}
+{"fn":"findWordForward","args":["ガッカリしたけどﾊﾞｶﾊﾞｶしい",6]}
+{"fn":"findWordBackward","args":["ガッカリしたけどﾊﾞｶﾊﾞｶしい",7]}
+{"fn":"findWordForward","args":["ガッカリしたけどﾊﾞｶﾊﾞｶしい",7]}
+{"fn":"findWordBackward","args":["ガッカリしたけどﾊﾞｶﾊﾞｶしい",8]}
+{"fn":"findWordForward","args":["ガッカリしたけどﾊﾞｶﾊﾞｶしい",8]}
+{"fn":"findWordBackward","args":["ガッカリしたけどﾊﾞｶﾊﾞｶしい",9]}
+{"fn":"findWordForward","args":["ガッカリしたけどﾊﾞｶﾊﾞｶしい",9]}
+{"fn":"findWordBackward","args":["ガッカリしたけどﾊﾞｶﾊﾞｶしい",10]}
+{"fn":"findWordForward","args":["ガッカリしたけどﾊﾞｶﾊﾞｶしい",10]}
+{"fn":"findWordBackward","args":["ガッカリしたけどﾊﾞｶﾊﾞｶしい",11]}
+{"fn":"findWordForward","args":["ガッカリしたけどﾊﾞｶﾊﾞｶしい",11]}
+{"fn":"findWordBackward","args":["ガッカリしたけどﾊﾞｶﾊﾞｶしい",12]}
+{"fn":"findWordForward","args":["ガッカリしたけどﾊﾞｶﾊﾞｶしい",12]}
+{"fn":"findWordBackward","args":["ガッカリしたけどﾊﾞｶﾊﾞｶしい",13]}
+{"fn":"findWordForward","args":["ガッカリしたけどﾊﾞｶﾊﾞｶしい",13]}
+{"fn":"findWordBackward","args":["ガッカリしたけどﾊﾞｶﾊﾞｶしい",14]}
+{"fn":"findWordForward","args":["ガッカリしたけどﾊﾞｶﾊﾞｶしい",14]}
+{"fn":"findWordBackward","args":["ガッカリしたけどﾊﾞｶﾊﾞｶしい",15]}
+{"fn":"findWordForward","args":["ガッカリしたけどﾊﾞｶﾊﾞｶしい",15]}
+{"fn":"findWordBackward","args":["ガッカリしたけどﾊﾞｶﾊﾞｶしい",16]}
+{"fn":"findWordForward","args":["ガッカリしたけどﾊﾞｶﾊﾞｶしい",16]}
+{"fn":"findWordBackward","args":["ガッカリしたけどﾊﾞｶﾊﾞｶしい",17]}
+{"fn":"findWordForward","args":["ガッカリしたけどﾊﾞｶﾊﾞｶしい",17]}
+{"fn":"findWordBackward","args":["ガッカリしたけどﾊﾞｶﾊﾞｶしい",8.5]}
+{"fn":"findWordForward","args":["ガッカリしたけどﾊﾞｶﾊﾞｶしい",8.5]}
+{"fn":"findWordForward","args":["ガッカリしたけどﾊﾞｶﾊﾞｶしい",-19]}
+{"fn":"findWordBackward","args":["中华人民共和国是一个国家",-1]}
+{"fn":"findWordForward","args":["中华人民共和国是一个国家",-1]}
+{"fn":"findWordBackward","args":["中华人民共和国是一个国家",0]}
+{"fn":"findWordForward","args":["中华人民共和国是一个国家",0]}
+{"fn":"findWordBackward","args":["中华人民共和国是一个国家",1]}
+{"fn":"findWordForward","args":["中华人民共和国是一个国家",1]}
+{"fn":"findWordBackward","args":["中华人民共和国是一个国家",2]}
+{"fn":"findWordForward","args":["中华人民共和国是一个国家",2]}
+{"fn":"findWordBackward","args":["中华人民共和国是一个国家",3]}
+{"fn":"findWordForward","args":["中华人民共和国是一个国家",3]}
+{"fn":"findWordBackward","args":["中华人民共和国是一个国家",4]}
+{"fn":"findWordForward","args":["中华人民共和国是一个国家",4]}
+{"fn":"findWordBackward","args":["中华人民共和国是一个国家",5]}
+{"fn":"findWordForward","args":["中华人民共和国是一个国家",5]}
+{"fn":"findWordBackward","args":["中华人民共和国是一个国家",6]}
+{"fn":"findWordForward","args":["中华人民共和国是一个国家",6]}
+{"fn":"findWordBackward","args":["中华人民共和国是一个国家",7]}
+{"fn":"findWordForward","args":["中华人民共和国是一个国家",7]}
+{"fn":"findWordBackward","args":["中华人民共和国是一个国家",8]}
+{"fn":"findWordForward","args":["中华人民共和国是一个国家",8]}
+{"fn":"findWordBackward","args":["中华人民共和国是一个国家",9]}
+{"fn":"findWordForward","args":["中华人民共和国是一个国家",9]}
+{"fn":"findWordBackward","args":["中华人民共和国是一个国家",10]}
+{"fn":"findWordForward","args":["中华人民共和国是一个国家",10]}
+{"fn":"findWordBackward","args":["中华人民共和国是一个国家",11]}
+{"fn":"findWordForward","args":["中华人民共和国是一个国家",11]}
+{"fn":"findWordBackward","args":["中华人民共和国是一个国家",12]}
+{"fn":"findWordForward","args":["中华人民共和国是一个国家",12]}
+{"fn":"findWordBackward","args":["中华人民共和国是一个国家",13]}
+{"fn":"findWordForward","args":["中华人民共和国是一个国家",13]}
+{"fn":"findWordBackward","args":["中华人民共和国是一个国家",6.5]}
+{"fn":"findWordForward","args":["中华人民共和国是一个国家",6.5]}
+{"fn":"findWordForward","args":["中华人民共和国是一个国家",-15]}
+{"fn":"findWordBackward","args":["我爱北京天安门，你好！",-1]}
+{"fn":"findWordForward","args":["我爱北京天安门，你好！",-1]}
+{"fn":"findWordBackward","args":["我爱北京天安门，你好！",0]}
+{"fn":"findWordForward","args":["我爱北京天安门，你好！",0]}
+{"fn":"findWordBackward","args":["我爱北京天安门，你好！",1]}
+{"fn":"findWordForward","args":["我爱北京天安门，你好！",1]}
+{"fn":"findWordBackward","args":["我爱北京天安门，你好！",2]}
+{"fn":"findWordForward","args":["我爱北京天安门，你好！",2]}
+{"fn":"findWordBackward","args":["我爱北京天安门，你好！",3]}
+{"fn":"findWordForward","args":["我爱北京天安门，你好！",3]}
+{"fn":"findWordBackward","args":["我爱北京天安门，你好！",4]}
+{"fn":"findWordForward","args":["我爱北京天安门，你好！",4]}
+{"fn":"findWordBackward","args":["我爱北京天安门，你好！",5]}
+{"fn":"findWordForward","args":["我爱北京天安门，你好！",5]}
+{"fn":"findWordBackward","args":["我爱北京天安门，你好！",6]}
+{"fn":"findWordForward","args":["我爱北京天安门，你好！",6]}
+{"fn":"findWordBackward","args":["我爱北京天安门，你好！",7]}
+{"fn":"findWordForward","args":["我爱北京天安门，你好！",7]}
+{"fn":"findWordBackward","args":["我爱北京天安门，你好！",8]}
+{"fn":"findWordForward","args":["我爱北京天安门，你好！",8]}
+{"fn":"findWordBackward","args":["我爱北京天安门，你好！",9]}
+{"fn":"findWordForward","args":["我爱北京天安门，你好！",9]}
+{"fn":"findWordBackward","args":["我爱北京天安门，你好！",10]}
+{"fn":"findWordForward","args":["我爱北京天安门，你好！",10]}
+{"fn":"findWordBackward","args":["我爱北京天安门，你好！",11]}
+{"fn":"findWordForward","args":["我爱北京天安门，你好！",11]}
+{"fn":"findWordBackward","args":["我爱北京天安门，你好！",12]}
+{"fn":"findWordForward","args":["我爱北京天安门，你好！",12]}
+{"fn":"findWordForward","args":["我爱北京天安门，你好！",-14]}
+{"fn":"findWordBackward","args":["Rust語言とTypeScript言語",-1]}
+{"fn":"findWordForward","args":["Rust語言とTypeScript言語",-1]}
+{"fn":"findWordBackward","args":["Rust語言とTypeScript言語",0]}
+{"fn":"findWordForward","args":["Rust語言とTypeScript言語",0]}
+{"fn":"findWordBackward","args":["Rust語言とTypeScript言語",1]}
+{"fn":"findWordForward","args":["Rust語言とTypeScript言語",1]}
+{"fn":"findWordBackward","args":["Rust語言とTypeScript言語",2]}
+{"fn":"findWordForward","args":["Rust語言とTypeScript言語",2]}
+{"fn":"findWordBackward","args":["Rust語言とTypeScript言語",3]}
+{"fn":"findWordForward","args":["Rust語言とTypeScript言語",3]}
+{"fn":"findWordBackward","args":["Rust語言とTypeScript言語",4]}
+{"fn":"findWordForward","args":["Rust語言とTypeScript言語",4]}
+{"fn":"findWordBackward","args":["Rust語言とTypeScript言語",5]}
+{"fn":"findWordForward","args":["Rust語言とTypeScript言語",5]}
+{"fn":"findWordBackward","args":["Rust語言とTypeScript言語",6]}
+{"fn":"findWordForward","args":["Rust語言とTypeScript言語",6]}
+{"fn":"findWordBackward","args":["Rust語言とTypeScript言語",7]}
+{"fn":"findWordForward","args":["Rust語言とTypeScript言語",7]}
+{"fn":"findWordBackward","args":["Rust語言とTypeScript言語",8]}
+{"fn":"findWordForward","args":["Rust語言とTypeScript言語",8]}
+{"fn":"findWordBackward","args":["Rust語言とTypeScript言語",9]}
+{"fn":"findWordForward","args":["Rust語言とTypeScript言語",9]}
+{"fn":"findWordBackward","args":["Rust語言とTypeScript言語",10]}
+{"fn":"findWordForward","args":["Rust語言とTypeScript言語",10]}
+{"fn":"findWordBackward","args":["Rust語言とTypeScript言語",11]}
+{"fn":"findWordForward","args":["Rust語言とTypeScript言語",11]}
+{"fn":"findWordBackward","args":["Rust語言とTypeScript言語",12]}
+{"fn":"findWordForward","args":["Rust語言とTypeScript言語",12]}
+{"fn":"findWordBackward","args":["Rust語言とTypeScript言語",13]}
+{"fn":"findWordForward","args":["Rust語言とTypeScript言語",13]}
+{"fn":"findWordBackward","args":["Rust語言とTypeScript言語",14]}
+{"fn":"findWordForward","args":["Rust語言とTypeScript言語",14]}
+{"fn":"findWordBackward","args":["Rust語言とTypeScript言語",15]}
+{"fn":"findWordForward","args":["Rust語言とTypeScript言語",15]}
+{"fn":"findWordBackward","args":["Rust語言とTypeScript言語",16]}
+{"fn":"findWordForward","args":["Rust語言とTypeScript言語",16]}
+{"fn":"findWordBackward","args":["Rust語言とTypeScript言語",17]}
+{"fn":"findWordForward","args":["Rust語言とTypeScript言語",17]}
+{"fn":"findWordBackward","args":["Rust語言とTypeScript言語",18]}
+{"fn":"findWordForward","args":["Rust語言とTypeScript言語",18]}
+{"fn":"findWordBackward","args":["Rust語言とTypeScript言語",19]}
+{"fn":"findWordForward","args":["Rust語言とTypeScript言語",19]}
+{"fn":"findWordBackward","args":["Rust語言とTypeScript言語",20]}
+{"fn":"findWordForward","args":["Rust語言とTypeScript言語",20]}
+{"fn":"findWordForward","args":["Rust語言とTypeScript言語",-22]}
+{"fn":"findWordBackward","args":["iPhone15を買った",-1]}
+{"fn":"findWordForward","args":["iPhone15を買った",-1]}
+{"fn":"findWordBackward","args":["iPhone15を買った",0]}
+{"fn":"findWordForward","args":["iPhone15を買った",0]}
+{"fn":"findWordBackward","args":["iPhone15を買った",1]}
+{"fn":"findWordForward","args":["iPhone15を買った",1]}
+{"fn":"findWordBackward","args":["iPhone15を買った",2]}
+{"fn":"findWordForward","args":["iPhone15を買った",2]}
+{"fn":"findWordBackward","args":["iPhone15を買った",3]}
+{"fn":"findWordForward","args":["iPhone15を買った",3]}
+{"fn":"findWordBackward","args":["iPhone15を買った",4]}
+{"fn":"findWordForward","args":["iPhone15を買った",4]}
+{"fn":"findWordBackward","args":["iPhone15を買った",5]}
+{"fn":"findWordForward","args":["iPhone15を買った",5]}
+{"fn":"findWordBackward","args":["iPhone15を買った",6]}
+{"fn":"findWordForward","args":["iPhone15を買った",6]}
+{"fn":"findWordBackward","args":["iPhone15を買った",7]}
+{"fn":"findWordForward","args":["iPhone15を買った",7]}
+{"fn":"findWordBackward","args":["iPhone15を買った",8]}
+{"fn":"findWordForward","args":["iPhone15を買った",8]}
+{"fn":"findWordBackward","args":["iPhone15を買った",9]}
+{"fn":"findWordForward","args":["iPhone15を買った",9]}
+{"fn":"findWordBackward","args":["iPhone15を買った",10]}
+{"fn":"findWordForward","args":["iPhone15を買った",10]}
+{"fn":"findWordBackward","args":["iPhone15を買った",11]}
+{"fn":"findWordForward","args":["iPhone15を買った",11]}
+{"fn":"findWordBackward","args":["iPhone15を買った",12]}
+{"fn":"findWordForward","args":["iPhone15を買った",12]}
+{"fn":"findWordBackward","args":["iPhone15を買った",13]}
+{"fn":"findWordForward","args":["iPhone15を買った",13]}
+{"fn":"findWordBackward","args":["iPhone15を買った",6.5]}
+{"fn":"findWordForward","args":["iPhone15を買った",6.5]}
+{"fn":"findWordForward","args":["iPhone15を買った",-15]}
+{"fn":"findWordBackward","args":["日本語とภาษาไทย",-1]}
+{"fn":"findWordForward","args":["日本語とภาษาไทย",-1]}
+{"fn":"findWordBackward","args":["日本語とภาษาไทย",0]}
+{"fn":"findWordForward","args":["日本語とภาษาไทย",0]}
+{"fn":"findWordBackward","args":["日本語とภาษาไทย",1]}
+{"fn":"findWordForward","args":["日本語とภาษาไทย",1]}
+{"fn":"findWordBackward","args":["日本語とภาษาไทย",2]}
+{"fn":"findWordForward","args":["日本語とภาษาไทย",2]}
+{"fn":"findWordBackward","args":["日本語とภาษาไทย",3]}
+{"fn":"findWordForward","args":["日本語とภาษาไทย",3]}
+{"fn":"findWordBackward","args":["日本語とภาษาไทย",4]}
+{"fn":"findWordForward","args":["日本語とภาษาไทย",4]}
+{"fn":"findWordBackward","args":["日本語とภาษาไทย",5]}
+{"fn":"findWordForward","args":["日本語とภาษาไทย",5]}
+{"fn":"findWordBackward","args":["日本語とภาษาไทย",6]}
+{"fn":"findWordForward","args":["日本語とภาษาไทย",6]}
+{"fn":"findWordBackward","args":["日本語とภาษาไทย",7]}
+{"fn":"findWordForward","args":["日本語とภาษาไทย",7]}
+{"fn":"findWordBackward","args":["日本語とภาษาไทย",8]}
+{"fn":"findWordForward","args":["日本語とภาษาไทย",8]}
+{"fn":"findWordBackward","args":["日本語とภาษาไทย",9]}
+{"fn":"findWordForward","args":["日本語とภาษาไทย",9]}
+{"fn":"findWordBackward","args":["日本語とภาษาไทย",10]}
+{"fn":"findWordForward","args":["日本語とภาษาไทย",10]}
+{"fn":"findWordBackward","args":["日本語とภาษาไทย",11]}
+{"fn":"findWordForward","args":["日本語とภาษาไทย",11]}
+{"fn":"findWordBackward","args":["日本語とภาษาไทย",12]}
+{"fn":"findWordForward","args":["日本語とภาษาไทย",12]}
+{"fn":"findWordForward","args":["日本語とภาษาไทย",-14]}
+{"fn":"findWordBackward","args":["カタカナ_ひらがな 々ー",-1]}
+{"fn":"findWordForward","args":["カタカナ_ひらがな 々ー",-1]}
+{"fn":"findWordBackward","args":["カタカナ_ひらがな 々ー",0]}
+{"fn":"findWordForward","args":["カタカナ_ひらがな 々ー",0]}
+{"fn":"findWordBackward","args":["カタカナ_ひらがな 々ー",1]}
+{"fn":"findWordForward","args":["カタカナ_ひらがな 々ー",1]}
+{"fn":"findWordBackward","args":["カタカナ_ひらがな 々ー",2]}
+{"fn":"findWordForward","args":["カタカナ_ひらがな 々ー",2]}
+{"fn":"findWordBackward","args":["カタカナ_ひらがな 々ー",3]}
+{"fn":"findWordForward","args":["カタカナ_ひらがな 々ー",3]}
+{"fn":"findWordBackward","args":["カタカナ_ひらがな 々ー",4]}
+{"fn":"findWordForward","args":["カタカナ_ひらがな 々ー",4]}
+{"fn":"findWordBackward","args":["カタカナ_ひらがな 々ー",5]}
+{"fn":"findWordForward","args":["カタカナ_ひらがな 々ー",5]}
+{"fn":"findWordBackward","args":["カタカナ_ひらがな 々ー",6]}
+{"fn":"findWordForward","args":["カタカナ_ひらがな 々ー",6]}
+{"fn":"findWordBackward","args":["カタカナ_ひらがな 々ー",7]}
+{"fn":"findWordForward","args":["カタカナ_ひらがな 々ー",7]}
+{"fn":"findWordBackward","args":["カタカナ_ひらがな 々ー",8]}
+{"fn":"findWordForward","args":["カタカナ_ひらがな 々ー",8]}
+{"fn":"findWordBackward","args":["カタカナ_ひらがな 々ー",9]}
+{"fn":"findWordForward","args":["カタカナ_ひらがな 々ー",9]}
+{"fn":"findWordBackward","args":["カタカナ_ひらがな 々ー",10]}
+{"fn":"findWordForward","args":["カタカナ_ひらがな 々ー",10]}
+{"fn":"findWordBackward","args":["カタカナ_ひらがな 々ー",11]}
+{"fn":"findWordForward","args":["カタカナ_ひらがな 々ー",11]}
+{"fn":"findWordBackward","args":["カタカナ_ひらがな 々ー",12]}
+{"fn":"findWordForward","args":["カタカナ_ひらがな 々ー",12]}
+{"fn":"findWordBackward","args":["カタカナ_ひらがな 々ー",13]}
+{"fn":"findWordForward","args":["カタカナ_ひらがな 々ー",13]}
+{"fn":"findWordBackward","args":["カタカナ_ひらがな 々ー",6.5]}
+{"fn":"findWordForward","args":["カタカナ_ひらがな 々ー",6.5]}
+{"fn":"findWordForward","args":["カタカナ_ひらがな 々ー",-15]}
+{"fn":"findWordBackward","args":["hello world foo",0,{"atomic":["world"]}]}
+{"fn":"findWordForward","args":["hello world foo",0,{"atomic":["world"]}]}
+{"fn":"findWordBackward","args":["hello world foo",1,{"atomic":["world"]}]}
+{"fn":"findWordForward","args":["hello world foo",1,{"atomic":["world"]}]}
+{"fn":"findWordBackward","args":["hello world foo",2,{"atomic":["world"]}]}
+{"fn":"findWordForward","args":["hello world foo",2,{"atomic":["world"]}]}
+{"fn":"findWordBackward","args":["hello world foo",3,{"atomic":["world"]}]}
+{"fn":"findWordForward","args":["hello world foo",3,{"atomic":["world"]}]}
+{"fn":"findWordBackward","args":["hello world foo",4,{"atomic":["world"]}]}
+{"fn":"findWordForward","args":["hello world foo",4,{"atomic":["world"]}]}
+{"fn":"findWordBackward","args":["hello world foo",5,{"atomic":["world"]}]}
+{"fn":"findWordForward","args":["hello world foo",5,{"atomic":["world"]}]}
+{"fn":"findWordBackward","args":["hello world foo",6,{"atomic":["world"]}]}
+{"fn":"findWordForward","args":["hello world foo",6,{"atomic":["world"]}]}
+{"fn":"findWordBackward","args":["hello world foo",7,{"atomic":["world"]}]}
+{"fn":"findWordForward","args":["hello world foo",7,{"atomic":["world"]}]}
+{"fn":"findWordBackward","args":["hello world foo",8,{"atomic":["world"]}]}
+{"fn":"findWordForward","args":["hello world foo",8,{"atomic":["world"]}]}
+{"fn":"findWordBackward","args":["hello world foo",9,{"atomic":["world"]}]}
+{"fn":"findWordForward","args":["hello world foo",9,{"atomic":["world"]}]}
+{"fn":"findWordBackward","args":["hello world foo",10,{"atomic":["world"]}]}
+{"fn":"findWordForward","args":["hello world foo",10,{"atomic":["world"]}]}
+{"fn":"findWordBackward","args":["hello world foo",11,{"atomic":["world"]}]}
+{"fn":"findWordForward","args":["hello world foo",11,{"atomic":["world"]}]}
+{"fn":"findWordBackward","args":["hello world foo",12,{"atomic":["world"]}]}
+{"fn":"findWordForward","args":["hello world foo",12,{"atomic":["world"]}]}
+{"fn":"findWordBackward","args":["hello world foo",13,{"atomic":["world"]}]}
+{"fn":"findWordForward","args":["hello world foo",13,{"atomic":["world"]}]}
+{"fn":"findWordBackward","args":["hello world foo",14,{"atomic":["world"]}]}
+{"fn":"findWordForward","args":["hello world foo",14,{"atomic":["world"]}]}
+{"fn":"findWordBackward","args":["hello world foo",15,{"atomic":["world"]}]}
+{"fn":"findWordForward","args":["hello world foo",15,{"atomic":["world"]}]}
+{"fn":"findWordBackward","args":["a b  c",0,{"atomic":[" ","  "]}]}
+{"fn":"findWordForward","args":["a b  c",0,{"atomic":[" ","  "]}]}
+{"fn":"findWordBackward","args":["a b  c",1,{"atomic":[" ","  "]}]}
+{"fn":"findWordForward","args":["a b  c",1,{"atomic":[" ","  "]}]}
+{"fn":"findWordBackward","args":["a b  c",2,{"atomic":[" ","  "]}]}
+{"fn":"findWordForward","args":["a b  c",2,{"atomic":[" ","  "]}]}
+{"fn":"findWordBackward","args":["a b  c",3,{"atomic":[" ","  "]}]}
+{"fn":"findWordForward","args":["a b  c",3,{"atomic":[" ","  "]}]}
+{"fn":"findWordBackward","args":["a b  c",4,{"atomic":[" ","  "]}]}
+{"fn":"findWordForward","args":["a b  c",4,{"atomic":[" ","  "]}]}
+{"fn":"findWordBackward","args":["a b  c",5,{"atomic":[" ","  "]}]}
+{"fn":"findWordForward","args":["a b  c",5,{"atomic":[" ","  "]}]}
+{"fn":"findWordBackward","args":["a b  c",6,{"atomic":[" ","  "]}]}
+{"fn":"findWordForward","args":["a b  c",6,{"atomic":[" ","  "]}]}
+{"fn":"findWordBackward","args":["foo...bar",0,{"atomic":["..."]}]}
+{"fn":"findWordForward","args":["foo...bar",0,{"atomic":["..."]}]}
+{"fn":"findWordBackward","args":["foo...bar",1,{"atomic":["..."]}]}
+{"fn":"findWordForward","args":["foo...bar",1,{"atomic":["..."]}]}
+{"fn":"findWordBackward","args":["foo...bar",2,{"atomic":["..."]}]}
+{"fn":"findWordForward","args":["foo...bar",2,{"atomic":["..."]}]}
+{"fn":"findWordBackward","args":["foo...bar",3,{"atomic":["..."]}]}
+{"fn":"findWordForward","args":["foo...bar",3,{"atomic":["..."]}]}
+{"fn":"findWordBackward","args":["foo...bar",4,{"atomic":["..."]}]}
+{"fn":"findWordForward","args":["foo...bar",4,{"atomic":["..."]}]}
+{"fn":"findWordBackward","args":["foo...bar",5,{"atomic":["..."]}]}
+{"fn":"findWordForward","args":["foo...bar",5,{"atomic":["..."]}]}
+{"fn":"findWordBackward","args":["foo...bar",6,{"atomic":["..."]}]}
+{"fn":"findWordForward","args":["foo...bar",6,{"atomic":["..."]}]}
+{"fn":"findWordBackward","args":["foo...bar",7,{"atomic":["..."]}]}
+{"fn":"findWordForward","args":["foo...bar",7,{"atomic":["..."]}]}
+{"fn":"findWordBackward","args":["foo...bar",8,{"atomic":["..."]}]}
+{"fn":"findWordForward","args":["foo...bar",8,{"atomic":["..."]}]}
+{"fn":"findWordBackward","args":["foo...bar",9,{"atomic":["..."]}]}
+{"fn":"findWordForward","args":["foo...bar",9,{"atomic":["..."]}]}
+{"fn":"findWordBackward","args":["x.y.z",0,{"atomic":["x.y.z","."]}]}
+{"fn":"findWordForward","args":["x.y.z",0,{"atomic":["x.y.z","."]}]}
+{"fn":"findWordBackward","args":["x.y.z",1,{"atomic":["x.y.z","."]}]}
+{"fn":"findWordForward","args":["x.y.z",1,{"atomic":["x.y.z","."]}]}
+{"fn":"findWordBackward","args":["x.y.z",2,{"atomic":["x.y.z","."]}]}
+{"fn":"findWordForward","args":["x.y.z",2,{"atomic":["x.y.z","."]}]}
+{"fn":"findWordBackward","args":["x.y.z",3,{"atomic":["x.y.z","."]}]}
+{"fn":"findWordForward","args":["x.y.z",3,{"atomic":["x.y.z","."]}]}
+{"fn":"findWordBackward","args":["x.y.z",4,{"atomic":["x.y.z","."]}]}
+{"fn":"findWordForward","args":["x.y.z",4,{"atomic":["x.y.z","."]}]}
+{"fn":"findWordBackward","args":["x.y.z",5,{"atomic":["x.y.z","."]}]}
+{"fn":"findWordForward","args":["x.y.z",5,{"atomic":["x.y.z","."]}]}
+{"fn":"killRing","args":[[]]}
+{"fn":"killRing","args":[[{"op":"rotate"}]]}
+{"fn":"killRing","args":[[{"op":"push","text":"","prepend":false}]]}
+{"fn":"killRing","args":[[{"op":"push","text":"","prepend":true,"accumulate":true}]]}
+{"fn":"killRing","args":[[{"op":"push","text":"a","prepend":false,"accumulate":true}]]}
+{"fn":"killRing","args":[[{"op":"push","text":"hello","prepend":false},{"op":"rotate"}]]}
+{"fn":"killRing","args":[[{"op":"push","text":"one","prepend":false},{"op":"push","text":"two","prepend":false},{"op":"rotate"},{"op":"rotate"},{"op":"rotate"}]]}
+{"fn":"killRing","args":[[{"op":"push","text":"world","prepend":true},{"op":"push","text":"hello ","prepend":true,"accumulate":true},{"op":"push","text":" again","prepend":false,"accumulate":true}]]}
+{"fn":"killRing","args":[[{"op":"push","text":"a","prepend":false},{"op":"push","text":"b","prepend":false,"accumulate":false},{"op":"push","text":"c","prepend":true,"accumulate":true},{"op":"rotate"},{"op":"push","text":"d","prepend":false,"accumulate":true}]]}
+{"fn":"killRing","args":[[{"op":"push","text":"x","prepend":false},{"op":"push","text":"","prepend":false,"accumulate":true},{"op":"push","text":"y","prepend":true,"accumulate":false},{"op":"rotate"}]]}
+{"fn":"killRing","args":[[{"op":"push","text":"\n","prepend":true,"accumulate":true},{"op":"push","text":"line","prepend":true,"accumulate":true},{"op":"push","text":"\n","prepend":false,"accumulate":true}]]}
+{"fn":"killRing","args":[[{"op":"push","text":"😀","prepend":false},{"op":"push","text":"世界","prepend":true,"accumulate":true},{"op":"push","text":"é","prepend":false,"accumulate":false},{"op":"rotate"},{"op":"rotate"}]]}
+{"fn":"killRing","args":[[{"op":"push","text":"1","prepend":false},{"op":"push","text":"2","prepend":false},{"op":"push","text":"3","prepend":false},{"op":"push","text":"4","prepend":false},{"op":"rotate"},{"op":"rotate"},{"op":"rotate"},{"op":"rotate"},{"op":"rotate"}]]}
+{"fn":"killRing","args":[[{"op":"push","text":"k0","prepend":true,"accumulate":true},{"op":"push","text":"k1","prepend":false,"accumulate":false},{"op":"rotate"},{"op":"push","text":"k3","prepend":false,"accumulate":false},{"op":"push","text":"k4","prepend":true,"accumulate":false},{"op":"rotate"},{"op":"push","text":"k6","prepend":true,"accumulate":false},{"op":"push","text":"k7","prepend":false,"accumulate":false},{"op":"rotate"},{"op":"push","text":"k9","prepend":false,"accumulate":false},{"op":"push","text":"k10","prepend":true,"accumulate":true},{"op":"rotate"},{"op":"push","text":"k12","prepend":true,"accumulate":false},{"op":"push","text":"k13","prepend":false,"accumulate":false},{"op":"rotate"},{"op":"push","text":"k15","prepend":false,"accumulate":true},{"op":"push","text":"k16","prepend":true,"accumulate":false},{"op":"rotate"},{"op":"push","text":"k18","prepend":true,"accumulate":false},{"op":"push","text":"k19","prepend":false,"accumulate":false},{"op":"rotate"},{"op":"push","text":"k21","prepend":false,"accumulate":false},{"op":"push","text":"k22","prepend":true,"accumulate":false},{"op":"rotate"},{"op":"push","text":"k24","prepend":true,"accumulate":false},{"op":"push","text":"k25","prepend":false,"accumulate":true},{"op":"rotate"},{"op":"push","text":"k27","prepend":false,"accumulate":false},{"op":"push","text":"k28","prepend":true,"accumulate":false},{"op":"rotate"},{"op":"push","text":"k30","prepend":true,"accumulate":true},{"op":"push","text":"k31","prepend":false,"accumulate":false},{"op":"rotate"},{"op":"push","text":"k33","prepend":false,"accumulate":false},{"op":"push","text":"k34","prepend":true,"accumulate":false},{"op":"rotate"},{"op":"push","text":"k36","prepend":true,"accumulate":false},{"op":"push","text":"k37","prepend":false,"accumulate":false},{"op":"rotate"},{"op":"push","text":"k39","prepend":false,"accumulate":false}]]}
+{"fn":"killRing","args":[[{"op":"push","text":"no opts"},{"op":"push","text":"again","accumulate":true}]]}
+{"fn":"undoStack","args":[[]]}
+{"fn":"undoStack","args":[[{"op":"pop"}]]}
+{"fn":"undoStack","args":[[{"op":"clear"}]]}
+{"fn":"undoStack","args":[[{"op":"push","state":{"value":"","cursor":0}},{"op":"pop"},{"op":"pop"}]]}
+{"fn":"undoStack","args":[[{"op":"push","state":{"value":"a","cursor":1}},{"op":"push","state":{"value":"ab","cursor":2}},{"op":"pop"},{"op":"push","state":{"value":"ac","cursor":2}},{"op":"pop"},{"op":"pop"}]]}
+{"fn":"undoStack","args":[[{"op":"push","state":{"state":{"lines":["hello"],"cursorLine":0,"cursorCol":5},"pastes":{},"pasteCounter":0}},{"op":"push","state":{"state":{"lines":["hello","world"],"cursorLine":1,"cursorCol":5},"pastes":{},"pasteCounter":0}},{"op":"clear"},{"op":"pop"}]]}
+{"fn":"undoStack","args":[[{"op":"push","state":{"state":{"lines":["x"],"cursorLine":0,"cursorCol":1},"pastes":{"1":"pasted\ntext"},"pasteCounter":1}},{"op":"pop"}]]}
+{"fn":"undoStack","args":[[{"op":"push","state":null},{"op":"push","state":0},{"op":"push","state":""},{"op":"push","state":false},{"op":"push","state":[]},{"op":"pop"},{"op":"pop"},{"op":"pop"},{"op":"pop"},{"op":"pop"},{"op":"pop"}]]}
+{"fn":"undoStack","args":[[{"op":"push"},{"op":"pop"},{"op":"pop"}]]}
+{"fn":"undoStack","args":[[{"op":"push","state":{"nested":{"deep":[1,[2,{"three":"😀"}]]}}},{"op":"pop"}]]}
+{"fn":"undoStack","args":[[{"op":"push","state":{"value":"v0","cursor":0}},{"op":"push","state":{"value":"v1","cursor":1}},{"op":"push","state":{"value":"v2","cursor":2}},{"op":"push","state":{"value":"v3","cursor":3}},{"op":"push","state":{"value":"v4","cursor":4}},{"op":"push","state":{"value":"v5","cursor":5}},{"op":"push","state":{"value":"v6","cursor":6}},{"op":"push","state":{"value":"v7","cursor":7}},{"op":"push","state":{"value":"v8","cursor":8}},{"op":"push","state":{"value":"v9","cursor":9}},{"op":"push","state":{"value":"v10","cursor":10}},{"op":"push","state":{"value":"v11","cursor":11}},{"op":"push","state":{"value":"v12","cursor":12}},{"op":"push","state":{"value":"v13","cursor":13}},{"op":"push","state":{"value":"v14","cursor":14}},{"op":"push","state":{"value":"v15","cursor":15}},{"op":"push","state":{"value":"v16","cursor":16}},{"op":"push","state":{"value":"v17","cursor":17}},{"op":"push","state":{"value":"v18","cursor":18}},{"op":"push","state":{"value":"v19","cursor":19}},{"op":"push","state":{"value":"v20","cursor":20}},{"op":"push","state":{"value":"v21","cursor":21}},{"op":"push","state":{"value":"v22","cursor":22}},{"op":"push","state":{"value":"v23","cursor":23}},{"op":"push","state":{"value":"v24","cursor":24}},{"op":"push","state":{"value":"v25","cursor":25}},{"op":"push","state":{"value":"v26","cursor":26}},{"op":"push","state":{"value":"v27","cursor":27}},{"op":"push","state":{"value":"v28","cursor":28}},{"op":"push","state":{"value":"v29","cursor":29}},{"op":"push","state":{"value":"v30","cursor":30}},{"op":"push","state":{"value":"v31","cursor":31}},{"op":"push","state":{"value":"v32","cursor":32}},{"op":"push","state":{"value":"v33","cursor":33}},{"op":"push","state":{"value":"v34","cursor":34}},{"op":"push","state":{"value":"v35","cursor":35}},{"op":"push","state":{"value":"v36","cursor":36}},{"op":"push","state":{"value":"v37","cursor":37}},{"op":"push","state":{"value":"v38","cursor":38}},{"op":"push","state":{"value":"v39","cursor":39}},{"op":"push","state":{"value":"v40","cursor":40}},{"op":"push","state":{"value":"v41","cursor":41}},{"op":"push","state":{"value":"v42","cursor":42}},{"op":"push","state":{"value":"v43","cursor":43}},{"op":"push","state":{"value":"v44","cursor":44}},{"op":"push","state":{"value":"v45","cursor":45}},{"op":"push","state":{"value":"v46","cursor":46}},{"op":"push","state":{"value":"v47","cursor":47}},{"op":"push","state":{"value":"v48","cursor":48}},{"op":"push","state":{"value":"v49","cursor":49}},{"op":"push","state":{"value":"v50","cursor":50}},{"op":"push","state":{"value":"v51","cursor":51}},{"op":"push","state":{"value":"v52","cursor":52}},{"op":"push","state":{"value":"v53","cursor":53}},{"op":"push","state":{"value":"v54","cursor":54}},{"op":"push","state":{"value":"v55","cursor":55}},{"op":"push","state":{"value":"v56","cursor":56}},{"op":"push","state":{"value":"v57","cursor":57}},{"op":"push","state":{"value":"v58","cursor":58}},{"op":"push","state":{"value":"v59","cursor":59}},{"op":"push","state":{"value":"v60","cursor":60}},{"op":"push","state":{"value":"v61","cursor":61}},{"op":"push","state":{"value":"v62","cursor":62}},{"op":"push","state":{"value":"v63","cursor":63}},{"op":"push","state":{"value":"v64","cursor":64}},{"op":"push","state":{"value":"v65","cursor":65}},{"op":"push","state":{"value":"v66","cursor":66}},{"op":"push","state":{"value":"v67","cursor":67}},{"op":"push","state":{"value":"v68","cursor":68}},{"op":"push","state":{"value":"v69","cursor":69}},{"op":"push","state":{"value":"v70","cursor":70}},{"op":"push","state":{"value":"v71","cursor":71}},{"op":"push","state":{"value":"v72","cursor":72}},{"op":"push","state":{"value":"v73","cursor":73}},{"op":"push","state":{"value":"v74","cursor":74}},{"op":"push","state":{"value":"v75","cursor":75}},{"op":"push","state":{"value":"v76","cursor":76}},{"op":"push","state":{"value":"v77","cursor":77}},{"op":"push","state":{"value":"v78","cursor":78}},{"op":"push","state":{"value":"v79","cursor":79}},{"op":"push","state":{"value":"v80","cursor":80}},{"op":"push","state":{"value":"v81","cursor":81}},{"op":"push","state":{"value":"v82","cursor":82}},{"op":"push","state":{"value":"v83","cursor":83}},{"op":"push","state":{"value":"v84","cursor":84}},{"op":"push","state":{"value":"v85","cursor":85}},{"op":"push","state":{"value":"v86","cursor":86}},{"op":"push","state":{"value":"v87","cursor":87}},{"op":"push","state":{"value":"v88","cursor":88}},{"op":"push","state":{"value":"v89","cursor":89}},{"op":"push","state":{"value":"v90","cursor":90}},{"op":"push","state":{"value":"v91","cursor":91}},{"op":"push","state":{"value":"v92","cursor":92}},{"op":"push","state":{"value":"v93","cursor":93}},{"op":"push","state":{"value":"v94","cursor":94}},{"op":"push","state":{"value":"v95","cursor":95}},{"op":"push","state":{"value":"v96","cursor":96}},{"op":"push","state":{"value":"v97","cursor":97}},{"op":"push","state":{"value":"v98","cursor":98}},{"op":"push","state":{"value":"v99","cursor":99}},{"op":"pop"},{"op":"pop"},{"op":"pop"},{"op":"pop"},{"op":"pop"},{"op":"pop"},{"op":"pop"},{"op":"pop"},{"op":"pop"},{"op":"pop"},{"op":"pop"},{"op":"pop"},{"op":"pop"},{"op":"pop"},{"op":"pop"},{"op":"pop"},{"op":"pop"},{"op":"pop"},{"op":"pop"},{"op":"pop"}]]}
+{"fn":"undoStack","args":[[{"op":"push","state":1},{"op":"push","state":2},{"op":"clear"},{"op":"push","state":3},{"op":"pop"},{"op":"clear"},{"op":"clear"}]]}

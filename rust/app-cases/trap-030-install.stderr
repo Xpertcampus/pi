@@ -1,0 +1,2 @@
+Missing install source.
+Usage: pi install <source> [-l] [--approve|--no-approve]

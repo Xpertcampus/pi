@@ -1,0 +1,8 @@
+args = ["--model", "fake/fake-1", "--no-session"]
+steps = [
+  "wait \\(detached\\)",
+  "snapshot startup",
+  "send ctrl+c ctrl+c",
+  "expect-exit 0",
+  "snapshot exit",
+]
